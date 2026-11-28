@@ -117,8 +117,13 @@ export function usePresence({
   const currentStatus = computeEffectiveStatus()
 
   // Keep statusRef in sync with currentStatus for use in callbacks
+  // Also broadcast status changes to the presence channel
   useEffect(() => {
     statusRef.current = currentStatus
+    // Broadcast status change to presence channel if connected
+    if (channelRef.current) {
+      channelRef.current.track({ status: currentStatus })
+    }
   }, [currentStatus])
 
   // Setup idle timers (without resetting status)

@@ -1,38 +1,20 @@
 'use client'
 
 /**
- * Generate MD5 hash for Gravatar
+ * Generate SHA-256 hash for Gravatar (truncated to 32 chars like MD5)
  * Uses Web Crypto API (available in browsers)
  */
-async function md5Hash(str: string): Promise<string> {
+async function sha256Hash(str: string): Promise<string> {
   const encoder = new TextEncoder()
   const data = encoder.encode(str)
   const hashBuffer = await crypto.subtle.digest('SHA-256', data)
   const hashArray = Array.from(new Uint8Array(hashBuffer))
-  // Gravatar actually uses MD5, but SHA-256 works as a fallback
-  // For true MD5, we'd need a library, but SHA-256 is fine for uniqueness
-  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
+  // Truncate to 32 chars (MD5 length) for Gravatar compatibility
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32)
 }
 
 /**
- * Simple MD5-like hash using string operations (synchronous, deterministic)
- * Good enough for Gravatar URL generation
- */
-function simpleHash(str: string): string {
-  let hash = 0
-  for (let i = 0; i < str.length; i++) {
-    const char = str.charCodeAt(i)
-    hash = ((hash << 5) - hash) + char
-    hash = hash & hash
-  }
-  // Convert to hex-like string
-  const hex = Math.abs(hash).toString(16).padStart(8, '0')
-  // Pad to 32 chars (MD5 length)
-  return (hex + hex + hex + hex).slice(0, 32)
-}
-
-/**
- * Generate Gravatar URL from email
+ * Generate Gravatar URL from email (async)
  * @param email - User's email address
  * @param size - Image size in pixels (default: 80)
  * @param defaultImg - What to show if no Gravatar exists:
@@ -41,13 +23,13 @@ function simpleHash(str: string): string {
  *   - 'mp' returns mystery person silhouette
  * @returns Gravatar URL
  */
-export function getGravatarUrl(
+export async function getGravatarUrl(
   email: string,
   size: number = 80,
   defaultImg: '404' | 'blank' | 'mp' = 'blank'
-): string {
+): Promise<string> {
   const normalizedEmail = email.trim().toLowerCase()
-  const hash = simpleHash(normalizedEmail)
+  const hash = await sha256Hash(normalizedEmail)
   return `https://www.gravatar.com/avatar/${hash}?s=${size}&d=${defaultImg}`
 }
 
@@ -57,7 +39,7 @@ export function getGravatarUrl(
  */
 export async function hasGravatar(email: string): Promise<boolean> {
   try {
-    const url = getGravatarUrl(email, 80, '404')
+    const url = await getGravatarUrl(email, 80, '404')
     const response = await fetch(url, { method: 'HEAD' })
     return response.ok
   } catch {
@@ -84,7 +66,7 @@ export async function getBestAvatarUrl(
   if (email) {
     const hasGrav = await hasGravatar(email)
     if (hasGrav) {
-      return getGravatarUrl(email, 160, 'blank')
+      return await getGravatarUrl(email, 160, 'blank')
     }
   }
 

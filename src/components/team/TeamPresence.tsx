@@ -177,7 +177,8 @@ export function TeamPresence({
   // RBAC: Non-managers only see their own status
   if (!canSeeAllMembers && currentUserId) {
     const currentMember = members.find(m => m.id === currentUserId)
-    const displayStatus = currentMember?.status || currentUserStatus
+    // Priority: prop > stored > default
+    const displayStatus = currentUserStatus || currentMember?.status || 'online'
 
     return (
       <div className="flex items-center gap-3 p-2 rounded-xl bg-[#F5F7F9] dark:bg-[#0D1117]">

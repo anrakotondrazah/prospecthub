@@ -46,36 +46,42 @@ export function SmartAvatar({
   className,
 }: SmartAvatarProps) {
   const [imageUrl, setImageUrl] = useState<string | null>(avatarUrl || null)
-  const [imageError, setImageError] = useState(false)
-  const [gravatarChecked, setGravatarChecked] = useState(false)
+  const [failedSources, setFailedSources] = useState<Set<string>>(new Set())
 
   const initials = getInitials(firstName, lastName)
 
-  // Reset state when avatarUrl changes
+  // Reset ALL state when avatarUrl OR email changes
   useEffect(() => {
-    if (avatarUrl) {
-      setImageUrl(avatarUrl)
-      setImageError(false)
-      setGravatarChecked(false)
-    }
-  }, [avatarUrl])
+    setImageUrl(avatarUrl || null)
+    setFailedSources(new Set())
+  }, [avatarUrl, email])
 
   // Try Gravatar if no uploaded avatar
   useEffect(() => {
-    if (!avatarUrl && email && !gravatarChecked) {
-      setGravatarChecked(true)
-      // Use Gravatar with blank default - if no Gravatar exists, it returns transparent
-      const gravatarUrl = getGravatarUrl(email, 160, 'blank')
-      setImageUrl(gravatarUrl)
+    if (!avatarUrl && email && !failedSources.has('gravatar')) {
+      // Use '404' default to trigger error handler if no Gravatar exists
+      getGravatarUrl(email, 160, '404').then(setImageUrl)
     }
-  }, [avatarUrl, email, gravatarChecked])
+  }, [avatarUrl, email, failedSources])
 
   const handleImageError = () => {
-    setImageError(true)
-    setImageUrl(null)
+    if (imageUrl === avatarUrl && email && !failedSources.has('uploaded')) {
+      // Uploaded URL failed, try Gravatar
+      setFailedSources(prev => new Set([...prev, 'uploaded']))
+      getGravatarUrl(email, 160, '404').then(url => {
+        setImageUrl(url)
+      })
+    } else if (email && !failedSources.has('gravatar')) {
+      // Gravatar failed, show initials
+      setFailedSources(prev => new Set([...prev, 'gravatar']))
+      setImageUrl(null)
+    } else {
+      // All sources failed, show initials
+      setImageUrl(null)
+    }
   }
 
-  const shouldShowImage = imageUrl && !imageError
+  const shouldShowImage = imageUrl !== null
 
   return (
     <Avatar

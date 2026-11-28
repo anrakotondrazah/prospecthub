@@ -58,8 +58,13 @@ export async function GET(request: NextRequest) {
     const userId = searchParams.get('user_id')
     const from = searchParams.get('from')
     const to = searchParams.get('to')
-    const page = parseInt(searchParams.get('page') || '1', 10)
-    const limit = parseInt(searchParams.get('limit') || '20', 10)
+
+    // Validate page and limit as positive integers with max cap
+    const pageParam = searchParams.get('page')
+    const limitParam = searchParams.get('limit')
+
+    const page = pageParam ? Math.max(1, parseInt(pageParam, 10) || 1) : 1
+    const limit = limitParam ? Math.min(1000, Math.max(1, parseInt(limitParam, 10) || 20)) : 20
     const offset = (page - 1) * limit
 
     // Construire la requete
@@ -238,11 +243,13 @@ export async function PATCH(request: NextRequest) {
     const body = await request.json().catch(() => null)
     const sessionId = body && typeof body === 'object' ? (body as { session_id?: string }).session_id : null
 
+    const now = new Date().toISOString()
+
     // Construire la requete de fermeture
     let query = supabase
       .from('wfm_sessions')
       .update({
-        ended_at: new Date().toISOString(),
+        ended_at: now,
         is_active: false,
       })
       .eq('user_id', user.id)
@@ -270,6 +277,20 @@ export async function PATCH(request: NextRequest) {
         { success: false, message: 'Erreur lors de la fermeture de la session' },
         { status: 500 }
       )
+    }
+
+    // Also close the user's open presence_history row with same timestamp for atomicity
+    const { error: presenceCloseError } = await supabase
+      .from('presence_history')
+      .update({
+        ended_at: now,
+      })
+      .eq('user_id', user.id)
+      .is('ended_at', null)
+
+    if (presenceCloseError) {
+      console.error('WFM presence_history close error:', presenceCloseError)
+      // Log but don't fail the request - session was already closed
     }
 
     return NextResponse.json({

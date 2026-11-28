@@ -174,6 +174,7 @@ export async function GET(request: NextRequest) {
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
         'Content-Disposition': `attachment; filename="wfm-${type}-${dateStr}.csv"`,
+        'Cache-Control': 'no-store',
         'X-Has-More': result.hasMore.toString(),
         'X-Returned-Count': result.returnedCount.toString(),
         'X-Limit': limit.toString(),

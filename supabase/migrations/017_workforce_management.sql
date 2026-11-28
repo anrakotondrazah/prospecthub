@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS user_sessions (
   user_agent VARCHAR(500),
   device_type VARCHAR(50), -- desktop, mobile, tablet
   is_active BOOLEAN DEFAULT TRUE,
-  created_at TIMESTAMPTZ DEFAULT NOW()
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  CONSTRAINT check_active_no_end CHECK (NOT (is_active = TRUE AND ended_at IS NOT NULL))
 );
 
 -- ============================================================================

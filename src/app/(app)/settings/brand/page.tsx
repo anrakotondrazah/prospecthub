@@ -28,6 +28,7 @@ const FONT_OPTIONS = [
 
 export default function BrandSettingsPage() {
   const [isLoading, setIsLoading] = useState(true)
+  const [loadError, setLoadError] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
   const [isUploadingLogo, setIsUploadingLogo] = useState(false)
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
@@ -43,44 +44,59 @@ export default function BrandSettingsPage() {
 
   const logoInputRef = useRef<HTMLInputElement>(null)
 
-  useEffect(() => {
-    async function loadBrandSettings() {
-      try {
-        const supabase = createClient()
-        const { data: { user } } = await supabase.auth.getUser()
-        if (!user) return
-
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('organization_id')
-          .eq('id', user.id)
-          .single()
-
-        if (!profile?.organization_id) return
-        setOrganizationId(profile.organization_id)
-
-        const { data: org } = await supabase
-          .from('organizations')
-          .select('logo_url, settings')
-          .eq('id', profile.organization_id)
-          .single()
-
-        if (org) {
-          const settings = org.settings as Record<string, unknown> || {}
-          setBrandSettings({
-            logo_url: org.logo_url || null,
-            primary_color: (settings.brand_primary_color as string) || DEFAULT_COLORS.primary,
-            secondary_color: (settings.brand_secondary_color as string) || DEFAULT_COLORS.secondary,
-            accent_color: (settings.brand_accent_color as string) || DEFAULT_COLORS.accent,
-            font_family: (settings.brand_font_family as string) || 'Inter',
-          })
-        }
-      } catch (error) {
-        console.error('Error loading brand settings:', error)
-      } finally {
-        setIsLoading(false)
+  const loadBrandSettings = async () => {
+    setIsLoading(true)
+    setLoadError(null)
+    try {
+      const supabase = createClient()
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) {
+        setLoadError('Non authentifie')
+        return
       }
+
+      const { data: profile, error: profileError } = await supabase
+        .from('profiles')
+        .select('organization_id')
+        .eq('id', user.id)
+        .single()
+
+      if (profileError || !profile?.organization_id) {
+        setLoadError('Organisation non trouvee')
+        return
+      }
+      setOrganizationId(profile.organization_id)
+
+      const { data: org, error: orgError } = await supabase
+        .from('organizations')
+        .select('logo_url, settings')
+        .eq('id', profile.organization_id)
+        .single()
+
+      if (orgError) {
+        setLoadError('Erreur lors du chargement des parametres')
+        return
+      }
+
+      if (org) {
+        const settings = org.settings as Record<string, unknown> || {}
+        setBrandSettings({
+          logo_url: org.logo_url || null,
+          primary_color: (settings.brand_primary_color as string) || DEFAULT_COLORS.primary,
+          secondary_color: (settings.brand_secondary_color as string) || DEFAULT_COLORS.secondary,
+          accent_color: (settings.brand_accent_color as string) || DEFAULT_COLORS.accent,
+          font_family: (settings.brand_font_family as string) || 'Inter',
+        })
+      }
+    } catch (error) {
+      console.error('Error loading brand settings:', error)
+      setLoadError('Erreur inattendue lors du chargement')
+    } finally {
+      setIsLoading(false)
     }
+  }
+
+  useEffect(() => {
     loadBrandSettings()
   }, [])
 
@@ -221,6 +237,27 @@ export default function BrandSettingsPage() {
     return (
       <div className="flex items-center justify-center h-[60vh]">
         <div className="animate-spin w-8 h-8 border-2 border-[#0066FF] border-t-transparent rounded-full" />
+      </div>
+    )
+  }
+
+  if (loadError) {
+    return (
+      <div className="flex flex-col items-center justify-center h-[60vh] gap-4">
+        <div className="w-16 h-16 rounded-full bg-[#FDE8E5] dark:bg-[#B42318]/20 flex items-center justify-center">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+        </div>
+        <p className="text-sm text-[#B42318] dark:text-[#F87171]">{loadError}</p>
+        <button
+          onClick={loadBrandSettings}
+          className="px-4 py-2 rounded-lg bg-[#0066FF] text-white text-sm font-medium hover:bg-[#0052CC] transition-colors"
+        >
+          Reessayer
+        </button>
       </div>
     )
   }

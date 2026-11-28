@@ -18,25 +18,20 @@ export function ProfileImageUpload({
 }: ProfileImageUploadProps) {
   const [isUploading, setIsUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [previewUrl, setPreviewUrl] = useState<string | null>(currentAvatarUrl)
-  const [blobUrl, setBlobUrl] = useState<string | null>(null)
+  const [pendingBlobUrl, setPendingBlobUrl] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  // Sync previewUrl with currentAvatarUrl prop changes
-  useEffect(() => {
-    if (!isUploading) {
-      setPreviewUrl(currentAvatarUrl)
-    }
-  }, [currentAvatarUrl, isUploading])
+  // Derive preview: pending blob during upload, otherwise prop
+  const previewUrl = pendingBlobUrl || currentAvatarUrl
 
   // Cleanup blob URL on unmount or when replaced
   useEffect(() => {
     return () => {
-      if (blobUrl) {
-        URL.revokeObjectURL(blobUrl)
+      if (pendingBlobUrl) {
+        URL.revokeObjectURL(pendingBlobUrl)
       }
     }
-  }, [blobUrl])
+  }, [pendingBlobUrl])
 
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -61,14 +56,13 @@ export function ProfileImageUpload({
       const supabase = createClient()
 
       // Revoke previous blob URL if exists
-      if (blobUrl) {
-        URL.revokeObjectURL(blobUrl)
+      if (pendingBlobUrl) {
+        URL.revokeObjectURL(pendingBlobUrl)
       }
 
-      // Create preview
+      // Create preview blob
       const objectUrl = URL.createObjectURL(file)
-      setBlobUrl(objectUrl)
-      setPreviewUrl(objectUrl)
+      setPendingBlobUrl(objectUrl)
 
       // Generate unique filename
       const fileExt = file.name.split('.').pop()
@@ -103,24 +97,22 @@ export function ProfileImageUpload({
         throw new Error(result.message)
       }
 
-      // Revoke blob URL since we now use the real URL
-      if (blobUrl) {
-        URL.revokeObjectURL(blobUrl)
-        setBlobUrl(null)
+      // Clear pending blob - prop update from onUploadComplete will show real URL
+      if (pendingBlobUrl) {
+        URL.revokeObjectURL(pendingBlobUrl)
+        setPendingBlobUrl(null)
       }
 
       onUploadComplete(publicUrl)
-      setPreviewUrl(publicUrl)
     } catch (err: unknown) {
       console.error('Upload error:', err)
       setError(err instanceof Error ? err.message : 'Erreur lors du telechargement')
 
-      // Revoke blob URL on error
-      if (blobUrl) {
-        URL.revokeObjectURL(blobUrl)
-        setBlobUrl(null)
+      // Clear pending blob on error - falls back to currentAvatarUrl
+      if (pendingBlobUrl) {
+        URL.revokeObjectURL(pendingBlobUrl)
+        setPendingBlobUrl(null)
       }
-      setPreviewUrl(currentAvatarUrl)
     } finally {
       setIsUploading(false)
       // Reset input
@@ -149,7 +141,11 @@ export function ProfileImageUpload({
         throw new Error(result.message)
       }
 
-      setPreviewUrl(null)
+      // Clear any pending blob, prop update will show null
+      if (pendingBlobUrl) {
+        URL.revokeObjectURL(pendingBlobUrl)
+        setPendingBlobUrl(null)
+      }
       onUploadComplete('')
     } catch (err: unknown) {
       console.error('Remove error:', err)

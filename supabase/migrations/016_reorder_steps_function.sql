@@ -13,7 +13,22 @@ DECLARE
   v_existing_ids INTEGER[];
   v_temp_offset INTEGER := -1000000;
   v_i INTEGER;
+  v_user_org_id INTEGER;
+  v_sequence_org_id INTEGER;
 BEGIN
+  -- Verify user belongs to organization that owns the sequence
+  SELECT organization_id INTO v_user_org_id
+  FROM profiles
+  WHERE id = auth.uid();
+
+  SELECT organization_id INTO v_sequence_org_id
+  FROM sequences
+  WHERE id = p_sequence_id;
+
+  IF v_user_org_id IS NULL OR v_sequence_org_id IS NULL OR v_user_org_id != v_sequence_org_id THEN
+    RAISE EXCEPTION 'Unauthorized: sequence does not belong to user organization';
+  END IF;
+
   -- Get existing step IDs for this sequence
   SELECT ARRAY_AGG(id ORDER BY id)
   INTO v_existing_ids

@@ -219,14 +219,16 @@ export async function POST(request: NextRequest) {
     }
 
     // Recuperer la session active si elle existe
-    const { data: activeSession } = await supabase
+    const { data: activeSession, error: sessionError } = await supabase
       .from('wfm_sessions')
       .select('id')
       .eq('user_id', user.id)
       .eq('is_active', true)
-      .order('started_at', { ascending: false })
-      .limit(1)
-      .single()
+      .maybeSingle()
+
+    if (sessionError) {
+      console.error('Session lookup error:', sessionError)
+    }
 
     const sessionId = activeSession?.id ?? null
 

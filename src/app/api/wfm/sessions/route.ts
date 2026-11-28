@@ -241,7 +241,17 @@ export async function PATCH(request: NextRequest) {
 
     // Lire le body optionnel pour session_id explicite
     const body = await request.json().catch(() => null)
-    const sessionId = body && typeof body === 'object' ? (body as { session_id?: string }).session_id : null
+    const { session_id } = body || {}
+
+    // Validate session_id if provided
+    if (session_id !== undefined) {
+      if (typeof session_id !== 'string' || session_id.trim() === '') {
+        return NextResponse.json({ error: 'Invalid session_id' }, { status: 400 })
+      }
+    }
+
+    // Use validated session_id or fall back to active session
+    const sessionId = session_id || null
 
     const now = new Date().toISOString()
 

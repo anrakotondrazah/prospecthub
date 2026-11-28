@@ -166,6 +166,11 @@ export function TeamPresence({
     )
   }
 
+  // If user can't see all members and we don't have their ID, return null
+  if (!canSeeAllMembers && !currentUserId) {
+    return null
+  }
+
   // RBAC: Non-managers only see their own status
   if (!canSeeAllMembers && currentUserId) {
     const currentMember = members.find(m => m.id === currentUserId)

@@ -31,18 +31,20 @@ function escapeCSV(value: string | number | null | undefined): string {
   if (value === null || value === undefined) return ''
   const str = String(value)
 
-  // Prevent CSV formula injection by prefixing dangerous characters with single quote
-  let escaped = str
+  // Don't escape trusted placeholder
+  if (str === '-') return str
+
+  // Escape formula injection for untrusted text
   if (/^[=+\-@\t\r]/.test(str)) {
-    escaped = `'${str}`
+    return `'${str}`
   }
 
-  // Handle quotes, commas, and newlines
-  if (escaped.includes(',') || escaped.includes('"') || escaped.includes('\n')) {
-    return `"${escaped.replace(/"/g, '""')}"`
+  // Escape quotes and wrap if needed
+  if (str.includes('"') || str.includes(',') || str.includes('\n')) {
+    return `"${str.replace(/"/g, '""')}"`
   }
 
-  return escaped
+  return str
 }
 
 // GET - Export WFM data as CSV (managers only)

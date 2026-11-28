@@ -198,6 +198,8 @@ export function usePresence({
   useEffect(() => {
     if (!userId) return
 
+    let isCurrent = true  // Track if this effect run is still active
+
     const loadSavedStatus = async () => {
       try {
         const supabase = createClient()
@@ -207,11 +209,13 @@ export function usePresence({
           .eq('id', userId)
           .single()
 
-        const settings = (profile?.settings as Record<string, unknown>) || {}
-        const savedStatus = settings.presence_status as StatusVariant
-        // Only load saved status if user hasn't manually selected one yet
-        if (!hasManualSelectionRef.current && savedStatus && MANUAL_STATUSES.includes(savedStatus)) {
-          setManualStatusState(savedStatus)
+        // Only apply if this effect run is still current AND no manual selection
+        if (isCurrent && !hasManualSelectionRef.current) {
+          const settings = (profile?.settings as Record<string, unknown>) || {}
+          const savedStatus = settings.presence_status as StatusVariant
+          if (savedStatus && MANUAL_STATUSES.includes(savedStatus)) {
+            setManualStatusState(savedStatus)
+          }
         }
       } catch {
         // Silent fail - use default initialStatus
@@ -219,6 +223,11 @@ export function usePresence({
     }
 
     loadSavedStatus()
+
+    // Cleanup: invalidate this request
+    return () => {
+      isCurrent = false
+    }
   }, [userId])
 
   // WFM Session lifecycle - start on mount, end on unmount/beforeunload

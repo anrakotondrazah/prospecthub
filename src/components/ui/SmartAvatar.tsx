@@ -28,12 +28,10 @@ interface SmartAvatarProps {
 }
 
 /**
- * SmartAvatar - Avatar with automatic fallback cascade:
- * 1. Uploaded avatar (avatarUrl)
- * 2. Gravatar (from email)
- * 3. Initials (from firstName/lastName)
+ * Inner component that handles the avatar loading logic.
+ * Remounts when sources change via key prop.
  */
-export function SmartAvatar({
+function SmartAvatarInner({
   avatarUrl,
   email,
   firstName,
@@ -47,41 +45,25 @@ export function SmartAvatar({
 }: SmartAvatarProps) {
   const [imageUrl, setImageUrl] = useState<string | null>(avatarUrl || null)
   const [failedSources, setFailedSources] = useState<Set<string>>(new Set())
-  const [sourceGeneration, setSourceGeneration] = useState(0)
 
   const initials = getInitials(firstName, lastName)
-
-  // Reset ALL state AND increment generation when avatarUrl OR email changes
-  useEffect(() => {
-    setImageUrl(avatarUrl || null)
-    setFailedSources(new Set())
-    setSourceGeneration(prev => prev + 1)
-  }, [avatarUrl, email])
 
   // Try Gravatar if no uploaded avatar
   useEffect(() => {
     if (!avatarUrl && email && !failedSources.has('gravatar')) {
-      const currentGen = sourceGeneration
       // Use '404' default to trigger error handler if no Gravatar exists
       getGravatarUrl(email, 160, '404').then(url => {
-        // Only apply if inputs haven't changed
-        if (sourceGeneration === currentGen) {
-          setImageUrl(url)
-        }
+        setImageUrl(url)
       })
     }
-  }, [avatarUrl, email, failedSources, sourceGeneration])
+  }, [avatarUrl, email, failedSources])
 
   const handleImageError = () => {
     if (imageUrl === avatarUrl && email && !failedSources.has('uploaded')) {
       // Uploaded URL failed, try Gravatar
-      const currentGen = sourceGeneration
       setFailedSources(prev => new Set([...prev, 'uploaded']))
       getGravatarUrl(email, 160, '404').then(url => {
-        // Only apply if inputs haven't changed
-        if (sourceGeneration === currentGen) {
-          setImageUrl(url)
-        }
+        setImageUrl(url)
       })
     } else if (email && !failedSources.has('gravatar')) {
       // Gravatar failed, show initials
@@ -119,6 +101,21 @@ export function SmartAvatar({
       )}
     </Avatar>
   )
+}
+
+/**
+ * SmartAvatar - Avatar with automatic fallback cascade:
+ * 1. Uploaded avatar (avatarUrl)
+ * 2. Gravatar (from email)
+ * 3. Initials (from firstName/lastName)
+ *
+ * Uses a keyed inner component to reset state when sources change.
+ */
+export function SmartAvatar(props: SmartAvatarProps) {
+  // Create stable key from sources to force remount when they change
+  const sourceKey = `${props.avatarUrl || ''}-${props.email || ''}`
+
+  return <SmartAvatarInner key={sourceKey} {...props} />
 }
 
 export type { SmartAvatarProps }

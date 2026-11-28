@@ -26,6 +26,8 @@ const FONT_OPTIONS = [
   { value: 'Poppins', label: 'Poppins' },
 ]
 
+const GOOGLE_FONTS_URL = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600;700&family=Lato:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap'
+
 function isValidHexColor(color: string): boolean {
   return /^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(color)
 }
@@ -102,6 +104,18 @@ export default function BrandSettingsPage() {
 
   useEffect(() => {
     loadBrandSettings()
+  }, [])
+
+  // Load Google Fonts for preview
+  useEffect(() => {
+    const linkId = 'brand-google-fonts'
+    if (!document.getElementById(linkId)) {
+      const link = document.createElement('link')
+      link.id = linkId
+      link.rel = 'stylesheet'
+      link.href = GOOGLE_FONTS_URL
+      document.head.appendChild(link)
+    }
   }, [])
 
   const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -294,7 +308,7 @@ export default function BrandSettingsPage() {
           Identite de marque
         </h1>
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-          Personnalisez l'apparence de votre espace
+          Personnalisez l&apos;apparence de votre espace
         </p>
       </div>
 
@@ -390,17 +404,20 @@ export default function BrandSettingsPage() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+                <label htmlFor="primary-color-hex" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
                   Couleur principale
                 </label>
                 <div className="flex items-center gap-3">
                   <input
+                    id="primary-color-picker"
                     type="color"
                     value={brandSettings.primary_color}
                     onChange={(e) => setBrandSettings(prev => ({ ...prev, primary_color: e.target.value }))}
                     className="w-10 h-10 rounded-lg border border-[#E2E4E6] dark:border-[#30363D] cursor-pointer"
+                    aria-label="Couleur principale"
                   />
                   <input
+                    id="primary-color-hex"
                     type="text"
                     value={brandSettings.primary_color}
                     onChange={(e) => setBrandSettings(prev => ({ ...prev, primary_color: e.target.value }))}
@@ -410,17 +427,20 @@ export default function BrandSettingsPage() {
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+                <label htmlFor="secondary-color-hex" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
                   Couleur secondaire
                 </label>
                 <div className="flex items-center gap-3">
                   <input
+                    id="secondary-color-picker"
                     type="color"
                     value={brandSettings.secondary_color}
                     onChange={(e) => setBrandSettings(prev => ({ ...prev, secondary_color: e.target.value }))}
                     className="w-10 h-10 rounded-lg border border-[#E2E4E6] dark:border-[#30363D] cursor-pointer"
+                    aria-label="Couleur secondaire"
                   />
                   <input
+                    id="secondary-color-hex"
                     type="text"
                     value={brandSettings.secondary_color}
                     onChange={(e) => setBrandSettings(prev => ({ ...prev, secondary_color: e.target.value }))}
@@ -430,17 +450,20 @@ export default function BrandSettingsPage() {
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-                  Couleur d'accent
+                <label htmlFor="accent-color-hex" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+                  Couleur d&apos;accent
                 </label>
                 <div className="flex items-center gap-3">
                   <input
+                    id="accent-color-picker"
                     type="color"
                     value={brandSettings.accent_color}
                     onChange={(e) => setBrandSettings(prev => ({ ...prev, accent_color: e.target.value }))}
                     className="w-10 h-10 rounded-lg border border-[#E2E4E6] dark:border-[#30363D] cursor-pointer"
+                    aria-label="Couleur d'accent"
                   />
                   <input
+                    id="accent-color-hex"
                     type="text"
                     value={brandSettings.accent_color}
                     onChange={(e) => setBrandSettings(prev => ({ ...prev, accent_color: e.target.value }))}
@@ -456,10 +479,11 @@ export default function BrandSettingsPage() {
           <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">Typographie</h2>
             <div>
-              <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+              <label htmlFor="font-family-select" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
                 Police de caracteres
               </label>
               <select
+                id="font-family-select"
                 value={brandSettings.font_family}
                 onChange={(e) => setBrandSettings(prev => ({ ...prev, font_family: e.target.value }))}
                 className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-lg text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3]"

@@ -331,14 +331,19 @@ export function SequenceStepBuilder({
     }
   }
 
-  // Update local state when props change
-  if (steps !== localSteps && !isReordering) {
+  // Update local state when props change (compare by content, not reference)
+  const stepsChanged = !isReordering && (
+    steps.length !== localSteps.length ||
+    steps.some((s, i) => s.id !== localSteps[i]?.id)
+  )
+  if (stepsChanged) {
     setLocalSteps(steps)
   }
 
-  const sortedSteps = [...localSteps].sort((a, b) => a.step_order - b.step_order)
+  // Render localSteps directly - preserve optimistic order, don't sort by stale step_order
+  const displaySteps = localSteps
 
-  if (sortedSteps.length === 0) {
+  if (displaySteps.length === 0) {
     return (
       <div className="text-center py-12">
         <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#F5F7F9] dark:bg-[#0D1117] flex items-center justify-center">
@@ -413,11 +418,11 @@ export function SequenceStepBuilder({
         onDragEnd={handleDragEnd}
       >
         <SortableContext
-          items={sortedSteps.map((s) => s.id)}
+          items={displaySteps.map((s) => s.id)}
           strategy={verticalListSortingStrategy}
         >
           <div className="space-y-3">
-            {sortedSteps.map((step) => (
+            {displaySteps.map((step) => (
               <SortableStepItem
                 key={step.id}
                 step={step}

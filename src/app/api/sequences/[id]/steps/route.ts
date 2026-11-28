@@ -349,42 +349,18 @@ export async function PUT(
       )
     }
 
-    // Update each step with new order
-    // Use negative numbers first to avoid unique constraint violations
-    const tempOffset = -1000000
+    // Call database function for atomic reorder
+    const { error: reorderError } = await supabase.rpc('reorder_sequence_steps', {
+      p_sequence_id: parseInt(id),
+      p_step_ids: validStepIds,
+    })
 
-    // First pass: set temporary negative values
-    for (let i = 0; i < validStepIds.length; i++) {
-      const { error } = await supabase
-        .from('sequence_steps')
-        .update({ step_order: tempOffset - i })
-        .eq('id', validStepIds[i])
-        .eq('sequence_id', parseInt(id))
-
-      if (error) {
-        console.error('Error updating step order (temp):', error)
-        return NextResponse.json(
-          { success: false, message: 'Erreur lors du reordonnancement' },
-          { status: 500 }
-        )
-      }
-    }
-
-    // Second pass: set final positive values
-    for (let i = 0; i < validStepIds.length; i++) {
-      const { error } = await supabase
-        .from('sequence_steps')
-        .update({ step_order: i + 1 })
-        .eq('id', validStepIds[i])
-        .eq('sequence_id', parseInt(id))
-
-      if (error) {
-        console.error('Error updating step order (final):', error)
-        return NextResponse.json(
-          { success: false, message: 'Erreur lors du reordonnancement' },
-          { status: 500 }
-        )
-      }
+    if (reorderError) {
+      console.error('Error reordering steps:', reorderError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors du reordonnancement' },
+        { status: 500 }
+      )
     }
 
     // Fetch updated steps

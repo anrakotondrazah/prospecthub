@@ -43,7 +43,7 @@ export function TeamPresence({
   showLabels = true,
   userRole = 'viewer',
   currentUserId,
-  currentUserStatus = 'online',
+  currentUserStatus,
 }: TeamPresenceProps) {
   const [members, setMembers] = useState<TeamMember[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -166,14 +166,6 @@ export function TeamPresence({
     )
   }
 
-  if (members.length === 0) {
-    return (
-      <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E]">
-        Aucun membre dans l'equipe
-      </p>
-    )
-  }
-
   // RBAC: Non-managers only see their own status
   if (!canSeeAllMembers && currentUserId) {
     const currentMember = members.find(m => m.id === currentUserId)
@@ -203,6 +195,14 @@ export function TeamPresence({
           </div>
         )}
       </div>
+    )
+  }
+
+  if (members.length === 0) {
+    return (
+      <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E]">
+        Aucun membre dans l'equipe
+      </p>
     )
   }
 

@@ -98,10 +98,7 @@ export function ProfileImageUpload({
       }
 
       // Clear pending blob - prop update from onUploadComplete will show real URL
-      if (pendingBlobUrl) {
-        URL.revokeObjectURL(pendingBlobUrl)
-        setPendingBlobUrl(null)
-      }
+      setPendingBlobUrl(null)
 
       onUploadComplete(publicUrl)
     } catch (err: unknown) {
@@ -109,10 +106,7 @@ export function ProfileImageUpload({
       setError(err instanceof Error ? err.message : 'Erreur lors du telechargement')
 
       // Clear pending blob on error - falls back to currentAvatarUrl
-      if (pendingBlobUrl) {
-        URL.revokeObjectURL(pendingBlobUrl)
-        setPendingBlobUrl(null)
-      }
+      setPendingBlobUrl(null)
     } finally {
       setIsUploading(false)
       // Reset input

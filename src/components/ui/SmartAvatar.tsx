@@ -47,29 +47,41 @@ export function SmartAvatar({
 }: SmartAvatarProps) {
   const [imageUrl, setImageUrl] = useState<string | null>(avatarUrl || null)
   const [failedSources, setFailedSources] = useState<Set<string>>(new Set())
+  const [sourceGeneration, setSourceGeneration] = useState(0)
 
   const initials = getInitials(firstName, lastName)
 
-  // Reset ALL state when avatarUrl OR email changes
+  // Reset ALL state AND increment generation when avatarUrl OR email changes
   useEffect(() => {
     setImageUrl(avatarUrl || null)
     setFailedSources(new Set())
+    setSourceGeneration(prev => prev + 1)
   }, [avatarUrl, email])
 
   // Try Gravatar if no uploaded avatar
   useEffect(() => {
     if (!avatarUrl && email && !failedSources.has('gravatar')) {
+      const currentGen = sourceGeneration
       // Use '404' default to trigger error handler if no Gravatar exists
-      getGravatarUrl(email, 160, '404').then(setImageUrl)
+      getGravatarUrl(email, 160, '404').then(url => {
+        // Only apply if inputs haven't changed
+        if (sourceGeneration === currentGen) {
+          setImageUrl(url)
+        }
+      })
     }
-  }, [avatarUrl, email, failedSources])
+  }, [avatarUrl, email, failedSources, sourceGeneration])
 
   const handleImageError = () => {
     if (imageUrl === avatarUrl && email && !failedSources.has('uploaded')) {
       // Uploaded URL failed, try Gravatar
+      const currentGen = sourceGeneration
       setFailedSources(prev => new Set([...prev, 'uploaded']))
       getGravatarUrl(email, 160, '404').then(url => {
-        setImageUrl(url)
+        // Only apply if inputs haven't changed
+        if (sourceGeneration === currentGen) {
+          setImageUrl(url)
+        }
       })
     } else if (email && !failedSources.has('gravatar')) {
       // Gravatar failed, show initials

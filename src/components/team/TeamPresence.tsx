@@ -22,11 +22,18 @@ interface TeamMember {
   last_seen: string | null
 }
 
+// RBAC: Roles that can see all team members
+const MANAGER_ROLES = ['super_admin', 'admin', 'manager']
+
 interface TeamPresenceProps {
   organizationId: number
   compact?: boolean
   max?: number
   showLabels?: boolean
+  // RBAC props
+  userRole?: string
+  currentUserId?: string
+  currentUserStatus?: StatusVariant
 }
 
 export function TeamPresence({
@@ -34,9 +41,15 @@ export function TeamPresence({
   compact = false,
   max = 5,
   showLabels = true,
+  userRole = 'viewer',
+  currentUserId,
+  currentUserStatus = 'online',
 }: TeamPresenceProps) {
   const [members, setMembers] = useState<TeamMember[]>([])
   const [isLoading, setIsLoading] = useState(true)
+
+  // RBAC: Check if current user can see all team members
+  const canSeeAllMembers = MANAGER_ROLES.includes(userRole)
 
   useEffect(() => {
     async function fetchMembers() {
@@ -91,12 +104,30 @@ export function TeamPresence({
           return member
         }))
       })
-      .subscribe()
+      .on('presence', { event: 'leave' }, ({ key }) => {
+        // When a member leaves, set their status to offline
+        setMembers(prev => prev.map(member => {
+          if (member.id === key) {
+            return { ...member, status: 'offline' as StatusVariant }
+          }
+          return member
+        }))
+      })
+      .subscribe(async (status) => {
+        // Track current user's presence after successful subscription
+        if (status === 'SUBSCRIBED' && currentUserId) {
+          await channel.track({
+            user_id: currentUserId,
+            status: currentUserStatus,
+            online_at: new Date().toISOString(),
+          })
+        }
+      })
 
     return () => {
       supabase.removeChannel(channel)
     }
-  }, [organizationId])
+  }, [organizationId, currentUserId, currentUserStatus])
 
   const getInitials = (member: TeamMember): string => {
     const first = member.first_name?.[0] || ''
@@ -140,6 +171,37 @@ export function TeamPresence({
       <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E]">
         Aucun membre dans l'equipe
       </p>
+    )
+  }
+
+  // RBAC: Non-managers only see their own status
+  if (!canSeeAllMembers && currentUserId) {
+    const currentMember = members.find(m => m.id === currentUserId)
+    const displayStatus = currentMember?.status || currentUserStatus
+
+    return (
+      <div className="flex items-center gap-3 p-2 rounded-xl bg-[#F5F7F9] dark:bg-[#0D1117]">
+        <Avatar size="md" variant="default">
+          {currentMember?.avatar_url ? (
+            <AvatarImage src={currentMember.avatar_url} alt="Vous" />
+          ) : (
+            <AvatarText>{currentMember ? getInitials(currentMember) : '?'}</AvatarText>
+          )}
+          <AvatarBadge position="bottom">
+            <AvatarBadgeStatus status={displayStatus} />
+          </AvatarBadge>
+        </Avatar>
+        {showLabels && (
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
+              Vous etes en ligne
+            </p>
+            <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">
+              {getStatusLabel(displayStatus)}
+            </p>
+          </div>
+        )}
+      </div>
     )
   }
 

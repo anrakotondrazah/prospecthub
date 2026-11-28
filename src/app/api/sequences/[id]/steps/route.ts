@@ -372,11 +372,17 @@ export async function PUT(
 
     if (fetchError) {
       console.error('Error fetching updated steps:', fetchError)
+      // Reorder succeeded but read failed - report success without steps
+      return NextResponse.json({
+        success: true,
+        steps: undefined,
+        warning: 'Reordonnancement reussi mais erreur lors de la lecture',
+      })
     }
 
     return NextResponse.json({
       success: true,
-      steps: steps || [],
+      steps,
     })
   } catch (error) {
     console.error('Steps reorder API error:', error)

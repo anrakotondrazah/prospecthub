@@ -129,6 +129,7 @@ export default function BrandSettingsPage() {
   }
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Initial data fetch on mount is intentional
     loadBrandSettings()
   }, [])
 
@@ -624,7 +625,7 @@ export default function BrandSettingsPage() {
               disabled
               title="Bientot disponible"
             >
-              Generer avec l'IA
+              Generer avec l&apos;IA
             </button>
           </div>
         </div>

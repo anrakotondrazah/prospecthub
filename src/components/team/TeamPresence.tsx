@@ -25,6 +25,17 @@ interface TeamMember {
 // RBAC: Roles that can see all team members
 const MANAGER_ROLES = ['super_admin', 'admin', 'manager', 'owner']
 
+// Valid status variants for runtime validation
+const STATUS_VARIANTS: readonly StatusVariant[] = [
+  'online', 'busy', 'away', 'offline', 'do-not-disturb', 'recording', 'typing', 'in-call'
+]
+
+// Runtime validator: maps invalid/unknown values to 'offline'
+const toStatusVariant = (value: unknown): StatusVariant =>
+  typeof value === 'string' && (STATUS_VARIANTS as readonly string[]).includes(value)
+    ? (value as StatusVariant)
+    : 'offline'
+
 interface TeamPresenceProps {
   organizationId: number
   compact?: boolean
@@ -52,9 +63,11 @@ export function TeamPresence({
   const canSeeAllMembers = userRole ? MANAGER_ROLES.includes(userRole) : false
 
   useEffect(() => {
+    let isCurrent = true
+    const supabase = createClient()
+
     async function fetchMembers() {
       try {
-        const supabase = createClient()
         const { data, error } = await supabase
           .from('profiles')
           .select('id, first_name, last_name, avatar_url, settings')
@@ -66,7 +79,8 @@ export function TeamPresence({
 
         const membersWithStatus: TeamMember[] = (data || []).map((member) => {
           const settings = member.settings as Record<string, unknown> || {}
-          const presenceStatus = (settings.presence_status as StatusVariant) || 'offline'
+          // Use validated status
+          const presenceStatus = toStatusVariant(settings.presence_status)
 
           return {
             id: member.id,
@@ -78,56 +92,61 @@ export function TeamPresence({
           }
         })
 
-        setMembers(membersWithStatus)
+        // Only update state if this effect run is still current
+        if (isCurrent) {
+          setMembers(membersWithStatus)
+        }
       } catch (error) {
         console.error('Error fetching team members:', error)
       } finally {
-        setIsLoading(false)
+        if (isCurrent) {
+          setIsLoading(false)
+        }
       }
     }
 
     fetchMembers()
 
-    // Subscribe to realtime presence updates
-    const supabase = createClient()
+    // Subscribe to realtime presence updates (read-only)
+    // Note: Publishing is handled by usePresence hook via PresenceContext
     const channel = supabase.channel(`team-presence-${organizationId}`)
 
     channel
       .on('presence', { event: 'sync' }, () => {
+        if (!isCurrent) return
+
         const state = channel.presenceState()
         setMembers(prev => prev.map(member => {
           const userPresence = state[member.id]
           if (userPresence && userPresence.length > 0) {
-            const presence = userPresence[0] as { status?: StatusVariant }
-            return { ...member, status: presence.status || 'online' }
+            // Validate status from realtime payload
+            const presence = userPresence[0] as { status?: unknown }
+            return {
+              ...member,
+              status: presence.status ? toStatusVariant(presence.status) : 'online',
+            }
           }
-          return member
+          // Member not in presence state = offline
+          return { ...member, status: 'offline' }
         }))
       })
       .on('presence', { event: 'leave' }, ({ key }) => {
+        if (!isCurrent) return
         // When a member leaves, set their status to offline
         setMembers(prev => prev.map(member => {
           if (member.id === key) {
-            return { ...member, status: 'offline' as StatusVariant }
+            return { ...member, status: 'offline' }
           }
           return member
         }))
       })
-      .subscribe(async (status) => {
-        // Track current user's presence after successful subscription
-        if (status === 'SUBSCRIBED' && currentUserId) {
-          await channel.track({
-            user_id: currentUserId,
-            status: currentUserStatus,
-            online_at: new Date().toISOString(),
-          })
-        }
-      })
+      .subscribe()
 
     return () => {
+      isCurrent = false
       supabase.removeChannel(channel)
     }
-  }, [organizationId, currentUserId, currentUserStatus])
+  }, [organizationId])
 
   const getInitials = (member: TeamMember): string => {
     const first = member.first_name?.[0] || ''

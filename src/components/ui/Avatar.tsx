@@ -63,15 +63,15 @@ const VARIANT_CONFIG: Record<AvatarVariant, { bg: string; text: string }> = {
 // STATUS CONFIG (with CSS animations)
 // ============================================================================
 
-const STATUS_CONFIG: Record<StatusVariant, { color: string; animation?: string; icon?: 'pulse' | 'blink' | 'dots' | 'phone' }> = {
-  'online': { color: 'bg-[#16A34A]', animation: 'animate-pulse-subtle', icon: 'pulse' },
-  'busy': { color: 'bg-[#B42318]', icon: undefined },
-  'away': { color: 'bg-[#E65100]', icon: undefined },
-  'offline': { color: 'bg-[#9BA0A6] dark:bg-[#484F58]', icon: undefined },
-  'do-not-disturb': { color: 'bg-[#B42318]', icon: undefined },
-  'recording': { color: 'bg-[#B42318]', animation: 'animate-blink', icon: 'blink' },
-  'typing': { color: 'bg-[#0066FF]', animation: 'animate-typing', icon: 'dots' },
-  'in-call': { color: 'bg-[#16A34A]', animation: 'animate-pulse-subtle', icon: 'phone' },
+const STATUS_CONFIG: Record<StatusVariant, { color: string; animation?: string; icon?: 'pulse' | 'blink' | 'dots' | 'phone'; label: string }> = {
+  'online': { color: 'bg-[#16A34A]', animation: 'animate-pulse-subtle', icon: 'pulse', label: 'Online' },
+  'busy': { color: 'bg-[#B42318]', icon: undefined, label: 'Busy' },
+  'away': { color: 'bg-[#E65100]', icon: undefined, label: 'Away' },
+  'offline': { color: 'bg-[#9BA0A6] dark:bg-[#484F58]', icon: undefined, label: 'Offline' },
+  'do-not-disturb': { color: 'bg-[#B42318]', icon: undefined, label: 'Do not disturb' },
+  'recording': { color: 'bg-[#B42318]', animation: 'animate-blink', icon: 'blink', label: 'Recording' },
+  'typing': { color: 'bg-[#0066FF]', animation: 'animate-typing', icon: 'dots', label: 'Typing' },
+  'in-call': { color: 'bg-[#16A34A]', animation: 'animate-pulse-subtle', icon: 'phone', label: 'In call' },
 }
 
 // ============================================================================
@@ -86,14 +86,19 @@ interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const Avatar = forwardRef<HTMLDivElement, AvatarProps>(({
-  size = 'md',
-  shape = 'circle',
+  size: sizeProp,
+  shape: shapeProp,
   variant = 'default',
   stroke = true,
   className,
   children,
   ...props
 }, ref) => {
+  // Resolve size/shape: explicit props > group context > defaults
+  const groupContext = useContext(AvatarGroupContext)
+  const size = sizeProp ?? groupContext?.size ?? 'md'
+  const shape = shapeProp ?? groupContext?.shape ?? 'circle'
+
   const sizeConfig = SIZE_CONFIG[size]
   const shapeClass = SHAPE_CONFIG[shape][size]
   const variantConfig = VARIANT_CONFIG[variant]
@@ -290,6 +295,8 @@ const AvatarBadgeStatus = forwardRef<HTMLSpanElement, AvatarBadgeStatusProps>(({
   return (
     <span
       ref={ref}
+      role="img"
+      aria-label={statusConfig.label}
       data-slot="avatar-badge-status"
       data-status={status}
       className={cn(

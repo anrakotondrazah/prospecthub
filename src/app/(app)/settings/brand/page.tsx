@@ -147,9 +147,34 @@ export default function BrandSettingsPage() {
 
       if (uploadError) throw uploadError
 
+      // Get public URL and verify it's accessible (bucket must be public)
       const { data: { publicUrl } } = supabase.storage
         .from('documents')
         .getPublicUrl(uploadData.path)
+
+      // Verify the URL is accessible (bucket is public)
+      const verifyResponse = await fetch(publicUrl, { method: 'HEAD' })
+      if (!verifyResponse.ok) {
+        // Bucket not public - use signed URL as fallback
+        const { data: signedData, error: signedError } = await supabase.storage
+          .from('documents')
+          .createSignedUrl(uploadData.path, 60 * 60 * 24 * 365) // 1 year
+        if (signedError || !signedData?.signedUrl) {
+          throw new Error('Impossible de generer une URL pour le logo')
+        }
+        const signedUrl = signedData.signedUrl
+
+        const { error: updateError } = await supabase
+          .from('organizations')
+          .update({ logo_url: signedUrl })
+          .eq('id', organizationId)
+
+        if (updateError) throw updateError
+
+        setBrandSettings(prev => ({ ...prev, logo_url: signedUrl }))
+        setMessage({ type: 'success', text: 'Logo mis a jour' })
+        return
+      }
 
       const { error: updateError } = await supabase
         .from('organizations')

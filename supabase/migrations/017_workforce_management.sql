@@ -215,10 +215,11 @@ BEGIN
   -- Capture current timestamp once for consistency
   v_now := clock_timestamp();
 
-  -- Get current active session
+  -- Get current active session in the same organization
   SELECT id INTO v_session_id
   FROM user_sessions
   WHERE user_id = p_user_id
+    AND organization_id = p_organization_id
     AND is_active = TRUE
     AND ended_at IS NULL
   ORDER BY started_at DESC

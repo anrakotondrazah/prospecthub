@@ -177,10 +177,18 @@ export default function BrandSettingsPage() {
       if (logoValue.startsWith('storage:')) {
         const [, bucket, ...pathParts] = logoValue.split(/[:/]/)
         const path = pathParts.join('/')
-        const { data: signedData } = await supabase.storage
+        const { data: signedData, error: signError } = await supabase.storage
           .from(bucket)
           .createSignedUrl(path, 60 * 60) // 1 hour for display
-        displayUrl = signedData?.signedUrl || logoValue
+
+        if (signError || !signedData?.signedUrl) {
+          // Logo saved but preview generation failed
+          console.warn('Could not generate preview URL:', signError)
+          setBrandSettings(prev => ({ ...prev, logo_url: '' })) // Show placeholder
+          setMessage({ type: 'success', text: 'Logo sauvegarde (apercu indisponible)' })
+          return
+        }
+        displayUrl = signedData.signedUrl
       }
 
       setBrandSettings(prev => ({ ...prev, logo_url: displayUrl }))

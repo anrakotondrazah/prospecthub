@@ -31,15 +31,17 @@ BEGIN
   FROM profiles
   WHERE id = auth.uid();
 
+  -- Lock the sequence row to prevent race conditions with enrollment inserts
   SELECT organization_id INTO v_sequence_org_id
   FROM sequences
-  WHERE id = p_sequence_id;
+  WHERE id = p_sequence_id
+  FOR UPDATE;
 
   IF v_user_org_id IS NULL OR v_sequence_org_id IS NULL OR v_user_org_id != v_sequence_org_id THEN
     RAISE EXCEPTION 'Unauthorized: sequence does not belong to user organization';
   END IF;
 
-  -- Check for active enrollments
+  -- Check for active enrollments (safe after parent lock)
   IF EXISTS (
     SELECT 1 FROM sequence_enrollments
     WHERE sequence_id = p_sequence_id

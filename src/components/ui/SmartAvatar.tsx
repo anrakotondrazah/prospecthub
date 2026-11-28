@@ -95,7 +95,14 @@ function SmartAvatarInner({
           onError={handleImageError}
         />
       ) : (
-        <AvatarText>{initials}</AvatarText>
+        <>
+          {/* Visually hidden full name for screen readers */}
+          <span className="sr-only">
+            {`${firstName || ''} ${lastName || ''}`.trim() || 'Avatar'}
+          </span>
+          {/* Visible initials hidden from assistive technology */}
+          <AvatarText aria-hidden="true">{initials}</AvatarText>
+        </>
       )}
       {status && (
         <AvatarBadge position="bottom">

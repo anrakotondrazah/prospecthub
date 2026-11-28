@@ -145,23 +145,28 @@ export function usePresence({
 
   // Track activity events
   useEffect(() => {
-    const events = ['mousedown', 'mousemove', 'keydown', 'scroll', 'touchstart']
-
     const handleActivity = () => {
       resetIdleTimers()
     }
 
-    events.forEach(event => {
+    // Standard events - passive for performance
+    const standardEvents = ['mousedown', 'mousemove', 'keydown', 'touchstart']
+    standardEvents.forEach(event => {
       window.addEventListener(event, handleActivity, { passive: true })
     })
+
+    // Scroll needs capture mode to detect scrolling within overflow elements
+    window.addEventListener('scroll', handleActivity, { passive: true, capture: true })
 
     // Initial timer setup (don't reset status on mount)
     setupIdleTimers()
 
     return () => {
-      events.forEach(event => {
+      standardEvents.forEach(event => {
         window.removeEventListener(event, handleActivity)
       })
+      // Must match capture setting for proper cleanup
+      window.removeEventListener('scroll', handleActivity, { capture: true })
       if (idleTimerRef.current) clearTimeout(idleTimerRef.current)
       if (offlineTimerRef.current) clearTimeout(offlineTimerRef.current)
     }

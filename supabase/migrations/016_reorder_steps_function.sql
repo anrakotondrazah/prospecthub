@@ -39,11 +39,12 @@ BEGIN
     RAISE EXCEPTION 'Unauthorized: sequence does not belong to user organization';
   END IF;
 
-  -- Get existing step IDs for this sequence
+  -- Get existing step IDs for this sequence (with row lock to prevent race conditions)
   SELECT ARRAY_AGG(id ORDER BY id)
   INTO v_existing_ids
   FROM sequence_steps
-  WHERE sequence_id = p_sequence_id;
+  WHERE sequence_id = p_sequence_id
+  FOR UPDATE;
 
   -- Handle empty sequence case: if both are empty, return successfully
   IF v_existing_ids IS NULL AND (p_step_ids IS NULL OR array_length(p_step_ids, 1) IS NULL) THEN

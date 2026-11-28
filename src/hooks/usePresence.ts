@@ -14,24 +14,39 @@ function detectDeviceType(): string {
 }
 
 // WFM Logging - Fire-and-forget (non-blocking)
-const startSession = () => {
-  fetch('/api/wfm/sessions', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      device_type: detectDeviceType(),
-    }),
-  }).catch(() => {
+const startSession = async (sessionIdRef: React.MutableRefObject<string | null>) => {
+  try {
+    const response = await fetch('/api/wfm/sessions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        device_type: detectDeviceType(),
+      }),
+    })
+    if (response.ok) {
+      const data = await response.json()
+      if (data.session_id) {
+        sessionIdRef.current = data.session_id
+      }
+    }
+  } catch {
     // Silent fail - non-blocking
-  })
+  }
 }
 
-const endSession = () => {
+const endSession = (sessionId: string | null) => {
+  if (!sessionId) return
+
   // Use sendBeacon for reliable delivery on page unload
   if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
-    navigator.sendBeacon('/api/wfm/sessions?_method=PATCH')
+    // Send PATCH with session_id via query param (sendBeacon only supports POST)
+    navigator.sendBeacon(`/api/wfm/sessions?session_id=${sessionId}&_method=PATCH`)
   } else {
-    fetch('/api/wfm/sessions', { method: 'PATCH' }).catch(() => {})
+    fetch('/api/wfm/sessions', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: sessionId }),
+    }).catch(() => {})
   }
 }
 
@@ -57,6 +72,7 @@ interface UsePresenceReturn {
   setTyping: (isTyping: boolean) => void
   setInCall: (inCall: boolean) => void
   setRecording: (recording: boolean) => void
+  sessionId: string | null
 }
 
 // Statuts que l'utilisateur peut changer manuellement
@@ -78,6 +94,7 @@ export function usePresence({
 
   const channelRef = useRef<ReturnType<ReturnType<typeof createClient>['channel']> | null>(null)
   const statusRef = useRef<StatusVariant>(initialStatus)
+  const sessionIdRef = useRef<string | null>(null)
   const idleTimerRef = useRef<NodeJS.Timeout | null>(null)
   const offlineTimerRef = useRef<NodeJS.Timeout | null>(null)
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -174,16 +191,42 @@ export function usePresence({
     }
   }, [organizationId, userId])
 
+  // Load initial manual status from profile settings
+  useEffect(() => {
+    if (!userId) return
+
+    const loadSavedStatus = async () => {
+      try {
+        const supabase = createClient()
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('settings')
+          .eq('id', userId)
+          .single()
+
+        const settings = (profile?.settings as Record<string, unknown>) || {}
+        const savedStatus = settings.presence_status as StatusVariant
+        if (savedStatus && MANUAL_STATUSES.includes(savedStatus)) {
+          setManualStatusState(savedStatus)
+        }
+      } catch {
+        // Silent fail - use default initialStatus
+      }
+    }
+
+    loadSavedStatus()
+  }, [userId])
+
   // WFM Session lifecycle - start on mount, end on unmount/beforeunload
   useEffect(() => {
     if (!userId) return
 
     // Start session on mount
-    startSession()
+    startSession(sessionIdRef)
 
     // Handle page unload with sendBeacon (more reliable than fetch in unload)
     const handleBeforeUnload = () => {
-      endSession()
+      endSession(sessionIdRef.current)
     }
 
     window.addEventListener('beforeunload', handleBeforeUnload)
@@ -191,7 +234,7 @@ export function usePresence({
     return () => {
       window.removeEventListener('beforeunload', handleBeforeUnload)
       // End session on component unmount (SPA navigation)
-      endSession()
+      endSession(sessionIdRef.current)
     }
   }, [userId])
 
@@ -271,5 +314,6 @@ export function usePresence({
     setTyping,
     setInCall,
     setRecording,
+    sessionId: sessionIdRef.current,
   }
 }

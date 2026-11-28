@@ -23,7 +23,7 @@ interface TeamMember {
 }
 
 // RBAC: Roles that can see all team members
-const MANAGER_ROLES = ['super_admin', 'admin', 'manager']
+const MANAGER_ROLES = ['super_admin', 'admin', 'manager', 'owner']
 
 interface TeamPresenceProps {
   organizationId: number
@@ -49,7 +49,7 @@ export function TeamPresence({
   const [isLoading, setIsLoading] = useState(true)
 
   // RBAC: Check if current user can see all team members
-  const canSeeAllMembers = MANAGER_ROLES.includes(userRole)
+  const canSeeAllMembers = userRole ? MANAGER_ROLES.includes(userRole) : false
 
   useEffect(() => {
     async function fetchMembers() {

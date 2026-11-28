@@ -26,14 +26,23 @@ function formatDateTime(dateStr: string | null): string {
   })
 }
 
-// Escape CSV value (handle quotes and commas)
+// Escape CSV value (handle quotes, commas, and formula injection)
 function escapeCSV(value: string | number | null | undefined): string {
   if (value === null || value === undefined) return ''
   const str = String(value)
-  if (str.includes(',') || str.includes('"') || str.includes('\n')) {
-    return `"${str.replace(/"/g, '""')}"`
+
+  // Prevent CSV formula injection by prefixing dangerous characters with single quote
+  let escaped = str
+  if (/^[=+\-@\t\r]/.test(str)) {
+    escaped = `'${str}`
   }
-  return str
+
+  // Handle quotes, commas, and newlines
+  if (escaped.includes(',') || escaped.includes('"') || escaped.includes('\n')) {
+    return `"${escaped.replace(/"/g, '""')}"`
+  }
+
+  return escaped
 }
 
 // GET - Export WFM data as CSV (managers only)
@@ -84,11 +93,27 @@ export async function GET(request: NextRequest) {
     const from = searchParams.get('from')
     const to = searchParams.get('to')
     const userId = searchParams.get('user_id')
+    const limit = parseInt(searchParams.get('limit') || '10000', 10)
+    const offset = parseInt(searchParams.get('offset') || '0', 10)
 
     // Validate type
     if (!type || !['sessions', 'presence', 'summary'].includes(type)) {
       return NextResponse.json(
         { success: false, message: 'Type invalide. Valeurs acceptees: sessions, presence, summary' },
+        { status: 400 }
+      )
+    }
+
+    // Validate pagination params
+    if (limit < 1 || limit > 100000) {
+      return NextResponse.json(
+        { success: false, message: 'Limite invalide. Doit etre entre 1 et 100000' },
+        { status: 400 }
+      )
+    }
+    if (offset < 0) {
+      return NextResponse.json(
+        { success: false, message: 'Offset invalide. Doit etre >= 0' },
         { status: 400 }
       )
     }
@@ -104,42 +129,54 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    let csvContent = ''
+    let result: { csvContent: string; hasMore: boolean; returnedCount: number }
     const dateStr = new Date().toISOString().split('T')[0]
 
     if (type === 'sessions') {
-      csvContent = await exportSessions(
+      result = await exportSessions(
         supabase,
         profile.organization_id,
         fromDate,
         toDate,
-        userId
+        userId,
+        limit,
+        offset
       )
     } else if (type === 'presence') {
-      csvContent = await exportPresence(
+      result = await exportPresence(
         supabase,
         profile.organization_id,
         fromDate,
         toDate,
-        userId
+        userId,
+        limit,
+        offset
       )
     } else if (type === 'summary') {
-      csvContent = await exportSummary(
+      result = await exportSummary(
         supabase,
         profile.organization_id,
         fromDate,
         toDate,
-        userId
+        userId,
+        limit,
+        offset
       )
+    } else {
+      return NextResponse.json({ success: false, message: 'Type invalide' }, { status: 400 })
     }
 
     // UTF-8 BOM for Excel compatibility
     const bom = '﻿'
 
-    return new Response(bom + csvContent, {
+    return new Response(bom + result.csvContent, {
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
         'Content-Disposition': `attachment; filename="wfm-${type}-${dateStr}.csv"`,
+        'X-Has-More': result.hasMore.toString(),
+        'X-Returned-Count': result.returnedCount.toString(),
+        'X-Limit': limit.toString(),
+        'X-Offset': offset.toString(),
       },
     })
   } catch (error) {
@@ -154,8 +191,10 @@ async function exportSessions(
   organizationId: number,
   from: Date,
   to: Date,
-  userId: string | null
-): Promise<string> {
+  userId: string | null,
+  limit: number,
+  offset: number
+): Promise<{ csvContent: string; hasMore: boolean; returnedCount: number }> {
   let query = supabase
     .from('user_sessions')
     .select(`
@@ -170,6 +209,7 @@ async function exportSessions(
     .gte('started_at', from.toISOString())
     .lte('started_at', to.toISOString())
     .order('started_at', { ascending: false })
+    .range(offset, offset + limit) // Query limit+1 to detect if there are more
 
   if (userId) {
     query = query.eq('user_id', userId)
@@ -182,8 +222,12 @@ async function exportSessions(
     throw new Error('Erreur lors de la recuperation des sessions')
   }
 
+  // Check if there are more results
+  const hasMore = (sessions || []).length > limit
+  const dataToExport = hasMore ? (sessions || []).slice(0, limit) : (sessions || [])
+
   const headers = ['Utilisateur', 'Date connexion', 'Date deconnexion', 'Duree', 'IP', 'Appareil']
-  const rows = (sessions || []).map(session => {
+  const rows = dataToExport.map(session => {
     const userData = Array.isArray(session.user) ? session.user[0] : session.user
     const userName = userData
       ? `${userData.first_name || ''} ${userData.last_name || ''}`.trim() || 'Inconnu'
@@ -199,7 +243,13 @@ async function exportSessions(
     ]
   })
 
-  return [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
+  const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
+
+  return {
+    csvContent,
+    hasMore,
+    returnedCount: dataToExport.length,
+  }
 }
 
 // Export presence data
@@ -208,8 +258,10 @@ async function exportPresence(
   organizationId: number,
   from: Date,
   to: Date,
-  userId: string | null
-): Promise<string> {
+  userId: string | null,
+  limit: number,
+  offset: number
+): Promise<{ csvContent: string; hasMore: boolean; returnedCount: number }> {
   let query = supabase
     .from('presence_history')
     .select(`
@@ -223,6 +275,7 @@ async function exportPresence(
     .gte('started_at', from.toISOString())
     .lte('started_at', to.toISOString())
     .order('started_at', { ascending: false })
+    .range(offset, offset + limit)
 
   if (userId) {
     query = query.eq('user_id', userId)
@@ -235,6 +288,10 @@ async function exportPresence(
     throw new Error('Erreur lors de la recuperation des presences')
   }
 
+  // Check if there are more results
+  const hasMore = (presence || []).length > limit
+  const dataToExport = hasMore ? (presence || []).slice(0, limit) : (presence || [])
+
   // Translate status to French
   const statusLabels: Record<string, string> = {
     online: 'En ligne',
@@ -246,7 +303,7 @@ async function exportPresence(
   }
 
   const headers = ['Utilisateur', 'Statut', 'Debut', 'Fin', 'Duree']
-  const rows = (presence || []).map(p => {
+  const rows = dataToExport.map(p => {
     const userData = Array.isArray(p.user) ? p.user[0] : p.user
     const userName = userData
       ? `${userData.first_name || ''} ${userData.last_name || ''}`.trim() || 'Inconnu'
@@ -261,7 +318,13 @@ async function exportPresence(
     ]
   })
 
-  return [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
+  const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
+
+  return {
+    csvContent,
+    hasMore,
+    returnedCount: dataToExport.length,
+  }
 }
 
 // Export summary data (aggregated by user)
@@ -270,8 +333,10 @@ async function exportSummary(
   organizationId: number,
   from: Date,
   to: Date,
-  userId: string | null
-): Promise<string> {
+  userId: string | null,
+  limit: number,
+  offset: number
+): Promise<{ csvContent: string; hasMore: boolean; returnedCount: number }> {
   // Get all sessions for the period
   let sessionsQuery = supabase
     .from('user_sessions')
@@ -395,7 +460,8 @@ async function exportSummary(
     'Nb sessions',
   ]
 
-  const rows = Array.from(userSummary.values()).map(summary => [
+  // Apply pagination to aggregated results
+  const allRows = Array.from(userSummary.values()).map(summary => [
     escapeCSV(summary.name),
     escapeCSV(formatDuration(summary.totalConnected)),
     escapeCSV(formatDuration(summary.online)),
@@ -405,5 +471,15 @@ async function exportSummary(
     escapeCSV(summary.sessionCount),
   ])
 
-  return [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
+  // Check if there are more results
+  const hasMore = allRows.length > offset + limit
+  const paginatedRows = allRows.slice(offset, offset + limit)
+
+  const csvContent = [headers.join(','), ...paginatedRows.map(r => r.join(','))].join('\n')
+
+  return {
+    csvContent,
+    hasMore,
+    returnedCount: paginatedRows.length,
+  }
 }

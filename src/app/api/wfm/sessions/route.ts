@@ -158,11 +158,15 @@ export async function POST(request: NextRequest) {
     const ipAddress = forwarded ? forwarded.split(',')[0].trim() : request.headers.get('x-real-ip') || ''
     const deviceType = detectDeviceType(userAgent)
 
+    // Transaction atomique: fermer session precedente + creer nouvelle
+    // Note: Pour une vraie atomicite, utiliser une fonction PostgreSQL RPC
+    const now = new Date().toISOString()
+
     // Fermer toute session active existante
     const { error: closeError } = await supabase
       .from('wfm_sessions')
       .update({
-        ended_at: new Date().toISOString(),
+        ended_at: now,
         is_active: false,
       })
       .eq('user_id', user.id)
@@ -170,7 +174,10 @@ export async function POST(request: NextRequest) {
 
     if (closeError) {
       console.error('WFM sessions close error:', closeError)
-      // On continue malgre l'erreur de fermeture
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la fermeture de la session precedente' },
+        { status: 500 }
+      )
     }
 
     // Creer nouvelle session
@@ -182,7 +189,7 @@ export async function POST(request: NextRequest) {
         ip_address: ipAddress.substring(0, 45),
         user_agent: userAgent.substring(0, 500),
         device_type: deviceType,
-        started_at: new Date().toISOString(),
+        started_at: now,
         is_active: true,
       })
       .select('id, started_at, ip_address, user_agent, device_type, is_active')
@@ -199,7 +206,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message: 'Session demarree',
-      session,
+      session: {
+        ...session,
+        session_id: session.id, // Alias pour compatibilite
+      },
     })
   } catch (error) {
     console.error('WFM sessions POST error:', error)
@@ -210,8 +220,8 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// PATCH - Fermer session active
-export async function PATCH() {
+// PATCH - Fermer session active (ou session specifique par ID)
+export async function PATCH(request: NextRequest) {
   try {
     const supabase = await createClient()
 
@@ -224,15 +234,27 @@ export async function PATCH() {
       return NextResponse.json({ success: false, message: 'Non authentifie' }, { status: 401 })
     }
 
-    // Fermer la session active de l'utilisateur
-    const { data: session, error: updateError } = await supabase
+    // Lire le body optionnel pour session_id explicite
+    const body = await request.json().catch(() => null)
+    const sessionId = body && typeof body === 'object' ? (body as { session_id?: string }).session_id : null
+
+    // Construire la requete de fermeture
+    let query = supabase
       .from('wfm_sessions')
       .update({
         ended_at: new Date().toISOString(),
         is_active: false,
       })
       .eq('user_id', user.id)
-      .eq('is_active', true)
+
+    // Si session_id fourni, fermer celle-ci, sinon fermer la session active
+    if (sessionId) {
+      query = query.eq('id', sessionId)
+    } else {
+      query = query.eq('is_active', true)
+    }
+
+    const { data: session, error: updateError } = await query
       .select('id, started_at, ended_at, is_active')
       .single()
 
@@ -241,7 +263,7 @@ export async function PATCH() {
       if (updateError.code === 'PGRST116') {
         return NextResponse.json({
           success: true,
-          message: 'Aucune session active a fermer',
+          message: sessionId ? 'Session non trouvee ou deja fermee' : 'Aucune session active a fermer',
         })
       }
       console.error('WFM sessions PATCH error:', updateError)

@@ -1,8 +1,8 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
 
-// Statuts valides
-const VALID_STATUSES = ['online', 'busy', 'away', 'break', 'do-not-disturb', 'offline'] as const
+// Statuts valides - aligne avec StatusVariant de Avatar.tsx
+const VALID_STATUSES = ['online', 'busy', 'away', 'offline', 'do-not-disturb', 'recording', 'typing', 'in-call'] as const
 type PresenceStatus = (typeof VALID_STATUSES)[number]
 
 // GET - Historique presence (managers only)
@@ -230,16 +230,23 @@ export async function POST(request: NextRequest) {
 
     const sessionId = activeSession?.id ?? null
 
+    // Transaction atomique: fermer le statut precedent + creer nouveau
+    // Note: Pour une vraie atomicite, utiliser une fonction PostgreSQL RPC
+    const now = new Date().toISOString()
+
     // Fermer le statut precedent (ended_at = NOW())
     const { error: closeError } = await supabase
       .from('wfm_presence')
-      .update({ ended_at: new Date().toISOString() })
+      .update({ ended_at: now })
       .eq('user_id', user.id)
       .is('ended_at', null)
 
     if (closeError) {
       console.error('WFM presence close error:', closeError)
-      // On continue malgre l'erreur de fermeture
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la fermeture du statut precedent' },
+        { status: 500 }
+      )
     }
 
     // Creer nouveau record avec nouveau statut
@@ -250,7 +257,7 @@ export async function POST(request: NextRequest) {
         organization_id: profile.organization_id,
         session_id: sessionId,
         status,
-        started_at: new Date().toISOString(),
+        started_at: now,
       })
       .select('id, status, started_at, session_id')
       .single()
@@ -266,7 +273,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message: 'Statut mis a jour',
-      presence: newPresence,
+      presence: {
+        ...newPresence,
+        presence_history_id: newPresence.id, // Alias pour compatibilite
+      },
     })
   } catch (error) {
     console.error('WFM presence POST error:', error)

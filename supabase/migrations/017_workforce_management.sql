@@ -141,6 +141,11 @@ LANGUAGE plpgsql
 SECURITY DEFINER
 AS $$
 BEGIN
+  -- Authorization: verify user is closing their own session
+  IF auth.uid() != p_user_id THEN
+    RAISE EXCEPTION 'Unauthorized: cannot close session for another user';
+  END IF;
+
   -- Close all active sessions for the user
   UPDATE user_sessions
   SET
@@ -175,6 +180,11 @@ DECLARE
   v_session_id BIGINT;
   v_new_presence_id BIGINT;
 BEGIN
+  -- Authorization: verify user is changing their own presence
+  IF auth.uid() != p_user_id THEN
+    RAISE EXCEPTION 'Unauthorized: cannot change presence for another user';
+  END IF;
+
   -- Get current active session
   SELECT id INTO v_session_id
   FROM user_sessions
@@ -228,6 +238,11 @@ AS $$
 DECLARE
   v_session_id BIGINT;
 BEGIN
+  -- Authorization: verify user is starting their own session
+  IF auth.uid() != p_user_id THEN
+    RAISE EXCEPTION 'Unauthorized: cannot start session for another user';
+  END IF;
+
   -- Close any existing active sessions first
   PERFORM close_user_session(p_user_id);
 

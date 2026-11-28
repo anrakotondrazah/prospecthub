@@ -233,6 +233,28 @@ export async function POST(request: NextRequest) {
 
     const sessionId = activeSession?.id ?? null
 
+    // Check if current open interval has same status and session - no-op if so
+    const { data: currentInterval } = await supabase
+      .from('wfm_presence')
+      .select('id, status, session_id')
+      .eq('user_id', user.id)
+      .is('ended_at', null)
+      .maybeSingle()
+
+    if (currentInterval &&
+        currentInterval.status === status &&
+        currentInterval.session_id === sessionId) {
+      // Same status and session - no change needed
+      return NextResponse.json({
+        success: true,
+        message: 'Statut inchange',
+        presence: {
+          ...currentInterval,
+          presence_history_id: currentInterval.id,
+        },
+      })
+    }
+
     // Transaction atomique: fermer le statut precedent + creer nouveau
     // Note: Pour une vraie atomicite, utiliser une fonction PostgreSQL RPC
     const now = new Date().toISOString()

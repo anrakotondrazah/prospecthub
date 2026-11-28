@@ -86,8 +86,30 @@ export default function BrandSettingsPage() {
 
       if (org) {
         const settings = org.settings as Record<string, unknown> || {}
+
+        // Resolve storage: references to signed URLs for display
+        let resolvedLogoUrl = org.logo_url || null
+        if (resolvedLogoUrl && resolvedLogoUrl.startsWith('storage:')) {
+          try {
+            const [, bucket, ...pathParts] = resolvedLogoUrl.split(/[:/]/)
+            const path = pathParts.join('/')
+            const { data: signedData, error: signError } = await supabase.storage
+              .from(bucket)
+              .createSignedUrl(path, 60 * 60) // 1 hour
+            if (!signError && signedData?.signedUrl) {
+              resolvedLogoUrl = signedData.signedUrl
+            } else {
+              console.warn('Could not resolve logo URL:', signError)
+              resolvedLogoUrl = null // Show placeholder on sign failure
+            }
+          } catch (e) {
+            console.warn('Error resolving logo URL:', e)
+            resolvedLogoUrl = null
+          }
+        }
+
         setBrandSettings({
-          logo_url: org.logo_url || null,
+          logo_url: resolvedLogoUrl,
           primary_color: (settings.brand_primary_color as string) || DEFAULT_COLORS.primary,
           secondary_color: (settings.brand_secondary_color as string) || DEFAULT_COLORS.secondary,
           accent_color: (settings.brand_accent_color as string) || DEFAULT_COLORS.accent,

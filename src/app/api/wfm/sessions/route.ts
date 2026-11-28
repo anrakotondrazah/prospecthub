@@ -240,18 +240,37 @@ export async function PATCH(request: NextRequest) {
     }
 
     // Lire le body optionnel pour session_id explicite
-    const body = await request.json().catch(() => null)
-    const { session_id } = body || {}
+    let body: { session_id?: string } | null = null
+
+    try {
+      const text = await request.text()
+      if (text.trim()) {
+        body = JSON.parse(text)
+      }
+    } catch {
+      // Malformed JSON - return 400
+      return NextResponse.json(
+        { success: false, error: 'Invalid JSON body' },
+        { status: 400 }
+      )
+    }
+
+    // Now body is null (empty request) or valid object
+    // Fall back to active session only if body is null or body.session_id is undefined
+    const sessionId = body?.session_id
 
     // Validate session_id if provided
-    if (session_id !== undefined) {
-      if (typeof session_id !== 'string' || session_id.trim() === '') {
-        return NextResponse.json({ error: 'Invalid session_id' }, { status: 400 })
+    if (sessionId !== undefined) {
+      if (typeof sessionId !== 'string' || sessionId.trim() === '') {
+        return NextResponse.json(
+          { success: false, error: 'Invalid session_id' },
+          { status: 400 }
+        )
       }
     }
 
-    // Use validated session_id or fall back to active session
-    const sessionId = session_id || null
+    // Use validated session_id (string or undefined) - undefined means fall back to active session
+    const finalSessionId = sessionId || null
 
     const now = new Date().toISOString()
 
@@ -266,8 +285,8 @@ export async function PATCH(request: NextRequest) {
       .eq('is_active', true)
 
     // Si session_id fourni, fermer celle-ci
-    if (sessionId) {
-      query = query.eq('id', sessionId)
+    if (finalSessionId) {
+      query = query.eq('id', finalSessionId)
     }
 
     const { data: session, error: updateError } = await query
@@ -279,7 +298,7 @@ export async function PATCH(request: NextRequest) {
       if (updateError.code === 'PGRST116') {
         return NextResponse.json({
           success: true,
-          message: sessionId ? 'Session non trouvee ou deja fermee' : 'Aucune session active a fermer',
+          message: finalSessionId ? 'Session non trouvee ou deja fermee' : 'Aucune session active a fermer',
         })
       }
       console.error('WFM sessions PATCH error:', updateError)

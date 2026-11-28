@@ -97,6 +97,7 @@ export function usePresence({
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const cleanupRanRef = useRef(false)
   const hasManualSelectionRef = useRef(false)
+  const prevUserIdRef = useRef<string | null>(null)
 
   // Calcule le statut effectif selon priorite
   const computeEffectiveStatus = useCallback((): StatusVariant => {
@@ -194,6 +195,15 @@ export function usePresence({
     }
   }, [organizationId, userId])
 
+  // Reset manual selection state when userId changes
+  useEffect(() => {
+    if (prevUserIdRef.current !== userId) {
+      // Clear manual selection when user changes
+      hasManualSelectionRef.current = false
+      prevUserIdRef.current = userId
+    }
+  }, [userId])
+
   // Load initial manual status from profile settings
   useEffect(() => {
     if (!userId) return
@@ -273,14 +283,18 @@ export function usePresence({
 
     // Also persist manual status to database (preserve other settings)
     if (MANUAL_STATUSES.includes(currentStatus) && userId) {
+      const currentUserId = userId  // Capture userId for this effect run
       const supabase = createClient()
       // Fetch current settings first to avoid overwriting them
       supabase
         .from('profiles')
         .select('settings')
-        .eq('id', userId)
+        .eq('id', currentUserId)
         .single()
         .then(({ data: profile }) => {
+          // Only persist if userId hasn't changed
+          if (currentUserId !== prevUserIdRef.current) return
+
           const currentSettings = (profile?.settings as Record<string, unknown>) || {}
           return supabase
             .from('profiles')
@@ -290,7 +304,7 @@ export function usePresence({
                 presence_status: currentStatus,
               },
             })
-            .eq('id', userId)
+            .eq('id', currentUserId)
         })
         .then(() => {})
     }

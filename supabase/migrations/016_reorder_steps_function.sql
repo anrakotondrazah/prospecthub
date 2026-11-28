@@ -39,6 +39,15 @@ BEGIN
     RAISE EXCEPTION 'Unauthorized: sequence does not belong to user organization';
   END IF;
 
+  -- Check for active enrollments
+  IF EXISTS (
+    SELECT 1 FROM sequence_enrollments
+    WHERE sequence_id = p_sequence_id
+    AND status IN ('active', 'paused')
+  ) THEN
+    RAISE EXCEPTION 'Cannot reorder steps while enrollments are active. Pause or complete all enrollments first.';
+  END IF;
+
   -- Get existing step IDs for this sequence (with row lock to prevent race conditions)
   SELECT ARRAY_AGG(id ORDER BY id)
   INTO v_existing_ids

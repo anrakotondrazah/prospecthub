@@ -29,17 +29,17 @@ function formatDateTime(dateStr: string | null): string {
 // Escape CSV value (handle quotes, commas, and formula injection)
 function escapeCSV(value: string | number | null | undefined): string {
   if (value === null || value === undefined) return ''
-  const str = String(value)
+  let str = String(value)
 
   // Don't escape trusted placeholder
   if (str === '-') return str
 
-  // Escape formula injection for untrusted text
+  // Prefix formula chars (but continue to quoting logic)
   if (/^[=+\-@\t\r]/.test(str)) {
-    return `'${str}`
+    str = `'${str}`
   }
 
-  // Escape quotes and wrap if needed
+  // Always apply quoting for special chars
   if (str.includes('"') || str.includes(',') || str.includes('\n')) {
     return `"${str.replace(/"/g, '""')}"`
   }

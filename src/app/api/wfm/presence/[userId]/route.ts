@@ -5,10 +5,15 @@ interface RouteParams {
   params: Promise<{ userId: string }>
 }
 
+// Normalize UUID to lowercase for consistent comparison
+const normalizeUuid = (uuid: string): string => uuid.toLowerCase().trim()
+
 // GET - Historique presence d'un utilisateur specifique (self ou manager)
 export async function GET(request: NextRequest, { params }: RouteParams) {
   try {
-    const { userId: targetUserId } = await params
+    const { userId: rawTargetUserId } = await params
+    // Normalize UUID to handle casing differences
+    const targetUserId = normalizeUuid(rawTargetUserId)
     const supabase = await createClient()
 
     const {
@@ -39,7 +44,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     const hierarchyLevel = Array.isArray(rolesData)
       ? (rolesData[0]?.hierarchy_level ?? 0)
       : (rolesData?.hierarchy_level ?? 0)
-    const isSelf = user.id === targetUserId
+    const isSelf = normalizeUuid(user.id) === targetUserId
     const isManager = hierarchyLevel >= 70
 
     // Verifier l'acces: soit c'est soi-meme, soit manager

@@ -1,8 +1,9 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
 
-// Statuts valides - aligne avec StatusVariant de Avatar.tsx
-const VALID_STATUSES = ['online', 'busy', 'away', 'offline', 'do-not-disturb', 'recording', 'typing', 'in-call'] as const
+// Statuts valides - aligne avec contrainte CHECK de la table presence_history
+// Note: 'recording', 'typing', 'in-call' sont des etats UI temporaires, pas stockes en DB
+const VALID_STATUSES = ['online', 'busy', 'away', 'break', 'do-not-disturb', 'offline'] as const
 type PresenceStatus = (typeof VALID_STATUSES)[number]
 
 // GET - Historique presence (managers only)

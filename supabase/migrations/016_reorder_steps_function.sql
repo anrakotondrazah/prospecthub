@@ -45,8 +45,14 @@ BEGIN
   FROM sequence_steps
   WHERE sequence_id = p_sequence_id;
 
+  -- Handle empty sequence case: if both are empty, return successfully
+  IF v_existing_ids IS NULL AND (p_step_ids IS NULL OR array_length(p_step_ids, 1) IS NULL) THEN
+    RETURN;
+  END IF;
+
   -- Validate: provided IDs must be exact permutation of existing IDs
   IF v_existing_ids IS NULL OR
+     array_length(p_step_ids, 1) IS NULL OR
      array_length(p_step_ids, 1) != array_length(v_existing_ids, 1) OR
      NOT (SELECT bool_and(id = ANY(v_existing_ids)) FROM unnest(p_step_ids) AS id) THEN
     RAISE EXCEPTION 'Invalid step IDs: must be exact permutation of sequence steps';

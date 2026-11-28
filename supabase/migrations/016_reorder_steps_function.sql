@@ -15,7 +15,17 @@ DECLARE
   v_i INTEGER;
   v_user_org_id INTEGER;
   v_sequence_org_id INTEGER;
+  v_row_count INTEGER;
 BEGIN
+  -- Validate: reject null elements in p_step_ids
+  IF EXISTS (SELECT 1 FROM unnest(p_step_ids) AS id WHERE id IS NULL) THEN
+    RAISE EXCEPTION 'Invalid step IDs: null elements not allowed';
+  END IF;
+
+  -- Validate: reject duplicate IDs
+  IF (SELECT COUNT(*) FROM unnest(p_step_ids)) != (SELECT COUNT(DISTINCT id) FROM unnest(p_step_ids) AS id) THEN
+    RAISE EXCEPTION 'Invalid step IDs: duplicates not allowed';
+  END IF;
   -- Verify user belongs to organization that owns the sequence
   SELECT organization_id INTO v_user_org_id
   FROM profiles
@@ -48,6 +58,11 @@ BEGIN
     SET step_order = v_temp_offset - v_i
     WHERE id = p_step_ids[v_i]
     AND sequence_id = p_sequence_id;
+
+    GET DIAGNOSTICS v_row_count = ROW_COUNT;
+    IF v_row_count = 0 THEN
+      RAISE EXCEPTION 'Reorder failed: step % not found or was deleted', p_step_ids[v_i];
+    END IF;
   END LOOP;
 
   -- Second pass: set final positive values
@@ -56,6 +71,11 @@ BEGIN
     SET step_order = v_i
     WHERE id = p_step_ids[v_i]
     AND sequence_id = p_sequence_id;
+
+    GET DIAGNOSTICS v_row_count = ROW_COUNT;
+    IF v_row_count = 0 THEN
+      RAISE EXCEPTION 'Reorder failed: step % not found during finalization', p_step_ids[v_i];
+    END IF;
   END LOOP;
 END;
 $$;

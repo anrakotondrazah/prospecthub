@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "src/app/(app)/settings/brand/page.tsx": {
-    "mtime": 1795869922.092001,
-    "seen": 1795870489.3614073,
-    "ast_hash": "7d4c4280dc67f29a97fb06c13f4378e6",
+    "mtime": 1795878267.0900624,
+    "seen": 1795879369.084619,
+    "ast_hash": "3d21673bf48c9583e0d9f7b4175ece61",
     "semantic_hash": ""
   },
   "src/app/(app)/settings/integrations/page.tsx": {
@@ -540,9 +540,9 @@
     "semantic_hash": ""
   },
   "src/app/api/sequences/[id]/steps/route.ts": {
-    "mtime": 1795866182.550542,
-    "seen": 1795870489.3615131,
-    "ast_hash": "4dcc021464ce2457e48a5bf91c3ef326",
+    "mtime": 1795875363.9236171,
+    "seen": 1795878039.285862,
+    "ast_hash": "eeab9eb5743341cda81e41280d179354",
     "semantic_hash": ""
   },
   "src/app/api/sequences/[id]/unenroll/route.ts": {
@@ -1032,9 +1032,9 @@
     "semantic_hash": ""
   },
   "src/components/sequences/EnrollmentRow.tsx": {
-    "mtime": 1795869632.8102975,
-    "seen": 1795870489.3617747,
-    "ast_hash": "ad27a3fdaf0ccf8544d2c36126dc6683",
+    "mtime": 1795871797.742593,
+    "seen": 1795878039.3054476,
+    "ast_hash": "adf6623a204d4a713c7b5e9d302673c5",
     "semantic_hash": ""
   },
   "src/components/sequences/SequenceCard.tsx": {
@@ -1044,9 +1044,9 @@
     "semantic_hash": ""
   },
   "src/components/sequences/SequenceStepBuilder.tsx": {
-    "mtime": 1795869594.2587354,
-    "seen": 1795870489.3617804,
-    "ast_hash": "8e177b6fc75b6ecaff65a795375520a3",
+    "mtime": 1795872598.0158165,
+    "seen": 1795878039.3056822,
+    "ast_hash": "a8f1ee4b6eb9a20477db34f0bbec1297",
     "semantic_hash": ""
   },
   "src/components/sequences/SequenceTimeline.tsx": {
@@ -1062,9 +1062,9 @@
     "semantic_hash": ""
   },
   "src/components/settings/ProfileImageUpload.tsx": {
-    "mtime": 1795869660.018824,
-    "seen": 1795870489.361789,
-    "ast_hash": "276fa3344f80c45c3d9353eb3689274b",
+    "mtime": 1795874326.72354,
+    "seen": 1795878039.3061962,
+    "ast_hash": "937b501f69b03ee12964d242edcccc95",
     "semantic_hash": ""
   },
   "src/components/tasks/NewTaskButton.tsx": {
@@ -1236,9 +1236,9 @@
     "semantic_hash": ""
   },
   "src/hooks/index.ts": {
-    "mtime": 1795856636.0116944,
-    "seen": 1795870489.361873,
-    "ast_hash": "94ca2a4ea2d57021f50decc8403a2b9e",
+    "mtime": 1795877163.612396,
+    "seen": 1795878039.3125942,
+    "ast_hash": "27218624b36c03376803dc7558bd9915",
     "semantic_hash": ""
   },
   "src/hooks/useActivities.ts": {
@@ -1893,6 +1893,60 @@
     "mtime": 1795726075.9152472,
     "seen": 1795870489.3621914,
     "ast_hash": "734aaa1dc3ae7664b5f4fae94e529897",
+    "semantic_hash": ""
+  },
+  "src/app/api/wfm/sessions/route.ts": {
+    "mtime": 1795879234.4104178,
+    "seen": 1795879369.0948849,
+    "ast_hash": "d68b4515a88e63a983c39ef894337e3c",
+    "semantic_hash": ""
+  },
+  "src/components/team/TeamPresence.tsx": {
+    "mtime": 1795879200.4115798,
+    "seen": 1795879369.1123013,
+    "ast_hash": "b0b7a2dda192bdb787b1220effd3ab83",
+    "semantic_hash": ""
+  },
+  "src/components/team/index.tsx": {
+    "mtime": 1795871469.846786,
+    "seen": 1795878039.3064625,
+    "ast_hash": "fabc234b4f2877b5d04b6f4ef56143e0",
+    "semantic_hash": ""
+  },
+  "src/components/ui/Avatar.tsx": {
+    "mtime": 1795871509.682488,
+    "seen": 1795878039.308544,
+    "ast_hash": "0c41e7cad9479c06de447e76d2108685",
+    "semantic_hash": ""
+  },
+  "src/contexts/PresenceContext.tsx": {
+    "mtime": 1795878232.0554385,
+    "seen": 1795879369.1184487,
+    "ast_hash": "1e4eb13236b5ef845efa09d413033d17",
+    "semantic_hash": ""
+  },
+  "src/hooks/usePresence.ts": {
+    "mtime": 1795879295.533778,
+    "seen": 1795879369.119912,
+    "ast_hash": "b05b2098ecaff2f3124d2c7b49296bb4",
+    "semantic_hash": ""
+  },
+  "src/app/api/wfm/export/route.ts": {
+    "mtime": 1795879235.4683173,
+    "seen": 1795879369.0948727,
+    "ast_hash": "484edefb1dbb51b153c0a38e5f6f4058",
+    "semantic_hash": ""
+  },
+  "src/app/api/wfm/presence/[userId]/route.ts": {
+    "mtime": 1795878106.8117292,
+    "seen": 1795879369.0948772,
+    "ast_hash": "2712b5ba21863aeb8e7a654bb480a3e8",
+    "semantic_hash": ""
+  },
+  "src/app/api/wfm/presence/route.ts": {
+    "mtime": 1795879211.1125257,
+    "seen": 1795879369.0948813,
+    "ast_hash": "bb79b79432b36fcc58fd0fc94c803ae6",
     "semantic_hash": ""
   }
 }

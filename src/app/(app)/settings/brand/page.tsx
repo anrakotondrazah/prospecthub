@@ -154,36 +154,36 @@ export default function BrandSettingsPage() {
 
       // Verify the URL is accessible (bucket is public)
       const verifyResponse = await fetch(publicUrl, { method: 'HEAD' })
-      if (!verifyResponse.ok) {
-        // Bucket not public - use signed URL as fallback
-        const { data: signedData, error: signedError } = await supabase.storage
-          .from('documents')
-          .createSignedUrl(uploadData.path, 60 * 60 * 24 * 365) // 1 year
-        if (signedError || !signedData?.signedUrl) {
-          throw new Error('Impossible de generer une URL pour le logo')
-        }
-        const signedUrl = signedData.signedUrl
 
-        const { error: updateError } = await supabase
-          .from('organizations')
-          .update({ logo_url: signedUrl })
-          .eq('id', organizationId)
-
-        if (updateError) throw updateError
-
-        setBrandSettings(prev => ({ ...prev, logo_url: signedUrl }))
-        setMessage({ type: 'success', text: 'Logo mis a jour' })
-        return
+      let logoValue: string
+      if (verifyResponse.ok) {
+        // Bucket is public - store the public URL directly
+        logoValue = publicUrl
+      } else {
+        // Bucket is private - store the path as a reference
+        // Format: storage:documents/<path> - will be resolved to signed URL when displayed
+        logoValue = `storage:documents/${uploadData.path}`
       }
 
       const { error: updateError } = await supabase
         .from('organizations')
-        .update({ logo_url: publicUrl })
+        .update({ logo_url: logoValue })
         .eq('id', organizationId)
 
       if (updateError) throw updateError
 
-      setBrandSettings(prev => ({ ...prev, logo_url: publicUrl }))
+      // For display, resolve storage reference to signed URL
+      let displayUrl = logoValue
+      if (logoValue.startsWith('storage:')) {
+        const [, bucket, ...pathParts] = logoValue.split(/[:/]/)
+        const path = pathParts.join('/')
+        const { data: signedData } = await supabase.storage
+          .from(bucket)
+          .createSignedUrl(path, 60 * 60) // 1 hour for display
+        displayUrl = signedData?.signedUrl || logoValue
+      }
+
+      setBrandSettings(prev => ({ ...prev, logo_url: displayUrl }))
       setMessage({ type: 'success', text: 'Logo mis a jour' })
     } catch (error) {
       console.error('Logo upload error:', error)

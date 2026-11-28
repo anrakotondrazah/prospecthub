@@ -275,7 +275,7 @@ export async function PATCH(request: NextRequest) {
     const now = new Date().toISOString()
 
     // Construire la requete de fermeture
-    let query = supabase
+    const baseQuery = supabase
       .from('wfm_sessions')
       .update({
         ended_at: now,
@@ -284,28 +284,55 @@ export async function PATCH(request: NextRequest) {
       .eq('user_id', user.id)
       .eq('is_active', true)
 
-    // Si session_id fourni, fermer celle-ci
+    let session: { id: string; started_at: string; ended_at: string | null; is_active: boolean } | null = null
+
     if (finalSessionId) {
-      query = query.eq('id', finalSessionId)
-    }
+      // Session ID fourni: fermer cette session specifique
+      const { data, error: updateError } = await baseQuery
+        .eq('id', finalSessionId)
+        .select('id, started_at, ended_at, is_active')
+        .single()
 
-    const { data: session, error: updateError } = await query
-      .select('id, started_at, ended_at, is_active')
-      .single()
+      if (updateError) {
+        if (updateError.code === 'PGRST116') {
+          return NextResponse.json({
+            success: true,
+            message: 'Session non trouvee ou deja fermee',
+          })
+        }
+        console.error('WFM sessions PATCH error:', updateError)
+        return NextResponse.json(
+          { success: false, message: 'Erreur lors de la fermeture de la session' },
+          { status: 500 }
+        )
+      }
+      session = data
+    } else {
+      // Pas de session ID: fermer toutes les sessions actives de l'utilisateur
+      const { data: sessions, error: updateError } = await baseQuery
+        .select('id, started_at, ended_at, is_active')
 
-    if (updateError) {
-      // Si pas de session active, ce n'est pas une erreur
-      if (updateError.code === 'PGRST116') {
+      if (updateError) {
+        console.error('WFM sessions PATCH error:', updateError)
+        return NextResponse.json(
+          { success: false, message: 'Erreur lors de la fermeture de la session' },
+          { status: 500 }
+        )
+      }
+
+      if (!sessions || sessions.length === 0) {
         return NextResponse.json({
           success: true,
-          message: finalSessionId ? 'Session non trouvee ou deja fermee' : 'Aucune session active a fermer',
+          message: 'Aucune session active a fermer',
         })
       }
-      console.error('WFM sessions PATCH error:', updateError)
-      return NextResponse.json(
-        { success: false, message: 'Erreur lors de la fermeture de la session' },
-        { status: 500 }
-      )
+
+      if (sessions.length > 1) {
+        // Multiple sessions closed - log but continue
+        console.warn(`WFM: Closed ${sessions.length} active sessions for user ${user.id}`)
+      }
+
+      session = sessions[0]
     }
 
     // Also close the user's open presence_history row with same timestamp for atomicity

@@ -331,17 +331,23 @@ export function SequenceStepBuilder({
     }
   }
 
-  // Update local state when props change (compare by content, not reference)
-  const stepsChanged = !isReordering && (
+  // Update local state when props change
+  // - If IDs or count changed: replace localSteps entirely
+  // - If only data changed: merge new data while preserving local order
+  const idsOrCountChanged = !isReordering && (
     steps.length !== localSteps.length ||
     steps.some((s, i) => s.id !== localSteps[i]?.id)
   )
-  if (stepsChanged) {
+  if (idsOrCountChanged) {
     setLocalSteps(steps)
   }
 
-  // Render localSteps directly - preserve optimistic order, don't sort by stale step_order
-  const displaySteps = localSteps
+  // Build a map of latest step data from props for display
+  const stepsById = new Map(steps.map(s => [s.id, s]))
+
+  // Render using local order but with fresh data from props
+  // This preserves optimistic order while showing updated properties
+  const displaySteps = localSteps.map(localStep => stepsById.get(localStep.id) || localStep)
 
   if (displaySteps.length === 0) {
     return (

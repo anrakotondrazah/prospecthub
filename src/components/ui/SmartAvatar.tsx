@@ -44,6 +44,7 @@ function SmartAvatarInner({
   className,
 }: SmartAvatarProps) {
   const [imageUrl, setImageUrl] = useState<string | null>(avatarUrl || null)
+  const [gravatarUrl, setGravatarUrl] = useState<string | null>(null)
   const [failedSources, setFailedSources] = useState<Set<string>>(new Set())
 
   const initials = getInitials(firstName, lastName)
@@ -53,6 +54,7 @@ function SmartAvatarInner({
     if (!avatarUrl && email && !failedSources.has('gravatar')) {
       // Use '404' default to trigger error handler if no Gravatar exists
       getGravatarUrl(email, 160, '404').then(url => {
+        setGravatarUrl(url)
         setImageUrl(url)
       })
     }
@@ -63,14 +65,15 @@ function SmartAvatarInner({
       // Uploaded URL failed, try Gravatar
       setFailedSources(prev => new Set([...prev, 'uploaded']))
       getGravatarUrl(email, 160, '404').then(url => {
+        setGravatarUrl(url)
         setImageUrl(url)
       })
-    } else if (email && !failedSources.has('gravatar')) {
-      // Gravatar failed, show initials
+    } else if (gravatarUrl && imageUrl === gravatarUrl && !failedSources.has('gravatar')) {
+      // Gravatar URL failed, show initials
       setFailedSources(prev => new Set([...prev, 'gravatar']))
       setImageUrl(null)
-    } else {
-      // All sources failed, show initials
+    } else if (imageUrl !== null) {
+      // Unknown source failed, show initials
       setImageUrl(null)
     }
   }

@@ -1,16 +1,16 @@
 'use client'
 
 /**
- * Generate SHA-256 hash for Gravatar (truncated to 32 chars like MD5)
+ * Generate SHA-256 hash for Gravatar
  * Uses Web Crypto API (available in browsers)
+ * Returns full 64-char hex string (Gravatar accepts both MD5 and SHA-256)
  */
 async function sha256Hash(str: string): Promise<string> {
   const encoder = new TextEncoder()
   const data = encoder.encode(str)
   const hashBuffer = await crypto.subtle.digest('SHA-256', data)
   const hashArray = Array.from(new Uint8Array(hashBuffer))
-  // Truncate to 32 chars (MD5 length) for Gravatar compatibility
-  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32)
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
 }
 
 /**

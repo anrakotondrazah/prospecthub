@@ -60,7 +60,7 @@ export async function GET(request: NextRequest) {
     // Si summary demande, retourner les totaux par statut
     if (summary) {
       let summaryQuery = supabase
-        .from('wfm_presence')
+        .from('presence_history')
         .select('status, duration_seconds')
         .eq('organization_id', profile.organization_id)
         .not('duration_seconds', 'is', null)
@@ -110,7 +110,7 @@ export async function GET(request: NextRequest) {
 
     // Construire la requete pour l'historique
     let query = supabase
-      .from('wfm_presence')
+      .from('presence_history')
       .select(
         `
         id,
@@ -221,7 +221,7 @@ export async function POST(request: NextRequest) {
 
     // Recuperer la session active si elle existe
     const { data: activeSession, error: sessionError } = await supabase
-      .from('wfm_sessions')
+      .from('user_sessions')
       .select('id')
       .eq('user_id', user.id)
       .eq('is_active', true)
@@ -235,8 +235,8 @@ export async function POST(request: NextRequest) {
 
     // Check if current open interval has same status and session - no-op if so
     const { data: currentInterval } = await supabase
-      .from('wfm_presence')
-      .select('id, status, session_id')
+      .from('presence_history')
+      .select('id, status, session_id, started_at')
       .eq('user_id', user.id)
       .is('ended_at', null)
       .maybeSingle()
@@ -261,7 +261,7 @@ export async function POST(request: NextRequest) {
 
     // Fermer le statut precedent (ended_at = NOW())
     const { error: closeError } = await supabase
-      .from('wfm_presence')
+      .from('presence_history')
       .update({ ended_at: now })
       .eq('user_id', user.id)
       .is('ended_at', null)
@@ -276,7 +276,7 @@ export async function POST(request: NextRequest) {
 
     // Creer nouveau record avec nouveau statut
     const { data: newPresence, error: createError } = await supabase
-      .from('wfm_presence')
+      .from('presence_history')
       .insert({
         user_id: user.id,
         organization_id: profile.organization_id,

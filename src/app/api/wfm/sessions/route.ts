@@ -69,7 +69,7 @@ export async function GET(request: NextRequest) {
 
     // Construire la requete
     let query = supabase
-      .from('wfm_sessions')
+      .from('user_sessions')
       .select(
         `
         id,
@@ -169,7 +169,7 @@ export async function POST(request: NextRequest) {
 
     // Fermer toute session active existante
     const { error: closeError } = await supabase
-      .from('wfm_sessions')
+      .from('user_sessions')
       .update({
         ended_at: now,
         is_active: false,
@@ -187,7 +187,7 @@ export async function POST(request: NextRequest) {
 
     // Creer nouvelle session
     const { data: session, error: createError } = await supabase
-      .from('wfm_sessions')
+      .from('user_sessions')
       .insert({
         user_id: user.id,
         organization_id: profile.organization_id,
@@ -276,7 +276,7 @@ export async function PATCH(request: NextRequest) {
 
     // Construire la requete de fermeture
     const baseQuery = supabase
-      .from('wfm_sessions')
+      .from('user_sessions')
       .update({
         ended_at: now,
         is_active: false,

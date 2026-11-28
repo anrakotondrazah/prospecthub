@@ -39,6 +39,7 @@ export default function BrandSettingsPage() {
   const [isUploadingLogo, setIsUploadingLogo] = useState(false)
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
   const [organizationId, setOrganizationId] = useState<number | null>(null)
+  const [hasLogo, setHasLogo] = useState(false)
 
   const [brandSettings, setBrandSettings] = useState<BrandSettings>({
     logo_url: null,
@@ -86,6 +87,9 @@ export default function BrandSettingsPage() {
 
       if (org) {
         const settings = org.settings as Record<string, unknown> || {}
+
+        // Track whether a logo exists (separate from resolved display URL)
+        setHasLogo(!!org.logo_url)
 
         // Resolve storage: references to signed URLs for display
         let resolvedLogoUrl = org.logo_url || null
@@ -207,6 +211,7 @@ export default function BrandSettingsPage() {
           // Logo saved but preview generation failed
           console.warn('Could not generate preview URL:', signError)
           setBrandSettings(prev => ({ ...prev, logo_url: '' })) // Show placeholder
+          setHasLogo(true) // Logo exists even if preview failed
           setMessage({ type: 'success', text: 'Logo sauvegarde (apercu indisponible)' })
           return
         }
@@ -214,6 +219,7 @@ export default function BrandSettingsPage() {
       }
 
       setBrandSettings(prev => ({ ...prev, logo_url: displayUrl }))
+      setHasLogo(true)
       setMessage({ type: 'success', text: 'Logo mis a jour' })
     } catch (error) {
       console.error('Logo upload error:', error)
@@ -238,6 +244,7 @@ export default function BrandSettingsPage() {
       if (error) throw error
 
       setBrandSettings(prev => ({ ...prev, logo_url: null }))
+      setHasLogo(false)
       setMessage({ type: 'success', text: 'Logo supprime' })
     } catch (error) {
       console.error('Remove logo error:', error)
@@ -429,7 +436,7 @@ export default function BrandSettingsPage() {
                   >
                     {isUploadingLogo ? 'Telechargement...' : 'Changer le logo'}
                   </button>
-                  {brandSettings.logo_url && (
+                  {hasLogo && (
                     <button
                       onClick={handleRemoveLogo}
                       disabled={isUploadingLogo}

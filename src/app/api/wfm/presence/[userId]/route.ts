@@ -91,7 +91,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     // Si summary demande, retourner les totaux par statut
     if (summary) {
       let summaryQuery = supabase
-        .from('wfm_presence')
+        .from('presence_history')
         .select('status, duration_seconds')
         .eq('user_id', targetUserId)
         .not('duration_seconds', 'is', null)
@@ -139,7 +139,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
     // Construire la requete pour l'historique
     let query = supabase
-      .from('wfm_presence')
+      .from('presence_history')
       .select(
         `
         id,

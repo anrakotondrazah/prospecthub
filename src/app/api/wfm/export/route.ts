@@ -93,8 +93,8 @@ export async function GET(request: NextRequest) {
     const from = searchParams.get('from')
     const to = searchParams.get('to')
     const userId = searchParams.get('user_id')
-    const limit = parseInt(searchParams.get('limit') || '10000', 10)
-    const offset = parseInt(searchParams.get('offset') || '0', 10)
+    const limitParam = searchParams.get('limit')
+    const offsetParam = searchParams.get('offset')
 
     // Validate type
     if (!type || !['sessions', 'presence', 'summary'].includes(type)) {
@@ -104,19 +104,20 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    // Validate pagination params
-    if (limit < 1 || limit > 100000) {
+    // Validate and parse limit and offset as safe integers
+    const parsedLimit = limitParam ? parseInt(limitParam, 10) : null
+    const parsedOffset = offsetParam ? parseInt(offsetParam, 10) : null
+
+    if ((limitParam && (!Number.isInteger(parsedLimit) || parsedLimit! < 1)) ||
+        (offsetParam && (!Number.isInteger(parsedOffset) || parsedOffset! < 0))) {
       return NextResponse.json(
-        { success: false, message: 'Limite invalide. Doit etre entre 1 et 100000' },
+        { success: false, message: 'Invalid limit or offset' },
         { status: 400 }
       )
     }
-    if (offset < 0) {
-      return NextResponse.json(
-        { success: false, message: 'Offset invalide. Doit etre >= 0' },
-        { status: 400 }
-      )
-    }
+
+    const limit = parsedLimit ? Math.min(parsedLimit, 100000) : 10000
+    const offset = parsedOffset ?? 0
 
     // Build date range filter
     const fromDate = from ? new Date(from) : new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) // Default: last 30 days
@@ -209,6 +210,7 @@ async function exportSessions(
     .gte('started_at', from.toISOString())
     .lte('started_at', to.toISOString())
     .order('started_at', { ascending: false })
+    .order('id', { ascending: false })
     .range(offset, offset + limit) // Query limit+1 to detect if there are more
 
   if (userId) {
@@ -275,6 +277,7 @@ async function exportPresence(
     .gte('started_at', from.toISOString())
     .lte('started_at', to.toISOString())
     .order('started_at', { ascending: false })
+    .order('id', { ascending: false })
     .range(offset, offset + limit)
 
   if (userId) {
@@ -460,8 +463,9 @@ async function exportSummary(
     'Nb sessions',
   ]
 
-  // Apply pagination to aggregated results
-  const allRows = Array.from(userSummary.values()).map(summary => [
+  // Sort by user ID for stable pagination, then apply pagination to aggregated results
+  const sortedEntries = Array.from(userSummary.entries()).sort((a, b) => a[0].localeCompare(b[0]))
+  const allRows = sortedEntries.map(([_, summary]) => [
     escapeCSV(summary.name),
     escapeCSV(formatDuration(summary.totalConnected)),
     escapeCSV(formatDuration(summary.online)),

@@ -193,9 +193,9 @@ export function TeamPresence({
         </Avatar>
         {showLabels && (
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
-              Vous etes en ligne
-            </p>
+            <h3 className="text-sm font-medium text-[#0D121C] dark:text-white">
+              Votre statut
+            </h3>
             <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">
               {getStatusLabel(displayStatus)}
             </p>

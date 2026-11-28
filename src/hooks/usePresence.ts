@@ -23,11 +23,9 @@ const startSession = async (sessionIdRef: React.MutableRefObject<string | null>)
         device_type: detectDeviceType(),
       }),
     })
-    if (response.ok) {
-      const data = await response.json()
-      if (data.session_id) {
-        sessionIdRef.current = data.session_id
-      }
+    const data = await response.json()
+    if (data.session_id) {
+      sessionIdRef.current = data.session_id
     }
   } catch {
     // Silent fail - non-blocking
@@ -72,7 +70,6 @@ interface UsePresenceReturn {
   setTyping: (isTyping: boolean) => void
   setInCall: (inCall: boolean) => void
   setRecording: (recording: boolean) => void
-  sessionId: string | null
 }
 
 // Statuts que l'utilisateur peut changer manuellement
@@ -98,6 +95,8 @@ export function usePresence({
   const idleTimerRef = useRef<NodeJS.Timeout | null>(null)
   const offlineTimerRef = useRef<NodeJS.Timeout | null>(null)
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const cleanupRanRef = useRef(false)
+  const hasManualSelectionRef = useRef(false)
 
   // Calcule le statut effectif selon priorite
   const computeEffectiveStatus = useCallback((): StatusVariant => {
@@ -121,10 +120,8 @@ export function usePresence({
     statusRef.current = currentStatus
   }, [currentStatus])
 
-  // Reset idle timers on activity
-  const resetIdleTimers = useCallback(() => {
-    setIdleStatus('active')
-
+  // Setup idle timers (without resetting status)
+  const setupIdleTimers = useCallback(() => {
     if (idleTimerRef.current) clearTimeout(idleTimerRef.current)
     if (offlineTimerRef.current) clearTimeout(offlineTimerRef.current)
 
@@ -139,6 +136,12 @@ export function usePresence({
     }, 30 * 60 * 1000)
   }, [])
 
+  // Reset idle timers on activity
+  const resetIdleTimers = useCallback(() => {
+    setIdleStatus('active')
+    setupIdleTimers()
+  }, [setupIdleTimers])
+
   // Track activity events
   useEffect(() => {
     const events = ['mousedown', 'mousemove', 'keydown', 'scroll', 'touchstart']
@@ -151,8 +154,8 @@ export function usePresence({
       window.addEventListener(event, handleActivity, { passive: true })
     })
 
-    // Initial timer
-    resetIdleTimers()
+    // Initial timer setup (don't reset status on mount)
+    setupIdleTimers()
 
     return () => {
       events.forEach(event => {
@@ -161,7 +164,7 @@ export function usePresence({
       if (idleTimerRef.current) clearTimeout(idleTimerRef.current)
       if (offlineTimerRef.current) clearTimeout(offlineTimerRef.current)
     }
-  }, [resetIdleTimers])
+  }, [resetIdleTimers, setupIdleTimers])
 
   // Publish presence to Supabase channel
   useEffect(() => {
@@ -206,7 +209,8 @@ export function usePresence({
 
         const settings = (profile?.settings as Record<string, unknown>) || {}
         const savedStatus = settings.presence_status as StatusVariant
-        if (savedStatus && MANUAL_STATUSES.includes(savedStatus)) {
+        // Only load saved status if user hasn't manually selected one yet
+        if (!hasManualSelectionRef.current && savedStatus && MANUAL_STATUSES.includes(savedStatus)) {
           setManualStatusState(savedStatus)
         }
       } catch {
@@ -220,9 +224,15 @@ export function usePresence({
   // WFM Session lifecycle - start on mount, end on unmount/beforeunload
   useEffect(() => {
     if (!userId) return
+    cleanupRanRef.current = false
 
     // Start session on mount
-    startSession(sessionIdRef)
+    startSession(sessionIdRef).then(() => {
+      // If cleanup already ran before session started, end it now
+      if (cleanupRanRef.current && sessionIdRef.current) {
+        endSession(sessionIdRef.current)
+      }
+    })
 
     // Handle page unload with sendBeacon (more reliable than fetch in unload)
     const handleBeforeUnload = () => {
@@ -232,9 +242,12 @@ export function usePresence({
     window.addEventListener('beforeunload', handleBeforeUnload)
 
     return () => {
+      cleanupRanRef.current = true
       window.removeEventListener('beforeunload', handleBeforeUnload)
       // End session on component unmount (SPA navigation)
-      endSession(sessionIdRef.current)
+      if (sessionIdRef.current) {
+        endSession(sessionIdRef.current)
+      }
     }
   }, [userId])
 
@@ -277,6 +290,7 @@ export function usePresence({
   // Manual status setter
   const setManualStatus = useCallback((status: StatusVariant) => {
     if (MANUAL_STATUSES.includes(status)) {
+      hasManualSelectionRef.current = true
       setManualStatusState(status)
       resetIdleTimers()
     }
@@ -314,6 +328,5 @@ export function usePresence({
     setTyping,
     setInCall,
     setRecording,
-    sessionId: sessionIdRef.current,
   }
 }

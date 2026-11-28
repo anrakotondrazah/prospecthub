@@ -246,12 +246,11 @@ export async function PATCH(request: NextRequest) {
         is_active: false,
       })
       .eq('user_id', user.id)
+      .eq('is_active', true)
 
-    // Si session_id fourni, fermer celle-ci, sinon fermer la session active
+    // Si session_id fourni, fermer celle-ci
     if (sessionId) {
       query = query.eq('id', sessionId)
-    } else {
-      query = query.eq('is_active', true)
     }
 
     const { data: session, error: updateError } = await query

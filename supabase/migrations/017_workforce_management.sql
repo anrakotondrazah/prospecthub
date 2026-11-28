@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS presence_history (
   user_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
   organization_id INT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
   session_id BIGINT REFERENCES user_sessions(id) ON DELETE SET NULL,
-  status VARCHAR(20) NOT NULL, -- online, busy, away, break, do-not-disturb, offline
+  status VARCHAR(20) NOT NULL CHECK (status IN ('online', 'busy', 'away', 'break', 'do-not-disturb', 'offline')), -- allowed presence statuses
   started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   ended_at TIMESTAMPTZ,
   duration_seconds INT GENERATED ALWAYS AS (
@@ -55,6 +55,10 @@ CREATE INDEX IF NOT EXISTS idx_user_sessions_org_started
 CREATE INDEX IF NOT EXISTS idx_user_sessions_active
   ON user_sessions(user_id, is_active) WHERE is_active = TRUE;
 
+-- Partial unique index to prevent duplicate active sessions per user
+CREATE UNIQUE INDEX IF NOT EXISTS idx_user_sessions_active_unique
+  ON user_sessions(user_id) WHERE is_active = true;
+
 -- presence_history indexes
 CREATE INDEX IF NOT EXISTS idx_presence_history_user_started
   ON presence_history(user_id, started_at DESC);
@@ -62,6 +66,10 @@ CREATE INDEX IF NOT EXISTS idx_presence_history_org_status
   ON presence_history(organization_id, status);
 CREATE INDEX IF NOT EXISTS idx_presence_history_session
   ON presence_history(session_id) WHERE session_id IS NOT NULL;
+
+-- Partial unique index to prevent duplicate open presence records per user
+CREATE UNIQUE INDEX IF NOT EXISTS idx_presence_history_open_unique
+  ON presence_history(user_id) WHERE ended_at IS NULL;
 
 -- ============================================================================
 -- RLS: Row Level Security Policies
@@ -132,6 +140,12 @@ CREATE POLICY "Users can update own presence"
   WITH CHECK (user_id = auth.uid());
 
 -- ============================================================================
+-- GRANTS: Table permissions for authenticated role
+-- ============================================================================
+GRANT SELECT ON user_sessions TO authenticated;
+GRANT SELECT ON presence_history TO authenticated;
+
+-- ============================================================================
 -- FUNCTION: close_user_session
 -- Closes the active session for a user
 -- ============================================================================
@@ -140,16 +154,24 @@ RETURNS VOID
 LANGUAGE plpgsql
 SECURITY DEFINER
 AS $$
+DECLARE
+  v_now TIMESTAMPTZ;
 BEGIN
   -- Authorization: verify user is closing their own session
   IF auth.uid() != p_user_id THEN
     RAISE EXCEPTION 'Unauthorized: cannot close session for another user';
   END IF;
 
+  -- Acquire per-user advisory lock to prevent race conditions
+  PERFORM pg_advisory_xact_lock(hashtext('user_lifecycle'), hashtext(p_user_id::text));
+
+  -- Capture current timestamp once for consistency
+  v_now := clock_timestamp();
+
   -- Close all active sessions for the user
   UPDATE user_sessions
   SET
-    ended_at = NOW(),
+    ended_at = v_now,
     is_active = FALSE
   WHERE user_id = p_user_id
     AND is_active = TRUE
@@ -157,7 +179,7 @@ BEGIN
 
   -- Also close any open presence records
   UPDATE presence_history
-  SET ended_at = NOW()
+  SET ended_at = v_now
   WHERE user_id = p_user_id
     AND ended_at IS NULL;
 END;
@@ -179,11 +201,18 @@ AS $$
 DECLARE
   v_session_id BIGINT;
   v_new_presence_id BIGINT;
+  v_now TIMESTAMPTZ;
 BEGIN
   -- Authorization: verify user is changing their own presence
   IF auth.uid() != p_user_id THEN
     RAISE EXCEPTION 'Unauthorized: cannot change presence for another user';
   END IF;
+
+  -- Acquire per-user advisory lock to prevent race conditions
+  PERFORM pg_advisory_xact_lock(hashtext('user_lifecycle'), hashtext(p_user_id::text));
+
+  -- Capture current timestamp once for consistency
+  v_now := clock_timestamp();
 
   -- Get current active session
   SELECT id INTO v_session_id
@@ -196,7 +225,7 @@ BEGIN
 
   -- Close current presence status
   UPDATE presence_history
-  SET ended_at = NOW()
+  SET ended_at = v_now
   WHERE user_id = p_user_id
     AND ended_at IS NULL;
 
@@ -212,7 +241,7 @@ BEGIN
     p_organization_id,
     v_session_id,
     p_new_status,
-    NOW()
+    v_now
   )
   RETURNING id INTO v_new_presence_id;
 
@@ -237,14 +266,33 @@ SECURITY DEFINER
 AS $$
 DECLARE
   v_session_id BIGINT;
+  v_now TIMESTAMPTZ;
 BEGIN
   -- Authorization: verify user is starting their own session
   IF auth.uid() != p_user_id THEN
     RAISE EXCEPTION 'Unauthorized: cannot start session for another user';
   END IF;
 
-  -- Close any existing active sessions first
-  PERFORM close_user_session(p_user_id);
+  -- Acquire per-user advisory lock to prevent race conditions
+  PERFORM pg_advisory_xact_lock(hashtext('user_lifecycle'), hashtext(p_user_id::text));
+
+  -- Capture current timestamp once for consistency
+  v_now := clock_timestamp();
+
+  -- Close any existing active sessions first (using same timestamp)
+  UPDATE user_sessions
+  SET
+    ended_at = v_now,
+    is_active = FALSE
+  WHERE user_id = p_user_id
+    AND is_active = TRUE
+    AND ended_at IS NULL;
+
+  -- Close any open presence records (using same timestamp)
+  UPDATE presence_history
+  SET ended_at = v_now
+  WHERE user_id = p_user_id
+    AND ended_at IS NULL;
 
   -- Create new session
   INSERT INTO user_sessions (
@@ -253,18 +301,20 @@ BEGIN
     ip_address,
     user_agent,
     device_type,
-    is_active
+    is_active,
+    started_at
   ) VALUES (
     p_user_id,
     p_organization_id,
     p_ip_address,
     p_user_agent,
     p_device_type,
-    TRUE
+    TRUE,
+    v_now
   )
   RETURNING id INTO v_session_id;
 
-  -- Set initial presence to online
+  -- Set initial presence to online (will use a new timestamp from log_presence_change)
   PERFORM log_presence_change(p_user_id, p_organization_id, 'online');
 
   RETURN v_session_id;

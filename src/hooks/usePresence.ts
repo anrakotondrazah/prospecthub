@@ -4,6 +4,47 @@ import { useEffect, useRef, useCallback, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { StatusVariant } from '@/components/ui/Avatar'
 
+// Detect device type from user agent
+function detectDeviceType(): string {
+  if (typeof navigator === 'undefined') return 'desktop'
+  const ua = navigator.userAgent
+  if (/Mobile|Android|iPhone/i.test(ua)) return 'mobile'
+  if (/Tablet|iPad/i.test(ua)) return 'tablet'
+  return 'desktop'
+}
+
+// WFM Logging - Fire-and-forget (non-blocking)
+const startSession = () => {
+  fetch('/api/wfm/sessions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      device_type: detectDeviceType(),
+    }),
+  }).catch(() => {
+    // Silent fail - non-blocking
+  })
+}
+
+const endSession = () => {
+  // Use sendBeacon for reliable delivery on page unload
+  if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
+    navigator.sendBeacon('/api/wfm/sessions?_method=PATCH')
+  } else {
+    fetch('/api/wfm/sessions', { method: 'PATCH' }).catch(() => {})
+  }
+}
+
+const logPresenceChange = (status: StatusVariant) => {
+  fetch('/api/wfm/presence', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ status }),
+  }).catch(() => {
+    // Silent fail - non-blocking
+  })
+}
+
 interface UsePresenceOptions {
   organizationId: number | null
   userId: string | null
@@ -36,6 +77,7 @@ export function usePresence({
   const [idleStatus, setIdleStatus] = useState<'active' | 'away' | 'offline'>('active')
 
   const channelRef = useRef<ReturnType<ReturnType<typeof createClient>['channel']> | null>(null)
+  const statusRef = useRef<StatusVariant>(initialStatus)
   const idleTimerRef = useRef<NodeJS.Timeout | null>(null)
   const offlineTimerRef = useRef<NodeJS.Timeout | null>(null)
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -56,6 +98,11 @@ export function usePresence({
   }, [isRecording, isInCall, isTyping, idleStatus, manualStatus])
 
   const currentStatus = computeEffectiveStatus()
+
+  // Keep statusRef in sync with currentStatus for use in callbacks
+  useEffect(() => {
+    statusRef.current = currentStatus
+  }, [currentStatus])
 
   // Reset idle timers on activity
   const resetIdleTimers = useCallback(() => {
@@ -116,7 +163,8 @@ export function usePresence({
       })
       .subscribe(async (status) => {
         if (status === 'SUBSCRIBED') {
-          await channel.track({ status: currentStatus })
+          // Use statusRef to always get the current value on reconnect
+          await channel.track({ status: statusRef.current })
         }
       })
 
@@ -126,23 +174,59 @@ export function usePresence({
     }
   }, [organizationId, userId])
 
+  // WFM Session lifecycle - start on mount, end on unmount/beforeunload
+  useEffect(() => {
+    if (!userId) return
+
+    // Start session on mount
+    startSession()
+
+    // Handle page unload with sendBeacon (more reliable than fetch in unload)
+    const handleBeforeUnload = () => {
+      endSession()
+    }
+
+    window.addEventListener('beforeunload', handleBeforeUnload)
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload)
+      // End session on component unmount (SPA navigation)
+      endSession()
+    }
+  }, [userId])
+
   // Update presence when status changes
   useEffect(() => {
     if (channelRef.current) {
       channelRef.current.track({ status: currentStatus })
     }
 
-    // Also persist manual status to database
+    // Log presence change to WFM (fire-and-forget)
+    if (userId) {
+      logPresenceChange(currentStatus)
+    }
+
+    // Also persist manual status to database (preserve other settings)
     if (MANUAL_STATUSES.includes(currentStatus) && userId) {
       const supabase = createClient()
+      // Fetch current settings first to avoid overwriting them
       supabase
         .from('profiles')
-        .update({
-          settings: {
-            presence_status: currentStatus,
-          },
-        })
+        .select('settings')
         .eq('id', userId)
+        .single()
+        .then(({ data: profile }) => {
+          const currentSettings = (profile?.settings as Record<string, unknown>) || {}
+          return supabase
+            .from('profiles')
+            .update({
+              settings: {
+                ...currentSettings,
+                presence_status: currentStatus,
+              },
+            })
+            .eq('id', userId)
+        })
         .then(() => {})
     }
   }, [currentStatus, userId])

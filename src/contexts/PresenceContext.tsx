@@ -5,7 +5,7 @@ import { usePresence } from '@/hooks/usePresence'
 import type { StatusVariant } from '@/components/ui/Avatar'
 
 // Roles avec acces a la presence de l'equipe (manager et au-dessus)
-const TEAM_PRESENCE_ROLES = ['manager', 'admin', 'owner']
+const TEAM_PRESENCE_ROLES = ['super_admin', 'admin', 'manager', 'owner']
 
 interface PresenceContextValue {
   currentStatus: StatusVariant

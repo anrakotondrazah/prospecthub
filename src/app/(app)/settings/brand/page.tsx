@@ -26,6 +26,10 @@ const FONT_OPTIONS = [
   { value: 'Poppins', label: 'Poppins' },
 ]
 
+function isValidHexColor(color: string): boolean {
+  return /^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(color)
+}
+
 export default function BrandSettingsPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -176,6 +180,19 @@ export default function BrandSettingsPage() {
 
   const handleSaveColors = async () => {
     if (!organizationId) return
+
+    // Validate hex colors before saving
+    const colorFields = [
+      { name: 'Couleur principale', value: brandSettings.primary_color },
+      { name: 'Couleur secondaire', value: brandSettings.secondary_color },
+      { name: 'Couleur accent', value: brandSettings.accent_color },
+    ]
+
+    const invalidColor = colorFields.find(f => !isValidHexColor(f.value))
+    if (invalidColor) {
+      setMessage({ type: 'error', text: `${invalidColor.name} invalide. Format attendu: #RRGGBB` })
+      return
+    }
 
     setIsSaving(true)
     setMessage(null)

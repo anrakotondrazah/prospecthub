@@ -1,0 +1,409 @@
+import { createClient } from '@/lib/supabase/server'
+import { NextRequest, NextResponse } from 'next/server'
+
+type ExportType = 'sessions' | 'presence' | 'summary'
+
+// Helper to format duration in HH:MM:SS
+function formatDuration(seconds: number | null): string {
+  if (seconds === null || seconds === undefined) return '-'
+  const hours = Math.floor(seconds / 3600)
+  const minutes = Math.floor((seconds % 3600) / 60)
+  const secs = seconds % 60
+  return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
+}
+
+// Helper to format datetime for CSV
+function formatDateTime(dateStr: string | null): string {
+  if (!dateStr) return '-'
+  const date = new Date(dateStr)
+  return date.toLocaleString('fr-FR', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  })
+}
+
+// Escape CSV value (handle quotes and commas)
+function escapeCSV(value: string | number | null | undefined): string {
+  if (value === null || value === undefined) return ''
+  const str = String(value)
+  if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+    return `"${str.replace(/"/g, '""')}"`
+  }
+  return str
+}
+
+// GET - Export WFM data as CSV (managers only)
+export async function GET(request: NextRequest) {
+  try {
+    const supabase = await createClient()
+
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser()
+
+    if (authError || !user) {
+      return NextResponse.json({ success: false, message: 'Non authentifie' }, { status: 401 })
+    }
+
+    // Get user's organization and role
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select(`
+        organization_id,
+        role:roles(hierarchy_level)
+      `)
+      .eq('id', user.id)
+      .single()
+
+    if (profileError || !profile?.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Organisation non trouvee' },
+        { status: 400 }
+      )
+    }
+
+    // Check role hierarchy_level >= 70 (manager or above)
+    const roleData = Array.isArray(profile.role) ? profile.role[0] : profile.role
+    const hierarchyLevel = roleData?.hierarchy_level ?? 0
+
+    if (hierarchyLevel < 70) {
+      return NextResponse.json(
+        { success: false, message: 'Acces refuse. Role manager requis.' },
+        { status: 403 }
+      )
+    }
+
+    // Parse query parameters
+    const searchParams = request.nextUrl.searchParams
+    const type = searchParams.get('type') as ExportType | null
+    const from = searchParams.get('from')
+    const to = searchParams.get('to')
+    const userId = searchParams.get('user_id')
+
+    // Validate type
+    if (!type || !['sessions', 'presence', 'summary'].includes(type)) {
+      return NextResponse.json(
+        { success: false, message: 'Type invalide. Valeurs acceptees: sessions, presence, summary' },
+        { status: 400 }
+      )
+    }
+
+    // Build date range filter
+    const fromDate = from ? new Date(from) : new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) // Default: last 30 days
+    const toDate = to ? new Date(to) : new Date()
+
+    if (isNaN(fromDate.getTime()) || isNaN(toDate.getTime())) {
+      return NextResponse.json(
+        { success: false, message: 'Format de date invalide' },
+        { status: 400 }
+      )
+    }
+
+    let csvContent = ''
+    const dateStr = new Date().toISOString().split('T')[0]
+
+    if (type === 'sessions') {
+      csvContent = await exportSessions(
+        supabase,
+        profile.organization_id,
+        fromDate,
+        toDate,
+        userId
+      )
+    } else if (type === 'presence') {
+      csvContent = await exportPresence(
+        supabase,
+        profile.organization_id,
+        fromDate,
+        toDate,
+        userId
+      )
+    } else if (type === 'summary') {
+      csvContent = await exportSummary(
+        supabase,
+        profile.organization_id,
+        fromDate,
+        toDate,
+        userId
+      )
+    }
+
+    // UTF-8 BOM for Excel compatibility
+    const bom = '﻿'
+
+    return new Response(bom + csvContent, {
+      headers: {
+        'Content-Type': 'text/csv; charset=utf-8',
+        'Content-Disposition': `attachment; filename="wfm-${type}-${dateStr}.csv"`,
+      },
+    })
+  } catch (error) {
+    console.error('WFM Export API error:', error)
+    return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
+  }
+}
+
+// Export sessions data
+async function exportSessions(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  organizationId: number,
+  from: Date,
+  to: Date,
+  userId: string | null
+): Promise<string> {
+  let query = supabase
+    .from('user_sessions')
+    .select(`
+      started_at,
+      ended_at,
+      duration_seconds,
+      ip_address,
+      device_type,
+      user:profiles!user_sessions_user_id_fkey(first_name, last_name)
+    `)
+    .eq('organization_id', organizationId)
+    .gte('started_at', from.toISOString())
+    .lte('started_at', to.toISOString())
+    .order('started_at', { ascending: false })
+
+  if (userId) {
+    query = query.eq('user_id', userId)
+  }
+
+  const { data: sessions, error } = await query
+
+  if (error) {
+    console.error('Error fetching sessions for export:', error)
+    throw new Error('Erreur lors de la recuperation des sessions')
+  }
+
+  const headers = ['Utilisateur', 'Date connexion', 'Date deconnexion', 'Duree', 'IP', 'Appareil']
+  const rows = (sessions || []).map(session => {
+    const userData = Array.isArray(session.user) ? session.user[0] : session.user
+    const userName = userData
+      ? `${userData.first_name || ''} ${userData.last_name || ''}`.trim() || 'Inconnu'
+      : 'Inconnu'
+
+    return [
+      escapeCSV(userName),
+      escapeCSV(formatDateTime(session.started_at)),
+      escapeCSV(formatDateTime(session.ended_at)),
+      escapeCSV(formatDuration(session.duration_seconds)),
+      escapeCSV(session.ip_address || '-'),
+      escapeCSV(session.device_type || '-'),
+    ]
+  })
+
+  return [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
+}
+
+// Export presence data
+async function exportPresence(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  organizationId: number,
+  from: Date,
+  to: Date,
+  userId: string | null
+): Promise<string> {
+  let query = supabase
+    .from('presence_history')
+    .select(`
+      status,
+      started_at,
+      ended_at,
+      duration_seconds,
+      user:profiles!presence_history_user_id_fkey(first_name, last_name)
+    `)
+    .eq('organization_id', organizationId)
+    .gte('started_at', from.toISOString())
+    .lte('started_at', to.toISOString())
+    .order('started_at', { ascending: false })
+
+  if (userId) {
+    query = query.eq('user_id', userId)
+  }
+
+  const { data: presence, error } = await query
+
+  if (error) {
+    console.error('Error fetching presence for export:', error)
+    throw new Error('Erreur lors de la recuperation des presences')
+  }
+
+  // Translate status to French
+  const statusLabels: Record<string, string> = {
+    online: 'En ligne',
+    busy: 'Occupe',
+    away: 'Absent',
+    break: 'Pause',
+    'do-not-disturb': 'Ne pas deranger',
+    offline: 'Hors ligne',
+  }
+
+  const headers = ['Utilisateur', 'Statut', 'Debut', 'Fin', 'Duree']
+  const rows = (presence || []).map(p => {
+    const userData = Array.isArray(p.user) ? p.user[0] : p.user
+    const userName = userData
+      ? `${userData.first_name || ''} ${userData.last_name || ''}`.trim() || 'Inconnu'
+      : 'Inconnu'
+
+    return [
+      escapeCSV(userName),
+      escapeCSV(statusLabels[p.status] || p.status),
+      escapeCSV(formatDateTime(p.started_at)),
+      escapeCSV(formatDateTime(p.ended_at)),
+      escapeCSV(formatDuration(p.duration_seconds)),
+    ]
+  })
+
+  return [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
+}
+
+// Export summary data (aggregated by user)
+async function exportSummary(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  organizationId: number,
+  from: Date,
+  to: Date,
+  userId: string | null
+): Promise<string> {
+  // Get all sessions for the period
+  let sessionsQuery = supabase
+    .from('user_sessions')
+    .select(`
+      user_id,
+      duration_seconds,
+      user:profiles!user_sessions_user_id_fkey(first_name, last_name)
+    `)
+    .eq('organization_id', organizationId)
+    .gte('started_at', from.toISOString())
+    .lte('started_at', to.toISOString())
+    .not('duration_seconds', 'is', null)
+
+  if (userId) {
+    sessionsQuery = sessionsQuery.eq('user_id', userId)
+  }
+
+  const { data: sessions, error: sessionsError } = await sessionsQuery
+
+  if (sessionsError) {
+    console.error('Error fetching sessions for summary:', sessionsError)
+    throw new Error('Erreur lors de la recuperation des sessions')
+  }
+
+  // Get all presence records for the period
+  let presenceQuery = supabase
+    .from('presence_history')
+    .select(`
+      user_id,
+      status,
+      duration_seconds
+    `)
+    .eq('organization_id', organizationId)
+    .gte('started_at', from.toISOString())
+    .lte('started_at', to.toISOString())
+    .not('duration_seconds', 'is', null)
+
+  if (userId) {
+    presenceQuery = presenceQuery.eq('user_id', userId)
+  }
+
+  const { data: presence, error: presenceError } = await presenceQuery
+
+  if (presenceError) {
+    console.error('Error fetching presence for summary:', presenceError)
+    throw new Error('Erreur lors de la recuperation des presences')
+  }
+
+  // Aggregate data by user
+  const userSummary: Map<
+    string,
+    {
+      name: string
+      totalConnected: number
+      online: number
+      busy: number
+      away: number
+      break: number
+      sessionCount: number
+    }
+  > = new Map()
+
+  // Process sessions
+  for (const session of sessions || []) {
+    const uid = session.user_id
+    const userData = Array.isArray(session.user) ? session.user[0] : session.user
+    const userName = userData
+      ? `${userData.first_name || ''} ${userData.last_name || ''}`.trim() || 'Inconnu'
+      : 'Inconnu'
+
+    if (!userSummary.has(uid)) {
+      userSummary.set(uid, {
+        name: userName,
+        totalConnected: 0,
+        online: 0,
+        busy: 0,
+        away: 0,
+        break: 0,
+        sessionCount: 0,
+      })
+    }
+
+    const summary = userSummary.get(uid)!
+    summary.totalConnected += session.duration_seconds || 0
+    summary.sessionCount += 1
+  }
+
+  // Process presence
+  for (const p of presence || []) {
+    const uid = p.user_id
+    if (!userSummary.has(uid)) {
+      continue // Skip if user has no sessions
+    }
+
+    const summary = userSummary.get(uid)!
+    const duration = p.duration_seconds || 0
+
+    switch (p.status) {
+      case 'online':
+        summary.online += duration
+        break
+      case 'busy':
+        summary.busy += duration
+        break
+      case 'away':
+        summary.away += duration
+        break
+      case 'break':
+        summary.break += duration
+        break
+    }
+  }
+
+  const headers = [
+    'Utilisateur',
+    'Temps total connecte',
+    'Temps online',
+    'Temps busy',
+    'Temps away',
+    'Temps pause',
+    'Nb sessions',
+  ]
+
+  const rows = Array.from(userSummary.values()).map(summary => [
+    escapeCSV(summary.name),
+    escapeCSV(formatDuration(summary.totalConnected)),
+    escapeCSV(formatDuration(summary.online)),
+    escapeCSV(formatDuration(summary.busy)),
+    escapeCSV(formatDuration(summary.away)),
+    escapeCSV(formatDuration(summary.break)),
+    escapeCSV(summary.sessionCount),
+  ])
+
+  return [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
+}

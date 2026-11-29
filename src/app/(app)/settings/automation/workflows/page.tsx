@@ -1,8 +1,24 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+// TODO: Scoper STORAGE_KEY par userId pour isolation multi-comptes
+
+import { useState } from 'react'
 
 const STORAGE_KEY = 'prospecthub_workflows_settings'
+
+interface WorkflowSettingsForm {
+  execLimitPerHour: number
+  errorNotifications: boolean
+  notificationEmail: string
+  logsRetention: string
+}
+
+const defaultSettings: WorkflowSettingsForm = {
+  execLimitPerHour: 100,
+  errorNotifications: true,
+  notificationEmail: 'admin@prospecthub.com',
+  logsRetention: '30',
+}
 import Link from 'next/link'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
@@ -60,29 +76,29 @@ export default function WorkflowsSettingsPage() {
   const [isSaving, setIsSaving] = useState(false)
   const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
 
-  // Global settings state
-  const [execLimitPerHour, setExecLimitPerHour] = useState(100)
-  const [errorNotifications, setErrorNotifications] = useState(true)
-  const [notificationEmail, setNotificationEmail] = useState('admin@prospecthub.com')
-  const [logsRetention, setLogsRetention] = useState('30')
-
-  // Load from localStorage
-  useEffect(() => {
+  // Global settings state with lazy initialization from localStorage
+  const [settings, setSettings] = useState<WorkflowSettingsForm>(() => {
+    if (typeof window === 'undefined') return defaultSettings
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) {
         const data = JSON.parse(saved)
         if (data && typeof data === 'object') {
-          if (data.execLimitPerHour !== undefined) setExecLimitPerHour(data.execLimitPerHour)
-          if (data.errorNotifications !== undefined) setErrorNotifications(data.errorNotifications)
-          if (typeof data.notificationEmail === 'string') setNotificationEmail(data.notificationEmail)
-          if (data.logsRetention) setLogsRetention(data.logsRetention)
+          return { ...defaultSettings, ...data }
         }
       }
     } catch (err) {
       console.error('Failed to load settings:', err)
     }
-  }, [])
+    return defaultSettings
+  })
+
+  // Destructure for easier access
+  const { execLimitPerHour, errorNotifications, notificationEmail, logsRetention } = settings
+
+  const updateSetting = <K extends keyof WorkflowSettingsForm>(key: K, value: WorkflowSettingsForm[K]) => {
+    setSettings(prev => ({ ...prev, [key]: value }))
+  }
 
   // Stats
   const activeWorkflows = workflows.filter((w) => w.status === 'active').length
@@ -102,9 +118,8 @@ export default function WorkflowsSettingsPage() {
     setSaveMessage(null)
     try {
       await new Promise((resolve) => setTimeout(resolve, 500))
-      const settings = { execLimitPerHour, errorNotifications, notificationEmail, logsRetention }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
-      setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
+      setSaveMessage({ type: 'success', text: 'Preferences enregistrees (non appliquees au moteur)' })
     } catch (err) {
       console.error('Failed to save settings:', err)
       setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
@@ -296,7 +311,7 @@ export default function WorkflowsSettingsPage() {
               <input
                 type="number"
                 value={execLimitPerHour}
-                onChange={(e) => setExecLimitPerHour(Number(e.target.value))}
+                onChange={(e) => updateSetting('execLimitPerHour', Number(e.target.value))}
                 min={1}
                 max={10000}
                 className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
@@ -313,7 +328,7 @@ export default function WorkflowsSettingsPage() {
                   <input
                     type="checkbox"
                     checked={errorNotifications}
-                    onChange={(e) => setErrorNotifications(e.target.checked)}
+                    onChange={(e) => updateSetting('errorNotifications', e.target.checked)}
                     className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]"
                   />
                   <div>
@@ -332,7 +347,7 @@ export default function WorkflowsSettingsPage() {
                   <input
                     type="email"
                     value={notificationEmail}
-                    onChange={(e) => setNotificationEmail(e.target.value)}
+                    onChange={(e) => updateSetting('notificationEmail', e.target.value)}
                     className="w-64 h-9 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
                     placeholder="admin@example.com"
                   />
@@ -347,7 +362,7 @@ export default function WorkflowsSettingsPage() {
               </label>
               <select
                 value={logsRetention}
-                onChange={(e) => setLogsRetention(e.target.value)}
+                onChange={(e) => updateSetting('logsRetention', e.target.value)}
                 className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
               >
                 <option value="7">7 jours</option>

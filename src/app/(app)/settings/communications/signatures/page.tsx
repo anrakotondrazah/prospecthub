@@ -1,6 +1,8 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+// TODO: Scoper STORAGE_KEY par userId pour isolation multi-comptes
+
+import { useState, useRef } from 'react'
 
 const STORAGE_KEY = 'prospecthub_signatures'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
@@ -54,27 +56,28 @@ const availableVariables = [
 ]
 
 export default function SignaturesPage() {
-  const [signatures, setSignatures] = useState<Signature[]>(mockSignatures)
-  const [editingSignature, setEditingSignature] = useState<Signature | null>(null)
-  const [showEditor, setShowEditor] = useState(false)
-  const [isSaving, setIsSaving] = useState(false)
-  const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
-  const fileInputRef = useRef<HTMLInputElement>(null)
-
-  // Load from localStorage
-  useEffect(() => {
+  // Signatures state with lazy initialization from localStorage
+  const [signatures, setSignatures] = useState<Signature[]>(() => {
+    if (typeof window === 'undefined') return mockSignatures
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) {
         const data = JSON.parse(saved)
         if (Array.isArray(data)) {
-          setSignatures(data)
+          return data
         }
       }
     } catch (err) {
       console.error('Failed to load settings:', err)
     }
-  }, [])
+    return mockSignatures
+  })
+
+  const [editingSignature, setEditingSignature] = useState<Signature | null>(null)
+  const [showEditor, setShowEditor] = useState(false)
+  const [isSaving, setIsSaving] = useState(false)
+  const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const [newSignature, setNewSignature] = useState<Signature>({
     id: '',
@@ -116,7 +119,7 @@ export default function SignaturesPage() {
       }
       setSignatures(updatedSignatures)
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
-      setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
+      setSaveMessage({ type: 'success', text: 'Preferences enregistrees (non appliquees au moteur)' })
       setShowEditor(false)
     } catch (err) {
       console.error('Failed to save settings:', err)

@@ -1,8 +1,28 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+// TODO: Scoper STORAGE_KEY par userId pour isolation multi-comptes
+
+import { useState } from 'react'
 
 const STORAGE_KEY = 'prospecthub_calendar_settings'
+
+interface CalendarSettingsForm {
+  googleConnected: boolean
+  defaultCalendar: string
+  syncOptions: {
+    createEventsFromDeals: boolean
+    bidirectionalSync: boolean
+  }
+}
+
+const defaultSettings: CalendarSettingsForm = {
+  googleConnected: false,
+  defaultCalendar: '1',
+  syncOptions: {
+    createEventsFromDeals: true,
+    bidirectionalSync: false,
+  },
+}
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
 import {
@@ -45,40 +65,38 @@ const mockEvents: CalendarEvent[] = [
 export default function CalendarIntegrationPage() {
   const [isSaving, setIsSaving] = useState(false)
   const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
-  const [googleConnected, setGoogleConnected] = useState(false)
-  const [defaultCalendar, setDefaultCalendar] = useState('1')
 
-  // Sync options
-  const [syncOptions, setSyncOptions] = useState({
-    createEventsFromDeals: true,
-    bidirectionalSync: false,
-  })
-
-  // Load from localStorage
-  useEffect(() => {
+  // Settings state with lazy initialization from localStorage
+  const [settings, setSettings] = useState<CalendarSettingsForm>(() => {
+    if (typeof window === 'undefined') return defaultSettings
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) {
         const data = JSON.parse(saved)
         if (data && typeof data === 'object') {
-          if (data.googleConnected !== undefined) setGoogleConnected(data.googleConnected)
-          if (data.defaultCalendar) setDefaultCalendar(data.defaultCalendar)
-          if (data.syncOptions) setSyncOptions(data.syncOptions)
+          return { ...defaultSettings, ...data }
         }
       }
     } catch (err) {
       console.error('Failed to load settings:', err)
     }
-  }, [])
+    return defaultSettings
+  })
+
+  // Destructure for easier access
+  const { googleConnected, defaultCalendar, syncOptions } = settings
+
+  const updateSetting = <K extends keyof CalendarSettingsForm>(key: K, value: CalendarSettingsForm[K]) => {
+    setSettings(prev => ({ ...prev, [key]: value }))
+  }
 
   const handleSave = async () => {
     setIsSaving(true)
     setSaveMessage(null)
     try {
       await new Promise((resolve) => setTimeout(resolve, 500))
-      const settings = { googleConnected, defaultCalendar, syncOptions }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
-      setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
+      setSaveMessage({ type: 'success', text: 'Preferences enregistrees (non appliquees au moteur)' })
     } catch (err) {
       console.error('Failed to save settings:', err)
       setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
@@ -90,11 +108,11 @@ export default function CalendarIntegrationPage() {
 
   const handleGoogleConnect = () => {
     // Simulate OAuth flow
-    setGoogleConnected(true)
+    updateSetting('googleConnected', true)
   }
 
   const handleGoogleDisconnect = () => {
-    setGoogleConnected(false)
+    updateSetting('googleConnected', false)
   }
 
   const getEventTypeColor = (type: CalendarEvent['type']) => {
@@ -289,7 +307,7 @@ export default function CalendarIntegrationPage() {
                   type="checkbox"
                   checked={syncOptions.createEventsFromDeals}
                   onChange={(e) =>
-                    setSyncOptions((prev) => ({ ...prev, createEventsFromDeals: e.target.checked }))
+                    updateSetting('syncOptions', { ...syncOptions, createEventsFromDeals: e.target.checked })
                   }
                   className="mt-0.5 w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]"
                 />
@@ -310,7 +328,7 @@ export default function CalendarIntegrationPage() {
                   type="checkbox"
                   checked={syncOptions.bidirectionalSync}
                   onChange={(e) =>
-                    setSyncOptions((prev) => ({ ...prev, bidirectionalSync: e.target.checked }))
+                    updateSetting('syncOptions', { ...syncOptions, bidirectionalSync: e.target.checked })
                   }
                   className="mt-0.5 w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]"
                 />
@@ -331,7 +349,7 @@ export default function CalendarIntegrationPage() {
                 </label>
                 <select
                   value={defaultCalendar}
-                  onChange={(e) => setDefaultCalendar(e.target.value)}
+                  onChange={(e) => updateSetting('defaultCalendar', e.target.value)}
                   className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#161B22] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
                 >
                   {mockCalendars.map((cal) => (

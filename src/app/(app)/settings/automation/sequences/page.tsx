@@ -1,8 +1,26 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+// TODO: Scoper STORAGE_KEY par userId pour isolation multi-comptes
+
+import { useState } from 'react'
 
 const STORAGE_KEY = 'prospecthub_sequences_settings'
+
+interface SequenceSettingsForm {
+  sendHoursStart: string
+  sendHoursEnd: string
+  sendDays: { lun: boolean; mar: boolean; mer: boolean; jeu: boolean; ven: boolean; sam: boolean; dim: boolean }
+  timezone: string
+  pauseWeekend: boolean
+}
+
+const defaultSettings: SequenceSettingsForm = {
+  sendHoursStart: '09:00',
+  sendHoursEnd: '18:00',
+  sendDays: { lun: true, mar: true, mer: true, jeu: true, ven: true, sam: false, dim: false },
+  timezone: 'Europe/Paris',
+  pauseWeekend: true,
+}
 import Link from 'next/link'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
@@ -85,48 +103,37 @@ export default function SequencesSettingsPage() {
   const [isSaving, setIsSaving] = useState(false)
   const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
 
-  // Settings state
-  const [sendHoursStart, setSendHoursStart] = useState('09:00')
-  const [sendHoursEnd, setSendHoursEnd] = useState('18:00')
-  const [sendDays, setSendDays] = useState({
-    lun: true,
-    mar: true,
-    mer: true,
-    jeu: true,
-    ven: true,
-    sam: false,
-    dim: false,
-  })
-  const [timezone, setTimezone] = useState('Europe/Paris')
-  const [pauseWeekend, setPauseWeekend] = useState(true)
-
-  // Load from localStorage
-  useEffect(() => {
+  // Settings state with lazy initialization from localStorage
+  const [settings, setSettings] = useState<SequenceSettingsForm>(() => {
+    if (typeof window === 'undefined') return defaultSettings
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) {
         const data = JSON.parse(saved)
         if (data && typeof data === 'object') {
-          if (data.sendHoursStart) setSendHoursStart(data.sendHoursStart)
-          if (data.sendHoursEnd) setSendHoursEnd(data.sendHoursEnd)
-          if (data.sendDays) setSendDays(data.sendDays)
-          if (data.timezone) setTimezone(data.timezone)
-          if (data.pauseWeekend !== undefined) setPauseWeekend(data.pauseWeekend)
+          return { ...defaultSettings, ...data }
         }
       }
     } catch (err) {
       console.error('Failed to load settings:', err)
     }
-  }, [])
+    return defaultSettings
+  })
+
+  // Destructure for easier access
+  const { sendHoursStart, sendHoursEnd, sendDays, timezone, pauseWeekend } = settings
+
+  const updateSetting = <K extends keyof SequenceSettingsForm>(key: K, value: SequenceSettingsForm[K]) => {
+    setSettings(prev => ({ ...prev, [key]: value }))
+  }
 
   const handleSave = async () => {
     setIsSaving(true)
     setSaveMessage(null)
     try {
       await new Promise((resolve) => setTimeout(resolve, 500))
-      const settings = { sendHoursStart, sendHoursEnd, sendDays, timezone, pauseWeekend }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
-      setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
+      setSaveMessage({ type: 'success', text: 'Preferences enregistrees (non appliquees au moteur)' })
     } catch (err) {
       console.error('Failed to save settings:', err)
       setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
@@ -137,7 +144,7 @@ export default function SequencesSettingsPage() {
   }
 
   const toggleDay = (day: keyof typeof sendDays) => {
-    setSendDays((prev) => ({ ...prev, [day]: !prev[day] }))
+    updateSetting('sendDays', { ...sendDays, [day]: !sendDays[day] })
   }
 
   const getStepIcon = (type: SequenceStep['type']) => {
@@ -313,14 +320,14 @@ export default function SequencesSettingsPage() {
                 <input
                   type="time"
                   value={sendHoursStart}
-                  onChange={(e) => setSendHoursStart(e.target.value)}
+                  onChange={(e) => updateSetting('sendHoursStart', e.target.value)}
                   className="h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
                 />
                 <span className="text-[#4E525A] dark:text-[#8B949E]">a</span>
                 <input
                   type="time"
                   value={sendHoursEnd}
-                  onChange={(e) => setSendHoursEnd(e.target.value)}
+                  onChange={(e) => updateSetting('sendHoursEnd', e.target.value)}
                   className="h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
                 />
               </div>
@@ -364,7 +371,7 @@ export default function SequencesSettingsPage() {
               </label>
               <select
                 value={timezone}
-                onChange={(e) => setTimezone(e.target.value)}
+                onChange={(e) => updateSetting('timezone', e.target.value)}
                 className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
               >
                 <option value="Europe/Paris">Europe/Paris (UTC+1)</option>
@@ -381,7 +388,7 @@ export default function SequencesSettingsPage() {
                 <input
                   type="checkbox"
                   checked={pauseWeekend}
-                  onChange={(e) => setPauseWeekend(e.target.checked)}
+                  onChange={(e) => updateSetting('pauseWeekend', e.target.checked)}
                   className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]"
                 />
                 <div>

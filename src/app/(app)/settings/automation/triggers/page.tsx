@@ -1,8 +1,22 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+// TODO: Scoper STORAGE_KEY par userId pour isolation multi-comptes
+
+import { useState } from 'react'
 
 const STORAGE_KEY = 'prospecthub_triggers_settings'
+
+interface TriggerSettingsForm {
+  minDelayBetweenActions: string
+  respectBusinessHours: boolean
+  defaultTimezone: string
+}
+
+const defaultSettings: TriggerSettingsForm = {
+  minDelayBetweenActions: '5',
+  respectBusinessHours: true,
+  defaultTimezone: 'Europe/Paris',
+}
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
 import {
@@ -122,36 +136,37 @@ export default function TriggersSettingsPage() {
   const [isSaving, setIsSaving] = useState(false)
   const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
 
-  // Settings state
-  const [minDelayBetweenActions, setMinDelayBetweenActions] = useState('5')
-  const [respectBusinessHours, setRespectBusinessHours] = useState(true)
-  const [defaultTimezone, setDefaultTimezone] = useState('Europe/Paris')
-
-  // Load from localStorage
-  useEffect(() => {
+  // Settings state with lazy initialization from localStorage
+  const [settings, setSettings] = useState<TriggerSettingsForm>(() => {
+    if (typeof window === 'undefined') return defaultSettings
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) {
         const data = JSON.parse(saved)
         if (data && typeof data === 'object') {
-          if (data.minDelayBetweenActions) setMinDelayBetweenActions(data.minDelayBetweenActions)
-          if (data.respectBusinessHours !== undefined) setRespectBusinessHours(data.respectBusinessHours)
-          if (data.defaultTimezone) setDefaultTimezone(data.defaultTimezone)
+          return { ...defaultSettings, ...data }
         }
       }
     } catch (err) {
       console.error('Failed to load settings:', err)
     }
-  }, [])
+    return defaultSettings
+  })
+
+  // Destructure for easier access
+  const { minDelayBetweenActions, respectBusinessHours, defaultTimezone } = settings
+
+  const updateSetting = <K extends keyof TriggerSettingsForm>(key: K, value: TriggerSettingsForm[K]) => {
+    setSettings(prev => ({ ...prev, [key]: value }))
+  }
 
   const handleSave = async () => {
     setIsSaving(true)
     setSaveMessage(null)
     try {
       await new Promise((resolve) => setTimeout(resolve, 500))
-      const settings = { minDelayBetweenActions, respectBusinessHours, defaultTimezone }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
-      setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
+      setSaveMessage({ type: 'success', text: 'Preferences enregistrees (non appliquees au moteur)' })
     } catch (err) {
       console.error('Failed to save settings:', err)
       setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
@@ -326,7 +341,7 @@ export default function TriggersSettingsPage() {
               </label>
               <select
                 value={minDelayBetweenActions}
-                onChange={(e) => setMinDelayBetweenActions(e.target.value)}
+                onChange={(e) => updateSetting('minDelayBetweenActions', e.target.value)}
                 className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
               >
                 <option value="0">Aucun delai</option>
@@ -347,7 +362,7 @@ export default function TriggersSettingsPage() {
                 <input
                   type="checkbox"
                   checked={respectBusinessHours}
-                  onChange={(e) => setRespectBusinessHours(e.target.checked)}
+                  onChange={(e) => updateSetting('respectBusinessHours', e.target.checked)}
                   className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]"
                 />
                 <div>
@@ -372,7 +387,7 @@ export default function TriggersSettingsPage() {
               </label>
               <select
                 value={defaultTimezone}
-                onChange={(e) => setDefaultTimezone(e.target.value)}
+                onChange={(e) => updateSetting('defaultTimezone', e.target.value)}
                 className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
               >
                 <option value="Europe/Paris">Europe/Paris (UTC+1)</option>

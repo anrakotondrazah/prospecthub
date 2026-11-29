@@ -1,8 +1,20 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+// TODO: Scoper STORAGE_KEY par userId pour isolation multi-comptes
+
+import { useState } from 'react'
 
 const STORAGE_KEY = 'prospecthub_email_sending_settings'
+
+interface EmailSendingSettingsForm {
+  domain: string
+  senderEmail: string
+}
+
+const defaultSettings: EmailSendingSettingsForm = {
+  domain: 'mail.prospecthub.com',
+  senderEmail: 'noreply@prospecthub.com',
+}
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
 import {
@@ -57,30 +69,36 @@ const mockQuotas: QuotaInfo[] = [
 ]
 
 export default function EmailSendingPage() {
-  const [domain, setDomain] = useState('mail.prospecthub.com')
-  const [domainStatus, setDomainStatus] = useState<'verified' | 'pending'>('verified')
-  const [senderEmail, setSenderEmail] = useState('noreply@prospecthub.com')
-  const [deliverabilityScore] = useState(94)
-  const [isVerifying, setIsVerifying] = useState(false)
-  const [isSaving, setIsSaving] = useState(false)
-  const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
-  const [verifyMessage, setVerifyMessage] = useState<string | null>(null)
-
-  // Load from localStorage
-  useEffect(() => {
+  // Settings state with lazy initialization from localStorage
+  const [settings, setSettings] = useState<EmailSendingSettingsForm>(() => {
+    if (typeof window === 'undefined') return defaultSettings
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) {
         const data = JSON.parse(saved)
         if (data && typeof data === 'object') {
-          if (data.domain) setDomain(data.domain)
-          if (data.senderEmail) setSenderEmail(data.senderEmail)
+          return { ...defaultSettings, ...data }
         }
       }
     } catch (err) {
       console.error('Failed to load settings:', err)
     }
-  }, [])
+    return defaultSettings
+  })
+
+  // Destructure for easier access
+  const { domain, senderEmail } = settings
+
+  const updateSetting = <K extends keyof EmailSendingSettingsForm>(key: K, value: EmailSendingSettingsForm[K]) => {
+    setSettings(prev => ({ ...prev, [key]: value }))
+  }
+
+  const [domainStatus, setDomainStatus] = useState<'verified' | 'pending'>('verified')
+  const [deliverabilityScore] = useState(94)
+  const [isVerifying, setIsVerifying] = useState(false)
+  const [isSaving, setIsSaving] = useState(false)
+  const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
+  const [verifyMessage, setVerifyMessage] = useState<string | null>(null)
 
   const handleVerifyDns = async () => {
     setIsVerifying(true)
@@ -96,9 +114,8 @@ export default function EmailSendingPage() {
     setSaveMessage(null)
     try {
       await new Promise((resolve) => setTimeout(resolve, 500))
-      const settings = { domain, senderEmail }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
-      setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
+      setSaveMessage({ type: 'success', text: 'Preferences enregistrees (non appliquees au moteur)' })
     } catch (err) {
       console.error('Failed to save settings:', err)
       setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
@@ -182,7 +199,7 @@ export default function EmailSendingPage() {
                   id="domain-input"
                   type="text"
                   value={domain}
-                  onChange={(e) => setDomain(e.target.value)}
+                  onChange={(e) => updateSetting('domain', e.target.value)}
                   className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
                 />
                 <span
@@ -210,7 +227,7 @@ export default function EmailSendingPage() {
                 id="sender-email"
                 type="email"
                 value={senderEmail}
-                onChange={(e) => setSenderEmail(e.target.value)}
+                onChange={(e) => updateSetting('senderEmail', e.target.value)}
                 className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
                 placeholder="noreply@votredomaine.com"
               />

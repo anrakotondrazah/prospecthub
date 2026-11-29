@@ -2,7 +2,7 @@
 
 // TODO: Scoper STORAGE_KEY par userId pour isolation multi-comptes
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 
 const STORAGE_KEY = 'prospecthub_signatures'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
@@ -56,22 +56,23 @@ const availableVariables = [
 ]
 
 export default function SignaturesPage() {
-  // Signatures state with lazy initialization from localStorage
-  const [signatures, setSignatures] = useState<Signature[]>(() => {
-    if (typeof window === 'undefined') return mockSignatures
+  // Signatures state - use mockSignatures for SSR, load from localStorage after mount
+  const [signatures, setSignatures] = useState<Signature[]>(mockSignatures)
+
+  // Load signatures from localStorage after mount (SSR hydration safe)
+  useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) {
         const data = JSON.parse(saved)
-        if (Array.isArray(data)) {
-          return data
+        if (Array.isArray(data) && data.length > 0) {
+          setSignatures(data)
         }
       }
     } catch (err) {
-      console.error('Failed to load settings:', err)
+      console.error('Failed to load signatures from localStorage:', err)
     }
-    return mockSignatures
-  })
+  }, [])
 
   const [editingSignature, setEditingSignature] = useState<Signature | null>(null)
   const [showEditor, setShowEditor] = useState(false)
@@ -163,19 +164,24 @@ export default function SignaturesPage() {
   const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (file) {
-      const url = URL.createObjectURL(file)
-      setNewSignature((prev) => ({ ...prev, logoUrl: url }))
+      // Convert to base64 for persistent storage (blob URLs are temporary)
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        const base64 = reader.result as string
+        setNewSignature((prev) => ({ ...prev, logoUrl: base64 }))
+      }
+      reader.readAsDataURL(file)
     }
   }
 
   const renderPreview = (content: string, logoUrl?: string) => {
     const previewContent = content
-      .replace('{{nom}}', 'Jean Dupont')
-      .replace('{{prenom}}', 'Jean')
-      .replace('{{fonction}}', 'Commercial')
-      .replace('{{tel}}', '+33 1 23 45 67 89')
-      .replace('{{email}}', 'jean.dupont@prospecthub.com')
-      .replace('{{entreprise}}', 'ProspectHub')
+      .replaceAll('{{nom}}', 'Jean Dupont')
+      .replaceAll('{{prenom}}', 'Jean')
+      .replaceAll('{{fonction}}', 'Commercial')
+      .replaceAll('{{tel}}', '+33 1 23 45 67 89')
+      .replaceAll('{{email}}', 'jean.dupont@prospecthub.com')
+      .replaceAll('{{entreprise}}', 'ProspectHub')
 
     return (
       <div className="bg-[#F5F6F8] dark:bg-[#0D1117] rounded-[10px] p-4 text-sm">
@@ -200,6 +206,21 @@ export default function SignaturesPage() {
         description="Gerez vos signatures email pour personnaliser vos communications"
         breadcrumbs={[{ label: 'Communications', href: '/settings/communications' }]}
       />
+
+      {/* Save message notification - visible in main page */}
+      {saveMessage && (
+        <div
+          className={`mb-4 px-4 py-3 rounded-[10px] text-sm font-medium ${
+            saveMessage.type === 'success'
+              ? 'bg-[#147A3A]/10 text-[#147A3A] border border-[#147A3A]/20'
+              : 'bg-[#B42318]/10 text-[#B42318] border border-[#B42318]/20'
+          }`}
+          role="status"
+          aria-live="polite"
+        >
+          {saveMessage.text}
+        </div>
+      )}
 
       <div className="space-y-6">
         {/* Header with create button */}

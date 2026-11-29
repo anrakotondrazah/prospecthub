@@ -63,16 +63,16 @@ export default function SignaturesPage() {
 
   // Load from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      try {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY)
+      if (saved) {
         const data = JSON.parse(saved)
-        if (Array.isArray(data) && data.length > 0) {
+        if (Array.isArray(data)) {
           setSignatures(data)
         }
-      } catch {
-        // Ignore parse errors
       }
+    } catch (err) {
+      console.error('Failed to load settings:', err)
     }
   }, [])
 
@@ -107,37 +107,47 @@ export default function SignaturesPage() {
   const handleSave = async () => {
     setIsSaving(true)
     setSaveMessage(null)
-    await new Promise((resolve) => setTimeout(resolve, 500))
-
-    let updatedSignatures: Signature[]
-    if (editingSignature) {
-      updatedSignatures = signatures.map((s) => (s.id === editingSignature.id ? newSignature : s))
-    } else {
-      updatedSignatures = [...signatures, newSignature]
+    try {
+      let updatedSignatures: Signature[]
+      if (editingSignature) {
+        updatedSignatures = signatures.map((s) => (s.id === editingSignature.id ? newSignature : s))
+      } else {
+        updatedSignatures = [...signatures, newSignature]
+      }
+      setSignatures(updatedSignatures)
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
+      setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
+      setShowEditor(false)
+    } catch (err) {
+      console.error('Failed to save settings:', err)
+      setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
+    } finally {
+      setIsSaving(false)
+      setTimeout(() => setSaveMessage(null), 3000)
     }
-
-    setSignatures(updatedSignatures)
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
-
-    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
-    setShowEditor(false)
-    setIsSaving(false)
-    setTimeout(() => setSaveMessage(null), 3000)
   }
 
   const handleDelete = (id: string) => {
-    const updatedSignatures = signatures.filter((s) => s.id !== id)
-    setSignatures(updatedSignatures)
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
+    try {
+      const updatedSignatures = signatures.filter((s) => s.id !== id)
+      setSignatures(updatedSignatures)
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
+    } catch (err) {
+      console.error('Failed to delete signature:', err)
+    }
   }
 
   const handleSetDefault = (id: string) => {
-    const updatedSignatures = signatures.map((s) => ({
-      ...s,
-      isDefault: s.id === id,
-    }))
-    setSignatures(updatedSignatures)
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
+    try {
+      const updatedSignatures = signatures.map((s) => ({
+        ...s,
+        isDefault: s.id === id,
+      }))
+      setSignatures(updatedSignatures)
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
+    } catch (err) {
+      console.error('Failed to set default signature:', err)
+    }
   }
 
   const handleInsertVariable = (variable: string) => {

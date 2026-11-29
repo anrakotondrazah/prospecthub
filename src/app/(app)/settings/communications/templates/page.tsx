@@ -170,7 +170,9 @@ export default function TemplatesPage() {
             </div>
 
             {/* Category filter */}
+            <label htmlFor="category-filter" className="sr-only">Filtrer par categorie</label>
             <select
+              id="category-filter"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value as Category | 'all')}
               className="h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
@@ -241,8 +243,9 @@ export default function TemplatesPage() {
                     <button
                       onClick={() => setOpenMenuId(openMenuId === template.id ? null : template.id)}
                       className="p-1.5 rounded-[10px] hover:bg-[#F5F6F8] dark:hover:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E]"
+                      aria-label={`Actions pour ${template.name}`}
                     >
-                      <MoreVertical className="w-4 h-4" />
+                      <MoreVertical className="w-4 h-4" aria-hidden="true" />
                     </button>
 
                     {openMenuId === template.id && (

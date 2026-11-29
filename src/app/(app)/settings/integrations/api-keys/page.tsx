@@ -67,6 +67,7 @@ export default function ApiKeysPage() {
   const [newWebhookUrl, setNewWebhookUrl] = useState('')
   const [newWebhookEvents, setNewWebhookEvents] = useState<string[]>([])
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [modalError, setModalError] = useState<string | null>(null)
 
   useEffect(() => {
     async function loadApiData() {
@@ -101,7 +102,7 @@ export default function ApiKeysPage() {
   }, [])
 
   const handleGenerateKey = async () => {
-    setErrorMessage(null)
+    setModalError(null)
     try {
       const response = await fetch('/api/settings/api-keys', {
         method: 'POST',
@@ -119,14 +120,15 @@ export default function ApiKeysPage() {
           setGeneratedKey(data.key.fullKey || data.key.prefix)
           setNewKeyName('')
           setNewKeyPermissions(['read'])
+          setModalError(null)
           return
         }
       }
       // API returned non-ok response
-      setErrorMessage('Impossible de generer la cle API. Veuillez reessayer.')
+      setModalError('Impossible de generer la cle API. Veuillez reessayer.')
     } catch (err) {
       console.error('Failed to create API key via API:', err)
-      setErrorMessage('Erreur de connexion au serveur. Veuillez reessayer.')
+      setModalError('Erreur de connexion au serveur. Veuillez reessayer.')
     }
   }
 
@@ -550,9 +552,11 @@ export default function ApiKeysPage() {
           setNewKeyName={setNewKeyName}
           newKeyPermissions={newKeyPermissions}
           setNewKeyPermissions={setNewKeyPermissions}
+          errorMessage={modalError}
           onClose={() => {
             setShowNewKeyModal(false)
             setGeneratedKey(null)
+            setModalError(null)
           }}
           onGenerate={handleGenerateKey}
         />
@@ -585,6 +589,7 @@ interface ApiKeyModalProps {
   setNewKeyName: (name: string) => void
   newKeyPermissions: string[]
   setNewKeyPermissions: React.Dispatch<React.SetStateAction<string[]>>
+  errorMessage: string | null
   onClose: () => void
   onGenerate: () => void
 }
@@ -595,6 +600,7 @@ function ApiKeyModal({
   setNewKeyName,
   newKeyPermissions,
   setNewKeyPermissions,
+  errorMessage,
   onClose,
   onGenerate,
 }: ApiKeyModalProps) {
@@ -691,6 +697,15 @@ function ApiKeyModal({
             <h3 id="api-key-modal-title" className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
               Generer une cle API
             </h3>
+
+            {errorMessage && (
+              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3 mb-4" role="alert">
+                <div className="flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400" aria-hidden="true" />
+                  <p className="text-sm text-red-700 dark:text-red-300">{errorMessage}</p>
+                </div>
+              </div>
+            )}
 
             <div className="space-y-4">
               <div>

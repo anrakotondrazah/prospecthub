@@ -102,32 +102,38 @@ export default function SequencesSettingsPage() {
 
   // Load from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      try {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY)
+      if (saved) {
         const data = JSON.parse(saved)
-        if (data.sendHoursStart) setSendHoursStart(data.sendHoursStart)
-        if (data.sendHoursEnd) setSendHoursEnd(data.sendHoursEnd)
-        if (data.sendDays) setSendDays(data.sendDays)
-        if (data.timezone) setTimezone(data.timezone)
-        if (data.pauseWeekend !== undefined) setPauseWeekend(data.pauseWeekend)
-      } catch {
-        // Ignore parse errors
+        if (data && typeof data === 'object') {
+          if (data.sendHoursStart) setSendHoursStart(data.sendHoursStart)
+          if (data.sendHoursEnd) setSendHoursEnd(data.sendHoursEnd)
+          if (data.sendDays) setSendDays(data.sendDays)
+          if (data.timezone) setTimezone(data.timezone)
+          if (data.pauseWeekend !== undefined) setPauseWeekend(data.pauseWeekend)
+        }
       }
+    } catch (err) {
+      console.error('Failed to load settings:', err)
     }
   }, [])
 
   const handleSave = async () => {
     setIsSaving(true)
     setSaveMessage(null)
-    await new Promise((resolve) => setTimeout(resolve, 500))
-
-    const settings = { sendHoursStart, sendHoursEnd, sendDays, timezone, pauseWeekend }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
-
-    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
-    setIsSaving(false)
-    setTimeout(() => setSaveMessage(null), 3000)
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 500))
+      const settings = { sendHoursStart, sendHoursEnd, sendDays, timezone, pauseWeekend }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+      setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
+    } catch (err) {
+      console.error('Failed to save settings:', err)
+      setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
+    } finally {
+      setIsSaving(false)
+      setTimeout(() => setSaveMessage(null), 3000)
+    }
   }
 
   const toggleDay = (day: keyof typeof sendDays) => {

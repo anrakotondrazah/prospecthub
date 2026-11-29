@@ -80,7 +80,7 @@ export default function TwoFactorAuthPage() {
       if (response.ok) {
         const data = await response.json()
         if (data.success) {
-          setSaveMessage({ type: 'success', text: `Rappel envoye a ${usersWithout2FA.length} utilisateur(s)` })
+          setSaveMessage({ type: 'success', text: 'Rappels envoyes avec succes' })
         } else {
           setSaveMessage({ type: 'error', text: data.message || 'Erreur lors de l\'envoi des rappels' })
         }

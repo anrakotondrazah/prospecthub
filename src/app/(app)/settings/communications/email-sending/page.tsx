@@ -68,15 +68,17 @@ export default function EmailSendingPage() {
 
   // Load from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      try {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY)
+      if (saved) {
         const data = JSON.parse(saved)
-        if (data.domain) setDomain(data.domain)
-        if (data.senderEmail) setSenderEmail(data.senderEmail)
-      } catch {
-        // Ignore parse errors
+        if (data && typeof data === 'object') {
+          if (data.domain) setDomain(data.domain)
+          if (data.senderEmail) setSenderEmail(data.senderEmail)
+        }
       }
+    } catch (err) {
+      console.error('Failed to load settings:', err)
     }
   }, [])
 
@@ -92,14 +94,18 @@ export default function EmailSendingPage() {
   const handleSave = async () => {
     setIsSaving(true)
     setSaveMessage(null)
-    await new Promise((resolve) => setTimeout(resolve, 500))
-
-    const settings = { domain, senderEmail }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
-
-    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
-    setIsSaving(false)
-    setTimeout(() => setSaveMessage(null), 3000)
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 500))
+      const settings = { domain, senderEmail }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+      setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
+    } catch (err) {
+      console.error('Failed to save settings:', err)
+      setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
+    } finally {
+      setIsSaving(false)
+      setTimeout(() => setSaveMessage(null), 3000)
+    }
   }
 
   const getStatusIcon = (status: DnsStatus) => {
@@ -168,11 +174,12 @@ export default function EmailSendingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+              <label htmlFor="domain-input" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
                 Domaine actuel
               </label>
               <div className="flex items-center gap-3">
                 <input
+                  id="domain-input"
                   type="text"
                   value={domain}
                   onChange={(e) => setDomain(e.target.value)}
@@ -196,10 +203,11 @@ export default function EmailSendingPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+              <label htmlFor="sender-email" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
                 Adresse expediteur par defaut
               </label>
               <input
+                id="sender-email"
                 type="email"
                 value={senderEmail}
                 onChange={(e) => setSenderEmail(e.target.value)}

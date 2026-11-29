@@ -218,6 +218,8 @@ export default function ImportPage() {
                         accept=".csv,.xlsx,.xls"
                         onChange={handleFileSelect}
                         className="sr-only"
+                        tabIndex={-1}
+                        aria-hidden="true"
                       />
                       <button
                         type="button"

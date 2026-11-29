@@ -68,17 +68,19 @@ export default function WorkflowsSettingsPage() {
 
   // Load from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      try {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY)
+      if (saved) {
         const data = JSON.parse(saved)
-        if (data.execLimitPerHour !== undefined) setExecLimitPerHour(data.execLimitPerHour)
-        if (data.errorNotifications !== undefined) setErrorNotifications(data.errorNotifications)
-        if (data.notificationEmail) setNotificationEmail(data.notificationEmail)
-        if (data.logsRetention) setLogsRetention(data.logsRetention)
-      } catch {
-        // Ignore parse errors
+        if (data && typeof data === 'object') {
+          if (data.execLimitPerHour !== undefined) setExecLimitPerHour(data.execLimitPerHour)
+          if (data.errorNotifications !== undefined) setErrorNotifications(data.errorNotifications)
+          if (typeof data.notificationEmail === 'string') setNotificationEmail(data.notificationEmail)
+          if (data.logsRetention) setLogsRetention(data.logsRetention)
+        }
       }
+    } catch (err) {
+      console.error('Failed to load settings:', err)
     }
   }, [])
 
@@ -98,14 +100,18 @@ export default function WorkflowsSettingsPage() {
   const handleSave = async () => {
     setIsSaving(true)
     setSaveMessage(null)
-    await new Promise((resolve) => setTimeout(resolve, 500))
-
-    const settings = { execLimitPerHour, errorNotifications, notificationEmail, logsRetention }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
-
-    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
-    setIsSaving(false)
-    setTimeout(() => setSaveMessage(null), 3000)
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 500))
+      const settings = { execLimitPerHour, errorNotifications, notificationEmail, logsRetention }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+      setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
+    } catch (err) {
+      console.error('Failed to save settings:', err)
+      setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
+    } finally {
+      setIsSaving(false)
+      setTimeout(() => setSaveMessage(null), 3000)
+    }
   }
 
   return (

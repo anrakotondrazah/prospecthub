@@ -64,16 +64,16 @@ export default function SubscriptionsPage() {
 
   // Load from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      try {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY)
+      if (saved) {
         const data = JSON.parse(saved)
-        if (Array.isArray(data) && data.length > 0) {
+        if (Array.isArray(data)) {
           setSubscriptionTypes(data)
         }
-      } catch {
-        // Ignore parse errors
       }
+    } catch (err) {
+      console.error('Failed to load settings:', err)
     }
   }, [])
 
@@ -110,30 +110,36 @@ export default function SubscriptionsPage() {
   const handleSave = async () => {
     setIsSaving(true)
     setSaveMessage(null)
-    await new Promise((resolve) => setTimeout(resolve, 500))
-
-    let updatedTypes: SubscriptionType[]
-    if (editingType) {
-      updatedTypes = subscriptionTypes.map((t) => (t.id === editingType.id ? newType : t))
-    } else {
-      updatedTypes = [...subscriptionTypes, newType]
+    try {
+      let updatedTypes: SubscriptionType[]
+      if (editingType) {
+        updatedTypes = subscriptionTypes.map((t) => (t.id === editingType.id ? newType : t))
+      } else {
+        updatedTypes = [...subscriptionTypes, newType]
+      }
+      setSubscriptionTypes(updatedTypes)
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTypes))
+      setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
+      setShowEditor(false)
+    } catch (err) {
+      console.error('Failed to save settings:', err)
+      setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
+    } finally {
+      setIsSaving(false)
+      setTimeout(() => setSaveMessage(null), 3000)
     }
-
-    setSubscriptionTypes(updatedTypes)
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTypes))
-
-    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
-    setShowEditor(false)
-    setIsSaving(false)
-    setTimeout(() => setSaveMessage(null), 3000)
   }
 
   const handleDelete = (id: string) => {
-    const type = subscriptionTypes.find((t) => t.id === id)
-    if (type?.isRequired) return
-    const updatedTypes = subscriptionTypes.filter((t) => t.id !== id)
-    setSubscriptionTypes(updatedTypes)
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTypes))
+    try {
+      const type = subscriptionTypes.find((t) => t.id === id)
+      if (type?.isRequired) return
+      const updatedTypes = subscriptionTypes.filter((t) => t.id !== id)
+      setSubscriptionTypes(updatedTypes)
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTypes))
+    } catch (err) {
+      console.error('Failed to delete subscription type:', err)
+    }
   }
 
   return (

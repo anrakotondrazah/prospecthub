@@ -331,9 +331,10 @@ export default function ExportPage() {
 
         {/* Export History */}
         <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-4 lg:p-6">
-          <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
+          <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-1">
             Historique des exports
           </h2>
+          <p className="text-sm text-[#9BA0A6] mb-4">(Donnees de demonstration)</p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-[#F5F6F8] dark:bg-[#21262D]">

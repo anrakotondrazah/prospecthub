@@ -56,30 +56,36 @@ export default function CalendarIntegrationPage() {
 
   // Load from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      try {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY)
+      if (saved) {
         const data = JSON.parse(saved)
-        if (data.googleConnected !== undefined) setGoogleConnected(data.googleConnected)
-        if (data.defaultCalendar) setDefaultCalendar(data.defaultCalendar)
-        if (data.syncOptions) setSyncOptions(data.syncOptions)
-      } catch {
-        // Ignore parse errors
+        if (data && typeof data === 'object') {
+          if (data.googleConnected !== undefined) setGoogleConnected(data.googleConnected)
+          if (data.defaultCalendar) setDefaultCalendar(data.defaultCalendar)
+          if (data.syncOptions) setSyncOptions(data.syncOptions)
+        }
       }
+    } catch (err) {
+      console.error('Failed to load settings:', err)
     }
   }, [])
 
   const handleSave = async () => {
     setIsSaving(true)
     setSaveMessage(null)
-    await new Promise((resolve) => setTimeout(resolve, 500))
-
-    const settings = { googleConnected, defaultCalendar, syncOptions }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
-
-    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
-    setIsSaving(false)
-    setTimeout(() => setSaveMessage(null), 3000)
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 500))
+      const settings = { googleConnected, defaultCalendar, syncOptions }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+      setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
+    } catch (err) {
+      console.error('Failed to save settings:', err)
+      setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
+    } finally {
+      setIsSaving(false)
+      setTimeout(() => setSaveMessage(null), 3000)
+    }
   }
 
   const handleGoogleConnect = () => {

@@ -23,16 +23,18 @@ export default function AgentsPage() {
 
   // Load from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      try {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY)
+      if (saved) {
         const data = JSON.parse(saved)
-        if (data.tone) setTone(data.tone)
-        if (data.language) setLanguage(data.language)
-        if (data.humanEscalation !== undefined) setHumanEscalation(data.humanEscalation)
-      } catch {
-        // Ignore parse errors
+        if (data && typeof data === 'object') {
+          if (data.tone) setTone(data.tone)
+          if (data.language) setLanguage(data.language)
+          if (data.humanEscalation !== undefined) setHumanEscalation(data.humanEscalation)
+        }
       }
+    } catch (err) {
+      console.error('Failed to load settings:', err)
     }
   }, [])
 
@@ -56,14 +58,18 @@ export default function AgentsPage() {
   const handleSave = async () => {
     setIsSaving(true)
     setSaveMessage(null)
-    await new Promise(resolve => setTimeout(resolve, 500))
-
-    const settings = { tone, language, humanEscalation }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
-
-    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
-    setIsSaving(false)
-    setTimeout(() => setSaveMessage(null), 3000)
+    try {
+      await new Promise(resolve => setTimeout(resolve, 500))
+      const settings = { tone, language, humanEscalation }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+      setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
+    } catch (err) {
+      console.error('Failed to save settings:', err)
+      setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
+    } finally {
+      setIsSaving(false)
+      setTimeout(() => setSaveMessage(null), 3000)
+    }
   }
 
   return (

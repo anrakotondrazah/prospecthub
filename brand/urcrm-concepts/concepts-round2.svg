@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="840" viewBox="0 0 1600 840"><defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="1600" height="840" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Logo concepts</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title>urcrm logo - UR Flow</title>
+  <!-- Concept B3: U + R connectes avec fluidite -->
+
+  <!-- U avec transition vers R -->
+  <path
+    d="M24 24
+       L24 176
+       Q24 224 72 224
+       L104 224
+       L104 192
+       L80 192
+       Q56 192 56 168
+       L56 24
+       Z"
+    fill="#000000"
+  />
+
+  <!-- R fluide avec courbe elegante -->
+  <path
+    d="M104 24
+       L104 224
+       L136 224
+       L136 128
+       C152 128 168 144 184 176
+       C200 208 216 232 240 232
+       L240 200
+       C224 200 208 176 192 144
+       C184 128 176 116 160 112
+       C184 104 200 88 200 64
+       C200 40 176 24 144 24
+       Z
+       M136 56
+       L152 56
+       C168 56 176 64 176 80
+       C176 96 168 104 152 104
+       L136 104
+       Z"
+    fill="#000000"
+    fill-rule="evenodd"
+  />
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="90" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title>urcrm logo - UR Flow</title>
+  <!-- Concept B3: U + R connectes avec fluidite -->
+
+  <!-- U avec transition vers R -->
+  <path
+    d="M24 24
+       L24 176
+       Q24 224 72 224
+       L104 224
+       L104 192
+       L80 192
+       Q56 192 56 168
+       L56 24
+       Z"
+    fill="#000000"
+  />
+
+  <!-- R fluide avec courbe elegante -->
+  <path
+    d="M104 24
+       L104 224
+       L136 224
+       L136 128
+       C152 128 168 144 184 176
+       C200 208 216 232 240 232
+       L240 200
+       C224 200 208 176 192 144
+       C184 128 176 116 160 112
+       C184 104 200 88 200 64
+       C200 40 176 24 144 24
+       Z
+       M136 56
+       L152 56
+       C168 56 176 64 176 80
+       C176 96 168 104 152 104
+       L136 104
+       Z"
+    fill="#000000"
+    fill-rule="evenodd"
+  />
+</svg>
+</g><text x="122" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="180" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title>urcrm logo - UR Flow</title>
+  <!-- Concept B3: U + R connectes avec fluidite -->
+
+  <!-- U avec transition vers R -->
+  <path
+    d="M24 24
+       L24 176
+       Q24 224 72 224
+       L104 224
+       L104 192
+       L80 192
+       Q56 192 56 168
+       L56 24
+       Z"
+    fill="#000000"
+  />
+
+  <!-- R fluide avec courbe elegante -->
+  <path
+    d="M104 24
+       L104 224
+       L136 224
+       L136 128
+       C152 128 168 144 184 176
+       C200 208 216 232 240 232
+       L240 200
+       C224 200 208 176 192 144
+       C184 128 176 116 160 112
+       C184 104 200 88 200 64
+       C200 40 176 24 144 24
+       Z
+       M136 56
+       L152 56
+       C168 56 176 64 176 80
+       C176 96 168 104 152 104
+       L136 104
+       Z"
+    fill="#000000"
+    fill-rule="evenodd"
+  />
+</svg>
+</g><text x="196" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="238" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title>urcrm logo - UR Flow</title>
+  <!-- Concept B3: U + R connectes avec fluidite -->
+
+  <!-- U avec transition vers R -->
+  <path
+    d="M24 24
+       L24 176
+       Q24 224 72 224
+       L104 224
+       L104 192
+       L80 192
+       Q56 192 56 168
+       L56 24
+       Z"
+    fill="#000000"
+  />
+
+  <!-- R fluide avec courbe elegante -->
+  <path
+    d="M104 24
+       L104 224
+       L136 224
+       L136 128
+       C152 128 168 144 184 176
+       C200 208 216 232 240 232
+       L240 200
+       C224 200 208 176 192 144
+       C184 128 176 116 160 112
+       C184 104 200 88 200 64
+       C200 40 176 24 144 24
+       Z
+       M136 56
+       L152 56
+       C168 56 176 64 176 80
+       C176 96 168 104 152 104
+       L136 104
+       Z"
+    fill="#000000"
+    fill-rule="evenodd"
+  />
+</svg>
+</g><text x="246" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · Flow</text><text x="90.0" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">UR fluide, tech moderne, dynamique</text><rect x="562.667" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title>urcrm logo - Asymmetric</title>
+  <!-- Concept C5: Grand anneau (our/we) + petit anneau (your/you) -->
+  <!-- Asymetrie = distinctif, dynamique -->
+
+  <!-- Grand anneau gauche (our = collectif, plus grand) -->
+  <circle cx="96" cy="128" r="80" fill="none" stroke="#000000" stroke-width="28"/>
+
+  <!-- Petit anneau droit (your = individu, plus intime) -->
+  <circle cx="184" cy="128" r="48" fill="none" stroke="#000000" stroke-width="24"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="592.667" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title>urcrm logo - Asymmetric</title>
+  <!-- Concept C5: Grand anneau (our/we) + petit anneau (your/you) -->
+  <!-- Asymetrie = distinctif, dynamique -->
+
+  <!-- Grand anneau gauche (our = collectif, plus grand) -->
+  <circle cx="96" cy="128" r="80" fill="none" stroke="#000000" stroke-width="28"/>
+
+  <!-- Petit anneau droit (your = individu, plus intime) -->
+  <circle cx="184" cy="128" r="48" fill="none" stroke="#000000" stroke-width="24"/>
+</svg>
+</g><text x="624.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="682.667" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title>urcrm logo - Asymmetric</title>
+  <!-- Concept C5: Grand anneau (our/we) + petit anneau (your/you) -->
+  <!-- Asymetrie = distinctif, dynamique -->
+
+  <!-- Grand anneau gauche (our = collectif, plus grand) -->
+  <circle cx="96" cy="128" r="80" fill="none" stroke="#000000" stroke-width="28"/>
+
+  <!-- Petit anneau droit (your = individu, plus intime) -->
+  <circle cx="184" cy="128" r="48" fill="none" stroke="#000000" stroke-width="24"/>
+</svg>
+</g><text x="698.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="740.667" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title>urcrm logo - Asymmetric</title>
+  <!-- Concept C5: Grand anneau (our/we) + petit anneau (your/you) -->
+  <!-- Asymetrie = distinctif, dynamique -->
+
+  <!-- Grand anneau gauche (our = collectif, plus grand) -->
+  <circle cx="96" cy="128" r="80" fill="none" stroke="#000000" stroke-width="28"/>
+
+  <!-- Petit anneau droit (your = individu, plus intime) -->
+  <circle cx="184" cy="128" r="48" fill="none" stroke="#000000" stroke-width="24"/>
+</svg>
+</g><text x="748.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · Asymmetric</text><text x="592.6666666666667" y="664" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="592.6666666666667" y="698" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Grand+petit cercle, our+your distinctif,</text><text x="592.6666666666667" y="724" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">animable</text><rect x="1065.33" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title>urcrm logo - Orbit</title>
+  <!-- Concept D: U avec orbite/anneau autour -->
+  <!-- Le U (you) au centre, l'orbite (our ecosystem) autour -->
+
+  <!-- Anneau/orbite -->
+  <circle cx="128" cy="128" r="100" fill="none" stroke="#000000" stroke-width="20"/>
+
+  <!-- U central -->
+  <path
+    d="M80 72
+       L80 152
+       C80 184 100 200 128 200
+       C156 200 176 184 176 152
+       L176 72
+       L152 72
+       L152 148
+       C152 168 144 176 128 176
+       C112 176 104 168 104 148
+       L104 72
+       Z"
+    fill="#000000"
+  />
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1095.33" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title>urcrm logo - Orbit</title>
+  <!-- Concept D: U avec orbite/anneau autour -->
+  <!-- Le U (you) au centre, l'orbite (our ecosystem) autour -->
+
+  <!-- Anneau/orbite -->
+  <circle cx="128" cy="128" r="100" fill="none" stroke="#000000" stroke-width="20"/>
+
+  <!-- U central -->
+  <path
+    d="M80 72
+       L80 152
+       C80 184 100 200 128 200
+       C156 200 176 184 176 152
+       L176 72
+       L152 72
+       L152 148
+       C152 168 144 176 128 176
+       C112 176 104 168 104 148
+       L104 72
+       Z"
+    fill="#000000"
+  />
+</svg>
+</g><text x="1127.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1185.33" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title>urcrm logo - Orbit</title>
+  <!-- Concept D: U avec orbite/anneau autour -->
+  <!-- Le U (you) au centre, l'orbite (our ecosystem) autour -->
+
+  <!-- Anneau/orbite -->
+  <circle cx="128" cy="128" r="100" fill="none" stroke="#000000" stroke-width="20"/>
+
+  <!-- U central -->
+  <path
+    d="M80 72
+       L80 152
+       C80 184 100 200 128 200
+       C156 200 176 184 176 152
+       L176 72
+       L152 72
+       L152 148
+       C152 168 144 176 128 176
+       C112 176 104 168 104 148
+       L104 72
+       Z"
+    fill="#000000"
+  />
+</svg>
+</g><text x="1201.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1243.33" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title>urcrm logo - Orbit</title>
+  <!-- Concept D: U avec orbite/anneau autour -->
+  <!-- Le U (you) au centre, l'orbite (our ecosystem) autour -->
+
+  <!-- Anneau/orbite -->
+  <circle cx="128" cy="128" r="100" fill="none" stroke="#000000" stroke-width="20"/>
+
+  <!-- U central -->
+  <path
+    d="M80 72
+       L80 152
+       C80 184 100 200 128 200
+       C156 200 176 184 176 152
+       L176 72
+       L152 72
+       L152 148
+       C152 168 144 176 128 176
+       C112 176 104 168 104 148
+       L104 72
+       Z"
+    fill="#000000"
+  />
+</svg>
+</g><text x="1251.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · Orbit</text><text x="1095.3333333333335" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">U dans cercle, epure, ecosysteme</text></svg>

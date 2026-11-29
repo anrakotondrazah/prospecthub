@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 256" width="512" height="256">
+  <title>urcrm lockup - Embrace</title>
+
+  <!-- Symbole U (reduit) -->
+  <g transform="translate(32, 32) scale(0.75)">
+    <path d="M24 24 L24 176 Q24 232 80 232 L128 232 L128 200 L88 200 Q56 200 56 168 L56 24 Z" fill="#000000"/>
+    <path d="M232 24 L232 176 Q232 232 176 232 L128 232 L128 200 L168 200 Q200 200 200 168 L200 24 Z" fill="#000000"/>
+  </g>
+
+  <!-- Texte urcrm -->
+  <text x="256" y="148" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="64" font-weight="600" fill="#000000">urcrm</text>
+</svg>

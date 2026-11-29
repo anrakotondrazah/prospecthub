@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>urcrm logo - Embrace</title>
+  <!-- Concept A v2: U ouvert accueillant -->
+  <!-- Forme de U avec bras ouverts vers l'exterieur = accessible, humain -->
+
+  <!-- Jambage gauche avec courbe d'ouverture -->
+  <path d="M24 24 L24 176 Q24 232 80 232 L128 232 L128 200 L88 200 Q56 200 56 168 L56 24 Z" fill="#000000"/>
+
+  <!-- Jambage droit avec courbe d'ouverture -->
+  <path d="M232 24 L232 176 Q232 232 176 232 L128 232 L128 200 L168 200 Q200 200 200 168 L200 24 Z" fill="#000000"/>
+</svg>

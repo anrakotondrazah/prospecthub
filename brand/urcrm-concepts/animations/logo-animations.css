@@ -1,0 +1,130 @@
+/* =============================================
+   urcrm Logo Animations
+   Usage: Ajouter la classe d'animation au container SVG
+   ============================================= */
+
+/* ===== PULSE - Idle state, loading subtil ===== */
+.urcrm-pulse .big-circle,
+.urcrm-pulse .small-circle {
+  animation: urcrm-pulse 2s ease-in-out infinite;
+}
+
+.urcrm-pulse .small-circle {
+  animation-delay: 0.3s;
+}
+
+@keyframes urcrm-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+/* ===== REVEAL - Intro, splash screen ===== */
+.urcrm-reveal .big-circle {
+  stroke-dasharray: 553;
+  stroke-dashoffset: 553;
+  animation: urcrm-draw-big 1.5s ease-out forwards;
+}
+
+.urcrm-reveal .small-circle {
+  stroke-dasharray: 327;
+  stroke-dashoffset: 327;
+  animation: urcrm-draw-small 1s ease-out 0.8s forwards;
+}
+
+@keyframes urcrm-draw-big {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes urcrm-draw-small {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ===== FUSION - Connexion, sync ===== */
+.urcrm-fusion .small-circle {
+  animation: urcrm-fuse 3s ease-in-out infinite;
+}
+
+@keyframes urcrm-fuse {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-20px); }
+}
+
+/* ===== BREATHE - Calme, ambient ===== */
+.urcrm-breathe .big-circle {
+  animation: urcrm-breathe-big 4s ease-in-out infinite;
+}
+
+.urcrm-breathe .small-circle {
+  animation: urcrm-breathe-small 4s ease-in-out infinite;
+}
+
+@keyframes urcrm-breathe-big {
+  0%, 100% { stroke-width: 14; }
+  50% { stroke-width: 18; }
+}
+
+@keyframes urcrm-breathe-small {
+  0%, 100% { stroke-width: 12; }
+  50% { stroke-width: 16; }
+}
+
+/* ===== GLOW - Premium, highlight ===== */
+.urcrm-glow .big-circle,
+.urcrm-glow .small-circle {
+  filter: drop-shadow(0 0 8px rgba(124, 58, 237, 0.5));
+  animation: urcrm-glow-pulse 2s ease-in-out infinite;
+}
+
+.urcrm-glow .small-circle {
+  animation-delay: 0.5s;
+}
+
+@keyframes urcrm-glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(124, 58, 237, 0.3)); }
+  50% { filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.8)); }
+}
+
+/* ===== SPIN - Loading rapide ===== */
+.urcrm-spin .small-circle {
+  transform-origin: center;
+  animation: urcrm-spin 1s linear infinite;
+}
+
+@keyframes urcrm-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== ELLIPSE ORBIT (FINALE) - Orbite en 8 horizontal ===== */
+.urcrm-ellipse .small-circle {
+  animation: urcrm-ellipse 8s ease-in-out infinite;
+}
+
+@keyframes urcrm-ellipse {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(-12px, -20px) scale(0.97);
+  }
+  50% {
+    transform: translate(-20px, 0) scale(0.95);
+  }
+  75% {
+    transform: translate(-12px, 20px) scale(0.97);
+  }
+}
+
+/* Variantes de vitesse */
+.urcrm-ellipse.slow .small-circle { animation-duration: 12s; }
+.urcrm-ellipse.medium .small-circle { animation-duration: 8s; }
+.urcrm-ellipse.fast .small-circle { animation-duration: 5s; }
+
+/* ===== USAGE EXAMPLE =====
+
+<svg class="urcrm-pulse" viewBox="0 0 256 256" width="40" height="40">
+  <circle class="big-circle" cx="104" cy="128" r="88" fill="none" stroke="#7C3AED" stroke-width="14"/>
+  <circle class="small-circle" cx="192" cy="128" r="52" fill="none" stroke="#7C3AED" stroke-width="12"/>
+</svg>
+
+============================= */

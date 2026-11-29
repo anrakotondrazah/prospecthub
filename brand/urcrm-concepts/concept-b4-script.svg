@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>urcrm logo - UR Script</title>
+  <!-- Concept B4: U minimaliste + r minuscule script -->
+
+  <!-- U forme ouverte -->
+  <path
+    d="M32 32
+       L32 160
+       C32 208 64 232 112 232
+       C128 232 144 228 156 220
+       L156 188
+       C144 196 128 200 112 200
+       C80 200 64 184 64 152
+       L64 32
+       Z"
+    fill="#000000"
+  />
+
+  <!-- r minuscule avec courbe fluide -->
+  <path
+    d="M156 80
+       L156 232
+       L188 232
+       L188 144
+       C188 120 200 104 224 104
+       L224 72
+       C192 72 172 88 164 112
+       L164 80
+       Z"
+    fill="#000000"
+  />
+</svg>

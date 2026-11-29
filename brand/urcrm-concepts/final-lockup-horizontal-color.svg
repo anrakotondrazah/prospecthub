@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" width="480" height="160">
+  <title>urcrm horizontal lockup</title>
+
+  <!-- Symbole couleur -->
+  <g transform="translate(16, 16) scale(0.5)">
+    <circle cx="104" cy="128" r="88" fill="none" stroke="#0066FF" stroke-width="28"/>
+    <circle cx="192" cy="128" r="52" fill="none" stroke="#0066FF" stroke-width="24"/>
+  </g>
+
+  <!-- Texte urcrm -->
+  <text x="176" y="100" font-family="system-ui, -apple-system, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="56" font-weight="600" letter-spacing="-1" fill="#17191F">urcrm</text>
+</svg>

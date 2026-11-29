@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>urcrm - 3 Variantes Animation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0D1117;
+      color: #E6EDF3;
+      min-height: 100vh;
+      padding: 60px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #A78BFA;
+      margin-bottom: 60px;
+    }
+
+    .grid {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      text-align: center;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 40px;
+    }
+
+    .card h2 {
+      font-size: 16px;
+      color: #E6EDF3;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #8B949E;
+      margin-bottom: 24px;
+      max-width: 200px;
+    }
+
+    .logo-container {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================
+       VARIANTE 1: Orbite elliptique serrée
+       Le petit fait un 8 horizontal aplati
+       ========================================== */
+    .v1 .small-circle {
+      animation: ellipse-orbit 8s ease-in-out infinite;
+    }
+
+    @keyframes ellipse-orbit {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      25% {
+        transform: translate(-12px, -20px) scale(0.97);
+      }
+      50% {
+        transform: translate(-20px, 0) scale(0.95);
+      }
+      75% {
+        transform: translate(-12px, 20px) scale(0.97);
+      }
+    }
+
+    /* ==========================================
+       VARIANTE 2: Pulsation orbitale
+       Tourne sur place + respire
+       ========================================== */
+    .v2 .small-circle-group {
+      transform-origin: 170px 128px;
+      animation: tight-orbit 12s linear infinite;
+    }
+
+    .v2 .small-circle {
+      animation: pulse-breathe 3s ease-in-out infinite;
+    }
+
+    @keyframes tight-orbit {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse-breathe {
+      0%, 100% {
+        stroke-width: 12;
+        opacity: 1;
+      }
+      50% {
+        stroke-width: 15;
+        opacity: 0.8;
+      }
+    }
+
+    /* ==========================================
+       VARIANTE 3: Danse fluide
+       Mouvement organique comme une meduse
+       ========================================== */
+    .v3 .small-circle {
+      animation: fluid-dance 6s ease-in-out infinite;
+    }
+
+    @keyframes fluid-dance {
+      0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+        stroke-width: 12;
+      }
+      20% {
+        transform: translate(-8px, -15px) rotate(-5deg);
+        stroke-width: 13;
+      }
+      40% {
+        transform: translate(-18px, -5px) rotate(-8deg);
+        stroke-width: 14;
+      }
+      60% {
+        transform: translate(-15px, 10px) rotate(-3deg);
+        stroke-width: 13;
+      }
+      80% {
+        transform: translate(-5px, 12px) rotate(3deg);
+        stroke-width: 12;
+      }
+    }
+
+    .tagline {
+      text-align: center;
+      font-size: 16px;
+      color: #6B7280;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+  <h1>urcrm - 3 Variantes</h1>
+
+  <div class="grid">
+    <!-- VARIANTE 1 -->
+    <div class="card">
+      <h2>V1 - Ellipse</h2>
+      <p>Orbite en 8 horizontal, reste toujours enlace</p>
+      <div class="logo-container v1">
+        <svg viewBox="0 0 256 256" width="180" height="180">
+          <circle cx="104" cy="128" r="88" fill="none" stroke="#7C3AED" stroke-width="14"/>
+          <circle class="small-circle" cx="192" cy="128" r="52" fill="none" stroke="#7C3AED" stroke-width="12"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- VARIANTE 2 -->
+    <div class="card">
+      <h2>V2 - Pulsation</h2>
+      <p>Rotation serree + respiration</p>
+      <div class="logo-container v2">
+        <svg viewBox="0 0 256 256" width="180" height="180">
+          <circle cx="104" cy="128" r="88" fill="none" stroke="#7C3AED" stroke-width="14"/>
+          <g class="small-circle-group">
+            <circle class="small-circle" cx="192" cy="128" r="52" fill="none" stroke="#7C3AED" stroke-width="12"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- VARIANTE 3 -->
+    <div class="card">
+      <h2>V3 - Fluide</h2>
+      <p>Danse organique comme une meduse</p>
+      <div class="logo-container v3">
+        <svg viewBox="0 0 256 256" width="180" height="180">
+          <circle cx="104" cy="128" r="88" fill="none" stroke="#7C3AED" stroke-width="14"/>
+          <circle class="small-circle" cx="192" cy="128" r="52" fill="none" stroke="#7C3AED" stroke-width="12"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <p class="tagline">Our CRM is Your CRM.</p>
+</body>
+</html>

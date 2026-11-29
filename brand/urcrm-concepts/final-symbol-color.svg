@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>urcrm logo</title>
+  <!-- Version couleur: Bleu urcrm #0066FF -->
+
+  <!-- Grand cercle -->
+  <circle cx="104" cy="128" r="88" fill="none" stroke="#0066FF" stroke-width="28"/>
+
+  <!-- Petit cercle -->
+  <circle cx="192" cy="128" r="52" fill="none" stroke="#0066FF" stroke-width="24"/>
+</svg>

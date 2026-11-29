@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>urcrm logo - Chain</title>
+  <!-- Concept C3: Maillons de chaine stylises -->
+  <!-- our + your = lies ensemble -->
+
+  <!-- Maillon gauche (arrondi en haut, carre en bas) -->
+  <path
+    d="M24 80
+       C24 48 48 24 80 24
+       L80 24
+       C112 24 136 48 136 80
+       L136 176
+       C136 208 112 232 80 232
+       C48 232 24 208 24 176
+       Z
+       M56 80
+       C56 64 64 56 80 56
+       C96 56 104 64 104 80
+       L104 176
+       C104 192 96 200 80 200
+       C64 200 56 192 56 176
+       Z"
+    fill="#000000"
+    fill-rule="evenodd"
+  />
+
+  <!-- Maillon droit (entrelace) -->
+  <path
+    d="M120 80
+       C120 48 144 24 176 24
+       C208 24 232 48 232 80
+       L232 176
+       C232 208 208 232 176 232
+       C144 232 120 208 120 176
+       Z
+       M152 80
+       C152 64 160 56 176 56
+       C192 56 200 64 200 80
+       L200 176
+       C200 192 192 200 176 200
+       C160 200 152 192 152 176
+       Z"
+    fill="#000000"
+    fill-rule="evenodd"
+  />
+</svg>

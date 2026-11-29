@@ -1,0 +1,26 @@
+{
+  "brand_name": "urcrm",
+  "tagline": "Your CRM. Our mission.",
+  "industry": "saas",
+  "symbol": "final-symbol.svg",
+  "symbol_color": "final-symbol-color.svg",
+  "symbol_white": "final-symbol-white.svg",
+  "lockup": "final-lockup-horizontal.svg",
+  "lockup_color": "final-lockup-horizontal-color.svg",
+  "primary_color": "#0066FF",
+  "secondary_color": "#17191F",
+  "background_dark": "#0D1117",
+  "concepts": [
+    {
+      "name": "Asymmetric",
+      "idea": "Grand cercle (our/plateforme) + petit cercle (your/utilisateur) qui s'enlacent",
+      "rationale": [
+        "Distinctif - aucune ressemblance avec Audi, MasterCard ou autres",
+        "Symbolise la relation our+your au coeur de la marque",
+        "Excellent potentiel d'animation (orbite, fusion, zoom)",
+        "Survit parfaitement de 16px a grande echelle"
+      ]
+    }
+  ],
+  "recommendation": "Le concept Asymmetric combine distinction visuelle et sens conceptuel fort. L'asymetrie cree du dynamisme tout en restant equilibre. Ideal pour un CRM moderne qui veut se demarquer de Salesforce et HubSpot."
+}

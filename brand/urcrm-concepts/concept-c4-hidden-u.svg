@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>urcrm logo - Hidden U</title>
+  <!-- Concept C4: Deux anneaux enlaces avec U dans l'espace negatif -->
+  <!-- our + your = U (you/your) au centre -->
+
+  <!-- Anneau gauche -->
+  <circle cx="88" cy="128" r="72" fill="none" stroke="#000000" stroke-width="28"/>
+
+  <!-- Anneau droit -->
+  <circle cx="168" cy="128" r="72" fill="none" stroke="#000000" stroke-width="28"/>
+
+  <!-- U forme dans l'espace central (masque blanc pour creer le U) -->
+  <!-- On laisse l'espace naturel - le U apparait dans l'intersection -->
+</svg>

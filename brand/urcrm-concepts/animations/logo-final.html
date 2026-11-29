@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>urcrm - Animation Finale</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0D1117;
+      color: #E6EDF3;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    h1 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #A78BFA;
+    }
+
+    .logo-container {
+      width: 300px;
+      height: 300px;
+    }
+
+    /* Animation finale: Ellipse orbitale */
+    .small-circle {
+      animation: urcrm-ellipse 8s ease-in-out infinite;
+    }
+
+    @keyframes urcrm-ellipse {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      25% {
+        transform: translate(-12px, -20px) scale(0.97);
+      }
+      50% {
+        transform: translate(-20px, 0) scale(0.95);
+      }
+      75% {
+        transform: translate(-12px, 20px) scale(0.97);
+      }
+    }
+
+    .tagline {
+      font-size: 20px;
+      color: #E6EDF3;
+      font-weight: 500;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #6B7280;
+    }
+
+    /* Demo sur fond clair */
+    .demo-light {
+      background: #FFFFFF;
+      padding: 40px;
+      border-radius: 20px;
+      margin-top: 40px;
+    }
+
+    .demo-light svg circle {
+      stroke: #7C3AED;
+    }
+  </style>
+</head>
+<body>
+  <h1>urcrm - Animation Finale</h1>
+
+  <!-- Version fond sombre -->
+  <div class="logo-container">
+    <svg viewBox="0 0 256 256" width="300" height="300">
+      <circle cx="104" cy="128" r="88" fill="none" stroke="#7C3AED" stroke-width="14"/>
+      <circle class="small-circle" cx="192" cy="128" r="52" fill="none" stroke="#7C3AED" stroke-width="12"/>
+    </svg>
+  </div>
+
+  <p class="tagline">Our CRM is Your CRM.</p>
+  <p class="subtitle">urcrm.com</p>
+
+  <!-- Version fond clair -->
+  <div class="demo-light">
+    <div class="logo-container">
+      <svg viewBox="0 0 256 256" width="200" height="200">
+        <circle cx="104" cy="128" r="88" fill="none" stroke="#7C3AED" stroke-width="14"/>
+        <circle class="small-circle" cx="192" cy="128" r="52" fill="none" stroke="#7C3AED" stroke-width="12"/>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

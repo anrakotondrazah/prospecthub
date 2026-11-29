@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>urcrm logo - Orbit</title>
+  <!-- Concept D: U avec orbite/anneau autour -->
+  <!-- Le U (you) au centre, l'orbite (our ecosystem) autour -->
+
+  <!-- Anneau/orbite -->
+  <circle cx="128" cy="128" r="100" fill="none" stroke="#000000" stroke-width="20"/>
+
+  <!-- U central -->
+  <path
+    d="M80 72
+       L80 152
+       C80 184 100 200 128 200
+       C156 200 176 184 176 152
+       L176 72
+       L152 72
+       L152 148
+       C152 168 144 176 128 176
+       C112 176 104 168 104 148
+       L104 72
+       Z"
+    fill="#000000"
+  />
+</svg>

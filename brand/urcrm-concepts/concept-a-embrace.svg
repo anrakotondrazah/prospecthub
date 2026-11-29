@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>urcrm logo - Embrace</title>
+  <!-- Concept A: U Englobant "The Embrace" -->
+  <!-- Forme de U avec bras qui s'ouvrent vers le haut, accueillante -->
+  <path
+    d="M32 32
+       C32 48 44 56 56 56
+       L56 168
+       C56 212 92 232 128 232
+       C164 232 200 212 200 168
+       L200 56
+       C212 56 224 48 224 32
+       L224 48
+       C224 56 216 64 200 64
+       L200 168
+       C200 200 172 216 128 216
+       C84 216 56 200 56 168
+       L56 64
+       C40 64 32 56 32 48
+       Z"
+    fill="#000000"
+  />
+</svg>

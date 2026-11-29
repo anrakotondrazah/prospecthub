@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>urcrm logo - UR Cursive R</title>
+  <!-- Concept B2: U geometrique + R avec jambe cursive fluide -->
+
+  <!-- U geometrique -->
+  <path
+    d="M24 24
+       L24 168
+       Q24 224 80 224
+       L120 224
+       L120 192
+       L88 192
+       Q56 192 56 160
+       L56 24
+       Z"
+    fill="#000000"
+  />
+
+  <!-- R avec jambe cursive -->
+  <path
+    d="M120 24
+       L120 224
+       L152 224
+       L152 136
+       Q168 136 184 160
+       Q208 196 232 224
+       L232 192
+       Q208 160 184 128
+       Q200 120 208 104
+       Q216 88 216 72
+       Q216 48 192 36
+       Q176 24 152 24
+       Z
+       M152 56
+       L168 56
+       Q184 56 184 72
+       Q184 88 168 96
+       L152 104
+       Z"
+    fill="#000000"
+    fill-rule="evenodd"
+  />
+</svg>

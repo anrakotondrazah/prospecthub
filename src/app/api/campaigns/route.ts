@@ -208,7 +208,7 @@ export async function POST(request: NextRequest) {
 
     if (insertError) {
       return NextResponse.json(
-        { success: false, message: 'Erreur lors de la creation de la campagne', error: insertError.message, code: insertError.code },
+        { success: false, message: 'Erreur lors de la creation de la campagne' },
         { status: 500 }
       )
     }

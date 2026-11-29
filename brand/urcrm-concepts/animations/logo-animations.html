@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>urcrm Logo Animations</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0D1117;
+      color: #E6EDF3;
+      min-height: 100vh;
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .card h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #A78BFA;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #8B949E;
+      margin-bottom: 24px;
+    }
+
+    .logo-container {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ===== ANIMATION 1: PULSE ===== */
+    .pulse .big-circle,
+    .pulse .small-circle {
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .pulse .small-circle {
+      animation-delay: 0.3s;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+    }
+
+    /* ===== ANIMATION 2: ORBIT ===== */
+    .orbit .small-circle {
+      transform-origin: -40px center;
+      animation: orbit 4s linear infinite;
+    }
+
+    @keyframes orbit {
+      0% { transform: rotate(0deg) translateX(0); }
+      100% { transform: rotate(360deg) translateX(0); }
+    }
+
+    /* ===== ANIMATION 3: REVEAL ===== */
+    .reveal .big-circle {
+      stroke-dasharray: 553;
+      stroke-dashoffset: 553;
+      animation: draw-big 1.5s ease-out forwards;
+    }
+
+    .reveal .small-circle {
+      stroke-dasharray: 327;
+      stroke-dashoffset: 327;
+      animation: draw-small 1s ease-out 0.8s forwards;
+    }
+
+    @keyframes draw-big {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes draw-small {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* ===== ANIMATION 4: FUSION ===== */
+    .fusion .small-circle {
+      animation: fuse 3s ease-in-out infinite;
+    }
+
+    @keyframes fuse {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-20px); }
+    }
+
+    /* ===== ANIMATION 5: BREATHE ===== */
+    .breathe .big-circle {
+      animation: breathe-big 4s ease-in-out infinite;
+    }
+
+    .breathe .small-circle {
+      animation: breathe-small 4s ease-in-out infinite;
+    }
+
+    @keyframes breathe-big {
+      0%, 100% { stroke-width: 14; }
+      50% { stroke-width: 18; }
+    }
+
+    @keyframes breathe-small {
+      0%, 100% { stroke-width: 12; }
+      50% { stroke-width: 16; }
+    }
+
+    /* ===== ANIMATION 6: GLOW ===== */
+    .glow .big-circle,
+    .glow .small-circle {
+      filter: drop-shadow(0 0 8px rgba(124, 58, 237, 0.5));
+      animation: glow-pulse 2s ease-in-out infinite;
+    }
+
+    .glow .small-circle {
+      animation-delay: 0.5s;
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(124, 58, 237, 0.3)); }
+      50% { filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.8)); }
+    }
+
+    /* Replay button */
+    .replay {
+      margin-top: 16px;
+      padding: 8px 16px;
+      background: #7C3AED;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .replay:hover {
+      background: #6D28D9;
+    }
+  </style>
+</head>
+<body>
+  <h1>urcrm Logo Animations</h1>
+
+  <div class="grid">
+    <!-- PULSE -->
+    <div class="card">
+      <h2>Pulse</h2>
+      <p>Respiration subtile - idle state, loading</p>
+      <div class="logo-container pulse">
+        <svg viewBox="0 0 256 256" width="150" height="150">
+          <circle class="big-circle" cx="104" cy="128" r="88" fill="none" stroke="#7C3AED" stroke-width="14"/>
+          <circle class="small-circle" cx="192" cy="128" r="52" fill="none" stroke="#7C3AED" stroke-width="12"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ORBIT -->
+    <div class="card">
+      <h2>Orbit</h2>
+      <p>Le petit tourne autour - loading, processing</p>
+      <div class="logo-container orbit">
+        <svg viewBox="0 0 256 256" width="150" height="150">
+          <circle class="big-circle" cx="104" cy="128" r="88" fill="none" stroke="#7C3AED" stroke-width="14"/>
+          <circle class="small-circle" cx="192" cy="128" r="52" fill="none" stroke="#7C3AED" stroke-width="12"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- REVEAL -->
+    <div class="card">
+      <h2>Reveal</h2>
+      <p>Apparition sequentielle - intro, splash</p>
+      <div class="logo-container reveal" id="reveal-container">
+        <svg viewBox="0 0 256 256" width="150" height="150">
+          <circle class="big-circle" cx="104" cy="128" r="88" fill="none" stroke="#7C3AED" stroke-width="14"/>
+          <circle class="small-circle" cx="192" cy="128" r="52" fill="none" stroke="#7C3AED" stroke-width="12"/>
+        </svg>
+      </div>
+      <button class="replay" onclick="replayReveal()">Replay</button>
+    </div>
+
+    <!-- FUSION -->
+    <div class="card">
+      <h2>Fusion</h2>
+      <p>Les cercles s'enlacent - connexion, sync</p>
+      <div class="logo-container fusion">
+        <svg viewBox="0 0 256 256" width="150" height="150">
+          <circle class="big-circle" cx="104" cy="128" r="88" fill="none" stroke="#7C3AED" stroke-width="14"/>
+          <circle class="small-circle" cx="192" cy="128" r="52" fill="none" stroke="#7C3AED" stroke-width="12"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- BREATHE -->
+    <div class="card">
+      <h2>Breathe</h2>
+      <p>Epaisseur variable - calme, ambient</p>
+      <div class="logo-container breathe">
+        <svg viewBox="0 0 256 256" width="150" height="150">
+          <circle class="big-circle" cx="104" cy="128" r="88" fill="none" stroke="#7C3AED" stroke-width="14"/>
+          <circle class="small-circle" cx="192" cy="128" r="52" fill="none" stroke="#7C3AED" stroke-width="12"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- GLOW -->
+    <div class="card">
+      <h2>Glow</h2>
+      <p>Halo lumineux - premium, highlight</p>
+      <div class="logo-container glow">
+        <svg viewBox="0 0 256 256" width="150" height="150">
+          <circle class="big-circle" cx="104" cy="128" r="88" fill="none" stroke="#7C3AED" stroke-width="14"/>
+          <circle class="small-circle" cx="192" cy="128" r="52" fill="none" stroke="#7C3AED" stroke-width="12"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function replayReveal() {
+      const container = document.getElementById('reveal-container');
+      container.classList.remove('reveal');
+      void container.offsetWidth; // Force reflow
+      container.classList.add('reveal');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 256" width="512" height="256">
+  <title>urcrm lockup - UR Monogram</title>
+
+  <!-- Symbole UR (reduit) -->
+  <g transform="translate(16, 16) scale(0.875)">
+    <path d="M32 32 L32 176 Q32 224 80 224 L144 224 Q176 224 176 192 L176 32 L144 32 L144 184 Q144 200 128 200 L88 200 Q64 200 64 176 L64 32 Z" fill="#000000"/>
+    <path d="M176 32 L224 32 Q256 32 256 72 L256 96 Q256 128 224 128 L208 128 L240 224 L204 224 L176 136 L176 32 Z M208 56 L208 104 L216 104 Q224 104 224 96 L224 72 Q224 56 216 56 Z" fill="#000000" fill-rule="evenodd"/>
+  </g>
+
+  <!-- Texte urcrm -->
+  <text x="256" y="148" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="64" font-weight="600" fill="#000000">urcrm</text>
+</svg>

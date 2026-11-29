@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>urcrm logo - Connection</title>
+  <!-- Concept C: Connection "Our + Your" -->
+  <!-- Deux formes qui se chevauchent avec espace negatif formant un U -->
+
+  <!-- Forme combinee avec trou central en U -->
+  <path
+    d="M24 128
+       A80 80 0 1 1 128 208
+       A80 80 0 0 0 128 48
+       A80 80 0 1 1 232 128
+       A80 80 0 0 1 128 208
+       A80 80 0 0 0 128 48
+       A80 80 0 0 1 24 128
+       Z
+       M104 88
+       L104 152
+       Q104 168 120 168
+       L136 168
+       Q152 168 152 152
+       L152 88
+       L136 88
+       L136 152
+       L120 152
+       L120 88
+       Z"
+    fill="#000000"
+    fill-rule="evenodd"
+  />
+</svg>

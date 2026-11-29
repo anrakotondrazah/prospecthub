@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>urcrm logo</title><rect width="256" height="256" rx="57.6" fill="#0066FF"/><g transform="translate(33.92 33.92) scale(0.735)" fill="#ffffff">
+  
+  <!-- Version optimisee pour petites tailles (favicon, 16-32px) -->
+  <!-- Traits plus epais, espacement plus large -->
+
+  <!-- Grand cercle -->
+  <circle cx="100" cy="128" r="80" fill="none" stroke="#ffffff" stroke-width="36"/>
+
+  <!-- Petit cercle -->
+  <circle cx="188" cy="128" r="48" fill="none" stroke="#ffffff" stroke-width="32"/>
+</g></svg>

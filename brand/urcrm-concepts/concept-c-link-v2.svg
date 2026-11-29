@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>urcrm logo - Link</title>
+  <!-- Concept C v2: Deux anneaux connectes = Our + Your -->
+  <!-- Simplicite, connexion, partenariat -->
+
+  <!-- Anneau gauche (Our) -->
+  <circle cx="96" cy="128" r="72" fill="none" stroke="#000000" stroke-width="32"/>
+
+  <!-- Anneau droit (Your) -->
+  <circle cx="160" cy="128" r="72" fill="none" stroke="#000000" stroke-width="32"/>
+</svg>

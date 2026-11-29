@@ -1,0 +1,11 @@
+<svg fill="#0066ff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>urcrm logo</title>
+  
+  <!-- Symbole final: Asymmetric - grand cercle + petit cercle -->
+  <!-- Affine: centrage optique, proportions harmonieuses -->
+
+  <!-- Grand cercle (our/plateforme) - centre legerement a gauche -->
+  <circle cx="104" cy="128" r="88" fill="none" stroke="#0066ff" stroke-width="28"/>
+
+  <!-- Petit cercle (your/toi) - chevauche a droite -->
+  <circle cx="192" cy="128" r="52" fill="none" stroke="#0066ff" stroke-width="24"/>
+</svg>

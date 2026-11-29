@@ -6,6 +6,16 @@ export type Json =
   | { [key: string]: Json | undefined }
   | Json[]
 
+// Campaign statistics JSONB structure
+export interface CampaignStats {
+  sent: number
+  delivered: number
+  opened: number
+  clicked: number
+  bounced: number
+  unsubscribed: number
+}
+
 export type Database = {
   public: {
     Tables: {
@@ -662,6 +672,27 @@ export type Database = {
         Insert: Omit<Database['public']['Tables']['sequence_execution_log']['Row'], 'id' | 'executed_at'>
         Update: Partial<Database['public']['Tables']['sequence_execution_log']['Insert']>
       }
+      campaigns: {
+        Row: {
+          id: number
+          uuid: string
+          organization_id: number
+          name: string
+          subject: string | null
+          body: string | null
+          status: 'draft' | 'scheduled' | 'sending' | 'sent' | 'paused' | 'cancelled'
+          type: 'email' | 'sms' | 'multi_channel'
+          list_id: number | null
+          scheduled_at: string | null
+          sent_at: string | null
+          stats: CampaignStats
+          created_by: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: Omit<Database['public']['Tables']['campaigns']['Row'], 'id' | 'uuid' | 'created_at' | 'updated_at' | 'stats'> & Partial<Pick<Database['public']['Tables']['campaigns']['Row'], 'stats'>>
+        Update: Partial<Database['public']['Tables']['campaigns']['Insert']>
+      }
     }
     Views: {
       [_ in never]: never
@@ -674,3 +705,8 @@ export type Database = {
     }
   }
 }
+
+// Convenience type aliases for campaigns
+export type CampaignRow = Database['public']['Tables']['campaigns']['Row']
+export type CampaignInsert = Database['public']['Tables']['campaigns']['Insert']
+export type CampaignUpdate = Database['public']['Tables']['campaigns']['Update']

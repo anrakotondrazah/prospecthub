@@ -73,13 +73,14 @@ export default async function CampaignDetailPage({ params }: PageProps) {
   let campaign: CampaignWithList | null = null
 
   // Helper to transform Supabase response to CampaignWithList
+  // Supabase returns a single object for list_id FK relation, not an array
   type SupabaseRawCampaign = Omit<CampaignRow, 'lists'> & {
-    lists: Array<{ id: number; name: string; member_count: number; type: 'static' | 'dynamic' }> | null
+    lists: { id: number; name: string; member_count: number; type: 'static' | 'dynamic' } | null
   }
 
   const transformCampaign = (raw: SupabaseRawCampaign): CampaignWithList => ({
     ...raw,
-    lists: raw.lists && raw.lists.length > 0 ? raw.lists[0] : null,
+    lists: raw.lists,
   })
 
   // Check if id is a uuid (contains hyphens)

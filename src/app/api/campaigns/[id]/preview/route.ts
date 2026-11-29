@@ -124,14 +124,21 @@ export async function POST(request: NextRequest, context: RouteContext) {
 
       if (contact) {
         tokenValues = {
-          '{{first_name}}': contact.first_name || PLACEHOLDER_VALUES['{{first_name}}'],
-          '{{last_name}}': contact.last_name || PLACEHOLDER_VALUES['{{last_name}}'],
-          '{{email}}': contact.email || PLACEHOLDER_VALUES['{{email}}'],
-          '{{company}}': contact.company || PLACEHOLDER_VALUES['{{company}}'],
-          '{{phone}}': contact.phone || PLACEHOLDER_VALUES['{{phone}}'],
-          '{{position}}': contact.position || PLACEHOLDER_VALUES['{{position}}'],
-          '{{city}}': contact.city || PLACEHOLDER_VALUES['{{city}}'],
-          '{{country}}': contact.country || PLACEHOLDER_VALUES['{{country}}'],
+          '{first_name}': contact.first_name || PLACEHOLDER_VALUES['{first_name}'],
+          '{last_name}': contact.last_name || PLACEHOLDER_VALUES['{last_name}'],
+          '{email}': contact.email || PLACEHOLDER_VALUES['{email}'],
+          '{company}': contact.company || PLACEHOLDER_VALUES['{company}'],
+          '{phone}': contact.phone || PLACEHOLDER_VALUES['{phone}'],
+          '{position}': contact.position || PLACEHOLDER_VALUES['{position}'],
+          '{city}': contact.city || PLACEHOLDER_VALUES['{city}'],
+          '{country}': contact.country || PLACEHOLDER_VALUES['{country}'],
+          '{prenom}': contact.first_name || PLACEHOLDER_VALUES['{prenom}'],
+          '{nom}': contact.last_name || PLACEHOLDER_VALUES['{nom}'],
+          '{entreprise}': contact.company || PLACEHOLDER_VALUES['{entreprise}'],
+          '{telephone}': contact.phone || PLACEHOLDER_VALUES['{telephone}'],
+          '{poste}': contact.position || PLACEHOLDER_VALUES['{poste}'],
+          '{ville}': contact.city || PLACEHOLDER_VALUES['{ville}'],
+          '{pays}': contact.country || PLACEHOLDER_VALUES['{pays}'],
         }
       }
     }

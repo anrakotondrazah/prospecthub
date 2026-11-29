@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo, useCallback } from 'react'
+import { useRouter } from 'next/navigation'
 import { FillButton } from '@/components/ui/buttons'
 import { Search, Calendar, Mail, MessageSquare, Layers, Clock, CheckCircle2, FileEdit, X, Loader2, Pause, XCircle } from 'lucide-react'
 import type { CampaignRow } from './page'
@@ -28,10 +29,13 @@ export function CampaignsPageClient({
   userId,
   tableExists,
 }: CampaignsPageClientProps) {
+  const router = useRouter()
   const [campaigns] = useState<CampaignRow[]>(initialCampaigns)
   const [filter, setFilter] = useState<CampaignStatus>('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isCreating, setIsCreating] = useState(false)
+  const [createError, setCreateError] = useState<string | null>(null)
   const [newCampaignName, setNewCampaignName] = useState('')
   const [newCampaignType, setNewCampaignType] = useState<CampaignType>('email')
 
@@ -64,13 +68,47 @@ export function CampaignsPageClient({
     return result
   }, [campaigns, filter, searchQuery])
 
-  const handleCreateCampaign = useCallback(() => {
-    // TODO: Implement campaign creation when table exists
-    // Will call API to create campaign with: { name: newCampaignName, type: newCampaignType, organizationId, userId }
-    setIsModalOpen(false)
-    setNewCampaignName('')
-    setNewCampaignType('email')
-  }, [newCampaignName, newCampaignType, organizationId, userId])
+  const handleCreateCampaign = useCallback(async () => {
+    if (!newCampaignName.trim()) {
+      setCreateError('Le nom de la campagne est requis')
+      return
+    }
+
+    setIsCreating(true)
+    setCreateError(null)
+
+    try {
+      const res = await fetch('/api/campaigns', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: newCampaignName.trim(),
+          type: newCampaignType,
+        }),
+      })
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}))
+        throw new Error(errorData.message || 'Erreur lors de la creation')
+      }
+
+      const result = await res.json()
+      setIsModalOpen(false)
+      setNewCampaignName('')
+      setNewCampaignType('email')
+
+      // Navigate to the new campaign
+      if (result.data?.uuid) {
+        router.push(`/campaigns/${result.data.uuid}`)
+      } else {
+        router.refresh()
+      }
+    } catch (err) {
+      setCreateError(err instanceof Error ? err.message : 'Erreur lors de la creation')
+    } finally {
+      setIsCreating(false)
+    }
+  }, [newCampaignName, newCampaignType, router])
 
   const getTypeIcon = (type: CampaignType) => {
     switch (type) {
@@ -321,6 +359,7 @@ export function CampaignsPageClient({
           {filteredCampaigns.map((campaign) => (
             <div
               key={campaign.id}
+              onClick={() => router.push(`/campaigns/${campaign.uuid}`)}
               className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-5 hover:shadow-md transition-shadow cursor-pointer"
             >
               <div className="flex items-start justify-between mb-3">

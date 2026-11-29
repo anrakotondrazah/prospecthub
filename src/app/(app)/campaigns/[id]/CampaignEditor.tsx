@@ -119,7 +119,7 @@ export function CampaignEditor({
       <div>
         <label className="flex items-center gap-2 text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
           <Mail className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />
-          Objet de l'email
+          Objet de l&apos;email
         </label>
         <div className="relative">
           <input
@@ -142,14 +142,14 @@ export function CampaignEditor({
                 }
               }}
               className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
-              aria-label="Inserer un token dans l'objet"
+              aria-label="Inserer un token dans l&apos;objet"
             >
               <Braces className="w-4 h-4 text-[#9BA0A6]" />
             </button>
           )}
         </div>
         <p className="mt-1.5 text-xs text-[#4E525A] dark:text-[#8B949E]">
-          Utilisez des tokens comme {'{'}prenom{'}'} pour personnaliser l'objet
+          Utilisez des tokens comme {'{'}prenom{'}'} pour personnaliser l&apos;objet
         </p>
       </div>
 

@@ -119,7 +119,7 @@ export default function PropertiesSettingsPage() {
           contacts: [],
         }
 
-        data?.forEach((prop: any) => {
+        data?.forEach((prop: CustomProperty) => {
           const entityType = prop.entity_type as EntityType
           if (grouped[entityType]) {
             grouped[entityType].push(prop)

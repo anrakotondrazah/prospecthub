@@ -136,8 +136,15 @@ export async function POST(
 
     // Validate email format - reject invalid non-empty email with 400
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (rawEmail && typeof rawEmail === 'string' && rawEmail.trim() !== '') {
-      if (!emailRegex.test(rawEmail)) {
+    if (rawEmail !== undefined && rawEmail !== null && rawEmail !== '') {
+      // Reject non-string email values
+      if (typeof rawEmail !== 'string') {
+        return NextResponse.json(
+          { success: false, message: 'Adresse email invalide (format incorrect)' },
+          { status: 400 }
+        )
+      }
+      if (rawEmail.trim() !== '' && !emailRegex.test(rawEmail)) {
         return NextResponse.json(
           { success: false, message: 'Adresse email invalide' },
           { status: 400 }
@@ -182,7 +189,7 @@ export async function POST(
         if (phone) leadData.phone = phone
 
         const company = sanitize(data.company || data.entreprise, 200)
-        if (company) leadData.company = company
+        if (company) leadData.company_name = company
 
         const jobTitle = sanitize(data.job_title || data.poste, 100)
         if (jobTitle) leadData.job_title = jobTitle

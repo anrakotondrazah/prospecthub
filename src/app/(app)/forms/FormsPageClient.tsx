@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useCallback } from 'react'
+import { useState, useMemo, useCallback, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { FillButton } from '@/components/ui/buttons'
 import { Search, FileText, FileEdit, CheckCircle2, Archive, X, Loader2 } from 'lucide-react'
@@ -38,8 +38,14 @@ export function FormsPageClient({
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isCreating, setIsCreating] = useState(false)
   const [createError, setCreateError] = useState<string | null>(null)
+  const [duplicateError, setDuplicateError] = useState<string | null>(null)
   const [newFormName, setNewFormName] = useState('')
   const [newFormDescription, setNewFormDescription] = useState('')
+
+  // Sync forms with initialForms after router.refresh()
+  useEffect(() => {
+    setForms(initialForms)
+  }, [initialForms])
 
   // Calculate stats
   const stats: FormStats = useMemo(() => ({
@@ -115,6 +121,7 @@ export function FormsPageClient({
   }, [isCreating, newFormName, newFormDescription, router])
 
   const handleDuplicate = useCallback(async (formId: number) => {
+    setDuplicateError(null)
     const sourceForm = forms.find(f => f.id === formId)
     if (!sourceForm) return
 
@@ -137,9 +144,12 @@ export function FormsPageClient({
         } else {
           router.refresh()
         }
+      } else {
+        const result = await res.json().catch(() => ({}))
+        setDuplicateError(result.message || 'Erreur lors de la duplication')
       }
-    } catch {
-      // Silent fail - user can retry
+    } catch (err) {
+      setDuplicateError(err instanceof Error ? err.message : 'Erreur lors de la duplication')
     }
   }, [forms, router])
 
@@ -252,6 +262,16 @@ export function FormsPageClient({
           </span>
         </FillButton>
       </div>
+
+      {/* Duplicate Error */}
+      {duplicateError && (
+        <div className="mb-4 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[10px] flex items-center justify-between">
+          <p className="text-sm text-[#B42318]">{duplicateError}</p>
+          <button onClick={() => setDuplicateError(null)} className="text-[#B42318] hover:text-[#B42318]/70">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {/* Stats Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">

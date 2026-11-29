@@ -69,6 +69,7 @@ export function CampaignsPageClient({
   }, [campaigns, filter, searchQuery])
 
   const handleCreateCampaign = useCallback(async () => {
+    if (isCreating) return
     if (!newCampaignName.trim()) {
       setCreateError('Le nom de la campagne est requis')
       return
@@ -108,7 +109,7 @@ export function CampaignsPageClient({
     } finally {
       setIsCreating(false)
     }
-  }, [newCampaignName, newCampaignType, router])
+  }, [isCreating, newCampaignName, newCampaignType, router])
 
   const getTypeIcon = (type: CampaignType) => {
     switch (type) {

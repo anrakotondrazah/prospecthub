@@ -35,10 +35,11 @@ function parseIdParam(id: string): { type: 'id' | 'uuid'; value: string | number
 }
 
 // Replace tokens in text with actual values
+// Uses callback to avoid $ being treated as special replacement pattern
 function replaceTokens(text: string, values: Record<string, string>): string {
   let result = text
   for (const [token, value] of Object.entries(values)) {
-    result = result.replace(new RegExp(token.replace(/[{}]/g, '\\$&'), 'g'), value)
+    result = result.replace(new RegExp(token.replace(/[{}]/g, '\\$&'), 'g'), () => value)
   }
   return result
 }

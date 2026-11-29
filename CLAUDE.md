@@ -83,7 +83,7 @@ Chaque subagent recoit UNIQUEMENT:
 
 ## FORMAT DES NOTES PAR ROLE
 
-Fichier: `C:\Users\Pc\.claude\projects\C--Users-Pc\memory\prospecthub_subagent_notes.md`
+Fichier: `docs/SUBAGENT_NOTES.md` (ou `.claude/memory/prospecthub_subagent_notes.md` en local)
 
 Chaque ROLE a sa section avec l'historique de TOUTES ses sessions:
 
@@ -123,6 +123,5 @@ Chaque ROLE a sa section avec l'historique de TOUTES ses sessions:
 
 ## Liens Memoire
 
-- Notes subagents: `~/.claude/projects/C--Users-Pc/memory/prospecthub_subagent_notes.md`
-- Regles parallelisme: `~/.claude/projects/C--Users-Pc/memory/feedback_parallelism_prospecthub.md`
-- Regles verification: `~/.claude/projects/C--Users-Pc/memory/feedback_verify_subagent_work.md`
+Notes et regles sont stockees dans le repertoire memoire Claude Code local (`.claude/memory/`).
+Pour les contributeurs: consulter `docs/CONTRIBUTING.md` pour l'organisation des notes.

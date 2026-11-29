@@ -99,8 +99,8 @@ export function CampaignsPageClient({
       setNewCampaignType('email')
 
       // Navigate to the new campaign
-      if (result.data?.uuid) {
-        router.push(`/campaigns/${result.data.uuid}`)
+      if (result.campaign?.uuid) {
+        router.push(`/campaigns/${result.campaign.uuid}`)
       } else {
         router.refresh()
       }
@@ -424,6 +424,12 @@ export function CampaignsPageClient({
                 <X className="w-5 h-5 text-[#4E525A]" />
               </button>
             </div>
+
+            {createError && (
+              <div className="mb-4 p-3 rounded-[10px] bg-[#FDE8E5] dark:bg-[#B42318]/10 text-[#B42318] text-sm">
+                {createError}
+              </div>
+            )}
 
             <div className="space-y-4">
               <div>

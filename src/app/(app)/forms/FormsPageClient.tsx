@@ -12,6 +12,7 @@ interface FormsPageClientProps {
   organizationId: number
   userId: string
   tableExists: boolean
+  loadError?: string | null
 }
 
 type FormStatus = 'all' | 'draft' | 'published' | 'archived'
@@ -28,9 +29,10 @@ export function FormsPageClient({
   organizationId,
   userId,
   tableExists,
+  loadError,
 }: FormsPageClientProps) {
   const router = useRouter()
-  const [forms] = useState<FormRow[]>(initialForms)
+  const [forms, setForms] = useState<FormRow[]>(initialForms)
   const [filter, setFilter] = useState<FormStatus>('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -112,13 +114,89 @@ export function FormsPageClient({
     }
   }, [isCreating, newFormName, newFormDescription, router])
 
-  const handleDuplicate = useCallback(async (_formId: number) => {
-    // TODO: Implement duplicate logic
-  }, [])
+  const handleDuplicate = useCallback(async (formId: number) => {
+    const sourceForm = forms.find(f => f.id === formId)
+    if (!sourceForm) return
 
-  const handleArchive = useCallback(async (_formId: number) => {
-    // TODO: Implement archive logic
-  }, [])
+    try {
+      const res = await fetch('/api/forms', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: `${sourceForm.name} (copie)`,
+          description: sourceForm.description,
+          fields: sourceForm.fields,
+          settings: sourceForm.settings,
+        }),
+      })
+
+      if (res.ok) {
+        const result = await res.json()
+        if (result.form?.uuid) {
+          router.push(`/forms/${result.form.uuid}`)
+        } else {
+          router.refresh()
+        }
+      }
+    } catch {
+      // Silent fail - user can retry
+    }
+  }, [forms, router])
+
+  const handleArchive = useCallback(async (formId: number) => {
+    try {
+      const form = forms.find(f => f.id === formId)
+      if (!form) return
+
+      const res = await fetch(`/api/forms/${form.uuid}`, {
+        method: 'DELETE',
+      })
+
+      if (res.ok) {
+        setForms(prev => prev.filter(f => f.id !== formId))
+      }
+    } catch {
+      // Silent fail - user can retry
+    }
+  }, [forms])
+
+  // Show error if load failed
+  if (loadError) {
+    return (
+      <div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h1 className="text-xl lg:text-[23.5px] font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-1">
+              Formulaires
+            </h1>
+            <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
+              Creez et gerez vos formulaires de capture de prospects
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-12">
+          <div className="text-center">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#FDE8E5] dark:bg-[#B42318]/10 flex items-center justify-center">
+              <X className="w-8 h-8 text-[#B42318]" />
+            </div>
+            <h2 className="text-xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+              Erreur de chargement
+            </h2>
+            <p className="text-[#4E525A] dark:text-[#8B949E] max-w-md mx-auto mb-4">
+              {loadError}
+            </p>
+            <button
+              onClick={() => router.refresh()}
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-[10px] transition-colors"
+            >
+              Reessayer
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   // Show message if table doesn't exist yet
   if (!tableExists) {

@@ -52,10 +52,12 @@ export function FormCard({ form, onEdit, onDuplicate, onArchive }: FormCardProps
   const lastSubmission = null
 
   return (
-    <div
-      onClick={onEdit}
-      className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-5 hover:shadow-md transition-shadow cursor-pointer group"
-    >
+    <div className="relative bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-5 hover:shadow-md transition-shadow group">
+      <button
+        onClick={onEdit}
+        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-0"
+        aria-label={`Modifier ${form.name}`}
+      />
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <div className="w-10 h-10 rounded-xl bg-[#E3F2FD] dark:bg-[#1565C0]/10 flex items-center justify-center text-[#1565C0] flex-shrink-0">
@@ -83,7 +85,7 @@ export function FormCard({ form, onEdit, onDuplicate, onArchive }: FormCardProps
       {form.slug && (
         <div className="mb-3">
           <code className="text-xs text-[#4E525A] dark:text-[#8B949E] bg-[#F5F7F9] dark:bg-[#21262D] px-2 py-1 rounded">
-            /{form.slug}
+            /f/{form.slug}
           </code>
         </div>
       )}
@@ -101,7 +103,7 @@ export function FormCard({ form, onEdit, onDuplicate, onArchive }: FormCardProps
         </div>
 
         {/* Action buttons */}
-        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="relative z-10 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
           <button
             onClick={(e) => {
               e.stopPropagation()

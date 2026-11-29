@@ -83,28 +83,40 @@ export async function POST(
       )
     }
 
-    // Limit data size to prevent DoS (50KB max)
+    // Limit data size to prevent DoS (50KB max, measured in UTF-8 bytes)
     const MAX_DATA_SIZE = 50 * 1024
-    if (JSON.stringify(data).length > MAX_DATA_SIZE) {
+    const serializedData = JSON.stringify(data)
+    if (Buffer.byteLength(serializedData, 'utf8') > MAX_DATA_SIZE) {
       return NextResponse.json(
         { success: false, message: 'Donnees trop volumineuses' },
         { status: 413 }
       )
     }
 
-    // Validate required fields with type-safe parsing
-    const fields = form.fields as unknown[]
-    const requiredFields = fields
-      .filter((f): f is { name: string; required?: boolean } =>
-        typeof f === 'object' && f !== null && 'name' in f && typeof (f as Record<string, unknown>).name === 'string'
-      )
-      .filter(field => field.required)
-      .map(field => field.name)
+    // Type guard for form fields
+    type FormFieldDef = { name: string; type?: string; required?: boolean }
+    const isValidField = (f: unknown): f is FormFieldDef =>
+      typeof f === 'object' && f !== null && 'name' in f && typeof (f as Record<string, unknown>).name === 'string'
 
-    for (const fieldName of requiredFields) {
-      if (!data[fieldName] || (typeof data[fieldName] === 'string' && data[fieldName].trim() === '')) {
+    // Parse fields with type safety
+    const fields = (form.fields as unknown[]).filter(isValidField)
+
+    // Validate required fields
+    const requiredFields = fields.filter(field => field.required)
+
+    for (const field of requiredFields) {
+      const value = data[field.name]
+      // Reject missing or empty string
+      if (value === undefined || value === null || (typeof value === 'string' && value.trim() === '')) {
         return NextResponse.json(
-          { success: false, message: `Champ requis manquant: ${fieldName}` },
+          { success: false, message: `Champ requis manquant: ${field.name}` },
+          { status: 400 }
+        )
+      }
+      // Reject empty arrays for checkbox fields
+      if (Array.isArray(value) && value.length === 0) {
+        return NextResponse.json(
+          { success: false, message: `Champ requis manquant: ${field.name}` },
           { status: 400 }
         )
       }
@@ -116,12 +128,22 @@ export async function POST(
                'unknown'
     const userAgent = request.headers.get('user-agent') || 'unknown'
 
-    // Check if email is present in submission data
-    const rawEmail = data.email || data.Email || data.EMAIL
+    // Find email field by type in form definition, with fallback to common names
+    const emailField = fields.find(f => f.type === 'email')
+    const emailFieldName = emailField?.name
+    const rawEmail = emailFieldName ? data[emailFieldName] : (data.email || data.Email || data.EMAIL)
     let leadId: number | null = null
 
-    // Validate email format properly
+    // Validate email format - reject invalid non-empty email with 400
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (rawEmail && typeof rawEmail === 'string' && rawEmail.trim() !== '') {
+      if (!emailRegex.test(rawEmail)) {
+        return NextResponse.json(
+          { success: false, message: 'Adresse email invalide' },
+          { status: 400 }
+        )
+      }
+    }
     const email = typeof rawEmail === 'string' && emailRegex.test(rawEmail) ? rawEmail : null
 
     if (email) {

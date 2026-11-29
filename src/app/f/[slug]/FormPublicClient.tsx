@@ -176,11 +176,11 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
 
       case 'checkbox':
         return (
-          <div key={field.name} className="mb-4">
-            <label className={labelClasses}>
+          <fieldset key={field.name} className="mb-4 border-none p-0 m-0">
+            <legend className={labelClasses}>
               {field.label}
               {field.required && <span className="text-[#B42318] ml-1">*</span>}
-            </label>
+            </legend>
             <div className="space-y-2">
               {field.options?.map((option) => (
                 <label key={option} className="flex items-center space-x-2 cursor-pointer">
@@ -199,16 +199,16 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
                 </label>
               ))}
             </div>
-          </div>
+          </fieldset>
         )
 
       case 'radio':
         return (
-          <div key={field.name} className="mb-4">
-            <label className={labelClasses}>
+          <fieldset key={field.name} className="mb-4 border-none p-0 m-0">
+            <legend className={labelClasses}>
               {field.label}
               {field.required && <span className="text-[#B42318] ml-1">*</span>}
-            </label>
+            </legend>
             <div className="space-y-2">
               {field.options?.map((option) => (
                 <label key={option} className="flex items-center space-x-2 cursor-pointer">
@@ -224,7 +224,7 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
                 </label>
               ))}
             </div>
-          </div>
+          </fieldset>
         )
 
       default:

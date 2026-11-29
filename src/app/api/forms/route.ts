@@ -27,10 +27,22 @@ function validateFormFields(
     }
   }
 
-  // Fields validation (must be array or undefined)
+  // Fields validation (must be array or undefined, with valid field objects)
   if (data.fields !== undefined) {
     if (!Array.isArray(data.fields)) {
       return { valid: false, message: 'Fields invalide (doit etre un array)' }
+    }
+    // Validate each field has required properties
+    for (const field of data.fields) {
+      if (field === null || typeof field !== 'object') {
+        return { valid: false, message: 'Champ invalide (doit etre un objet)' }
+      }
+      if (typeof field.name !== 'string' || field.name.trim() === '') {
+        return { valid: false, message: 'Chaque champ doit avoir un nom (string non vide)' }
+      }
+      if (field.type !== undefined && typeof field.type !== 'string') {
+        return { valid: false, message: 'Le type de champ doit etre une string' }
+      }
     }
   }
 
@@ -164,13 +176,18 @@ export async function POST(request: NextRequest) {
     }
 
     // Generate unique slug from name
-    const baseSlug = name
+    let baseSlug = name
       .toLowerCase()
       .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '') // Remove accents
+      .replace(/[̀-ͯ]/g, '') // Remove accents (proper Unicode range)
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '')
       .substring(0, 90) // Leave room for suffix
+
+    // Fallback if slug is empty (e.g., name contains only non-ASCII characters)
+    if (!baseSlug) {
+      baseSlug = `form-${Date.now()}`
+    }
 
     // Find unique slug
     let slug = baseSlug

@@ -90,10 +90,17 @@ DROP POLICY IF EXISTS "form_submissions_select" ON form_submissions;
 CREATE POLICY "form_submissions_select" ON form_submissions FOR SELECT
   USING (organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid()));
 
--- Public users can insert submissions (no auth required for form submission)
+-- Public users can insert submissions only for published forms with matching org_id
 DROP POLICY IF EXISTS "form_submissions_insert_public" ON form_submissions;
 CREATE POLICY "form_submissions_insert_public" ON form_submissions FOR INSERT
-  WITH CHECK (true);
+  WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM forms
+      WHERE forms.id = form_submissions.form_id
+        AND forms.status = 'published'
+        AND forms.organization_id = form_submissions.organization_id
+    )
+  );
 
 -- Only organization members can update submissions (e.g., linking to lead)
 DROP POLICY IF EXISTS "form_submissions_update" ON form_submissions;

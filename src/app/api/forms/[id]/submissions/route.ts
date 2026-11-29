@@ -62,7 +62,7 @@ export async function GET(
       .from('form_submissions')
       .select(`
         *,
-        lead:leads(id, email, first_name, last_name, company)
+        lead:leads(id, email, first_name, last_name, company_name)
       `, { count: 'exact' })
       .eq('form_id', form.id)
       .eq('organization_id', profile.organization_id)

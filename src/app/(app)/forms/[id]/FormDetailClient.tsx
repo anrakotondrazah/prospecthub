@@ -81,6 +81,22 @@ export function FormDetailClient({
   const handlePublish = useCallback(async () => {
     setIsSaving(true)
     try {
+      // Save first before publishing
+      const saveRes = await fetch(`/api/forms/${form.uuid}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: editedName,
+          fields: form.fields,
+          settings: form.settings,
+        }),
+      })
+
+      if (!saveRes.ok) {
+        throw new Error('Erreur lors de la sauvegarde avant publication')
+      }
+
+      // Then publish
       const res = await fetch(`/api/forms/${form.uuid}/publish`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -95,12 +111,12 @@ export function FormDetailClient({
         setForm(parseForm(updated.form))
         setError(null)
       }
-    } catch {
-      setError('Erreur lors de la publication du formulaire')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erreur lors de la publication du formulaire')
     } finally {
       setIsSaving(false)
     }
-  }, [form.uuid])
+  }, [form.uuid, form.fields, form.settings, editedName])
 
   const handleAddField = useCallback(() => {
     const newField: FormField = {
@@ -296,7 +312,8 @@ export function FormDetailClient({
                               onChange={(e) =>
                                 handleUpdateField(field.name, { label: e.target.value })
                               }
-                              className="font-medium text-[#0D0F14] dark:text-[#E6EDF3] bg-transparent border-none focus:outline-none w-full"
+                              disabled={isSaving}
+                              className="font-medium text-[#0D0F14] dark:text-[#E6EDF3] bg-transparent border-none focus:outline-none w-full disabled:opacity-50"
                             />
                             <select
                               value={field.type}
@@ -305,7 +322,8 @@ export function FormDetailClient({
                                   type: e.target.value as FormField['type'],
                                 })
                               }
-                              className="text-xs text-[#4E525A] dark:text-[#8B949E] bg-transparent border-none focus:outline-none mt-1"
+                              disabled={isSaving}
+                              className="text-xs text-[#4E525A] dark:text-[#8B949E] bg-transparent border-none focus:outline-none mt-1 disabled:opacity-50"
                             >
                               <option value="text">Texte</option>
                               <option value="email">Email</option>

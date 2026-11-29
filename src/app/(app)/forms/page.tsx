@@ -45,6 +45,7 @@ export default async function FormsPage() {
   // Try to fetch forms - table may not exist yet
   let forms: FormRow[] = []
   let tableExists = true
+  let loadError: string | null = null
 
   try {
     const { data: formsRaw, error: formsError } = await supabase
@@ -59,6 +60,8 @@ export default async function FormsPage() {
       // Check if table doesn't exist
       if (formsError.message?.includes('relation') || formsError.code === '42P01') {
         tableExists = false
+      } else {
+        loadError = 'Impossible de charger les formulaires'
       }
     } else {
       forms = (formsRaw as FormRow[]) || []
@@ -73,6 +76,7 @@ export default async function FormsPage() {
       organizationId={orgId}
       userId={user.id}
       tableExists={tableExists}
+      loadError={loadError}
     />
   )
 }

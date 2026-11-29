@@ -121,6 +121,38 @@ Chaque ROLE a sa section avec l'historique de TOUTES ses sessions:
 
 ---
 
+# WORKFLOW PR / DEPLOY (OBLIGATOIRE)
+
+## Avant chaque merge
+
+```
+1. Creer une PR sur GitHub
+2. Lancer minuteur 10 min (attente CodeRabbit)
+3. Lire TOUS les commentaires CodeRabbit
+4. Corriger les commentaires (lancer subagents si necessaire)
+5. Re-push et re-attendre CodeRabbit
+6. Repeter jusqu'a max 2 commentaires mineurs
+7. SEULEMENT APRES -> merge autorise
+```
+
+## Avant chaque deploy
+
+```
+1. PR mergee sur main/master
+2. Verification build local OK (npm run build)
+3. ATTENDRE accord utilisateur explicite
+4. Deploy: vercel --prod
+5. Verifier URL de prod fonctionne
+```
+
+## Commandes utiles
+
+- Declencher review: `gh pr comment <num> --body "@coderabbitai review"`
+- Voir commentaires: `gh pr view <num> --comments`
+- Deploy: `vercel --prod`
+
+---
+
 ## Liens Memoire
 
 Notes et regles sont stockees dans le repertoire memoire Claude Code local (`.claude/memory/`).

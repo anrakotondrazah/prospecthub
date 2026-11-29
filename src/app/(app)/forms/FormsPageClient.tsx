@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useCallback, useEffect } from 'react'
+import { useState, useMemo, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { FillButton } from '@/components/ui/buttons'
 import { Search, FileText, FileEdit, CheckCircle2, Archive, X, Loader2 } from 'lucide-react'
@@ -32,7 +32,7 @@ export function FormsPageClient({
   loadError,
 }: FormsPageClientProps) {
   const router = useRouter()
-  const [forms, setForms] = useState<FormRow[]>(initialForms)
+  const [removedIds, setRemovedIds] = useState<Set<number>>(new Set())
   const [filter, setFilter] = useState<FormStatus>('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -42,10 +42,11 @@ export function FormsPageClient({
   const [newFormName, setNewFormName] = useState('')
   const [newFormDescription, setNewFormDescription] = useState('')
 
-  // Sync forms with initialForms after router.refresh()
-  useEffect(() => {
-    setForms(initialForms)
-  }, [initialForms])
+  // Derive forms from initialForms, excluding locally removed ones
+  const forms = useMemo(() =>
+    initialForms.filter(f => !removedIds.has(f.id)),
+    [initialForms, removedIds]
+  )
 
   // Calculate stats
   const stats: FormStats = useMemo(() => ({
@@ -163,7 +164,7 @@ export function FormsPageClient({
       })
 
       if (res.ok) {
-        setForms(prev => prev.filter(f => f.id !== formId))
+        setRemovedIds(prev => new Set([...prev, formId]))
       }
     } catch {
       // Silent fail - user can retry

@@ -83,8 +83,21 @@ export async function POST(
       )
     }
 
-    // Validate required fields
-    const requiredFields = (form.fields as Array<{ name: string; required?: boolean }>)
+    // Limit data size to prevent DoS (50KB max)
+    const MAX_DATA_SIZE = 50 * 1024
+    if (JSON.stringify(data).length > MAX_DATA_SIZE) {
+      return NextResponse.json(
+        { success: false, message: 'Donnees trop volumineuses' },
+        { status: 413 }
+      )
+    }
+
+    // Validate required fields with type-safe parsing
+    const fields = form.fields as unknown[]
+    const requiredFields = fields
+      .filter((f): f is { name: string; required?: boolean } =>
+        typeof f === 'object' && f !== null && 'name' in f && typeof (f as Record<string, unknown>).name === 'string'
+      )
       .filter(field => field.required)
       .map(field => field.name)
 

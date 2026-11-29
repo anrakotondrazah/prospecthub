@@ -46,6 +46,7 @@ export function FormDetailClient({
   const [isSaving, setIsSaving] = useState(false)
   const [isNameEditing, setIsNameEditing] = useState(false)
   const [editedName, setEditedName] = useState(form.name)
+  const [error, setError] = useState<string | null>(null)
 
   const handleSave = useCallback(async () => {
     setIsSaving(true)
@@ -69,8 +70,9 @@ export function FormDetailClient({
         setForm(parseForm(updated.form))
       }
       setIsNameEditing(false)
+      setError(null)
     } catch {
-      // Error handled silently
+      setError('Erreur lors de la sauvegarde du formulaire')
     } finally {
       setIsSaving(false)
     }
@@ -91,9 +93,10 @@ export function FormDetailClient({
       const updated = await res.json()
       if (updated.form) {
         setForm(parseForm(updated.form))
+        setError(null)
       }
     } catch {
-      // Error handled silently
+      setError('Erreur lors de la publication du formulaire')
     } finally {
       setIsSaving(false)
     }
@@ -210,6 +213,13 @@ export function FormDetailClient({
           </div>
         </div>
       </div>
+
+      {/* Error Message */}
+      {error && (
+        <div className="mb-4 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[10px]">
+          <p className="text-sm text-[#B42318]">{error}</p>
+        </div>
+      )}
 
       {/* Tabs */}
       <div className="border-b border-[#E2E4E6] dark:border-[#30363D] mb-6">

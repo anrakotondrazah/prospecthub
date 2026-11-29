@@ -46,10 +46,11 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
         }
       }
 
-      // Email validation
+      // Email validation (same regex as API)
       if (field.type === 'email' && formData[field.name]) {
         const email = formData[field.name] as string
-        if (!email.includes('@')) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        if (!emailRegex.test(email)) {
           setErrorMessage(`Le champ "${field.label}" doit etre une adresse email valide`)
           return false
         }
@@ -98,11 +99,16 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
         setSubmitStatus('success')
         setFormData({})
 
-        // Redirect if configured
+        // Redirect if configured (validate URL first)
         if (settings.redirectUrl) {
-          setTimeout(() => {
-            window.location.href = settings.redirectUrl as string
-          }, 2000)
+          const redirectUrl = settings.redirectUrl as string
+          const isRelative = redirectUrl.startsWith('/')
+          const isHttps = redirectUrl.startsWith('https://')
+          if (isRelative || isHttps) {
+            setTimeout(() => {
+              window.location.href = redirectUrl
+            }, 2000)
+          }
         }
       } else {
         setSubmitStatus('error')

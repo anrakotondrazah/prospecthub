@@ -427,7 +427,11 @@ export function SettingsClient({
 
                 {isLoadingPreferences ? (
                   <div className="flex items-center justify-center py-8">
-                    <div className="animate-spin w-6 h-6 border-2 border-[#0066FF] border-t-transparent rounded-full" />
+                    <div
+                      className="animate-spin w-6 h-6 border-2 border-[#0066FF] border-t-transparent rounded-full"
+                      role="status"
+                      aria-label="Chargement en cours"
+                    />
                   </div>
                 ) : preferencesError ? (
                   <div className="text-center py-6">
@@ -621,7 +625,11 @@ export function SettingsClient({
             <>
               {isLoadingTeam ? (
                 <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-8 flex items-center justify-center">
-                  <div className="animate-spin w-6 h-6 border-2 border-[#0066FF] border-t-transparent rounded-full" />
+                  <div
+                    className="animate-spin w-6 h-6 border-2 border-[#0066FF] border-t-transparent rounded-full"
+                    role="status"
+                    aria-label="Chargement en cours"
+                  />
                 </div>
               ) : (
                 <>

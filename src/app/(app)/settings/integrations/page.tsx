@@ -2,106 +2,99 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { SettingsHeader } from '@/components/settings/SettingsHeader'
+import {
+  Plug,
+  Mail,
+  Calendar,
+  Key,
+  Store,
+  MessageSquare,
+  Zap,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+} from 'lucide-react'
+
+type IntegrationStatus = 'connected' | 'disconnected' | 'coming_soon'
+type IntegrationCategory = 'email' | 'calendar' | 'crm' | 'communication' | 'automation'
 
 interface Integration {
   id: string
   name: string
   description: string
   icon: React.ReactNode
-  status: 'connected' | 'disconnected' | 'coming_soon'
-  category: 'email' | 'calendar' | 'crm' | 'communication' | 'automation'
+  status: IntegrationStatus
+  category: IntegrationCategory
+  href?: string
 }
 
 const INTEGRATIONS: Integration[] = [
   {
+    id: 'resend',
+    name: 'Resend',
+    description: 'Envoyez des emails transactionnels',
+    icon: <Mail className="w-6 h-6" />,
+    status: 'disconnected',
+    category: 'email',
+    href: '/settings/integrations/email',
+  },
+  {
     id: 'smtp',
     name: 'Serveur SMTP',
-    description: 'Envoyez des emails depuis votre propre serveur',
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-        <polyline points="22,6 12,13 2,6" />
-      </svg>
-    ),
+    description: 'Configurez votre propre serveur email',
+    icon: <Mail className="w-6 h-6" />,
     status: 'coming_soon',
     category: 'email',
+    href: '/settings/integrations/email',
   },
   {
     id: 'google_calendar',
     name: 'Google Calendar',
-    description: 'Synchronisez vos reunions et disponibilites',
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-        <line x1="16" y1="2" x2="16" y2="6" />
-        <line x1="8" y1="2" x2="8" y2="6" />
-        <line x1="3" y1="10" x2="21" y2="10" />
-      </svg>
-    ),
-    status: 'coming_soon',
+    description: 'Synchronisez vos réunions et disponibilités',
+    icon: <Calendar className="w-6 h-6" />,
+    status: 'disconnected',
     category: 'calendar',
+    href: '/settings/integrations/calendar',
   },
   {
     id: 'outlook_calendar',
     name: 'Outlook Calendar',
-    description: 'Integrez votre calendrier Microsoft',
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-        <line x1="16" y1="2" x2="16" y2="6" />
-        <line x1="8" y1="2" x2="8" y2="6" />
-        <line x1="3" y1="10" x2="21" y2="10" />
-      </svg>
-    ),
+    description: 'Intégrez votre calendrier Microsoft',
+    icon: <Calendar className="w-6 h-6" />,
     status: 'coming_soon',
     category: 'calendar',
+    href: '/settings/integrations/calendar',
   },
   {
     id: 'slack',
     name: 'Slack',
     description: 'Recevez des notifications dans vos canaux',
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z" />
-        <path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
-        <path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z" />
-        <path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z" />
-        <path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z" />
-        <path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z" />
-        <path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z" />
-        <path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z" />
-      </svg>
-    ),
+    icon: <MessageSquare className="w-6 h-6" />,
     status: 'coming_soon',
     category: 'communication',
   },
   {
     id: 'webhooks',
     name: 'Webhooks',
-    description: 'Envoyez des donnees vers vos applications',
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-      </svg>
-    ),
-    status: 'coming_soon',
+    description: 'Envoyez des données vers vos applications',
+    icon: <Zap className="w-6 h-6" />,
+    status: 'disconnected',
     category: 'automation',
+    href: '/settings/integrations/api-keys',
   },
   {
     id: 'zapier',
     name: 'Zapier',
-    description: 'Connectez 5000+ applications',
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-      </svg>
-    ),
+    description: 'Connectéz 5000+ applications',
+    icon: <Zap className="w-6 h-6" />,
     status: 'coming_soon',
     category: 'automation',
+    href: '/settings/integrations/marketplace',
   },
 ]
 
-const CATEGORY_LABELS: Record<string, string> = {
+const CATEGORY_LABELS: Record<IntegrationCategory, string> = {
   email: 'Email',
   calendar: 'Calendrier',
   crm: 'CRM',
@@ -109,20 +102,48 @@ const CATEGORY_LABELS: Record<string, string> = {
   automation: 'Automatisation',
 }
 
-export default function IntegrationsPage() {
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
+const QUICK_LINKS = [
+  {
+    title: 'Configuration Email',
+    description: 'SMTP, Resend, DNS',
+    icon: <Mail className="w-5 h-5" />,
+    href: '/settings/integrations/email',
+  },
+  {
+    title: 'Calendriers',
+    description: 'Google, Outlook',
+    icon: <Calendar className="w-5 h-5" />,
+    href: '/settings/integrations/calendar',
+  },
+  {
+    title: 'API & Webhooks',
+    description: 'Clés, endpoints',
+    icon: <Key className="w-5 h-5" />,
+    href: '/settings/integrations/api-keys',
+  },
+  {
+    title: 'Marketplace',
+    description: 'Apps tierces',
+    icon: <Store className="w-5 h-5" />,
+    href: '/settings/integrations/marketplace',
+  },
+]
 
-  const categories = Array.from(new Set(INTEGRATIONS.map(i => i.category)))
+export default function IntegrationsPage() {
+  const [selectedCategory, setSelectedCategory] = useState<IntegrationCategory | null>(null)
+
+  const categories = Array.from(new Set(INTEGRATIONS.map((i) => i.category)))
   const filteredIntegrations = selectedCategory
-    ? INTEGRATIONS.filter(i => i.category === selectedCategory)
+    ? INTEGRATIONS.filter((i) => i.category === selectedCategory)
     : INTEGRATIONS
 
-  const getStatusBadge = (status: Integration['status']) => {
+  const getStatusBadge = (status: IntegrationStatus) => {
     switch (status) {
       case 'connected':
         return (
-          <span className="px-2 py-1 text-xs font-medium bg-[#DCFCE7] dark:bg-[#16A34A]/10 text-[#16A34A] rounded-md">
-            Connecte
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-md">
+            <CheckCircle2 className="w-3 h-3" />
+            Connecté
           </span>
         )
       case 'disconnected':
@@ -133,7 +154,8 @@ export default function IntegrationsPage() {
         )
       case 'coming_soon':
         return (
-          <span className="px-2 py-1 text-xs font-medium bg-[#FFF3E0] dark:bg-[#E65100]/10 text-[#E65100] rounded-md">
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-md">
+            <Clock className="w-3 h-3" />
             Bientot
           </span>
         )
@@ -142,21 +164,32 @@ export default function IntegrationsPage() {
 
   return (
     <div>
-      {/* Breadcrumb */}
-      <div className="mb-6">
-        <div className="flex items-center gap-2 text-sm text-[#4E525A] dark:text-[#8B949E] mb-2">
-          <Link href="/settings" className="hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors">
-            Parametres
+      <SettingsHeader
+        title="Integrations"
+        description="Connectéz ProspectHub a vos outils favoris"
+        helpLink={{
+          label: 'Documentation API',
+          href: 'https://docs.prospecthub.com/integrations',
+        }}
+      />
+
+      {/* Quick Links */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+        {QUICK_LINKS.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-4 hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors group"
+          >
+            <div className="w-10 h-10 rounded-xl bg-[#F5F7F9] dark:bg-[#0D1117] flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] mb-3 group-hover:bg-[#0066FF]/10 group-hover:text-[#0066FF] dark:group-hover:bg-[#58A6FF]/10 dark:group-hover:text-[#58A6FF] transition-colors">
+              {link.icon}
+            </div>
+            <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-0.5">
+              {link.title}
+            </h3>
+            <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">{link.description}</p>
           </Link>
-          <span>/</span>
-          <span className="text-[#0D0F14] dark:text-[#E6EDF3]">Integrations</span>
-        </div>
-        <h1 className="text-xl lg:text-[23.5px] font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-1">
-          Integrations
-        </h1>
-        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-          Connectez ProspectHub a vos outils favoris
-        </p>
+        ))}
       </div>
 
       {/* Category Filter */}
@@ -188,47 +221,57 @@ export default function IntegrationsPage() {
 
       {/* Integrations Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {filteredIntegrations.map((integration) => (
-          <div
-            key={integration.id}
-            className={`bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5 transition-all ${
-              integration.status !== 'coming_soon'
-                ? 'hover:border-[#0066FF] hover:shadow-md cursor-pointer'
-                : 'opacity-70'
-            }`}
-          >
-            <div className="flex items-start gap-4">
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                integration.status === 'connected'
-                  ? 'bg-[#DCFCE7] dark:bg-[#16A34A]/10 text-[#16A34A]'
-                  : 'bg-[#F5F7F9] dark:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E]'
-              }`}>
-                {integration.icon}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-                    {integration.name}
-                  </h3>
-                  {getStatusBadge(integration.status)}
+        {filteredIntegrations.map((integration) => {
+          const isClickable = integration.status !== 'coming_soon' && integration.href
+          const cardClassName = `bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5 transition-all ${
+            isClickable
+              ? 'hover:border-[#0066FF] dark:hover:border-[#58A6FF] hover:shadow-md cursor-pointer'
+              : 'opacity-70'
+          }`
+
+          const cardContent = (
+            <>
+              <div className="flex items-start gap-4">
+                <div
+                  className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+                    integration.status === 'connected'
+                      ? 'bg-green-100 dark:bg-green-900/20 text-green-600 dark:text-green-400'
+                      : 'bg-[#F5F7F9] dark:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E]'
+                  }`}
+                >
+                  {integration.icon}
                 </div>
-                <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">
-                  {integration.description}
-                </p>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
+                      {integration.name}
+                    </h3>
+                    {getStatusBadge(integration.status)}
+                  </div>
+                  <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">
+                    {integration.description}
+                  </p>
+                </div>
               </div>
+              {isClickable && (
+                <div className="mt-4 flex items-center justify-end gap-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF]">
+                  <span>Configurer</span>
+                  <ArrowRight className="w-4 h-4" />
+                </div>
+              )}
+            </>
+          )
+
+          return isClickable && integration.href ? (
+            <Link key={integration.id} href={integration.href} className={cardClassName}>
+              {cardContent}
+            </Link>
+          ) : (
+            <div key={integration.id} className={cardClassName}>
+              {cardContent}
             </div>
-            {integration.status === 'disconnected' && (
-              <button className="mt-4 w-full px-4 py-2 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-xl hover:bg-[#0066FF]/5 transition-colors">
-                Configurer
-              </button>
-            )}
-            {integration.status === 'connected' && (
-              <button className="mt-4 w-full px-4 py-2 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-xl hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors">
-                Gerer
-              </button>
-            )}
-          </div>
-        ))}
+          )
+        })}
       </div>
 
       {/* API Section */}
@@ -236,31 +279,28 @@ export default function IntegrationsPage() {
         <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
           API et Developpement
         </h2>
-        <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
+        <Link
+          href="/settings/integrations/api-keys"
+          className="block bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6 hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors group"
+        >
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-xl bg-[#0D1117] dark:bg-[#F5F7F9] flex items-center justify-center">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-white dark:text-[#0D1117]">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
+              <Key className="w-6 h-6 text-white dark:text-[#0D1117]" />
             </div>
             <div className="flex-1">
               <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-1">
-                Cles API
+                Cles API & Webhooks
               </h3>
-              <p className="text-xs text-[#4E525A] dark:text-[#8B949E] mb-4">
-                Generez des cles API pour integrer ProspectHub dans vos applications
+              <p className="text-xs text-[#4E525A] dark:text-[#8B949E] mb-3">
+                Generez des cles API et configurez des webhooks pour integrer ProspectHub
               </p>
-              <button
-                className="px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-xl cursor-not-allowed"
-                disabled
-                title="Bientot disponible"
-              >
-                Generer une cle API
-              </button>
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] group-hover:gap-3 transition-all">
+                Gerer les cles
+                <ArrowRight className="w-4 h-4" />
+              </span>
             </div>
           </div>
-        </div>
+        </Link>
       </div>
     </div>
   )

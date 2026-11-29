@@ -19,7 +19,7 @@ const DEFAULT_COLORS = {
 }
 
 const FONT_OPTIONS = [
-  { value: 'Inter', label: 'Inter (Par defaut)' },
+  { value: 'Inter', label: 'Inter (Par défaut)' },
   { value: 'Roboto', label: 'Roboto' },
   { value: 'Open Sans', label: 'Open Sans' },
   { value: 'Lato', label: 'Lato' },
@@ -58,7 +58,7 @@ export default function BrandSettingsPage() {
       const supabase = createClient()
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) {
-        setLoadError('Non authentifie')
+        setLoadError('Non authentifié')
         return
       }
 
@@ -69,7 +69,7 @@ export default function BrandSettingsPage() {
         .single()
 
       if (profileError || !profile?.organization_id) {
-        setLoadError('Organisation non trouvee')
+        setLoadError('Organisation non trouvée')
         return
       }
       setOrganizationId(profile.organization_id)
@@ -81,7 +81,7 @@ export default function BrandSettingsPage() {
         .single()
 
       if (orgError) {
-        setLoadError('Erreur lors du chargement des parametres')
+        setLoadError('Erreur lors du chargement des paramètres')
         return
       }
 
@@ -307,7 +307,7 @@ export default function BrandSettingsPage() {
 
       if (error) throw error
 
-      setMessage({ type: 'success', text: 'Parametres sauvegardes' })
+      setMessage({ type: 'success', text: 'Paramètres sauvegardés' })
     } catch (error) {
       console.error('Save error:', error)
       setMessage({ type: 'error', text: 'Erreur lors de la sauvegarde' })
@@ -330,7 +330,11 @@ export default function BrandSettingsPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-[60vh]">
-        <div className="animate-spin w-8 h-8 border-2 border-[#0066FF] border-t-transparent rounded-full" />
+        <div
+          className="animate-spin w-8 h-8 border-2 border-[#0066FF] border-t-transparent rounded-full"
+          role="status"
+          aria-label="Chargement en cours"
+        />
       </div>
     )
   }
@@ -350,7 +354,7 @@ export default function BrandSettingsPage() {
           onClick={loadBrandSettings}
           className="px-4 py-2 rounded-lg bg-[#0066FF] text-white text-sm font-medium hover:bg-[#0052CC] transition-colors"
         >
-          Reessayer
+          Réessayer
         </button>
       </div>
     )
@@ -362,7 +366,7 @@ export default function BrandSettingsPage() {
       <div className="mb-6">
         <div className="flex items-center gap-2 text-sm text-[#4E525A] dark:text-[#8B949E] mb-2">
           <Link href="/settings" className="hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors">
-            Parametres
+            Paramètres
           </Link>
           <span>/</span>
           <span className="text-[#0D0F14] dark:text-[#E6EDF3]">Identite de marque</span>
@@ -573,7 +577,7 @@ export default function BrandSettingsPage() {
         {/* Preview Sidebar */}
         <div className="space-y-6">
           <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
-            <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">Apercu</h2>
+            <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">Aperçu</h2>
             <div
               className="p-4 rounded-xl border border-[#E2E4E6] dark:border-[#30363D]"
               style={{ fontFamily: brandSettings.font_family }}

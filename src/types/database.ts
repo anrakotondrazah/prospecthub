@@ -693,40 +693,6 @@ export type Database = {
         Insert: Omit<Database['public']['Tables']['campaigns']['Row'], 'id' | 'uuid' | 'created_at' | 'updated_at' | 'stats'> & Partial<Pick<Database['public']['Tables']['campaigns']['Row'], 'stats'>>
         Update: Partial<Database['public']['Tables']['campaigns']['Insert']>
       }
-      forms: {
-        Row: {
-          id: number
-          uuid: string
-          organization_id: number
-          name: string
-          slug: string
-          description: string | null
-          fields: Json
-          settings: Json
-          status: 'draft' | 'published' | 'archived'
-          created_by: string | null
-          created_at: string
-          updated_at: string
-        }
-        Insert: Omit<Database['public']['Tables']['forms']['Row'], 'id' | 'uuid' | 'created_at' | 'updated_at'>
-        Update: Partial<Database['public']['Tables']['forms']['Insert']>
-      }
-      form_submissions: {
-        Row: {
-          id: number
-          uuid: string
-          form_id: number
-          organization_id: number
-          data: Json
-          lead_id: number | null
-          source_url: string | null
-          ip_address: string | null
-          user_agent: string | null
-          created_at: string
-        }
-        Insert: Omit<Database['public']['Tables']['form_submissions']['Row'], 'id' | 'uuid' | 'created_at'>
-        Update: Partial<Database['public']['Tables']['form_submissions']['Insert']>
-      }
     }
     Views: {
       [_ in never]: never
@@ -744,38 +710,3 @@ export type Database = {
 export type CampaignRow = Database['public']['Tables']['campaigns']['Row']
 export type CampaignInsert = Database['public']['Tables']['campaigns']['Insert']
 export type CampaignUpdate = Database['public']['Tables']['campaigns']['Update']
-
-// Convenience type aliases for forms
-export type FormRow = Database['public']['Tables']['forms']['Row']
-export type FormInsert = Database['public']['Tables']['forms']['Insert']
-export type FormUpdate = Database['public']['Tables']['forms']['Update']
-
-// Convenience type aliases for form submissions
-export type FormSubmissionRow = Database['public']['Tables']['form_submissions']['Row']
-export type FormSubmissionInsert = Database['public']['Tables']['form_submissions']['Insert']
-export type FormSubmissionUpdate = Database['public']['Tables']['form_submissions']['Update']
-
-// Form field types
-export interface FormField {
-  name: string
-  label: string
-  type: 'text' | 'email' | 'tel' | 'textarea' | 'select' | 'checkbox' | 'radio' | 'date' | 'number' | 'url'
-  required?: boolean
-  placeholder?: string
-  options?: string[]
-  validation?: {
-    min?: number
-    max?: number
-    pattern?: string
-    message?: string
-  }
-}
-
-// Form settings interface
-export interface FormSettings {
-  backgroundColor?: string
-  submitButtonText?: string
-  successMessage?: string
-  redirectUrl?: string
-  enableSpamProtection?: boolean
-}

@@ -74,22 +74,30 @@ export default function EmailIntegrationPage() {
     apiKey: '',
   })
 
+  const [saveMessage, setSaveMessage] = useState<string | null>(null)
+
   const handleSave = async () => {
     setIsSaving(true)
-    // Simulate API call
+    setSaveMessage(null)
+    // Simulate API call - local storage only for now
     await new Promise((resolve) => setTimeout(resolve, 1500))
+    // Store in localStorage as fallback
+    const config = provider === 'resend' ? resendConfig : provider === 'smtp' ? smtpConfig : sendgridConfig
+    localStorage.setItem(`email_config_${provider}`, JSON.stringify(config))
+    setSaveMessage('Configuration sauvegardee (locale uniquement)')
     setIsSaving(false)
+    setTimeout(() => setSaveMessage(null), 3000)
   }
 
   const handleSendTest = async () => {
     if (!testEmail) return
     setIsTesting(true)
     setTestResult(null)
-    // Simulate API call
+    // Simulate API call - demo mode
     await new Promise((resolve) => setTimeout(resolve, 2000))
     setTestResult({
       success: true,
-      message: `Email de test envoyé à ${testEmail}`,
+      message: `Mode demo - email non envoye (${testEmail})`,
     })
     setIsTesting(false)
   }
@@ -213,6 +221,9 @@ export default function EmailIntegrationPage() {
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               Configuration {provider === 'resend' ? 'Resend' : provider === 'smtp' ? 'SMTP' : 'SendGrid'}
             </h2>
+            {saveMessage && (
+              <span className="text-sm text-amber-600 dark:text-amber-400">{saveMessage}</span>
+            )}
             <SaveButton onClick={handleSave} disabled={isSaving}>
               {isSaving ? 'Enregistrement...' : 'Enregistrer'}
             </SaveButton>
@@ -395,6 +406,15 @@ export default function EmailIntegrationPage() {
           <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-4">
             Ajoutez ces enregistrements DNS pour améliorer la délivrabilité de vos emails.
           </p>
+
+          {/* Warning: domain must be configured first */}
+          {provider === 'resend' && !resendConfig.domain && (
+            <div className="mb-4 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg">
+              <p className="text-sm text-amber-700 dark:text-amber-400">
+                Configurez d&apos;abord votre domaine dans la section Resend ci-dessus.
+              </p>
+            </div>
+          )}
 
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

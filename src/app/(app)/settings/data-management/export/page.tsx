@@ -110,10 +110,11 @@ export default function ExportPage() {
   }
 
   const handleExport = async () => {
+    // Fonctionnalite a venir - pour l'instant juste une simulation
     setIsExporting(true)
-    // Simulate export process
-    await new Promise(resolve => setTimeout(resolve, 2000))
+    await new Promise(resolve => setTimeout(resolve, 1500))
     setIsExporting(false)
+    alert('Export termine. Fonctionnalite complete a venir.')
   }
 
   const getStatusBadge = (status: ExportHistory['status']) => {
@@ -362,7 +363,10 @@ export default function ExportPage() {
                     <td className="px-4 py-3">{getStatusBadge(item.status)}</td>
                     <td className="px-4 py-3">
                       {item.status === 'completed' && (
-                        <DownloadButton tooltip="Telecharger" />
+                        <DownloadButton
+                          tooltip="Telecharger (demo)"
+                          disabled={true}
+                        />
                       )}
                     </td>
                   </tr>

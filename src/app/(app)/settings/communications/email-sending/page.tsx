@@ -1,6 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+
+const STORAGE_KEY = 'prospecthub_email_sending_settings'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
 import {
@@ -61,17 +63,43 @@ export default function EmailSendingPage() {
   const [deliverabilityScore] = useState(94)
   const [isVerifying, setIsVerifying] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
+  const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
+  const [verifyMessage, setVerifyMessage] = useState<string | null>(null)
+
+  // Load from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved) {
+      try {
+        const data = JSON.parse(saved)
+        if (data.domain) setDomain(data.domain)
+        if (data.senderEmail) setSenderEmail(data.senderEmail)
+      } catch {
+        // Ignore parse errors
+      }
+    }
+  }, [])
 
   const handleVerifyDns = async () => {
     setIsVerifying(true)
+    setVerifyMessage(null)
     await new Promise((resolve) => setTimeout(resolve, 2000))
+    setVerifyMessage('Verification DNS (Mode demo)')
     setIsVerifying(false)
+    setTimeout(() => setVerifyMessage(null), 3000)
   }
 
   const handleSave = async () => {
     setIsSaving(true)
-    await new Promise((resolve) => setTimeout(resolve, 1500))
+    setSaveMessage(null)
+    await new Promise((resolve) => setTimeout(resolve, 500))
+
+    const settings = { domain, senderEmail }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+
+    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
     setIsSaving(false)
+    setTimeout(() => setSaveMessage(null), 3000)
   }
 
   const getStatusIcon = (status: DnsStatus) => {
@@ -126,9 +154,16 @@ export default function EmailSendingPage() {
                 Domaine d&apos;envoi
               </h2>
             </div>
-            <SaveButton onClick={handleSave} disabled={isSaving}>
-              {isSaving ? 'Enregistrement...' : 'Enregistrer'}
-            </SaveButton>
+            <div className="flex items-center gap-3">
+              {saveMessage && (
+                <span className={`text-sm ${saveMessage.type === 'success' ? 'text-green-600' : 'text-red-600'}`}>
+                  {saveMessage.text}
+                </span>
+              )}
+              <SaveButton onClick={handleSave} disabled={isSaving}>
+                {isSaving ? 'Enregistrement...' : 'Enregistrer'}
+              </SaveButton>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -184,14 +219,19 @@ export default function EmailSendingPage() {
                 Records DNS requis
               </h2>
             </div>
-            <button
-              onClick={handleVerifyDns}
-              disabled={isVerifying}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-xl hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors disabled:opacity-50"
-            >
-              <RefreshCw className={`w-4 h-4 ${isVerifying ? 'animate-spin' : ''}`} aria-hidden="true" />
-              {isVerifying ? <span role="status">Verification...</span> : 'Verifier DNS'}
-            </button>
+            <div className="flex items-center gap-3">
+              {verifyMessage && (
+                <span className="text-sm text-amber-600">{verifyMessage}</span>
+              )}
+              <button
+                onClick={handleVerifyDns}
+                disabled={isVerifying}
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-xl hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors disabled:opacity-50"
+              >
+                <RefreshCw className={`w-4 h-4 ${isVerifying ? 'animate-spin' : ''}`} aria-hidden="true" />
+                {isVerifying ? <span role="status">Verification...</span> : 'Verifier DNS'}
+              </button>
+            </div>
           </div>
 
           <div className="overflow-x-auto">

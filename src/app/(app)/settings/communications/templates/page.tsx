@@ -185,7 +185,11 @@ export default function TemplatesPage() {
           </div>
 
           {/* Create button */}
-          <button className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-xl hover:bg-[#0052CC] transition-colors">
+          <button
+            disabled
+            title="Fonctionnalite a venir"
+            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-xl opacity-50 cursor-not-allowed"
+          >
             <Plus className="w-4 h-4" />
             Creer template
           </button>
@@ -253,15 +257,27 @@ export default function TemplatesPage() {
                           <Eye className="w-4 h-4" />
                           Apercu
                         </button>
-                        <button className="flex items-center gap-2 w-full px-3 py-2 text-sm text-[#0D0F14] dark:text-[#E6EDF3] hover:bg-[#F5F6F8] dark:hover:bg-[#0D1117]">
+                        <button
+                          disabled
+                          title="Fonctionnalite a venir"
+                          className="flex items-center gap-2 w-full px-3 py-2 text-sm text-[#9BA0A6] dark:text-[#4E525A] cursor-not-allowed"
+                        >
                           <Edit3 className="w-4 h-4" />
                           Modifier
                         </button>
-                        <button className="flex items-center gap-2 w-full px-3 py-2 text-sm text-[#0D0F14] dark:text-[#E6EDF3] hover:bg-[#F5F6F8] dark:hover:bg-[#0D1117]">
+                        <button
+                          disabled
+                          title="Fonctionnalite a venir"
+                          className="flex items-center gap-2 w-full px-3 py-2 text-sm text-[#9BA0A6] dark:text-[#4E525A] cursor-not-allowed"
+                        >
                           <Copy className="w-4 h-4" />
                           Dupliquer
                         </button>
-                        <button className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">
+                        <button
+                          disabled
+                          title="Fonctionnalite a venir"
+                          className="flex items-center gap-2 w-full px-3 py-2 text-sm text-[#9BA0A6] dark:text-[#4E525A] cursor-not-allowed"
+                        >
                           <Trash2 className="w-4 h-4" />
                           Supprimer
                         </button>

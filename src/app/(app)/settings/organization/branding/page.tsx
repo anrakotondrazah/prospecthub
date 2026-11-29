@@ -6,6 +6,7 @@ import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
 import { ColorPicker } from '@/components/ui/ColorPicker'
 
+// TODO: Prefixer avec userId pour isolation multi-utilisateur: `prospecthub_${userId}_branding_settings`
 const STORAGE_KEY = 'prospecthub_branding_settings'
 
 const FONTS = [

@@ -1,6 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+
+const STORAGE_KEY = 'prospecthub_sequences_settings'
 import Link from 'next/link'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
@@ -81,6 +83,7 @@ const globalStats = {
 
 export default function SequencesSettingsPage() {
   const [isSaving, setIsSaving] = useState(false)
+  const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
 
   // Settings state
   const [sendHoursStart, setSendHoursStart] = useState('09:00')
@@ -97,10 +100,34 @@ export default function SequencesSettingsPage() {
   const [timezone, setTimezone] = useState('Europe/Paris')
   const [pauseWeekend, setPauseWeekend] = useState(true)
 
+  // Load from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved) {
+      try {
+        const data = JSON.parse(saved)
+        if (data.sendHoursStart) setSendHoursStart(data.sendHoursStart)
+        if (data.sendHoursEnd) setSendHoursEnd(data.sendHoursEnd)
+        if (data.sendDays) setSendDays(data.sendDays)
+        if (data.timezone) setTimezone(data.timezone)
+        if (data.pauseWeekend !== undefined) setPauseWeekend(data.pauseWeekend)
+      } catch {
+        // Ignore parse errors
+      }
+    }
+  }, [])
+
   const handleSave = async () => {
     setIsSaving(true)
-    await new Promise((resolve) => setTimeout(resolve, 1500))
+    setSaveMessage(null)
+    await new Promise((resolve) => setTimeout(resolve, 500))
+
+    const settings = { sendHoursStart, sendHoursEnd, sendDays, timezone, pauseWeekend }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+
+    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
     setIsSaving(false)
+    setTimeout(() => setSaveMessage(null), 3000)
   }
 
   const toggleDay = (day: keyof typeof sendDays) => {
@@ -255,9 +282,16 @@ export default function SequencesSettingsPage() {
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               Parametres d&apos;envoi
             </h2>
-            <SaveButton onClick={handleSave} disabled={isSaving}>
-              {isSaving ? 'Enregistrement...' : 'Enregistrer'}
-            </SaveButton>
+            <div className="flex items-center gap-3">
+              {saveMessage && (
+                <span className={`text-sm ${saveMessage.type === 'success' ? 'text-green-600' : 'text-red-600'}`}>
+                  {saveMessage.text}
+                </span>
+              )}
+              <SaveButton onClick={handleSave} disabled={isSaving}>
+                {isSaving ? 'Enregistrement...' : 'Enregistrer'}
+              </SaveButton>
+            </div>
           </div>
 
           <div className="space-y-6">

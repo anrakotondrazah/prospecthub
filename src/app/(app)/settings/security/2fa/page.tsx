@@ -71,12 +71,22 @@ export default function TwoFactorAuthPage() {
   const handleSendReminders = async () => {
     setIsSendingReminders(true)
     try {
-      await fetch('/api/settings/security/2fa/reminders', {
+      const response = await fetch('/api/settings/security/2fa/reminders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userIds: usersWithout2FA.map((u) => u.id) }),
       })
-      setSaveMessage({ type: 'success', text: `Rappel envoyé à ${usersWithout2FA.length} utilisateur(s)` })
+
+      if (response.ok) {
+        const data = await response.json()
+        if (data.success) {
+          setSaveMessage({ type: 'success', text: `Rappel envoye a ${usersWithout2FA.length} utilisateur(s)` })
+        } else {
+          setSaveMessage({ type: 'error', text: data.message || 'Erreur lors de l\'envoi des rappels' })
+        }
+      } else {
+        setSaveMessage({ type: 'error', text: 'Erreur serveur lors de l\'envoi des rappels' })
+      }
     } catch (err) {
       console.error('Reminder error:', err)
       setSaveMessage({ type: 'error', text: 'Erreur lors de l\'envoi des rappels' })

@@ -1,6 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+
+const STORAGE_KEY = 'prospecthub_ai_agents_settings'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
 
@@ -14,9 +16,25 @@ interface Agent {
 
 export default function AgentsPage() {
   const [isSaving, setIsSaving] = useState(false)
+  const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
   const [tone, setTone] = useState('formal')
   const [language, setLanguage] = useState('fr')
   const [humanEscalation, setHumanEscalation] = useState(true)
+
+  // Load from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved) {
+      try {
+        const data = JSON.parse(saved)
+        if (data.tone) setTone(data.tone)
+        if (data.language) setLanguage(data.language)
+        if (data.humanEscalation !== undefined) setHumanEscalation(data.humanEscalation)
+      } catch {
+        // Ignore parse errors
+      }
+    }
+  }, [])
 
   const [agents] = useState<Agent[]>([
     { id: '1', name: 'Assistant Support', type: 'support', status: 'active', conversationsThisMonth: 342 },
@@ -37,8 +55,15 @@ export default function AgentsPage() {
 
   const handleSave = async () => {
     setIsSaving(true)
-    await new Promise(resolve => setTimeout(resolve, 1000))
+    setSaveMessage(null)
+    await new Promise(resolve => setTimeout(resolve, 500))
+
+    const settings = { tone, language, humanEscalation }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+
+    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
     setIsSaving(false)
+    setTimeout(() => setSaveMessage(null), 3000)
   }
 
   return (
@@ -97,18 +122,16 @@ export default function AgentsPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => handleAgentAction(agent.id, 'configure')}
-                    className="h-8 px-3 text-xs font-medium text-[#0066FF] border border-[#0066FF] rounded-lg hover:bg-[#0066FF]/10 transition-colors"
+                    disabled
+                    title="Fonctionnalite a venir"
+                    className="h-8 px-3 text-xs font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-lg cursor-not-allowed"
                   >
                     Configurer
                   </button>
                   <button
-                    onClick={() => handleAgentAction(agent.id, 'toggle')}
-                    className={`h-8 px-3 text-xs font-medium rounded-lg transition-colors ${
-                      agent.status === 'active'
-                        ? 'text-[#B42318] border border-[#B42318] hover:bg-[#B42318]/10'
-                        : 'text-[#147A3A] border border-[#147A3A] hover:bg-[#147A3A]/10'
-                    }`}
+                    disabled
+                    title="Fonctionnalite a venir"
+                    className="h-8 px-3 text-xs font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-lg cursor-not-allowed"
                   >
                     {agent.status === 'active' ? 'Desactiver' : 'Activer'}
                   </button>
@@ -124,9 +147,16 @@ export default function AgentsPage() {
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               Parametres globaux
             </h2>
-            <SaveButton onClick={handleSave} disabled={isSaving}>
-              {isSaving ? 'Enregistrement...' : 'Enregistrer'}
-            </SaveButton>
+            <div className="flex items-center gap-3">
+              {saveMessage && (
+                <span className={`text-sm ${saveMessage.type === 'success' ? 'text-green-600' : 'text-red-600'}`}>
+                  {saveMessage.text}
+                </span>
+              )}
+              <SaveButton onClick={handleSave} disabled={isSaving}>
+                {isSaving ? 'Enregistrement...' : 'Enregistrer'}
+              </SaveButton>
+            </div>
           </div>
 
           <div className="space-y-4">

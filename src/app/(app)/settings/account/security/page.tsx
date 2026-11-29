@@ -30,6 +30,7 @@ export default function SecurityPage() {
 
   // Sessions
   const [sessions, setSessions] = useState<Session[]>([])
+  const [sessionsLoadFailed, setSessionsLoadFailed] = useState(false)
   const [isLoggingOutAll, setIsLoggingOutAll] = useState(false)
 
   // Load security data
@@ -56,6 +57,7 @@ export default function SecurityPage() {
           }
         } else {
           // Use default values if API not implemented
+          setSessionsLoadFailed(true)
           setSessions([
             {
               id: 'current',
@@ -70,6 +72,7 @@ export default function SecurityPage() {
       } catch (err) {
         console.error('Failed to load security data:', err)
         // Use default values on error
+        setSessionsLoadFailed(true)
         setSessions([
           {
             id: 'current',
@@ -336,8 +339,18 @@ export default function SecurityPage() {
                 Sessions actives
               </h2>
               <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mt-1">
-                Gérez les appareils connectés à votre compte
+                Gerez les appareils connectes a votre compte
               </p>
+              {sessionsLoadFailed && (
+                <p className="text-sm text-amber-600 dark:text-amber-400 mt-2 flex items-center gap-1">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                  Impossible de charger les sessions actives
+                </p>
+              )}
             </div>
             {sessions.length > 1 && (
               <button

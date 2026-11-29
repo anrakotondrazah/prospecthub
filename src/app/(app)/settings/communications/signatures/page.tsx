@@ -1,6 +1,8 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
+
+const STORAGE_KEY = 'prospecthub_signatures'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
 import {
@@ -56,7 +58,23 @@ export default function SignaturesPage() {
   const [editingSignature, setEditingSignature] = useState<Signature | null>(null)
   const [showEditor, setShowEditor] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
+  const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
+
+  // Load from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved) {
+      try {
+        const data = JSON.parse(saved)
+        if (Array.isArray(data) && data.length > 0) {
+          setSignatures(data)
+        }
+      } catch {
+        // Ignore parse errors
+      }
+    }
+  }, [])
 
   const [newSignature, setNewSignature] = useState<Signature>({
     id: '',
@@ -88,31 +106,38 @@ export default function SignaturesPage() {
 
   const handleSave = async () => {
     setIsSaving(true)
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+    setSaveMessage(null)
+    await new Promise((resolve) => setTimeout(resolve, 500))
 
+    let updatedSignatures: Signature[]
     if (editingSignature) {
-      setSignatures((prev) =>
-        prev.map((s) => (s.id === editingSignature.id ? newSignature : s))
-      )
+      updatedSignatures = signatures.map((s) => (s.id === editingSignature.id ? newSignature : s))
     } else {
-      setSignatures((prev) => [...prev, newSignature])
+      updatedSignatures = [...signatures, newSignature]
     }
 
+    setSignatures(updatedSignatures)
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
+
+    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
     setShowEditor(false)
     setIsSaving(false)
+    setTimeout(() => setSaveMessage(null), 3000)
   }
 
   const handleDelete = (id: string) => {
-    setSignatures((prev) => prev.filter((s) => s.id !== id))
+    const updatedSignatures = signatures.filter((s) => s.id !== id)
+    setSignatures(updatedSignatures)
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
   }
 
   const handleSetDefault = (id: string) => {
-    setSignatures((prev) =>
-      prev.map((s) => ({
-        ...s,
-        isDefault: s.id === id,
-      }))
-    )
+    const updatedSignatures = signatures.map((s) => ({
+      ...s,
+      isDefault: s.id === id,
+    }))
+    setSignatures(updatedSignatures)
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
   }
 
   const handleInsertVariable = (variable: string) => {

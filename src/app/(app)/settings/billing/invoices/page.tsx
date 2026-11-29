@@ -107,8 +107,9 @@ export default function InvoicesPage() {
               </div>
             </div>
             <button
-              onClick={handleExportAll}
-              className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-lg hover:bg-[#0066FF]/10 transition-colors"
+              disabled
+              title="Fonctionnalite a venir"
+              className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-lg cursor-not-allowed"
             >
               Exporter tout
             </button>
@@ -155,14 +156,16 @@ export default function InvoicesPage() {
                       <td className="py-3 px-4">
                         <div className="flex items-center justify-end gap-2">
                           <button
-                            onClick={() => handleDownload(invoice.id)}
-                            className="h-7 px-2 text-xs font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded transition-colors"
+                            disabled
+                            title="Fonctionnalite a venir"
+                            className="h-7 px-2 text-xs font-medium text-[#9BA0A6] rounded cursor-not-allowed"
                           >
                             PDF
                           </button>
                           <button
-                            onClick={() => handleResend(invoice.id)}
-                            className="h-7 px-2 text-xs font-medium text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E2E4E6] dark:hover:bg-[#30363D] rounded transition-colors"
+                            disabled
+                            title="Fonctionnalite a venir"
+                            className="h-7 px-2 text-xs font-medium text-[#9BA0A6] rounded cursor-not-allowed"
                           >
                             Renvoyer
                           </button>

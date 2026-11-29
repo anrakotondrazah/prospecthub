@@ -93,7 +93,7 @@ const APPS: App[] = [
       </div>
     ),
     category: 'automation',
-    status: 'available',
+    status: 'coming_soon',
   },
   {
     id: 'hubspot',

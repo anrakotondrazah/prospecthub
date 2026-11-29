@@ -71,9 +71,35 @@ export default function RegionalPage() {
               numberFormat: data.settings.regional.number_format || 'fr',
               currency: data.settings.regional.currency || 'EUR',
             })
+          } else {
+            // Try localStorage fallback
+            const localSettings = localStorage.getItem('regional_settings')
+            if (localSettings) {
+              const parsed = JSON.parse(localSettings)
+              setForm({
+                timezone: parsed.timezone || 'Europe/Paris',
+                dateFormat: parsed.date_format || 'DD/MM/YYYY',
+                numberFormat: parsed.number_format || 'fr',
+                currency: parsed.currency || 'EUR',
+              })
+            }
           }
         } else {
-          setError('Erreur lors du chargement des paramètres')
+          // Try localStorage fallback on error
+          const localSettings = localStorage.getItem('regional_settings')
+          if (localSettings) {
+            const parsed = JSON.parse(localSettings)
+            setForm({
+              timezone: parsed.timezone || 'Europe/Paris',
+              dateFormat: parsed.date_format || 'DD/MM/YYYY',
+              numberFormat: parsed.number_format || 'fr',
+              currency: parsed.currency || 'EUR',
+            })
+          }
+          // Don't show error if we have local settings
+          if (!localSettings) {
+            setError('Erreur lors du chargement des paramètres')
+          }
         }
       } catch (err) {
         console.error('Failed to load settings:', err)
@@ -105,9 +131,23 @@ export default function RegionalPage() {
 
       const data = await response.json()
       if (data.success) {
+        // Also save to localStorage as fallback
+        localStorage.setItem('regional_settings', JSON.stringify({
+          timezone: form.timezone,
+          date_format: form.dateFormat,
+          number_format: form.numberFormat,
+          currency: form.currency,
+        }))
         setSaveMessage({ type: 'success', text: 'Paramètres enregistrés' })
       } else {
-        setSaveMessage({ type: 'error', text: data.message || 'Erreur lors de la sauvegarde' })
+        // API failed, save to localStorage as fallback
+        localStorage.setItem('regional_settings', JSON.stringify({
+          timezone: form.timezone,
+          date_format: form.dateFormat,
+          number_format: form.numberFormat,
+          currency: form.currency,
+        }))
+        setSaveMessage({ type: 'success', text: 'Paramètres enregistrés (local uniquement)' })
       }
     } catch (err) {
       console.error('Save error:', err)

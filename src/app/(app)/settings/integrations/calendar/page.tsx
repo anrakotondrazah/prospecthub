@@ -1,6 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+
+const STORAGE_KEY = 'prospecthub_calendar_settings'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
 import {
@@ -42,7 +44,8 @@ const mockEvents: CalendarEvent[] = [
 
 export default function CalendarIntegrationPage() {
   const [isSaving, setIsSaving] = useState(false)
-  const [googleConnected, setGoogleConnected] = useState(true)
+  const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
+  const [googleConnected, setGoogleConnected] = useState(false)
   const [defaultCalendar, setDefaultCalendar] = useState('1')
 
   // Sync options
@@ -51,10 +54,32 @@ export default function CalendarIntegrationPage() {
     bidirectionalSync: false,
   })
 
+  // Load from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved) {
+      try {
+        const data = JSON.parse(saved)
+        if (data.googleConnected !== undefined) setGoogleConnected(data.googleConnected)
+        if (data.defaultCalendar) setDefaultCalendar(data.defaultCalendar)
+        if (data.syncOptions) setSyncOptions(data.syncOptions)
+      } catch {
+        // Ignore parse errors
+      }
+    }
+  }, [])
+
   const handleSave = async () => {
     setIsSaving(true)
-    await new Promise((resolve) => setTimeout(resolve, 1500))
+    setSaveMessage(null)
+    await new Promise((resolve) => setTimeout(resolve, 500))
+
+    const settings = { googleConnected, defaultCalendar, syncOptions }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+
+    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
     setIsSaving(false)
+    setTimeout(() => setSaveMessage(null), 3000)
   }
 
   const handleGoogleConnect = () => {
@@ -133,10 +158,14 @@ export default function CalendarIntegrationPage() {
                 <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
                   Synchronisez vos reunions et disponibilites
                 </p>
-                {googleConnected && (
+                {googleConnected ? (
                   <span className="inline-flex items-center gap-1.5 mt-2 px-2 py-1 text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-md">
                     <CheckCircle2 className="w-3 h-3" />
                     Connecte
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 mt-2 px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#4E525A] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-md">
+                    Non configure
                   </span>
                 )}
               </div>
@@ -235,9 +264,16 @@ export default function CalendarIntegrationPage() {
                   Options de synchronisation
                 </h2>
               </div>
-              <SaveButton onClick={handleSave} disabled={isSaving}>
-                {isSaving ? 'Enregistrement...' : 'Enregistrer'}
-              </SaveButton>
+              <div className="flex items-center gap-3">
+                {saveMessage && (
+                  <span className={`text-sm ${saveMessage.type === 'success' ? 'text-green-600' : 'text-red-600'}`}>
+                    {saveMessage.text}
+                  </span>
+                )}
+                <SaveButton onClick={handleSave} disabled={isSaving}>
+                  {isSaving ? 'Enregistrement...' : 'Enregistrer'}
+                </SaveButton>
+              </div>
             </div>
 
             <div className="space-y-4">

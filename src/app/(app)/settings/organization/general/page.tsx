@@ -5,6 +5,7 @@ import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
 import { AlertCircle } from 'lucide-react'
 
+// TODO: Prefixer avec userId pour isolation multi-utilisateur: `prospecthub_${userId}_organization_settings`
 const STORAGE_KEY = 'prospecthub_organization_settings'
 
 const INDUSTRIES = [

@@ -211,16 +211,23 @@ export default function ImportPage() {
                       Glissez-deposez votre fichier ici
                     </p>
                     <p className="text-xs text-[#9BA0A6] mb-4">ou</p>
-                    <label className="inline-flex items-center gap-2 px-4 py-2 bg-[#0066FF] text-white text-sm font-medium rounded-[10px] cursor-pointer hover:bg-[#0052CC] transition-colors">
-                      <Upload className="w-4 h-4" />
-                      Parcourir
+                    <>
                       <input
                         type="file"
+                        id="file-upload"
                         accept=".csv,.xlsx,.xls"
                         onChange={handleFileSelect}
-                        className="hidden"
+                        className="sr-only"
                       />
-                    </label>
+                      <button
+                        type="button"
+                        onClick={() => document.getElementById('file-upload')?.click()}
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-[#0066FF] text-white text-sm font-medium rounded-[10px] hover:bg-[#0052CC] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:ring-offset-2"
+                      >
+                        <Upload className="w-4 h-4" aria-hidden="true" />
+                        Parcourir
+                      </button>
+                    </>
                     <p className="text-xs text-[#9BA0A6] mt-4">Formats acceptes: CSV, Excel (.xlsx, .xls)</p>
                   </>
                 )}

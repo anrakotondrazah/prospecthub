@@ -1,6 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+
+const STORAGE_KEY = 'prospecthub_workflows_settings'
 import Link from 'next/link'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
@@ -56,12 +58,29 @@ const mockWorkflows: WorkflowItem[] = [
 export default function WorkflowsSettingsPage() {
   const [workflows, setWorkflows] = useState(mockWorkflows)
   const [isSaving, setIsSaving] = useState(false)
+  const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
 
   // Global settings state
   const [execLimitPerHour, setExecLimitPerHour] = useState(100)
   const [errorNotifications, setErrorNotifications] = useState(true)
   const [notificationEmail, setNotificationEmail] = useState('admin@prospecthub.com')
   const [logsRetention, setLogsRetention] = useState('30')
+
+  // Load from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved) {
+      try {
+        const data = JSON.parse(saved)
+        if (data.execLimitPerHour !== undefined) setExecLimitPerHour(data.execLimitPerHour)
+        if (data.errorNotifications !== undefined) setErrorNotifications(data.errorNotifications)
+        if (data.notificationEmail) setNotificationEmail(data.notificationEmail)
+        if (data.logsRetention) setLogsRetention(data.logsRetention)
+      } catch {
+        // Ignore parse errors
+      }
+    }
+  }, [])
 
   // Stats
   const activeWorkflows = workflows.filter((w) => w.status === 'active').length
@@ -78,8 +97,15 @@ export default function WorkflowsSettingsPage() {
 
   const handleSave = async () => {
     setIsSaving(true)
-    await new Promise((resolve) => setTimeout(resolve, 1500))
+    setSaveMessage(null)
+    await new Promise((resolve) => setTimeout(resolve, 500))
+
+    const settings = { execLimitPerHour, errorNotifications, notificationEmail, logsRetention }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+
+    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
     setIsSaving(false)
+    setTimeout(() => setSaveMessage(null), 3000)
   }
 
   return (
@@ -243,9 +269,16 @@ export default function WorkflowsSettingsPage() {
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               Parametres globaux
             </h2>
-            <SaveButton onClick={handleSave} disabled={isSaving}>
-              {isSaving ? 'Enregistrement...' : 'Enregistrer'}
-            </SaveButton>
+            <div className="flex items-center gap-3">
+              {saveMessage && (
+                <span className={`text-sm ${saveMessage.type === 'success' ? 'text-green-600' : 'text-red-600'}`}>
+                  {saveMessage.text}
+                </span>
+              )}
+              <SaveButton onClick={handleSave} disabled={isSaving}>
+                {isSaving ? 'Enregistrement...' : 'Enregistrer'}
+              </SaveButton>
+            </div>
           </div>
 
           <div className="space-y-6">

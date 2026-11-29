@@ -1,6 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+
+const STORAGE_KEY = 'prospecthub_subscription_types'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
 import {
@@ -58,6 +60,22 @@ export default function SubscriptionsPage() {
   const [showEditor, setShowEditor] = useState(false)
   const [editingType, setEditingType] = useState<SubscriptionType | null>(null)
   const [isSaving, setIsSaving] = useState(false)
+  const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
+
+  // Load from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved) {
+      try {
+        const data = JSON.parse(saved)
+        if (Array.isArray(data) && data.length > 0) {
+          setSubscriptionTypes(data)
+        }
+      } catch {
+        // Ignore parse errors
+      }
+    }
+  }, [])
 
   const [newType, setNewType] = useState<SubscriptionType>({
     id: '',
@@ -91,24 +109,31 @@ export default function SubscriptionsPage() {
 
   const handleSave = async () => {
     setIsSaving(true)
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+    setSaveMessage(null)
+    await new Promise((resolve) => setTimeout(resolve, 500))
 
+    let updatedTypes: SubscriptionType[]
     if (editingType) {
-      setSubscriptionTypes((prev) =>
-        prev.map((t) => (t.id === editingType.id ? newType : t))
-      )
+      updatedTypes = subscriptionTypes.map((t) => (t.id === editingType.id ? newType : t))
     } else {
-      setSubscriptionTypes((prev) => [...prev, newType])
+      updatedTypes = [...subscriptionTypes, newType]
     }
 
+    setSubscriptionTypes(updatedTypes)
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTypes))
+
+    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
     setShowEditor(false)
     setIsSaving(false)
+    setTimeout(() => setSaveMessage(null), 3000)
   }
 
   const handleDelete = (id: string) => {
     const type = subscriptionTypes.find((t) => t.id === id)
     if (type?.isRequired) return
-    setSubscriptionTypes((prev) => prev.filter((t) => t.id !== id))
+    const updatedTypes = subscriptionTypes.filter((t) => t.id !== id)
+    setSubscriptionTypes(updatedTypes)
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTypes))
   }
 
   return (

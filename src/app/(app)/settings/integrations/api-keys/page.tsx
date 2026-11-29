@@ -66,6 +66,7 @@ export default function ApiKeysPage() {
   // New webhook form
   const [newWebhookUrl, setNewWebhookUrl] = useState('')
   const [newWebhookEvents, setNewWebhookEvents] = useState<string[]>([])
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   useEffect(() => {
     async function loadApiData() {
@@ -100,6 +101,7 @@ export default function ApiKeysPage() {
   }, [])
 
   const handleGenerateKey = async () => {
+    setErrorMessage(null)
     try {
       const response = await fetch('/api/settings/api-keys', {
         method: 'POST',
@@ -120,25 +122,12 @@ export default function ApiKeysPage() {
           return
         }
       }
+      // API returned non-ok response
+      setErrorMessage('Impossible de generer la cle API. Veuillez reessayer.')
     } catch (err) {
       console.error('Failed to create API key via API:', err)
+      setErrorMessage('Erreur de connexion au serveur. Veuillez reessayer.')
     }
-
-    // Fallback: generate locally if API not available
-    const key = `pk_live_${Math.random().toString(36).substring(2, 15)}${Math.random().toString(36).substring(2, 15)}`
-    const newKey: ApiKey = {
-      id: Date.now().toString(),
-      name: newKeyName,
-      prefix: key.substring(0, 12) + '...',
-      fullKey: key,
-      lastUsed: null,
-      created: new Date().toISOString().split('T')[0],
-      permissions: newKeyPermissions,
-    }
-    setApiKeys((prev) => [...prev, newKey])
-    setGeneratedKey(key)
-    setNewKeyName('')
-    setNewKeyPermissions(['read'])
   }
 
   const handleRevokeKey = async (id: string) => {
@@ -146,6 +135,7 @@ export default function ApiKeysPage() {
       return
     }
 
+    setErrorMessage(null)
     try {
       const response = await fetch(`/api/settings/api-keys/${id}`, {
         method: 'DELETE',
@@ -155,12 +145,11 @@ export default function ApiKeysPage() {
         setApiKeys((prev) => prev.filter((k) => k.id !== id))
         return
       }
+      setErrorMessage('Impossible de revoquer la cle API. Veuillez reessayer.')
     } catch (err) {
       console.error('Failed to revoke key via API:', err)
+      setErrorMessage('Erreur de connexion au serveur. Veuillez reessayer.')
     }
-
-    // Fallback: remove locally if API not available
-    setApiKeys((prev) => prev.filter((k) => k.id !== id))
   }
 
   const handleCopyKey = (key: string, id: string) => {
@@ -170,6 +159,7 @@ export default function ApiKeysPage() {
   }
 
   const handleAddWebhook = async () => {
+    setErrorMessage(null)
     try {
       const response = await fetch('/api/settings/webhooks', {
         method: 'POST',
@@ -190,23 +180,11 @@ export default function ApiKeysPage() {
           return
         }
       }
+      setErrorMessage('Impossible d\'ajouter le webhook. Veuillez reessayer.')
     } catch (err) {
       console.error('Failed to create webhook via API:', err)
+      setErrorMessage('Erreur de connexion au serveur. Veuillez reessayer.')
     }
-
-    // Fallback: add locally if API not available
-    const newWebhook: WebhookConfig = {
-      id: Date.now().toString(),
-      url: newWebhookUrl,
-      events: newWebhookEvents,
-      active: true,
-      lastExecution: null,
-      lastStatus: null,
-    }
-    setWebhooks((prev) => [...prev, newWebhook])
-    setShowNewWebhookModal(false)
-    setNewWebhookUrl('')
-    setNewWebhookEvents([])
   }
 
   const handleDeleteWebhook = async (id: string) => {
@@ -214,6 +192,7 @@ export default function ApiKeysPage() {
       return
     }
 
+    setErrorMessage(null)
     try {
       const response = await fetch(`/api/settings/webhooks/${id}`, {
         method: 'DELETE',
@@ -223,12 +202,11 @@ export default function ApiKeysPage() {
         setWebhooks((prev) => prev.filter((w) => w.id !== id))
         return
       }
+      setErrorMessage('Impossible de supprimer le webhook. Veuillez reessayer.')
     } catch (err) {
       console.error('Failed to delete webhook via API:', err)
+      setErrorMessage('Erreur de connexion au serveur. Veuillez reessayer.')
     }
-
-    // Fallback: remove locally if API not available
-    setWebhooks((prev) => prev.filter((w) => w.id !== id))
   }
 
   const toggleWebhookEvent = (eventValue: string) => {
@@ -281,6 +259,23 @@ export default function ApiKeysPage() {
       />
 
       <div className="space-y-8">
+        {/* Error Message */}
+        {errorMessage && (
+          <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-[14px] p-4" role="alert">
+            <div className="flex items-center gap-3">
+              <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" aria-hidden="true" />
+              <p className="text-sm text-red-700 dark:text-red-300">{errorMessage}</p>
+              <button
+                onClick={() => setErrorMessage(null)}
+                className="ml-auto text-red-500 hover:text-red-700 dark:hover:text-red-300"
+                aria-label="Fermer le message d'erreur"
+              >
+                <XCircle className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* API Keys Section */}
         <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
           <div className="flex items-center justify-between mb-6">

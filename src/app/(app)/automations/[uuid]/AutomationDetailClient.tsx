@@ -142,7 +142,7 @@ export function AutomationDetailClient({
       const conditionsRes = await fetch(`/api/automations/${automation.id}/conditions`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(savedConditions),
+        body: JSON.stringify({ conditions: savedConditions ?? [] }),
       })
 
       if (!conditionsRes.ok) throw new Error('Erreur lors de la sauvegarde des conditions')
@@ -151,7 +151,7 @@ export function AutomationDetailClient({
       const actionsRes = await fetch(`/api/automations/${automation.id}/actions`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(savedActions),
+        body: JSON.stringify({ actions: savedActions ?? [] }),
       })
 
       if (!actionsRes.ok) throw new Error('Erreur lors de la sauvegarde des actions')

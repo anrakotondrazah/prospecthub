@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import { Trash2 } from 'lucide-react'
 import type {
   ConditionData,
@@ -77,11 +78,25 @@ export function ConditionRow({
   const operatorDefinition = OPERATOR_DEFINITIONS[condition.operator]
   const needsValue = operatorDefinition?.needsValue ?? true
 
+  // Local state for value input to preserve decimal typing (e.g., "1.0", "1.05")
+  const [localValueText, setLocalValueText] = useState(String(condition.value ?? ''))
+
+  // Sync local state when external value changes (e.g., parent reset)
+  useEffect(() => {
+    setLocalValueText(String(condition.value ?? ''))
+  }, [condition.value])
+
   const handleFieldChange = (key: keyof ConditionData, value: unknown) => {
     onChange({
       ...condition,
       [key]: value,
     })
+  }
+
+  // Commit parsed value on blur
+  const handleValueBlur = () => {
+    const typedValue = parseTypedValue(localValueText)
+    handleFieldChange('value', typedValue)
   }
 
   return (
@@ -147,17 +162,14 @@ export function ConditionRow({
         </select>
       </div>
 
-      {/* Value - converti automatiquement en number/boolean si applicable */}
+      {/* Value - local state preserves typing, commits on blur */}
       <div className="flex-1 min-w-0">
         {needsValue ? (
           <input
             type="text"
-            value={String(condition.value ?? '')}
-            onChange={(e) => {
-              // Convertir la valeur en type correct (number, boolean, ou string)
-              const typedValue = parseTypedValue(e.target.value)
-              handleFieldChange('value', typedValue)
-            }}
+            value={localValueText}
+            onChange={(e) => setLocalValueText(e.target.value)}
+            onBlur={handleValueBlur}
             placeholder="Valeur"
             className="w-full px-3 py-2 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
           />

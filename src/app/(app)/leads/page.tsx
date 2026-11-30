@@ -10,9 +10,11 @@ interface LeadsPageProps {
 
 export default async function LeadsPage({ searchParams }: LeadsPageProps) {
   const params = await searchParams
-  const page = Math.max(1, parseInt(params.page || '1', 10))
-  const limit = Math.max(1, Math.min(100, parseInt(params.limit || '50', 10)))
-  const offset = (page - 1) * limit
+  // Fix: Handle NaN from parseInt (e.g., "?page=abc")
+  const parsedPage = parseInt(params.page || '1', 10)
+  const requestedPage = Number.isFinite(parsedPage) ? Math.max(1, parsedPage) : 1
+  const parsedLimit = parseInt(params.limit || '50', 10)
+  const limit = Number.isFinite(parsedLimit) ? Math.max(1, Math.min(100, parsedLimit)) : 50
 
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -68,11 +70,19 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
     )
   }
 
-  // Get total count for pagination
-  const { count: totalCount, error: countError } = await supabase
+  // Get total count for pagination FIRST to normalize page
+  const { count: rawCount, error: countError } = await supabase
     .from('leads')
     .select('*', { count: 'exact', head: true })
     .eq('organization_id', orgId)
+
+  // Fix: Handle countError - use 0 as fallback but log the error
+  const totalCount = countError ? 0 : (rawCount ?? 0)
+
+  // Fix: Normalize page BEFORE making leads query to prevent desync
+  const totalPages = Math.max(1, Math.ceil(totalCount / limit))
+  const page = Math.min(requestedPage, totalPages)
+  const offset = (page - 1) * limit
 
   // Get leads with valid columns only (no invalid foreign key relations)
   const { data: leads, error: leadsError } = await supabase

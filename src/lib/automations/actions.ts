@@ -166,6 +166,14 @@ export function validateActionConfig(
     }
   }
 
+  // Validation specifique pour l'action wait: au moins une duree positive requise
+  if (type === 'wait') {
+    const totalDelay = calculateWaitDelayMinutes(config)
+    if (totalDelay <= 0) {
+      missingFields.push('wait_duration')
+    }
+  }
+
   return {
     valid: missingFields.length === 0,
     missingFields,

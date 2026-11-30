@@ -105,9 +105,12 @@ export function TriggerConfig({
                 min="1"
                 max="365"
                 value={config.stale_days ?? 7}
-                onChange={(e) =>
-                  handleChange('stale_days', parseInt(e.target.value, 10) || 7)
-                }
+                onChange={(e) => {
+                  const val = parseInt(e.target.value, 10)
+                  // Clamp entre 1 et 365
+                  const clamped = Number.isNaN(val) ? 7 : Math.min(365, Math.max(1, val))
+                  handleChange('stale_days', clamped)
+                }}
                 className="w-32 px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
               />
               <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">jours</span>

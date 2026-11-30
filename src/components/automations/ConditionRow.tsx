@@ -32,6 +32,12 @@ function parseTypedValue(value: string): string | number | boolean {
   if (trimmed.toLowerCase() === 'true') return true
   if (trimmed.toLowerCase() === 'false') return false
 
+  // Preserve incomplete decimal input (e.g., "1.", "1.0", "-.")
+  // Don't convert to number while user is still typing
+  if (trimmed.endsWith('.') || trimmed === '-' || trimmed === '-.') {
+    return value
+  }
+
   // Number detection (entier ou decimal)
   if (trimmed !== '' && !isNaN(Number(trimmed)) && isFinite(Number(trimmed))) {
     return Number(trimmed)

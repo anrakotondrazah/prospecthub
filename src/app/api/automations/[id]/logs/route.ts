@@ -66,10 +66,37 @@ export async function GET(
       return accessCheck.response
     }
 
-    // Parse pagination params
+    // Parse pagination params with validation
     const { searchParams } = new URL(request.url)
-    const limit = Math.min(parseInt(searchParams.get('limit') || '50', 10), 100)
-    const offset = Math.max(parseInt(searchParams.get('offset') || '0', 10), 0)
+    const limitParam = searchParams.get('limit')
+    const offsetParam = searchParams.get('offset')
+
+    // Validate limit (must be positive integer if provided)
+    let limit = 50
+    if (limitParam !== null) {
+      const parsed = parseInt(limitParam, 10)
+      if (isNaN(parsed) || parsed < 1) {
+        return NextResponse.json(
+          { success: false, message: 'limit invalide (doit etre un entier >= 1)' },
+          { status: 400 }
+        )
+      }
+      limit = Math.min(parsed, 100)
+    }
+
+    // Validate offset (must be non-negative integer if provided)
+    let offset = 0
+    if (offsetParam !== null) {
+      const parsed = parseInt(offsetParam, 10)
+      if (isNaN(parsed) || parsed < 0) {
+        return NextResponse.json(
+          { success: false, message: 'offset invalide (doit etre un entier >= 0)' },
+          { status: 400 }
+        )
+      }
+      offset = parsed
+    }
+
     const status = searchParams.get('status') // Optional filter: 'success', 'error', 'pending'
 
     // Build query
@@ -153,14 +180,18 @@ export async function DELETE(
     // Parse query params for optional filters
     const { searchParams } = new URL(request.url)
     const olderThanDaysParam = searchParams.get('older_than_days')
-    const olderThanDays = olderThanDaysParam ? parseInt(olderThanDaysParam, 10) : 0
+    let olderThanDays = 0
 
-    // Validate older_than_days
-    if (olderThanDaysParam !== null && (isNaN(olderThanDays) || olderThanDays <= 0)) {
-      return NextResponse.json(
-        { success: false, message: 'older_than_days doit etre un nombre entier positif' },
-        { status: 400 }
-      )
+    // Validate older_than_days strictly (must be positive integer, no decimals)
+    if (olderThanDaysParam !== null) {
+      const parsed = Number(olderThanDaysParam)
+      if (!Number.isInteger(parsed) || parsed <= 0) {
+        return NextResponse.json(
+          { success: false, message: 'older_than_days doit etre un nombre entier positif' },
+          { status: 400 }
+        )
+      }
+      olderThanDays = parsed
     }
 
     let query = supabase

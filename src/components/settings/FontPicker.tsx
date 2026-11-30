@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import { ChevronDown, Check } from 'lucide-react'
 import { useDisplaySettings, FontFamily, FONT_OPTIONS } from '@/hooks/useDisplaySettings'
 
@@ -19,19 +19,84 @@ const FONT_CSS: Record<FontFamily, string> = {
 export function FontPicker() {
   const { fontFamily, setFontFamily } = useDisplaySettings()
   const [isOpen, setIsOpen] = useState(false)
+  const [focusedIndex, setFocusedIndex] = useState(-1)
   const dropdownRef = useRef<HTMLDivElement>(null)
+  const optionRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   // Close dropdown when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsOpen(false)
+        setFocusedIndex(-1)
       }
     }
 
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
+
+  // Reset focus index when opening dropdown
+  useEffect(() => {
+    if (isOpen) {
+      const currentIndex = FONT_OPTIONS.findIndex((f) => f.value === fontFamily)
+      setFocusedIndex(currentIndex >= 0 ? currentIndex : 0)
+    }
+  }, [isOpen, fontFamily])
+
+  // Scroll focused option into view
+  useEffect(() => {
+    if (isOpen && focusedIndex >= 0 && optionRefs.current[focusedIndex]) {
+      optionRefs.current[focusedIndex]?.scrollIntoView({ block: 'nearest' })
+    }
+  }, [isOpen, focusedIndex])
+
+  // Keyboard navigation handler
+  const handleKeyDown = useCallback(
+    (event: React.KeyboardEvent) => {
+      if (!isOpen) {
+        // Open on ArrowDown or Enter when closed
+        if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          setIsOpen(true)
+        }
+        return
+      }
+
+      switch (event.key) {
+        case 'ArrowDown':
+          event.preventDefault()
+          setFocusedIndex((prev) => Math.min(prev + 1, FONT_OPTIONS.length - 1))
+          break
+        case 'ArrowUp':
+          event.preventDefault()
+          setFocusedIndex((prev) => Math.max(prev - 1, 0))
+          break
+        case 'Enter':
+        case ' ':
+          event.preventDefault()
+          if (focusedIndex >= 0 && focusedIndex < FONT_OPTIONS.length) {
+            setFontFamily(FONT_OPTIONS[focusedIndex].value)
+            setIsOpen(false)
+          }
+          break
+        case 'Escape':
+          event.preventDefault()
+          setIsOpen(false)
+          setFocusedIndex(-1)
+          break
+        case 'Home':
+          event.preventDefault()
+          setFocusedIndex(0)
+          break
+        case 'End':
+          event.preventDefault()
+          setFocusedIndex(FONT_OPTIONS.length - 1)
+          break
+      }
+    },
+    [isOpen, focusedIndex, setFontFamily]
+  )
 
   const currentFont = FONT_OPTIONS.find((f) => f.value === fontFamily)
 
@@ -49,6 +114,7 @@ export function FontPicker() {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
+          onKeyDown={handleKeyDown}
           className={`w-full h-12 px-4 flex items-center justify-between rounded-[10px] border transition-all duration-200 ${
             isOpen
               ? 'border-[#0066FF] ring-2 ring-[#0066FF]/20'
@@ -56,6 +122,7 @@ export function FontPicker() {
           } bg-white dark:bg-[#0D1117]`}
           aria-haspopup="listbox"
           aria-expanded={isOpen}
+          aria-activedescendant={isOpen && focusedIndex >= 0 ? `font-option-${focusedIndex}` : undefined}
           aria-label="Selectionner une police"
         >
           <span
@@ -78,16 +145,23 @@ export function FontPicker() {
             role="listbox"
             aria-label="Liste des polices"
           >
-            {FONT_OPTIONS.map((font) => (
+            {FONT_OPTIONS.map((font, index) => (
               <button
                 key={font.value}
+                ref={(el) => { optionRefs.current[index] = el }}
+                id={`font-option-${index}`}
                 type="button"
                 onClick={() => {
                   setFontFamily(font.value)
                   setIsOpen(false)
                 }}
-                className={`w-full px-4 py-3 flex items-center justify-between hover:bg-[#F5F6F8] dark:hover:bg-[#21262D] transition-colors ${
-                  fontFamily === font.value ? 'bg-[#0066FF]/5 dark:bg-[#58A6FF]/10' : ''
+                onMouseEnter={() => setFocusedIndex(index)}
+                className={`w-full px-4 py-3 flex items-center justify-between transition-colors ${
+                  focusedIndex === index
+                    ? 'bg-[#F5F6F8] dark:bg-[#21262D]'
+                    : fontFamily === font.value
+                      ? 'bg-[#0066FF]/5 dark:bg-[#58A6FF]/10'
+                      : 'hover:bg-[#F5F6F8] dark:hover:bg-[#21262D]'
                 }`}
                 role="option"
                 aria-selected={fontFamily === font.value}

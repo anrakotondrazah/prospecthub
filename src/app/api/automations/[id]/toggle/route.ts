@@ -11,8 +11,28 @@ export async function POST(
     const supabase = await createClient()
 
     // Parse request body for optional status override
-    const body = await request.json().catch(() => ({}))
-    const requestedStatus = body?.status as 'active' | 'paused' | undefined
+    const body = await request.json().catch(() => null)
+
+    // Reject malformed JSON (null means parse failed on non-empty body)
+    if (body === null) {
+      // Check if there was actually a body to parse
+      const contentLength = request.headers.get('content-length')
+      if (contentLength && parseInt(contentLength, 10) > 0) {
+        return NextResponse.json(
+          { success: false, message: 'Corps de requete JSON invalide' },
+          { status: 400 }
+        )
+      }
+    }
+
+    // Validate status if provided
+    const requestedStatus = body?.status
+    if (requestedStatus !== undefined && !['active', 'paused'].includes(requestedStatus)) {
+      return NextResponse.json(
+        { success: false, message: 'status invalide (valeurs autorisees: active, paused)' },
+        { status: 400 }
+      )
+    }
 
     // Auth check
     const {
@@ -57,8 +77,8 @@ export async function POST(
 
     // Determine new status: use requested status if provided, otherwise toggle
     let newStatus: 'active' | 'paused'
-    if (requestedStatus && ['active', 'paused'].includes(requestedStatus)) {
-      newStatus = requestedStatus
+    if (requestedStatus) {
+      newStatus = requestedStatus as 'active' | 'paused'
     } else if (automation.status === 'active') {
       newStatus = 'paused'
     } else if (automation.status === 'paused' || automation.status === 'draft') {

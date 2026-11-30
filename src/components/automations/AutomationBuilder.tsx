@@ -4,6 +4,7 @@ import { Zap, Save, X } from 'lucide-react'
 import type { AutomationData, TriggerConfig, ConditionData, ActionData } from '@/lib/automations/types'
 import { TriggerSelector } from './TriggerSelector'
 import { TriggerConfig as TriggerConfigComponent } from './TriggerConfig'
+import { TRIGGER_DEFINITIONS } from '@/lib/automations/triggers'
 import { ConditionBuilder } from './ConditionBuilder'
 import { ActionBuilder } from './ActionBuilder'
 import { FillButton } from '@/components/ui/buttons'
@@ -57,8 +58,11 @@ export function AutomationBuilder({
       trigger_type: triggerType,
       trigger_config: {}, // Reset config when trigger changes
     })
-    // Clear conditions when trigger changes (available fields may differ)
-    onUpdateConditions([])
+    // Keep only conditions that are compatible with the new trigger
+    const newTriggerDef = TRIGGER_DEFINITIONS[triggerType]
+    const compatibleFields = new Set(newTriggerDef.availableFields)
+    const validConditions = conditions.filter((c) => compatibleFields.has(c.field_name))
+    onUpdateConditions(validConditions)
   }
 
   const handleTriggerConfigChange = (config: TriggerConfig) => {

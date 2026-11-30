@@ -106,6 +106,16 @@ export function ActionConfigModal({
         }
       }
 
+      // Validation pour update_lead/update_deal: au moins 1 field_update avec field_name non-vide
+      if (currentAction.action_type === 'update_lead' || currentAction.action_type === 'update_deal') {
+        const updates = getFieldUpdates(currentAction.action_config)
+        const validUpdates = updates.filter((u) => u.field && u.field.trim() !== '')
+        if (validUpdates.length === 0) {
+          setError('Au moins un champ avec un nom valide est requis')
+          return
+        }
+      }
+
       onSave(currentAction)
       onClose()
     },
@@ -298,9 +308,10 @@ export function ActionConfigModal({
                     min="0"
                     max="365"
                     value={currentAction.action_config.due_days ?? 1}
-                    onChange={(e) =>
-                      handleConfigChange('due_days', parseInt(e.target.value, 10) || 1)
-                    }
+                    onChange={(e) => {
+                      const val = parseInt(e.target.value, 10)
+                      handleConfigChange('due_days', Number.isNaN(val) ? 1 : val)
+                    }}
                     className="w-32 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
                   />
                 </div>

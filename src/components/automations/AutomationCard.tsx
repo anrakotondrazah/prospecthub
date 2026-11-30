@@ -160,7 +160,7 @@ export function AutomationCard({
           Voir les details
         </button>
 
-        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
           {automation.status !== 'archived' && (
             <>
               <button

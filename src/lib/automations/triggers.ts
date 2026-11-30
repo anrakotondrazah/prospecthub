@@ -29,7 +29,9 @@ export interface TriggerDefinition {
   entityType: 'lead' | 'deal' | 'form' | 'task'
   /** Champs disponibles pour les conditions */
   availableFields: string[]
-  /** Configuration requise pour ce declencheur */
+  /** Champs configurables dans l'editor (optionnels, affiches selon contexte) */
+  configFields?: string[]
+  /** Champs strictement requis pour validation (doivent etre remplis) */
   requiredConfig?: string[]
 }
 
@@ -78,7 +80,8 @@ export const TRIGGER_DEFINITIONS: Record<TriggerType, TriggerDefinition> = {
       'owner_id',
       'tags',
     ],
-    requiredConfig: ['field_changed'],
+    // field_changed est optionnel: si absent, declenche sur tout changement
+    configFields: ['field_changed'],
   },
 
   deal_created: {
@@ -125,7 +128,8 @@ export const TRIGGER_DEFINITIONS: Record<TriggerType, TriggerDefinition> = {
       'expected_close_date',
       'tags',
     ],
-    requiredConfig: ['from_stage_id', 'to_stage_id'],
+    // from_stage_id et to_stage_id sont optionnels: si absents, declenche sur tout changement d'etape
+    configFields: ['from_stage_id', 'to_stage_id'],
   },
 
   deal_stale: {

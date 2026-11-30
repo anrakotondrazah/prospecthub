@@ -35,7 +35,7 @@ export function TriggerSelector({ value, onChange, disabled }: TriggerSelectorPr
           return (
             <label
               key={triggerType}
-              className={`relative flex items-start gap-3 p-4 rounded-[14px] border cursor-pointer transition-all ${
+              className={`relative flex items-start gap-3 p-4 rounded-[14px] border cursor-pointer transition-all focus-within:ring-2 focus-within:ring-[#0066FF] ${
                 disabled ? 'opacity-50 cursor-not-allowed' : ''
               } ${
                 isSelected

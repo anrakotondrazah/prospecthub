@@ -57,6 +57,12 @@ function validateAutomationUpdate(
   return { valid: true }
 }
 
+// Helper: validate numeric ID
+function isValidNumericId(id: string): boolean {
+  const parsed = Number(id)
+  return Number.isInteger(parsed) && parsed > 0
+}
+
 // GET - Fetch automation by ID with conditions and actions
 export async function GET(
   request: NextRequest,
@@ -64,6 +70,15 @@ export async function GET(
 ) {
   try {
     const { id } = await params
+
+    // Validate id is numeric
+    if (!isValidNumericId(id)) {
+      return NextResponse.json(
+        { success: false, message: 'ID invalide (doit etre un entier positif)' },
+        { status: 400 }
+      )
+    }
+
     const supabase = await createClient()
 
     // Auth check
@@ -112,10 +127,10 @@ export async function GET(
       )
     }
 
-    // Sort actions by order_index
+    // Sort actions by display_order
     if (automation.actions && Array.isArray(automation.actions)) {
-      automation.actions.sort((a: { order_index: number }, b: { order_index: number }) =>
-        (a.order_index || 0) - (b.order_index || 0)
+      automation.actions.sort((a: { display_order?: number }, b: { display_order?: number }) =>
+        (a.display_order ?? 0) - (b.display_order ?? 0)
       )
     }
 
@@ -136,6 +151,15 @@ export async function PATCH(
 ) {
   try {
     const { id } = await params
+
+    // Validate id is numeric
+    if (!isValidNumericId(id)) {
+      return NextResponse.json(
+        { success: false, message: 'ID invalide (doit etre un entier positif)' },
+        { status: 400 }
+      )
+    }
+
     const supabase = await createClient()
 
     // Auth check
@@ -187,7 +211,10 @@ export async function PATCH(
     if (name !== undefined) updateData.name = name
     if (description !== undefined) updateData.description = description
     if (trigger_type !== undefined) updateData.trigger_type = trigger_type
-    if (trigger_config !== undefined) updateData.trigger_config = trigger_config || {}
+    // Only update trigger_config if it's a non-null object (don't allow null to clear config)
+    if (trigger_config !== undefined && trigger_config !== null) {
+      updateData.trigger_config = trigger_config
+    }
     if (status !== undefined) updateData.status = status
     if (settings !== undefined) updateData.settings = settings
 
@@ -202,9 +229,11 @@ export async function PATCH(
 
     if (updateError) {
       console.error('Error updating automation:', updateError)
+      // Distinguish between not found (PGRST116) and DB errors
+      const isNotFound = updateError.code === 'PGRST116' || updateError.message?.includes('no rows')
       return NextResponse.json(
-        { success: false, message: 'Erreur lors de la mise a jour de l\'automation' },
-        { status: 500 }
+        { success: false, message: isNotFound ? 'Automation non trouvee' : 'Erreur lors de la mise a jour de l\'automation' },
+        { status: isNotFound ? 404 : 500 }
       )
     }
 
@@ -225,6 +254,15 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params
+
+    // Validate id is numeric
+    if (!isValidNumericId(id)) {
+      return NextResponse.json(
+        { success: false, message: 'ID invalide (doit etre un entier positif)' },
+        { status: 400 }
+      )
+    }
+
     const supabase = await createClient()
 
     // Auth check

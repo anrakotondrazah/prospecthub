@@ -46,8 +46,11 @@ export function usePagination({
   const searchParams = useSearchParams()
 
   // Read from URL params (limit capped at 100 for security)
-  const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10))
-  const limit = Math.max(1, Math.min(100, parseInt(searchParams.get('limit') || String(defaultLimit), 10)))
+  // Fix: Handle NaN from parseInt (e.g., "?page=abc")
+  const parsedPage = parseInt(searchParams.get('page') || '1', 10)
+  const page = Number.isFinite(parsedPage) ? Math.max(1, parsedPage) : 1
+  const parsedLimit = parseInt(searchParams.get('limit') || String(defaultLimit), 10)
+  const limit = Number.isFinite(parsedLimit) ? Math.max(1, Math.min(100, parsedLimit)) : defaultLimit
 
   // Calculate derived values
   const totalPages = Math.max(1, Math.ceil(totalCount / limit))

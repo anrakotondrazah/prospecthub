@@ -30,25 +30,32 @@ const ALLOWED_OPERATORS = [
 
 // Validation helper for condition
 function validateCondition(
-  data: Record<string, unknown>
+  data: unknown
 ): { valid: true } | { valid: false; message: string } {
+  // Reject null, undefined, arrays, non-objects
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    return { valid: false, message: 'Condition invalide (doit etre un objet non-null)' }
+  }
+
+  const condition = data as Record<string, unknown>
+
   // field_type validation
-  if (data.field_type !== undefined) {
-    if (!ALLOWED_FIELD_TYPES.includes(data.field_type as typeof ALLOWED_FIELD_TYPES[number])) {
+  if (condition.field_type !== undefined) {
+    if (!ALLOWED_FIELD_TYPES.includes(condition.field_type as typeof ALLOWED_FIELD_TYPES[number])) {
       return { valid: false, message: `field_type invalide (valeurs autorisees: ${ALLOWED_FIELD_TYPES.join(', ')})` }
     }
   }
 
   // field_name validation
-  if (data.field_name !== undefined && data.field_name !== null) {
-    if (typeof data.field_name !== 'string' || data.field_name.trim() === '') {
+  if (condition.field_name !== undefined && condition.field_name !== null) {
+    if (typeof condition.field_name !== 'string' || condition.field_name.trim() === '') {
       return { valid: false, message: 'field_name invalide (doit etre une string non vide)' }
     }
   }
 
   // operator validation
-  if (data.operator !== undefined) {
-    if (!ALLOWED_OPERATORS.includes(data.operator as typeof ALLOWED_OPERATORS[number])) {
+  if (condition.operator !== undefined) {
+    if (!ALLOWED_OPERATORS.includes(condition.operator as typeof ALLOWED_OPERATORS[number])) {
       return { valid: false, message: `operator invalide (valeurs autorisees: ${ALLOWED_OPERATORS.join(', ')})` }
     }
   }
@@ -121,12 +128,13 @@ export async function GET(
       return accessCheck.response
     }
 
-    // Fetch conditions
+    // Fetch conditions (sorted by condition_group then display_order)
     const { data: conditions, error: fetchError } = await supabase
       .from('automation_conditions')
       .select('*')
       .eq('automation_id', id)
-      .order('created_at', { ascending: true })
+      .order('condition_group', { ascending: true })
+      .order('display_order', { ascending: true })
 
     if (fetchError) {
       console.error('Error fetching conditions:', fetchError)
@@ -310,9 +318,9 @@ export async function PUT(
     const existingIds = new Set(existingConditions?.map((c) => c.id) || [])
 
     // Separate conditions into updates vs inserts
-    const conditionsWithId: Array<{ id: string; data: Record<string, unknown> }> = []
+    const conditionsWithId: Array<{ id: number; data: Record<string, unknown> }> = []
     const conditionsToInsert: Array<Record<string, unknown>> = []
-    const preservedIds = new Set<string>()
+    const preservedIds = new Set<number>()
 
     conditions.forEach((c: Record<string, unknown>, index: number) => {
       const conditionData = {
@@ -327,9 +335,10 @@ export async function PUT(
         display_order: c.display_order ?? index,
       }
 
-      if (c.id && typeof c.id === 'string' && existingIds.has(c.id)) {
-        conditionsWithId.push({ id: c.id, data: conditionData })
-        preservedIds.add(c.id)
+      const conditionId = Number(c.id)
+      if (c.id != null && Number.isInteger(conditionId) && existingIds.has(conditionId)) {
+        conditionsWithId.push({ id: conditionId, data: conditionData })
+        preservedIds.add(conditionId)
       } else {
         conditionsToInsert.push(conditionData)
       }
@@ -381,15 +390,24 @@ export async function PUT(
     }
 
     // Fetch updated conditions
-    const { data: updatedConditions } = await supabase
+    const { data: updatedConditions, error: readbackError } = await supabase
       .from('automation_conditions')
       .select('*')
       .eq('automation_id', id)
+      .order('condition_group', { ascending: true })
       .order('display_order', { ascending: true })
+
+    if (readbackError) {
+      console.error('Error reading back conditions:', readbackError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la relecture des conditions' },
+        { status: 500 }
+      )
+    }
 
     return NextResponse.json({
       success: true,
-      conditions: updatedConditions || [],
+      conditions: updatedConditions ?? [],
     })
   } catch (error) {
     console.error('Conditions API error:', error)

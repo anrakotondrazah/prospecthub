@@ -217,8 +217,11 @@ export function getTriggersByEntityType(
 
 /**
  * Verifie si un declencheur necessite une configuration
+ * Retourne true si configFields OU requiredConfig sont definis
  */
 export function triggerRequiresConfig(type: TriggerType): boolean {
   const definition = TRIGGER_DEFINITIONS[type]
-  return Boolean(definition.requiredConfig && definition.requiredConfig.length > 0)
+  const hasConfigFields = Boolean(definition.configFields && definition.configFields.length > 0)
+  const hasRequiredConfig = Boolean(definition.requiredConfig && definition.requiredConfig.length > 0)
+  return hasConfigFields || hasRequiredConfig
 }

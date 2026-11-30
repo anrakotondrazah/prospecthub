@@ -74,8 +74,15 @@ export async function GET(
     // Validate limit (must be positive integer if provided)
     let limit = 50
     if (limitParam !== null) {
+      // Reject non-integer strings like "1.5" or "10junk"
+      if (!/^\d+$/.test(limitParam)) {
+        return NextResponse.json(
+          { success: false, message: 'limit invalide (doit etre un entier >= 1)' },
+          { status: 400 }
+        )
+      }
       const parsed = parseInt(limitParam, 10)
-      if (isNaN(parsed) || parsed < 1) {
+      if (parsed < 1) {
         return NextResponse.json(
           { success: false, message: 'limit invalide (doit etre un entier >= 1)' },
           { status: 400 }
@@ -87,13 +94,14 @@ export async function GET(
     // Validate offset (must be non-negative integer if provided)
     let offset = 0
     if (offsetParam !== null) {
-      const parsed = parseInt(offsetParam, 10)
-      if (isNaN(parsed) || parsed < 0) {
+      // Reject non-integer strings like "1.5" or "10junk"
+      if (!/^\d+$/.test(offsetParam)) {
         return NextResponse.json(
           { success: false, message: 'offset invalide (doit etre un entier >= 0)' },
           { status: 400 }
         )
       }
+      const parsed = parseInt(offsetParam, 10)
       offset = parsed
     }
 

@@ -46,11 +46,12 @@ function validateCondition(
     }
   }
 
-  // field_name validation
-  if (condition.field_name !== undefined && condition.field_name !== null) {
-    if (typeof condition.field_name !== 'string' || condition.field_name.trim() === '') {
-      return { valid: false, message: 'field_name invalide (doit etre une string non vide)' }
-    }
+  // field_path validation (required)
+  if (condition.field_path === undefined || condition.field_path === null || condition.field_path === '') {
+    return { valid: false, message: 'field_path est requis et ne peut pas etre vide' }
+  }
+  if (typeof condition.field_path !== 'string') {
+    return { valid: false, message: 'field_path doit etre une string' }
   }
 
   // operator validation
@@ -323,10 +324,10 @@ export async function PUT(
     const preservedIds = new Set<number>()
 
     conditions.forEach((c: Record<string, unknown>, index: number) => {
+      // Note: field_type and field_name do not exist in DB schema (020_automations.sql)
+      // Only field_path is used for condition evaluation
       const conditionData = {
         automation_id: id,
-        field_type: c.field_type || 'lead_field',
-        field_name: c.field_name || null,
         field_path: c.field_path || null,
         operator: c.operator || 'equals',
         value: c.value !== undefined ? c.value : null,

@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect } from 'react'
 import { X, Plus, Trash2 } from 'lucide-react'
 import type { ActionData, ActionType, ActionConfig } from '@/lib/automations/types'
-import { ACTION_DEFINITIONS, getAvailableActions } from '@/lib/automations/actions'
+import { ACTION_DEFINITIONS, getAvailableActions, validateActionConfig } from '@/lib/automations/actions'
 
 type FieldUpdate = { field: string; value: string | number | boolean }
 
@@ -96,14 +96,17 @@ export function ActionConfigModal({
       e.preventDefault()
       setError(null)
 
-      // Validation basique
-      const def = ACTION_DEFINITIONS[currentAction.action_type]
-      for (const field of def.requiredConfig) {
-        const value = currentAction.action_config[field]
-        if (value === undefined || value === null || value === '') {
-          setError(`Le champ "${field}" est requis`)
+      // Validation via validateActionConfig (gere tous les types y compris wait)
+      const validation = validateActionConfig(currentAction.action_type, currentAction.action_config)
+      if (!validation.valid) {
+        // Message d'erreur specifique pour l'action wait
+        if (currentAction.action_type === 'wait' && validation.missingFields.includes('wait_duration')) {
+          setError('Veuillez definir un delai d\'attente (jours, heures ou minutes)')
           return
         }
+        // Message generique pour les autres champs manquants
+        setError(`Le champ "${validation.missingFields[0]}" est requis`)
+        return
       }
 
       // Validation pour update_lead/update_deal: au moins 1 field_update avec field_name non-vide

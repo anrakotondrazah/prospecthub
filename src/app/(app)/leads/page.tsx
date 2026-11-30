@@ -76,8 +76,9 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
     .select('*', { count: 'exact', head: true })
     .eq('organization_id', orgId)
 
-  // Fix: Handle countError - use 0 as fallback but log the error
-  const totalCount = countError ? 0 : (rawCount ?? 0)
+  // Fix: Handle countError - show recoverable error if leads might exist
+  const hasCountError = !!countError
+  const totalCount = rawCount ?? 0
 
   // Fix: Normalize page BEFORE making leads query to prevent desync
   const totalPages = Math.max(1, Math.ceil(totalCount / limit))
@@ -122,5 +123,5 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
     )
   }
 
-  return <LeadsPageClient initialLeads={leads || []} organizationId={orgId} totalCount={totalCount ?? 0} />
+  return <LeadsPageClient initialLeads={leads || []} organizationId={orgId} totalCount={totalCount ?? 0} hasCountError={hasCountError} />
 }

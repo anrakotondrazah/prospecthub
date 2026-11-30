@@ -11,13 +11,14 @@ export async function POST(
     const supabase = await createClient()
 
     // Parse request body for optional status override
-    const body = await request.json().catch(() => null)
+    // Read body once and distinguish empty body from malformed JSON
+    const text = await request.text()
+    let body: { status?: string } | null = null
 
-    // Reject malformed JSON (null means parse failed on non-empty body)
-    if (body === null) {
-      // Check if there was actually a body to parse
-      const contentLength = request.headers.get('content-length')
-      if (contentLength && parseInt(contentLength, 10) > 0) {
+    if (text) {
+      try {
+        body = JSON.parse(text)
+      } catch {
         return NextResponse.json(
           { success: false, message: 'Corps de requete JSON invalide' },
           { status: 400 }

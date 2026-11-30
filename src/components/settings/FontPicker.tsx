@@ -36,13 +36,11 @@ export function FontPicker() {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  // Reset focus index when opening dropdown
-  useEffect(() => {
-    if (isOpen) {
-      const currentIndex = FONT_OPTIONS.findIndex((f) => f.value === fontFamily)
-      setFocusedIndex(currentIndex >= 0 ? currentIndex : 0)
-    }
-  }, [isOpen, fontFamily])
+  // Helper to compute initial focused index when opening
+  const getInitialFocusedIndex = useCallback(() => {
+    const currentIndex = FONT_OPTIONS.findIndex((f) => f.value === fontFamily)
+    return currentIndex >= 0 ? currentIndex : 0
+  }, [fontFamily])
 
   // Scroll focused option into view
   useEffect(() => {
@@ -58,6 +56,7 @@ export function FontPicker() {
         // Open on ArrowDown or Enter when closed
         if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
           event.preventDefault()
+          setFocusedIndex(getInitialFocusedIndex())
           setIsOpen(true)
         }
         return
@@ -95,7 +94,7 @@ export function FontPicker() {
           break
       }
     },
-    [isOpen, focusedIndex, setFontFamily]
+    [isOpen, focusedIndex, setFontFamily, getInitialFocusedIndex]
   )
 
   const currentFont = FONT_OPTIONS.find((f) => f.value === fontFamily)
@@ -113,15 +112,22 @@ export function FontPicker() {
       <div className="relative max-w-md" ref={dropdownRef}>
         <button
           type="button"
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() => {
+            if (!isOpen) {
+              setFocusedIndex(getInitialFocusedIndex())
+            }
+            setIsOpen(!isOpen)
+          }}
           onKeyDown={handleKeyDown}
           className={`w-full h-12 px-4 flex items-center justify-between rounded-[10px] border transition-all duration-200 ${
             isOpen
               ? 'border-[#0066FF] ring-2 ring-[#0066FF]/20'
               : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/30'
           } bg-white dark:bg-[#0D1117]`}
+          role="combobox"
           aria-haspopup="listbox"
           aria-expanded={isOpen}
+          aria-controls="font-listbox"
           aria-activedescendant={isOpen && focusedIndex >= 0 ? `font-option-${focusedIndex}` : undefined}
           aria-label="Selectionner une police"
         >
@@ -141,6 +147,7 @@ export function FontPicker() {
         {/* Dropdown menu */}
         {isOpen && (
           <div
+            id="font-listbox"
             className="absolute z-50 w-full mt-2 py-2 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] shadow-lg max-h-80 overflow-y-auto"
             role="listbox"
             aria-label="Liste des polices"

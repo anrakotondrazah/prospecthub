@@ -116,32 +116,57 @@ export function AutomationDetailClient({
   }
 
   const handleSave = async () => {
-    // Capture current values at save time
+    // Capture current values at save time (including status, conditions, actions)
     const savedPayload = {
       name: automation.name,
       description: automation.description,
       trigger_type: automation.trigger_type,
       trigger_config: automation.trigger_config,
+      status: automation.status,
     }
+    const savedConditions = automation.conditions
+    const savedActions = automation.actions
 
     setIsSaving(true)
     try {
+      // 1. Save main automation data
       const res = await fetch(`/api/automations/${automation.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(savedPayload),
       })
 
-      if (!res.ok) throw new Error('Erreur lors de la sauvegarde')
+      if (!res.ok) throw new Error('Erreur lors de la sauvegarde de l\'automation')
+
+      // 2. Persist conditions via dedicated endpoint
+      const conditionsRes = await fetch(`/api/automations/${automation.id}/conditions`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(savedConditions),
+      })
+
+      if (!conditionsRes.ok) throw new Error('Erreur lors de la sauvegarde des conditions')
+
+      // 3. Persist actions via dedicated endpoint
+      const actionsRes = await fetch(`/api/automations/${automation.id}/actions`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(savedActions),
+      })
+
+      if (!actionsRes.ok) throw new Error('Erreur lors de la sauvegarde des actions')
 
       // Only clear hasChanges if current values match what was saved
-      // (user may have edited during save)
+      // (user may have edited during save) - ALL 3 saves must succeed to reach here
       setAutomation((current) => {
         const unchanged =
           current.name === savedPayload.name &&
           current.description === savedPayload.description &&
           current.trigger_type === savedPayload.trigger_type &&
-          JSON.stringify(current.trigger_config) === JSON.stringify(savedPayload.trigger_config)
+          current.status === savedPayload.status &&
+          JSON.stringify(current.trigger_config) === JSON.stringify(savedPayload.trigger_config) &&
+          JSON.stringify(current.conditions) === JSON.stringify(savedConditions) &&
+          JSON.stringify(current.actions) === JSON.stringify(savedActions)
         if (unchanged) {
           setHasChanges(false)
         }
@@ -150,7 +175,7 @@ export function AutomationDetailClient({
       router.refresh()
     } catch (err) {
       console.error('Save error:', err)
-      alert('Erreur lors de la sauvegarde')
+      alert(err instanceof Error ? err.message : 'Erreur lors de la sauvegarde')
     } finally {
       setIsSaving(false)
     }

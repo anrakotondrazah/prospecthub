@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
@@ -38,6 +38,13 @@ export function CompaniesPageClient({ initialCompanies, organizationId, totalCou
   const supabase = createClient()
 
   const pagination = usePagination({ totalCount })
+
+  // Sync companies when server props change (page navigation)
+  useEffect(() => {
+    setCompanies(initialCompanies)
+    // Clear selection when page changes
+    setSelectedIds(new Set())
+  }, [initialCompanies])
 
   const handleImport = useCallback(async (importedCompanies: Record<string, string>[]) => {
     let success = 0
@@ -270,6 +277,13 @@ export function CompaniesPageClient({ initialCompanies, organizationId, totalCou
           </table>
         </div>
 
+        {hasCountError && (
+          <div className="px-4 py-2 border-t border-border bg-[#FFF3E0] dark:bg-[#E65100]/10">
+            <p className="text-sm text-[#E65100]">
+              Impossible de recuperer le nombre total. La pagination peut etre incomplete.
+            </p>
+          </div>
+        )}
         {totalCount > 0 && (
           <div className="px-4 py-3 border-t border-border">
             <PaginationControls

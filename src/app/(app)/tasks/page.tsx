@@ -79,6 +79,7 @@ export default async function TasksPage({ searchParams }: TasksPageProps) {
     .select('id, uuid, title, description, status, priority, due_date')
     .eq('organization_id', orgId)
     .order('due_date', { ascending: true })
+    .order('id', { ascending: true })
     .range(offset, offset + limit - 1)
 
   if (tasksError) {
@@ -108,5 +109,9 @@ export default async function TasksPage({ searchParams }: TasksPageProps) {
     )
   }
 
-  return <TasksPageClient tasks={tasks || []} totalCount={totalCount} hasCountError={hasCountError} />
+  // Calculate today's date on server for consistent hydration
+  const serverNow = new Date()
+  const serverToday = new Date(Date.UTC(serverNow.getUTCFullYear(), serverNow.getUTCMonth(), serverNow.getUTCDate())).toISOString().split('T')[0]
+
+  return <TasksPageClient tasks={tasks || []} totalCount={totalCount} hasCountError={hasCountError} serverToday={serverToday} />
 }

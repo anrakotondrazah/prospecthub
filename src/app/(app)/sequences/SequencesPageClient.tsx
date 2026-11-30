@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { SequenceCard, type SequenceData } from '@/components/sequences/SequenceCard'
 import { CreateSequenceModal, type CreatedSequence } from '@/components/sequences/CreateSequenceModal'
@@ -38,6 +38,11 @@ export function SequencesPageClient({
   const [filter, setFilter] = useState<'all' | 'active' | 'paused' | 'draft'>('all')
 
   const pagination = usePagination({ totalCount })
+
+  // Sync sequences when server props change (page navigation)
+  useEffect(() => {
+    setSequences(initialSequences)
+  }, [initialSequences])
 
   // Calculate stats
   const stats: SequenceStats = {
@@ -272,8 +277,8 @@ export function SequencesPageClient({
             ))}
           </div>
 
-          {/* Pagination */}
-          {totalCount > 0 && (
+          {/* Pagination - always show if there are pages */}
+          {pagination.totalPages > 0 && (
             <PaginationControls
               page={pagination.page}
               totalPages={pagination.totalPages}

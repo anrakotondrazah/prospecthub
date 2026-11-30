@@ -104,6 +104,7 @@ export default async function SequencesPage({ searchParams }: SequencesPageProps
     .eq('organization_id', orgId)
     .neq('status', 'archived')
     .order('created_at', { ascending: false })
+    .order('id', { ascending: false })
     .range(offset, offset + limit - 1)
 
   // Transform data to include counts

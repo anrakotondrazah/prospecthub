@@ -77,6 +77,7 @@ export default async function CompaniesPage({ searchParams }: CompaniesPageProps
     .select('id, uuid, name, website, industry, employees_count, created_at')
     .eq('organization_id', orgId)
     .order('created_at', { ascending: false })
+    .order('id', { ascending: false })
     .range(offset, offset + limit - 1)
 
   if (companiesError) {

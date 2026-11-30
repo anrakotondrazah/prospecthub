@@ -70,14 +70,14 @@ export function BrandLoader({
         />
       </svg>
       <style jsx>{`
-        /* Orbit - le petit cercle orbite */
+        /* Orbit - le petit cercle orbite autour du grand */
         .loader-orbit .small-circle {
           transform-origin: 104px 128px;
           animation: orbit 2s linear infinite;
         }
         @keyframes orbit {
-          from { transform: rotate(0deg) translateX(88px); }
-          to { transform: rotate(360deg) translateX(88px); }
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
         }
 
         /* Pulse - scaling subtil */
@@ -141,8 +141,9 @@ export function BrandLoader({
           80%, 100% { stroke-dashoffset: 0; }
         }
 
-        /* Spin - rotation du petit cercle */
+        /* Spin - rotation avec arc visible */
         .loader-spin .small-circle {
+          stroke-dasharray: 245 82;
           transform-origin: 192px 128px;
           animation: spin 1s linear infinite;
         }

@@ -4,18 +4,26 @@ import { cn } from '@/lib/utils/cn'
 
 interface LogoProgressProps {
   value: number
+  label?: string
   className?: string
 }
 
 const BIG_CIRCUMFERENCE = 553
 const SMALL_CIRCUMFERENCE = 327
 
-export function LogoProgress({ value, className }: LogoProgressProps) {
+export function LogoProgress({ value, label = 'Progress', className }: LogoProgressProps) {
   const clampedValue = Math.min(100, Math.max(0, value))
   const bigOffset = BIG_CIRCUMFERENCE - (clampedValue / 100) * BIG_CIRCUMFERENCE
 
   return (
-    <div className={cn('logo-progress fusion-pulse', className)}>
+    <div
+      className={cn('logo-progress fusion-pulse', className)}
+      role="progressbar"
+      aria-valuenow={clampedValue}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={label}
+    >
       <svg viewBox="0 0 256 256">
         {/* Grand cercle */}
         <g className="big-circle-group">

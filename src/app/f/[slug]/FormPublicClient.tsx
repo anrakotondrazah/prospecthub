@@ -183,20 +183,25 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
               {field.required && <span className="text-[#B42318] ml-1">*</span>}
             </legend>
             <div className="space-y-2">
-              {field.options?.map((option) => (
-                <label key={option} className="flex items-center space-x-2 cursor-pointer">
-                  <AnimatedCheckbox
-                    id={`${field.name}-${option}`}
-                    checked={
-                      Array.isArray(formData[field.name]) &&
-                      (formData[field.name] as string[]).includes(option)
-                    }
-                    onChange={(checked) => handleCheckboxChange(field.name, option, checked)}
-                    aria-label={option}
-                  />
-                  <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{option}</span>
-                </label>
-              ))}
+              {field.options?.map((option, optionIndex) => {
+                // Use field index + option index for collision-free IDs
+                const fieldIndex = fields.indexOf(field)
+                const checkboxId = `field-${fieldIndex}-option-${optionIndex}`
+                return (
+                  <label key={option} className="flex items-center space-x-2 cursor-pointer">
+                    <AnimatedCheckbox
+                      id={checkboxId}
+                      checked={
+                        Array.isArray(formData[field.name]) &&
+                        (formData[field.name] as string[]).includes(option)
+                      }
+                      onChange={(checked) => handleCheckboxChange(field.name, option, checked)}
+                      aria-label={option}
+                    />
+                    <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{option}</span>
+                  </label>
+                )
+              })}
             </div>
           </fieldset>
         )

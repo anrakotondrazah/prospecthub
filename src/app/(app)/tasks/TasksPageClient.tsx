@@ -19,14 +19,14 @@ interface TasksPageClientProps {
   tasks: Task[]
   totalCount: number
   hasCountError: boolean
+  serverToday: string
 }
 
-export function TasksPageClient({ tasks, totalCount, hasCountError }: TasksPageClientProps) {
+export function TasksPageClient({ tasks, totalCount, hasCountError, serverToday }: TasksPageClientProps) {
   const pagination = usePagination({ totalCount })
 
-  // Normalize today's date to UTC for consistent comparison
-  const now = new Date()
-  const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).toISOString().split('T')[0]
+  // Use server-provided date for consistent SSR/hydration
+  const today = serverToday
 
   const pendingTasks = tasks?.filter((t) => t.status === 'pending') || []
   const inProgressTasks = tasks?.filter((t) => t.status === 'in_progress') || []

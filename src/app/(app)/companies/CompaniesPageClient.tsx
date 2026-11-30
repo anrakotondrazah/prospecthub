@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
@@ -29,22 +29,24 @@ interface CompaniesPageClientProps {
 
 export function CompaniesPageClient({ initialCompanies, organizationId, totalCount, hasCountError }: CompaniesPageClientProps) {
   const router = useRouter()
+  // Track previous props to detect page changes (React-recommended pattern)
+  const [prevInitial, setPrevInitial] = useState(initialCompanies)
   const [companies, setCompanies] = useState<Company[]>(initialCompanies)
   const [isImportModalOpen, setIsImportModalOpen] = useState(false)
   const [isExporting, setIsExporting] = useState(false)
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set())
   const [isPageLoading, setIsPageLoading] = useState(false)
 
+  // Sync companies when server props change (adjust state during render)
+  if (prevInitial !== initialCompanies) {
+    setPrevInitial(initialCompanies)
+    setCompanies(initialCompanies)
+    setSelectedIds(new Set())
+  }
+
   const supabase = createClient()
 
   const pagination = usePagination({ totalCount })
-
-  // Sync companies when server props change (page navigation)
-  useEffect(() => {
-    setCompanies(initialCompanies)
-    // Clear selection when page changes
-    setSelectedIds(new Set())
-  }, [initialCompanies])
 
   const handleImport = useCallback(async (importedCompanies: Record<string, string>[]) => {
     let success = 0

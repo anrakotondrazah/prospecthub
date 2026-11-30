@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { SequenceCard, type SequenceData } from '@/components/sequences/SequenceCard'
 import { CreateSequenceModal, type CreatedSequence } from '@/components/sequences/CreateSequenceModal'
@@ -33,16 +33,19 @@ export function SequencesPageClient({
   error,
 }: SequencesPageClientProps) {
   const router = useRouter()
+  // Track previous props to detect page changes (React-recommended pattern)
+  const [prevInitial, setPrevInitial] = useState(initialSequences)
   const [sequences, setSequences] = useState<SequenceData[]>(initialSequences)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [filter, setFilter] = useState<'all' | 'active' | 'paused' | 'draft'>('all')
 
   const pagination = usePagination({ totalCount })
 
-  // Sync sequences when server props change (page navigation)
-  useEffect(() => {
+  // Sync sequences when server props change (adjust state during render)
+  if (prevInitial !== initialSequences) {
+    setPrevInitial(initialSequences)
     setSequences(initialSequences)
-  }, [initialSequences])
+  }
 
   // Calculate stats
   const stats: SequenceStats = {

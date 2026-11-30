@@ -18,7 +18,7 @@ const defaultSettings: TriggerSettingsForm = {
   defaultTimezone: 'Europe/Paris',
 }
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
-import { SaveButton } from '@/components/ui/buttons'
+import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import {
   Zap,
   UserPlus,
@@ -357,24 +357,22 @@ export default function TriggersSettingsPage() {
             </div>
 
             {/* Business Hours */}
-            <div>
-              <label className="flex items-center gap-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={respectBusinessHours}
-                  onChange={(e) => updateSetting('respectBusinessHours', e.target.checked)}
-                  className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]"
-                />
-                <div>
-                  <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
-                    Respecter les heures de bureau
-                  </span>
-                  <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">
-                    Les actions seront reportees si declenchees en dehors des heures de bureau
-                    (9h-18h)
-                  </p>
-                </div>
-              </label>
+            <div className="flex items-center gap-3">
+              <AnimatedCheckbox
+                id="respectBusinessHours"
+                checked={respectBusinessHours}
+                onChange={(checked) => updateSetting('respectBusinessHours', checked)}
+                aria-label="Respecter les heures de bureau"
+              />
+              <div>
+                <label htmlFor="respectBusinessHours" className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] cursor-pointer">
+                  Respecter les heures de bureau
+                </label>
+                <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">
+                  Les actions seront reportees si declenchees en dehors des heures de bureau
+                  (9h-18h)
+                </p>
+              </div>
             </div>
 
             {/* Default Timezone */}

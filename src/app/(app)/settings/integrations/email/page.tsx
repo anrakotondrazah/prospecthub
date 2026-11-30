@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
-import { SaveButton } from '@/components/ui/buttons'
+import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import {
   Mail,
   Server,
@@ -351,17 +351,17 @@ export default function EmailIntegrationPage() {
               </div>
 
               <div className="md:col-span-2">
-                <label className="flex items-center gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
+                <div className="flex items-center gap-3">
+                  <AnimatedCheckbox
+                    id="smtp-tls"
                     checked={smtpConfig.tls}
-                    onChange={(e) => setSmtpConfig((prev) => ({ ...prev, tls: e.target.checked }))}
-                    className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]"
+                    onChange={(checked) => setSmtpConfig((prev) => ({ ...prev, tls: checked }))}
+                    aria-label="Activer TLS/SSL"
                   />
-                  <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
+                  <label htmlFor="smtp-tls" className="text-sm text-[#0D0F14] dark:text-[#E6EDF3] cursor-pointer">
                     Activer TLS/SSL
-                  </span>
-                </label>
+                  </label>
+                </div>
               </div>
             </div>
           )}

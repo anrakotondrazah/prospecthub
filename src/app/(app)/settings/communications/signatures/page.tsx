@@ -6,7 +6,7 @@ import { useState, useRef, useEffect } from 'react'
 
 const STORAGE_KEY = 'prospecthub_signatures'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
-import { SaveButton } from '@/components/ui/buttons'
+import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import {
   PenTool,
   Plus,
@@ -446,18 +446,17 @@ export default function SignaturesPage() {
 
               {/* Default toggle */}
               <div className="flex items-center gap-3">
-                <input
-                  type="checkbox"
+                <AnimatedCheckbox
                   id="isDefault"
                   checked={newSignature.isDefault}
-                  onChange={(e) =>
-                    setNewSignature((prev) => ({ ...prev, isDefault: e.target.checked }))
+                  onChange={(checked) =>
+                    setNewSignature((prev) => ({ ...prev, isDefault: checked }))
                   }
-                  className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]"
+                  aria-label="Definir comme signature par defaut"
                 />
                 <label
                   htmlFor="isDefault"
-                  className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]"
+                  className="text-sm text-[#0D0F14] dark:text-[#E6EDF3] cursor-pointer"
                 >
                   Definir comme signature par defaut
                 </label>

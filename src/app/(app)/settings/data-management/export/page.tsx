@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
-import { DownloadButton } from '@/components/ui/buttons'
+import { DownloadButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import { Download, FileDown, Check, Clock, Calendar, User } from 'lucide-react'
 
 interface ExportHistory {
@@ -152,11 +152,11 @@ export default function ExportPage() {
                     : 'border-[#E2E4E6] dark:border-[#30363D] hover:bg-[#F5F6F8] dark:hover:bg-[#21262D]'
                 }`}
               >
-                <input
-                  type="checkbox"
+                <AnimatedCheckbox
+                  id={`export-object-${obj.key}`}
                   checked={selectedObjects.includes(obj.key)}
                   onChange={() => toggleObject(obj.key)}
-                  className="w-4 h-4 rounded border-[#E2E4E6] text-[#0066FF] focus:ring-[#0066FF]"
+                  aria-label={`Exporter ${obj.label}`}
                 />
                 <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
                   {obj.label}

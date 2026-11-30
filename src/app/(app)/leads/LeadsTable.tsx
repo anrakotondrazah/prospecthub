@@ -480,11 +480,10 @@ export function LeadsTable({ leads }: LeadsTableProps) {
                       onClick={() => setSelectedLead(lead)}
                     >
                       <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
-                        <input
-                          type="checkbox"
+                        <AnimatedCheckbox
+                          id={`select-lead-${lead.id}`}
                           checked={selectedLeads.includes(lead.id)}
                           onChange={() => toggleSelect(lead.id)}
-                          className="w-4 h-4 rounded border-border accent-foreground"
                           aria-label={`Selectionner ${fullName}`}
                         />
                       </td>

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
-import { SaveButton } from '@/components/ui/buttons'
+import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
 
 interface AIFeature {
   id: string
@@ -114,12 +114,11 @@ export default function BreezePage() {
                         {feature.description}
                       </p>
                     </div>
-                    <input
-                      type="checkbox"
+                    <AnimatedCheckbox
                       id={feature.id}
                       checked={feature.enabled}
                       onChange={() => handleFeatureToggle(feature.id)}
-                      className="mt-1 w-4 h-4 text-[#0066FF] border-[#E2E4E6] dark:border-[#30363D] rounded focus:ring-[#0066FF]"
+                      aria-label={feature.name}
                     />
                   </div>
                 ))}

@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect } from 'react'
 import { X, Plus, Trash2 } from 'lucide-react'
+import { AnimatedCheckbox } from '@/components/ui/buttons'
 import type { ActionData, ActionType, ActionConfig } from '@/lib/automations/types'
 import { ACTION_DEFINITIONS, getAvailableActions, validateActionConfig } from '@/lib/automations/actions'
 
@@ -449,16 +450,15 @@ export function ActionConfigModal({
                   />
                 </div>
                 <div className="flex items-center gap-3">
-                  <input
-                    type="checkbox"
+                  <AnimatedCheckbox
                     id="notify_owner"
                     checked={currentAction.action_config.notify_owner ?? true}
-                    onChange={(e) => handleConfigChange('notify_owner', e.target.checked)}
-                    className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]/30"
+                    onChange={(checked) => handleConfigChange('notify_owner', checked)}
+                    aria-label="Notifier le proprietaire de l'entite"
                   />
                   <label
                     htmlFor="notify_owner"
-                    className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]"
+                    className="text-sm text-[#0D0F14] dark:text-[#E6EDF3] cursor-pointer"
                   >
                     Notifier le proprietaire de l&apos;entite
                   </label>

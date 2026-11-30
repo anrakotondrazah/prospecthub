@@ -23,7 +23,7 @@ const defaultSettings: SequenceSettingsForm = {
 }
 import Link from 'next/link'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
-import { SaveButton } from '@/components/ui/buttons'
+import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import {
   Mail,
   Plus,
@@ -383,23 +383,21 @@ export default function SequencesSettingsPage() {
             </div>
 
             {/* Pause Weekend */}
-            <div>
-              <label className="flex items-center gap-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={pauseWeekend}
-                  onChange={(e) => updateSetting('pauseWeekend', e.target.checked)}
-                  className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]"
-                />
-                <div>
-                  <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
-                    Pause automatique le weekend
-                  </span>
-                  <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">
-                    Les sequences seront mises en pause du samedi au dimanche
-                  </p>
-                </div>
-              </label>
+            <div className="flex items-center gap-3">
+              <AnimatedCheckbox
+                id="pauseWeekend"
+                checked={pauseWeekend}
+                onChange={(checked) => updateSetting('pauseWeekend', checked)}
+                aria-label="Pause automatique le weekend"
+              />
+              <div>
+                <label htmlFor="pauseWeekend" className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] cursor-pointer">
+                  Pause automatique le weekend
+                </label>
+                <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">
+                  Les sequences seront mises en pause du samedi au dimanche
+                </p>
+              </div>
             </div>
           </div>
         </div>

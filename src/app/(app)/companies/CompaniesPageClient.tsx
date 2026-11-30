@@ -2,10 +2,13 @@
 
 import { useState, useCallback } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { DownloadButton, UploadButton, FillButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import { ImportCSVModal, COMPANY_FIELD_LABELS } from '@/components/modals/ImportCSVModal'
 import { generateCSV, downloadCSV } from '@/lib/utils/csv'
+import { usePagination } from '@/hooks/usePagination'
+import { PaginationControls } from '@/components/ui/PaginationControls'
 
 interface Company {
   id: number
@@ -20,15 +23,21 @@ interface Company {
 interface CompaniesPageClientProps {
   initialCompanies: Company[]
   organizationId: number
+  totalCount: number
+  hasCountError: boolean
 }
 
-export function CompaniesPageClient({ initialCompanies, organizationId }: CompaniesPageClientProps) {
+export function CompaniesPageClient({ initialCompanies, organizationId, totalCount, hasCountError }: CompaniesPageClientProps) {
+  const router = useRouter()
   const [companies, setCompanies] = useState<Company[]>(initialCompanies)
   const [isImportModalOpen, setIsImportModalOpen] = useState(false)
   const [isExporting, setIsExporting] = useState(false)
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set())
+  const [isPageLoading, setIsPageLoading] = useState(false)
 
   const supabase = createClient()
+
+  const pagination = usePagination({ totalCount })
 
   const handleImport = useCallback(async (importedCompanies: Record<string, string>[]) => {
     let success = 0
@@ -56,20 +65,12 @@ export function CompaniesPageClient({ initialCompanies, organizationId }: Compan
     }
 
     if (success > 0) {
-      const { data: newCompanies } = await supabase
-        .from('companies')
-        .select('id, uuid, name, website, industry, employees_count, created_at')
-        .eq('organization_id', organizationId)
-        .order('created_at', { ascending: false })
-        .limit(50)
-
-      if (newCompanies) {
-        setCompanies(newCompanies)
-      }
+      // Refresh page to get updated data with pagination
+      router.refresh()
     }
 
     return { success, errors }
-  }, [organizationId, supabase])
+  }, [organizationId, supabase, router])
 
   const handleExport = useCallback(async () => {
     setIsExporting(true)
@@ -269,19 +270,21 @@ export function CompaniesPageClient({ initialCompanies, organizationId }: Compan
           </table>
         </div>
 
-        {companies.length > 0 && (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3 border-t border-border">
-            <p className="text-sm text-muted-foreground">
-              {companies.length} entreprise{companies.length > 1 ? 's' : ''}
-            </p>
-            <div className="flex items-center gap-2">
-              <FillButton disabled className="h-9 px-4 text-sm">
-                Précédent
-              </FillButton>
-              <FillButton disabled className="h-9 px-4 text-sm">
-                Suivant
-              </FillButton>
-            </div>
+        {totalCount > 0 && (
+          <div className="px-4 py-3 border-t border-border">
+            <PaginationControls
+              page={pagination.page}
+              totalPages={pagination.totalPages}
+              totalCount={pagination.totalCount}
+              startIndex={pagination.startIndex}
+              endIndex={pagination.endIndex}
+              hasPreviousPage={pagination.hasPreviousPage}
+              hasNextPage={pagination.hasNextPage}
+              onPageChange={pagination.goToPage}
+              onPreviousPage={pagination.previousPage}
+              onNextPage={pagination.nextPage}
+              className="mt-0"
+            />
           </div>
         )}
       </div>

@@ -6,11 +6,15 @@ import { SequenceCard, type SequenceData } from '@/components/sequences/Sequence
 import { CreateSequenceModal, type CreatedSequence } from '@/components/sequences/CreateSequenceModal'
 import { FillButton } from '@/components/ui/buttons'
 import { createClient } from '@/lib/supabase/client'
+import { usePagination } from '@/hooks/usePagination'
+import { PaginationControls } from '@/components/ui/PaginationControls'
 
 interface SequencesPageClientProps {
   initialSequences: SequenceData[]
   organizationId: number
   userId: string
+  totalCount: number
+  hasCountError: boolean
   error?: string
 }
 
@@ -24,12 +28,16 @@ export function SequencesPageClient({
   initialSequences,
   organizationId,
   userId,
+  totalCount,
+  hasCountError,
   error,
 }: SequencesPageClientProps) {
   const router = useRouter()
   const [sequences, setSequences] = useState<SequenceData[]>(initialSequences)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [filter, setFilter] = useState<'all' | 'active' | 'paused' | 'draft'>('all')
+
+  const pagination = usePagination({ totalCount })
 
   // Calculate stats
   const stats: SequenceStats = {
@@ -251,17 +259,35 @@ export function SequencesPageClient({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {filteredSequences.map((sequence) => (
-            <SequenceCard
-              key={sequence.id}
-              sequence={sequence}
-              onToggleStatus={handleToggleStatus}
-              onDelete={handleDelete}
-              onViewDetails={handleViewDetails}
+        <>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {filteredSequences.map((sequence) => (
+              <SequenceCard
+                key={sequence.id}
+                sequence={sequence}
+                onToggleStatus={handleToggleStatus}
+                onDelete={handleDelete}
+                onViewDetails={handleViewDetails}
+              />
+            ))}
+          </div>
+
+          {/* Pagination */}
+          {totalCount > 0 && (
+            <PaginationControls
+              page={pagination.page}
+              totalPages={pagination.totalPages}
+              totalCount={pagination.totalCount}
+              startIndex={pagination.startIndex}
+              endIndex={pagination.endIndex}
+              hasPreviousPage={pagination.hasPreviousPage}
+              hasNextPage={pagination.hasNextPage}
+              onPageChange={pagination.goToPage}
+              onPreviousPage={pagination.previousPage}
+              onNextPage={pagination.nextPage}
             />
-          ))}
-        </div>
+          )}
+        </>
       )}
 
       {/* Create Sequence Modal */}

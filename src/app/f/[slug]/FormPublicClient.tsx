@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Loader2, CheckCircle2 } from 'lucide-react'
+import { AnimatedCheckbox } from '@/components/ui/buttons'
 import type { FormRow, FormField, FormSettings } from '@/types/database'
 
 interface FormPublicClientProps {
@@ -184,16 +185,14 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
             <div className="space-y-2">
               {field.options?.map((option) => (
                 <label key={option} className="flex items-center space-x-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name={field.name}
-                    value={option}
+                  <AnimatedCheckbox
+                    id={`${field.name}-${option}`}
                     checked={
                       Array.isArray(formData[field.name]) &&
                       (formData[field.name] as string[]).includes(option)
                     }
-                    onChange={(e) => handleCheckboxChange(field.name, option, e.target.checked)}
-                    className="w-4 h-4 text-[#0066FF] border-[#E2E4E6] rounded focus:ring-[#0066FF]"
+                    onChange={(checked) => handleCheckboxChange(field.name, option, checked)}
+                    aria-label={option}
                   />
                   <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{option}</span>
                 </label>

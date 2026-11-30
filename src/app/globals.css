@@ -727,3 +727,146 @@ body {
   background-size: 200% 100%;
   animation: progress-shimmer 2s ease-in-out infinite;
 }
+
+/* ==========================================
+   LOGO PROGRESS - FUSION + PULSE (urcrm)
+   ========================================== */
+
+.logo-progress {
+  width: 200px;
+  height: 130px;
+  position: relative;
+}
+
+.logo-progress svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Track (fond gris) */
+.lp-track {
+  fill: none;
+  stroke: #30363D;
+}
+
+/* Fill progression */
+.lp-fill-big {
+  fill: none;
+  stroke: #7C3AED;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.lp-fill-small {
+  fill: none;
+  stroke: #A78BFA;
+  stroke-linecap: round;
+}
+
+/* Pourcentage en bas au milieu */
+.logo-progress .percent {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #E6EDF3;
+  text-align: center;
+}
+
+/* Animation Fusion (petit cercle se rapproche du grand) */
+@keyframes fusion-move {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-20px); }
+}
+
+/* Cycle du petit cercle (fichier/element en cours) */
+@keyframes small-cycle {
+  0% { stroke-dashoffset: 327; }
+  50% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 327; }
+}
+
+/* Pulse scaling */
+@keyframes pulse-big {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes pulse-small {
+  0%, 100% { transform: scale(1) translateX(0); }
+  25% { transform: scale(1.05) translateX(-10px); }
+  50% { transform: scale(1) translateX(-20px); }
+  75% { transform: scale(1.05) translateX(-10px); }
+}
+
+/* Application des animations */
+.fusion-pulse .big-circle-group {
+  animation: pulse-big 2s ease-in-out infinite;
+  transform-origin: 104px 128px;
+}
+
+.fusion-pulse .small-circle-group {
+  animation: pulse-small 2s ease-in-out infinite 0.3s;
+  transform-origin: 192px 128px;
+}
+
+.fusion-pulse .lp-fill-small {
+  animation: small-cycle 1.8s ease-out infinite;
+}
+
+/* ACCESSIBILITE - Reduire animations si demande par l'OS */
+@media (prefers-reduced-motion: reduce) {
+  .fusion-pulse .big-circle-group,
+  .fusion-pulse .small-circle-group,
+  .fusion-pulse .lp-fill-small {
+    animation: none;
+  }
+}
+
+/* ==========================================
+   BARRE LINEAIRE SIMPLE
+   ========================================== */
+
+.progress-simple {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.progress-simple-bar {
+  flex: 1;
+  height: 8px;
+  background: #30363D;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-simple-fill {
+  height: 100%;
+  background: #7C3AED;
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+/* Variantes de couleur */
+.progress-simple-fill.success { background: #147A3A; }
+.progress-simple-fill.warning { background: #D97706; }
+.progress-simple-fill.error { background: #B42318; }
+
+/* Pourcentage a droite */
+.progress-simple-percent {
+  font-size: 14px;
+  font-weight: 600;
+  color: #E6EDF3;
+  min-width: 45px;
+  text-align: right;
+}
+
+/* Glow au hover seulement */
+.progress-simple-bar:hover {
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
+}

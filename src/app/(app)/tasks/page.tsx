@@ -1,10 +1,21 @@
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
-import { NewTaskButton } from '@/components/tasks/NewTaskButton'
+import { TasksPageClient } from './TasksPageClient'
 
 export const instant = false
 
-export default async function TasksPage() {
+interface TasksPageProps {
+  searchParams: Promise<{ page?: string; limit?: string }>
+}
+
+export default async function TasksPage({ searchParams }: TasksPageProps) {
+  const params = await searchParams
+  // Fix: Handle NaN from parseInt (e.g., "?page=abc")
+  const parsedPage = parseInt(params.page || '1', 10)
+  const requestedPage = Number.isFinite(parsedPage) ? Math.max(1, parsedPage) : 1
+  const parsedLimit = parseInt(params.limit || '50', 10)
+  const limit = Number.isFinite(parsedLimit) ? Math.max(1, Math.min(100, parsedLimit)) : 50
+
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
@@ -48,21 +59,36 @@ export default async function TasksPage() {
     )
   }
 
-  // Get tasks
+  // Get total count for pagination FIRST to normalize page
+  const { count: rawCount, error: countError } = await supabase
+    .from('tasks')
+    .select('*', { count: 'exact', head: true })
+    .eq('organization_id', orgId)
+
+  const hasCountError = !!countError
+  const totalCount = rawCount ?? 0
+
+  // Normalize page BEFORE making tasks query to prevent desync
+  const totalPages = Math.max(1, Math.ceil(totalCount / limit))
+  const page = Math.min(requestedPage, totalPages)
+  const offset = (page - 1) * limit
+
+  // Get tasks with pagination
   const { data: tasks, error: tasksError } = await supabase
     .from('tasks')
     .select('id, uuid, title, description, status, priority, due_date')
     .eq('organization_id', orgId)
     .order('due_date', { ascending: true })
-    .limit(50)
+    .order('id', { ascending: true })
+    .range(offset, offset + limit - 1)
 
   if (tasksError) {
     return (
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <h1 className="text-xl lg:text-[23.5px] font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-1">Tâches</h1>
-            <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Gérez vos taches et suivis</p>
+            <h1 className="text-xl lg:text-[23.5px] font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-1">Taches</h1>
+            <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Gerez vos taches et suivis</p>
           </div>
         </div>
         <div className="bg-card rounded-[14px] border border-border p-12">
@@ -76,166 +102,16 @@ export default async function TasksPage() {
             </div>
             <p className="font-medium text-foreground mb-2">Erreur de chargement</p>
             <p className="text-sm text-muted-foreground mb-4">Impossible de charger les taches.</p>
-            <Link href="/tasks" className="text-foreground font-medium hover:underline">Réessayer</Link>
+            <Link href="/tasks" className="text-foreground font-medium hover:underline">Reessayer</Link>
           </div>
         </div>
       </div>
     )
   }
 
-  // Normalize today's date to UTC for consistent comparison
-  const now = new Date()
-  const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).toISOString().split('T')[0]
+  // Calculate today's date on server for consistent hydration
+  const serverNow = new Date()
+  const serverToday = new Date(Date.UTC(serverNow.getUTCFullYear(), serverNow.getUTCMonth(), serverNow.getUTCDate())).toISOString().split('T')[0]
 
-  const pendingTasks = tasks?.filter((t) => t.status === 'pending') || []
-  const inProgressTasks = tasks?.filter((t) => t.status === 'in_progress') || []
-  const completedTasks = tasks?.filter((t) => t.status === 'completed') || []
-
-  return (
-    <div>
-      {/* Header - Responsive */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div>
-          <h1 className="text-xl lg:text-[23.5px] font-semibold text-foreground mb-1">Tâches</h1>
-          <p className="text-sm text-muted-foreground">
-            Gérez vos taches et suivis
-          </p>
-        </div>
-        <NewTaskButton />
-      </div>
-
-      {/* Task Columns - Responsive: horizontal scroll on mobile, grid on desktop */}
-      <div className="flex lg:grid lg:grid-cols-3 gap-4 overflow-x-auto pb-4 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0">
-        {/* To Do */}
-        <div className="flex-shrink-0 w-[280px] lg:w-auto bg-card rounded-[14px] border border-border">
-          <div className="flex items-center justify-between p-4 border-b border-border">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-[#9BA0A6]" aria-hidden="true" />
-              <h3 className="font-semibold text-foreground">À faire</h3>
-              <span className="text-sm text-muted-foreground">{pendingTasks.length}</span>
-            </div>
-          </div>
-          <div className="p-4 space-y-3 min-h-[300px]">
-            {pendingTasks.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-8">Aucune tache</p>
-            ) : (
-              pendingTasks.map((task) => (
-                <TaskCard key={task.id} task={task} today={today} />
-              ))
-            )}
-          </div>
-        </div>
-
-        {/* In Progress */}
-        <div className="flex-shrink-0 w-[280px] lg:w-auto bg-card rounded-[14px] border border-border">
-          <div className="flex items-center justify-between p-4 border-b border-border">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-[#1565C0]" aria-hidden="true" />
-              <h3 className="font-semibold text-foreground">En cours</h3>
-              <span className="text-sm text-muted-foreground">{inProgressTasks.length}</span>
-            </div>
-          </div>
-          <div className="p-4 space-y-3 min-h-[300px]">
-            {inProgressTasks.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-8">Aucune tache</p>
-            ) : (
-              inProgressTasks.map((task) => (
-                <TaskCard key={task.id} task={task} today={today} />
-              ))
-            )}
-          </div>
-        </div>
-
-        {/* Done */}
-        <div className="flex-shrink-0 w-[280px] lg:w-auto bg-card rounded-[14px] border border-border">
-          <div className="flex items-center justify-between p-4 border-b border-border">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-[#147A3A]" aria-hidden="true" />
-              <h3 className="font-semibold text-foreground">Terminé</h3>
-              <span className="text-sm text-muted-foreground">{completedTasks.length}</span>
-            </div>
-          </div>
-          <div className="p-4 space-y-3 min-h-[300px]">
-            {completedTasks.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-8">Aucune tache</p>
-            ) : (
-              completedTasks.map((task) => (
-                <TaskCard key={task.id} task={task} today={today} />
-              ))
-            )}
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-interface Task {
-  id: number
-  uuid: string
-  title: string
-  description: string | null
-  status: string
-  priority: string | null
-  due_date: string | null
-}
-
-function TaskCard({ task, today }: { task: Task; today: string }) {
-  // Normalize due_date to date-only string for comparison
-  const dueDate = task.due_date ? task.due_date.split('T')[0] : null
-  const isOverdue = dueDate && dueDate < today && task.status !== 'completed'
-  const isDueToday = dueDate === today
-
-  const priorityColors: Record<string, string> = {
-    urgent: 'bg-[#B71C1C] dark:bg-[#B71C1C]/30 text-white dark:text-[#FFCDD2]',
-    high: 'bg-[#FFEBEE] dark:bg-[#C62828]/20 text-[#C62828] dark:text-[#EF9A9A]',
-    medium: 'bg-[#FFF3E0] dark:bg-[#E65100]/20 text-[#E65100] dark:text-[#FFCC80]',
-    low: 'bg-muted text-muted-foreground',
-  }
-
-  const priorityLabels: Record<string, string> = {
-    urgent: 'Urgent',
-    high: 'Haute',
-    medium: 'Moyenne',
-    low: 'Basse',
-  }
-
-  return (
-    <Link
-      href={`/tasks/${task.uuid}`}
-      className="block p-3 bg-muted rounded-[10px] hover:bg-muted/80 transition-colors cursor-pointer"
-      role="article"
-      aria-label={`Tache: ${task.title}`}
-    >
-      <div className="flex items-start justify-between mb-2">
-        <p className="font-medium text-foreground text-sm">{task.title}</p>
-        {task.priority && (
-          <span className={`text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded ${priorityColors[task.priority] || priorityColors.low}`}>
-            {priorityLabels[task.priority] || 'Basse'}
-          </span>
-        )}
-      </div>
-      {dueDate && (
-        <div className="flex items-center gap-1.5">
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke={isOverdue ? '#C62828' : isDueToday ? '#E65100' : '#9BA0A6'}
-            strokeWidth="2"
-            aria-hidden="true"
-          >
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-            <line x1="16" y1="2" x2="16" y2="6" />
-            <line x1="8" y1="2" x2="8" y2="6" />
-            <line x1="3" y1="10" x2="21" y2="10" />
-          </svg>
-          <span className={`text-xs ${isOverdue ? 'text-[#C62828]' : isDueToday ? 'text-[#E65100]' : 'text-[#9BA0A6]'}`}>
-            {new Date(dueDate + 'T00:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' })}
-          </span>
-        </div>
-      )}
-    </Link>
-  )
+  return <TasksPageClient tasks={tasks || []} totalCount={totalCount} hasCountError={hasCountError} serverToday={serverToday} />
 }

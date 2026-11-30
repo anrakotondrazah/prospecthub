@@ -3,6 +3,10 @@ import { SequencesPageClient } from './SequencesPageClient'
 
 export const instant = false
 
+interface SequencesPageProps {
+  searchParams: Promise<{ page?: string; limit?: string }>
+}
+
 interface SequenceRow {
   id: number
   uuid: string
@@ -22,7 +26,14 @@ interface SequenceRow {
   enrollments_count: { count: number }[]
 }
 
-export default async function SequencesPage() {
+export default async function SequencesPage({ searchParams }: SequencesPageProps) {
+  const params = await searchParams
+  // Fix: Handle NaN from parseInt (e.g., "?page=abc")
+  const parsedPage = parseInt(params.page || '1', 10)
+  const requestedPage = Number.isFinite(parsedPage) ? Math.max(1, parsedPage) : 1
+  const parsedLimit = parseInt(params.limit || '50', 10)
+  const limit = Number.isFinite(parsedLimit) ? Math.max(1, Math.min(100, parsedLimit)) : 50
+
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
@@ -59,6 +70,21 @@ export default async function SequencesPage() {
 
   const orgId = profile.organization_id as number
 
+  // Get total count for pagination FIRST to normalize page
+  const { count: rawCount, error: countError } = await supabase
+    .from('sequences')
+    .select('*', { count: 'exact', head: true })
+    .eq('organization_id', orgId)
+    .neq('status', 'archived')
+
+  const hasCountError = !!countError
+  const totalCount = rawCount ?? 0
+
+  // Normalize page BEFORE making sequences query to prevent desync
+  const totalPages = Math.max(1, Math.ceil(totalCount / limit))
+  const page = Math.min(requestedPage, totalPages)
+  const offset = (page - 1) * limit
+
   // Fetch sequences with counts
   const { data: sequencesRaw, error: sequencesError } = await supabase
     .from('sequences')
@@ -78,7 +104,8 @@ export default async function SequencesPage() {
     .eq('organization_id', orgId)
     .neq('status', 'archived')
     .order('created_at', { ascending: false })
-    .limit(500)
+    .order('id', { ascending: false })
+    .range(offset, offset + limit - 1)
 
   // Transform data to include counts
   const sequences = (sequencesRaw as unknown as SequenceRow[] || []).map((seq) => ({
@@ -100,6 +127,8 @@ export default async function SequencesPage() {
       initialSequences={sequences}
       organizationId={orgId}
       userId={user.id}
+      totalCount={totalCount}
+      hasCountError={hasCountError}
       error={sequencesError?.message}
     />
   )

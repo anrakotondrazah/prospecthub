@@ -4,7 +4,18 @@ import { CompaniesPageClient } from './CompaniesPageClient'
 
 export const instant = false
 
-export default async function CompaniesPage() {
+interface CompaniesPageProps {
+  searchParams: Promise<{ page?: string; limit?: string }>
+}
+
+export default async function CompaniesPage({ searchParams }: CompaniesPageProps) {
+  const params = await searchParams
+  // Fix: Handle NaN from parseInt (e.g., "?page=abc")
+  const parsedPage = parseInt(params.page || '1', 10)
+  const requestedPage = Number.isFinite(parsedPage) ? Math.max(1, parsedPage) : 1
+  const parsedLimit = parseInt(params.limit || '50', 10)
+  const limit = Number.isFinite(parsedLimit) ? Math.max(1, Math.min(100, parsedLimit)) : 50
+
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
@@ -47,12 +58,27 @@ export default async function CompaniesPage() {
     )
   }
 
+  // Get total count for pagination FIRST to normalize page
+  const { count: rawCount, error: countError } = await supabase
+    .from('companies')
+    .select('*', { count: 'exact', head: true })
+    .eq('organization_id', orgId)
+
+  const hasCountError = !!countError
+  const totalCount = rawCount ?? 0
+
+  // Normalize page BEFORE making companies query to prevent desync
+  const totalPages = Math.max(1, Math.ceil(totalCount / limit))
+  const page = Math.min(requestedPage, totalPages)
+  const offset = (page - 1) * limit
+
   const { data: companies, error: companiesError } = await supabase
     .from('companies')
     .select('id, uuid, name, website, industry, employees_count, created_at')
     .eq('organization_id', orgId)
     .order('created_at', { ascending: false })
-    .limit(50)
+    .order('id', { ascending: false })
+    .range(offset, offset + limit - 1)
 
   if (companiesError) {
     return (
@@ -81,5 +107,5 @@ export default async function CompaniesPage() {
     )
   }
 
-  return <CompaniesPageClient initialCompanies={companies || []} organizationId={orgId} />
+  return <CompaniesPageClient initialCompanies={companies || []} organizationId={orgId} totalCount={totalCount} hasCountError={hasCountError} />
 }

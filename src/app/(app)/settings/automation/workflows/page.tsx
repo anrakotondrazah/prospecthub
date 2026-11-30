@@ -21,7 +21,7 @@ const defaultSettings: WorkflowSettingsForm = {
 }
 import Link from 'next/link'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
-import { SaveButton } from '@/components/ui/buttons'
+import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import {
   Workflow,
   Play,
@@ -324,22 +324,22 @@ export default function WorkflowsSettingsPage() {
             {/* Error Notifications */}
             <div className="flex items-start gap-4">
               <div className="flex-1">
-                <label className="flex items-center gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
+                <div className="flex items-center gap-3">
+                  <AnimatedCheckbox
+                    id="errorNotifications"
                     checked={errorNotifications}
-                    onChange={(e) => updateSetting('errorNotifications', e.target.checked)}
-                    className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]"
+                    onChange={(checked) => updateSetting('errorNotifications', checked)}
+                    aria-label="Notifications d'erreurs"
                   />
                   <div>
-                    <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
+                    <label htmlFor="errorNotifications" className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] cursor-pointer">
                       Notifications d&apos;erreurs
-                    </span>
+                    </label>
                     <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">
                       Recevoir un email en cas d&apos;echec d&apos;un workflow
                     </p>
                   </div>
-                </label>
+                </div>
               </div>
               {errorNotifications && (
                 <div className="flex items-center gap-2">

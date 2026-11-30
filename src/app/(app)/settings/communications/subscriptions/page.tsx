@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 
 const STORAGE_KEY = 'prospecthub_subscription_types'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
-import { SaveButton } from '@/components/ui/buttons'
+import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import {
   Users,
   Plus,
@@ -407,18 +407,17 @@ export default function SubscriptionsPage() {
               </div>
 
               <div className="flex items-center gap-3">
-                <input
-                  type="checkbox"
+                <AnimatedCheckbox
                   id="isRequired"
                   checked={newType.isRequired}
-                  onChange={(e) =>
-                    setNewType((prev) => ({ ...prev, isRequired: e.target.checked }))
+                  onChange={(checked) =>
+                    setNewType((prev) => ({ ...prev, isRequired: checked }))
                   }
-                  className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]"
+                  aria-label="Abonnement obligatoire"
                 />
                 <label
                   htmlFor="isRequired"
-                  className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]"
+                  className="text-sm text-[#0D0F14] dark:text-[#E6EDF3] cursor-pointer"
                 >
                   Abonnement obligatoire (ne peut pas etre desactive)
                 </label>

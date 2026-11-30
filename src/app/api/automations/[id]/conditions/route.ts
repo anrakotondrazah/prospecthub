@@ -19,30 +19,45 @@ const ALLOWED_OPERATORS: readonly ConditionOperator[] = [
 ] as const
 
 // Allowed field paths whitelist (security: prevent arbitrary field access)
+// Synced with availableFields from src/lib/automations/triggers.ts
 const ALLOWED_FIELD_PATHS = [
-  // Lead fields
-  'lead.status',
-  'lead.score',
-  'lead.source',
-  'lead.email',
-  'lead.first_name',
-  'lead.last_name',
-  'lead.company_name',
-  'lead.phone',
-  // Deal fields
-  'deal.amount',
-  'deal.stage',
-  'deal.probability',
-  'deal.expected_close_date',
-  'deal.name',
-  // Task fields
-  'task.status',
-  'task.priority',
-  'task.due_date',
-  'task.type',
-  // Form fields
-  'form.name',
-  'form.status',
+  // Lead fields (lead_created, lead_updated)
+  'first_name',
+  'last_name',
+  'email',
+  'phone',
+  'company_name',
+  'company_siret',
+  'source',
+  'status',
+  'score',
+  'is_hot',
+  'estimated_value',
+  'tags',
+  'owner_id',
+  // Deal fields (deal_created, deal_stage_changed, deal_stale)
+  'name',
+  'value',
+  'currency',
+  'probability',
+  'priority',
+  'deal_type',
+  'stage_id',
+  'company_id',
+  'lead_id',
+  'expected_close_date',
+  // Form fields (form_submitted)
+  'form_id',
+  'form_name',
+  'submission_data',
+  'source_url',
+  // Task fields (task_completed)
+  'title',
+  'task_type',
+  'assigned_to',
+  'associated_lead_id',
+  'associated_company_id',
+  'associated_deal_id',
 ] as const
 
 // Validation helper for condition
@@ -52,7 +67,7 @@ function validateCondition(
   // field_path validation (OBLIGATOIRE selon schema)
   if (data.field_path !== undefined && data.field_path !== null) {
     if (typeof data.field_path !== 'string' || data.field_path.trim() === '') {
-      return { valid: false, message: 'field_path invalide (doit etre une string non vide, ex: "lead.status")' }
+      return { valid: false, message: 'field_path invalide (doit etre une string non vide, ex: "status", "value")' }
     }
     // Security: whitelist validation
     if (!ALLOWED_FIELD_PATHS.includes(data.field_path as typeof ALLOWED_FIELD_PATHS[number])) {
@@ -230,7 +245,7 @@ export async function POST(
     // field_path est OBLIGATOIRE
     if (!field_path || typeof field_path !== 'string') {
       return NextResponse.json(
-        { success: false, message: 'field_path est obligatoire (ex: "lead.status", "deal.amount")' },
+        { success: false, message: 'field_path est obligatoire (ex: "status", "value", "score")' },
         { status: 400 }
       )
     }
@@ -349,7 +364,7 @@ export async function PUT(
         return NextResponse.json(
           {
             success: false,
-            message: `Condition #${i + 1}: field_path est obligatoire (ex: "lead.status", "deal.amount")`
+            message: `Condition #${i + 1}: field_path est obligatoire (ex: "status", "value", "score")`
           },
           { status: 400 }
         )

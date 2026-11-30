@@ -1,92 +1,63 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
-import type { ConditionOperator } from '@/lib/automations/types'
 
-// Allowed operators (import from registry to maintain single source of truth)
-const ALLOWED_OPERATORS: readonly ConditionOperator[] = [
+// Allowed condition fields (match database schema)
+const ALLOWED_FIELD_TYPES = [
+  'lead_field',
+  'deal_field',
+  'form_field',
+  'custom_field',
+] as const
+
+const ALLOWED_OPERATORS = [
   'equals',
   'not_equals',
   'contains',
   'not_contains',
   'starts_with',
   'ends_with',
+  'greater_than',
+  'less_than',
   'gt',
   'gte',
   'lt',
   'lte',
   'is_empty',
   'is_not_empty',
-] as const
-
-// Allowed field paths whitelist (security: prevent arbitrary field access)
-// Synced with availableFields from src/lib/automations/triggers.ts
-const ALLOWED_FIELD_PATHS = [
-  // Lead fields (lead_created, lead_updated)
-  'first_name',
-  'last_name',
-  'email',
-  'phone',
-  'company_name',
-  'company_siret',
-  'source',
-  'status',
-  'score',
-  'is_hot',
-  'estimated_value',
-  'tags',
-  'owner_id',
-  // Deal fields (deal_created, deal_stage_changed, deal_stale)
-  'name',
-  'value',
-  'currency',
-  'probability',
-  'priority',
-  'deal_type',
-  'stage_id',
-  'company_id',
-  'lead_id',
-  'expected_close_date',
-  // Form fields (form_submitted)
-  'form_id',
-  'form_name',
-  'submission_data',
-  'source_url',
-  // Task fields (task_completed)
-  'title',
-  'task_type',
-  'assigned_to',
-  'associated_lead_id',
-  'associated_company_id',
-  'associated_deal_id',
+  'in_list',
+  'not_in_list',
 ] as const
 
 // Validation helper for condition
 function validateCondition(
-  data: Record<string, unknown>
+  data: unknown
 ): { valid: true } | { valid: false; message: string } {
-  // field_path validation (OBLIGATOIRE selon schema)
-  if (data.field_path !== undefined && data.field_path !== null) {
-    if (typeof data.field_path !== 'string' || data.field_path.trim() === '') {
-      return { valid: false, message: 'field_path invalide (doit etre une string non vide, ex: "status", "value")' }
+  // Reject null, undefined, arrays, non-objects
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    return { valid: false, message: 'Condition invalide (doit etre un objet non-null)' }
+  }
+
+  const condition = data as Record<string, unknown>
+
+  // field_type validation
+  if (condition.field_type !== undefined) {
+    if (!ALLOWED_FIELD_TYPES.includes(condition.field_type as typeof ALLOWED_FIELD_TYPES[number])) {
+      return { valid: false, message: `field_type invalide (valeurs autorisees: ${ALLOWED_FIELD_TYPES.join(', ')})` }
     }
-    // Security: whitelist validation
-    if (!ALLOWED_FIELD_PATHS.includes(data.field_path as typeof ALLOWED_FIELD_PATHS[number])) {
-      return { valid: false, message: 'field_path non autorise' }
-    }
+  }
+
+  // field_path validation (required)
+  if (condition.field_path === undefined || condition.field_path === null || condition.field_path === '') {
+    return { valid: false, message: 'field_path est requis et ne peut pas etre vide' }
+  }
+  if (typeof condition.field_path !== 'string') {
+    return { valid: false, message: 'field_path doit etre une string' }
   }
 
   // operator validation
-  if (data.operator !== undefined) {
-    if (!ALLOWED_OPERATORS.includes(data.operator as typeof ALLOWED_OPERATORS[number])) {
+  if (condition.operator !== undefined) {
+    if (!ALLOWED_OPERATORS.includes(condition.operator as typeof ALLOWED_OPERATORS[number])) {
       return { valid: false, message: `operator invalide (valeurs autorisees: ${ALLOWED_OPERATORS.join(', ')})` }
-    }
-  }
-
-  // logic_operator validation (doit etre uppercase AND ou OR)
-  if (data.logic_operator !== undefined && data.logic_operator !== null) {
-    const logicOp = String(data.logic_operator).toUpperCase()
-    if (logicOp !== 'AND' && logicOp !== 'OR') {
-      return { valid: false, message: 'logic_operator invalide (doit etre AND ou OR)' }
     }
   }
 
@@ -158,15 +129,16 @@ export async function GET(
       return accessCheck.response
     }
 
-    // Fetch conditions
+    // Fetch conditions (sorted by condition_group then display_order)
     const { data: conditions, error: fetchError } = await supabase
       .from('automation_conditions')
       .select('*')
       .eq('automation_id', id)
+      .order('condition_group', { ascending: true })
       .order('display_order', { ascending: true })
 
     if (fetchError) {
-      console.error('Error fetching conditions:', fetchError?.code, fetchError?.message)
+      console.error('Error fetching conditions:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des conditions' },
         { status: 500 }
@@ -231,7 +203,7 @@ export async function POST(
       )
     }
 
-    const { field_path, operator, value, condition_group, logic_operator, display_order } = body
+    const { field_type, field_name, field_path, operator, value, condition_group, logic_operator, display_order } = body
 
     // Validation
     const validation = validateCondition(body)
@@ -242,31 +214,25 @@ export async function POST(
       )
     }
 
-    // field_path est OBLIGATOIRE
-    if (!field_path || typeof field_path !== 'string') {
-      return NextResponse.json(
-        { success: false, message: 'field_path est obligatoire (ex: "status", "value", "score")' },
-        { status: 400 }
-      )
-    }
-
     // Insert condition
     const { data: condition, error: insertError } = await supabase
       .from('automation_conditions')
       .insert({
         automation_id: id,
-        field_path: field_path,
+        field_type: field_type || 'lead_field',
+        field_name: field_name || null,
+        field_path: field_path || null,
         operator: operator || 'equals',
         value: value !== undefined ? value : null,
         condition_group: condition_group ?? 0,
-        logic_operator: (logic_operator || 'AND').toUpperCase(),
+        logic_operator: logic_operator || 'AND',
         display_order: display_order ?? 0,
       })
       .select('*')
       .single()
 
     if (insertError) {
-      console.error('Error creating condition:', insertError?.code, insertError?.message)
+      console.error('Error creating condition:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de la condition' },
         { status: 500 }
@@ -357,28 +323,16 @@ export async function PUT(
     const conditionsToInsert: Array<Record<string, unknown>> = []
     const preservedIds = new Set<number>()
 
-    // Valider que toutes les conditions ont un field_path
-    for (let i = 0; i < conditions.length; i++) {
-      const c = conditions[i] as Record<string, unknown>
-      if (!c.field_path || typeof c.field_path !== 'string') {
-        return NextResponse.json(
-          {
-            success: false,
-            message: `Condition #${i + 1}: field_path est obligatoire (ex: "status", "value", "score")`
-          },
-          { status: 400 }
-        )
-      }
-    }
-
     conditions.forEach((c: Record<string, unknown>, index: number) => {
+      // Note: field_type and field_name do not exist in DB schema (020_automations.sql)
+      // Only field_path is used for condition evaluation
       const conditionData = {
         automation_id: id,
-        field_path: c.field_path as string,
+        field_path: c.field_path || null,
         operator: c.operator || 'equals',
         value: c.value !== undefined ? c.value : null,
         condition_group: c.condition_group ?? 0,
-        logic_operator: (c.logic_operator || 'AND').toString().toUpperCase(),
+        logic_operator: c.logic_operator || 'AND',
         display_order: c.display_order ?? index,
       }
 
@@ -391,10 +345,7 @@ export async function PUT(
       }
     })
 
-    // PHASE 1: Update existing conditions
-    // NOTE: Pas vraiment atomique - si un update echoue au milieu, les precedents sont deja modifies
-    // TODO: Utiliser une RPC function PostgreSQL pour vraie atomicite
-    const updateErrors: string[] = []
+    // Update existing conditions
     for (const condition of conditionsWithId) {
       const { error: updateError } = await supabase
         .from('automation_conditions')
@@ -403,30 +354,22 @@ export async function PUT(
         .eq('automation_id', id)
 
       if (updateError) {
-        console.error('Error updating condition:', updateError?.code, updateError?.message)
-        updateErrors.push(`Condition ${condition.id}: ${updateError.message}`)
+        console.error('Error updating condition:', updateError)
+        return NextResponse.json(
+          { success: false, message: 'Erreur lors de la mise a jour des conditions' },
+          { status: 500 }
+        )
       }
     }
 
-    if (updateErrors.length > 0) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: 'Erreur lors de la mise a jour des conditions',
-          details: updateErrors
-        },
-        { status: 500 }
-      )
-    }
-
-    // PHASE 2: Insert new conditions
+    // Insert new conditions
     if (conditionsToInsert.length > 0) {
       const { error: insertError } = await supabase
         .from('automation_conditions')
         .insert(conditionsToInsert)
 
       if (insertError) {
-        console.error('Error inserting conditions:', insertError?.code, insertError?.message)
+        console.error('Error inserting conditions:', insertError)
         return NextResponse.json(
           { success: false, message: 'Erreur lors de la creation des conditions' },
           { status: 500 }
@@ -434,7 +377,7 @@ export async function PUT(
       }
     }
 
-    // PHASE 3: Delete removed conditions (seulement si PHASE 1 et 2 ont reussi)
+    // Delete removed conditions
     const idsToDelete = [...existingIds].filter(id => !preservedIds.has(id))
     if (idsToDelete.length > 0) {
       const { error: deleteError } = await supabase
@@ -443,22 +386,29 @@ export async function PUT(
         .in('id', idsToDelete)
 
       if (deleteError) {
-        console.error('Error deleting old conditions:', deleteError?.code, deleteError?.message)
-        // Ne pas echouer la requete si seul le delete echoue
-        // Les nouvelles conditions sont deja sauvegardees
+        console.error('Error deleting old conditions:', deleteError)
       }
     }
 
     // Fetch updated conditions
-    const { data: updatedConditions } = await supabase
+    const { data: updatedConditions, error: readbackError } = await supabase
       .from('automation_conditions')
       .select('*')
       .eq('automation_id', id)
+      .order('condition_group', { ascending: true })
       .order('display_order', { ascending: true })
+
+    if (readbackError) {
+      console.error('Error reading back conditions:', readbackError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la relecture des conditions' },
+        { status: 500 }
+      )
+    }
 
     return NextResponse.json({
       success: true,
-      conditions: updatedConditions || [],
+      conditions: updatedConditions ?? [],
     })
   } catch (error) {
     console.error('Conditions API error:', error)
@@ -524,7 +474,7 @@ export async function DELETE(
       .eq('automation_id', id)
 
     if (deleteError) {
-      console.error('Error deleting condition:', deleteError?.code, deleteError?.message)
+      console.error('Error deleting condition:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression de la condition' },
         { status: 500 }

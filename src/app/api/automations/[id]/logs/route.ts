@@ -66,11 +66,46 @@ export async function GET(
       return accessCheck.response
     }
 
-    // Parse pagination params
+    // Parse pagination params with validation
     const { searchParams } = new URL(request.url)
-    const limit = Math.min(parseInt(searchParams.get('limit') || '50', 10), 100)
-    const offset = Math.max(parseInt(searchParams.get('offset') || '0', 10), 0)
-    const status = searchParams.get('status') // Optional filter: 'success', 'error', 'pending', 'skipped'
+    const limitParam = searchParams.get('limit')
+    const offsetParam = searchParams.get('offset')
+
+    // Validate limit (must be positive integer if provided)
+    let limit = 50
+    if (limitParam !== null) {
+      // Reject non-integer strings like "1.5" or "10junk"
+      if (!/^\d+$/.test(limitParam)) {
+        return NextResponse.json(
+          { success: false, message: 'limit invalide (doit etre un entier >= 1)' },
+          { status: 400 }
+        )
+      }
+      const parsed = parseInt(limitParam, 10)
+      if (parsed < 1) {
+        return NextResponse.json(
+          { success: false, message: 'limit invalide (doit etre un entier >= 1)' },
+          { status: 400 }
+        )
+      }
+      limit = Math.min(parsed, 100)
+    }
+
+    // Validate offset (must be non-negative integer if provided)
+    let offset = 0
+    if (offsetParam !== null) {
+      // Reject non-integer strings like "1.5" or "10junk"
+      if (!/^\d+$/.test(offsetParam)) {
+        return NextResponse.json(
+          { success: false, message: 'offset invalide (doit etre un entier >= 0)' },
+          { status: 400 }
+        )
+      }
+      const parsed = parseInt(offsetParam, 10)
+      offset = parsed
+    }
+
+    const status = searchParams.get('status') // Optional filter: 'success', 'error', 'pending'
 
     // Build query
     let query = supabase
@@ -78,7 +113,6 @@ export async function GET(
       .select('*', { count: 'exact' })
       .eq('automation_id', id)
       .order('started_at', { ascending: false })
-      .order('id', { ascending: false })
       .range(offset, offset + limit - 1)
 
     // Apply status filter if provided
@@ -89,7 +123,7 @@ export async function GET(
     const { data: logs, error: fetchError, count } = await query
 
     if (fetchError) {
-      console.error('Error fetching logs:', fetchError?.code, fetchError?.message)
+      console.error('Error fetching logs:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des logs' },
         { status: 500 }
@@ -131,10 +165,10 @@ export async function DELETE(
       return NextResponse.json({ success: false, message: 'Non authentifie' }, { status: 401 })
     }
 
-    // Get organization_id and role
+    // Get organization_id
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('organization_id, role')
+      .select('organization_id')
       .eq('id', user.id)
       .single()
 
@@ -142,14 +176,6 @@ export async function DELETE(
       return NextResponse.json(
         { success: false, message: 'Organisation non trouvee' },
         { status: 400 }
-      )
-    }
-
-    // Admin-only feature
-    if (profile.role !== 'admin') {
-      return NextResponse.json(
-        { success: false, message: 'Action reservee aux administrateurs' },
-        { status: 403 }
       )
     }
 
@@ -162,29 +188,18 @@ export async function DELETE(
     // Parse query params for optional filters
     const { searchParams } = new URL(request.url)
     const olderThanDaysParam = searchParams.get('older_than_days')
-    const confirmFullPurge = searchParams.get('confirm_full_purge')
-
-    // Validate older_than_days
     let olderThanDays = 0
+
+    // Validate older_than_days strictly (must be positive integer, no decimals)
     if (olderThanDaysParam !== null) {
-      olderThanDays = parseInt(olderThanDaysParam, 10)
-      if (isNaN(olderThanDays) || olderThanDays <= 0) {
+      const parsed = Number(olderThanDaysParam)
+      if (!Number.isInteger(parsed) || parsed <= 0) {
         return NextResponse.json(
-          { success: false, message: 'older_than_days doit etre un entier positif' },
+          { success: false, message: 'older_than_days doit etre un nombre entier positif' },
           { status: 400 }
         )
       }
-    } else {
-      // Full purge requires explicit confirmation
-      if (confirmFullPurge !== 'true') {
-        return NextResponse.json(
-          {
-            success: false,
-            message: 'Suppression complete requiert confirm_full_purge=true',
-          },
-          { status: 400 }
-        )
-      }
+      olderThanDays = parsed
     }
 
     let query = supabase
@@ -202,7 +217,7 @@ export async function DELETE(
     const { error: deleteError } = await query
 
     if (deleteError) {
-      console.error('Error clearing logs:', deleteError?.code, deleteError?.message)
+      console.error('Error clearing logs:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression des logs' },
         { status: 500 }

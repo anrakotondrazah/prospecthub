@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { AnimatedCheckbox } from '@/components/ui/buttons'
 
 interface PasswordStrength {
   hasLength: boolean
@@ -260,13 +261,10 @@ export default function RegisterPage() {
             </div>
 
             <div className="flex items-start gap-2">
-              <input
-                type="checkbox"
+              <AnimatedCheckbox
                 id="terms"
                 checked={acceptTerms}
-                onChange={(e) => setAcceptTerms(e.target.checked)}
-                className="mt-1 w-4 h-4 rounded border-border accent-foreground"
-                required
+                onChange={(checked) => setAcceptTerms(checked)}
               />
               <label htmlFor="terms" className="text-sm text-muted-foreground leading-relaxed">
                 J&apos;accepte les{' '}

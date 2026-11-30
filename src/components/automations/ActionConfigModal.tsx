@@ -3,9 +3,9 @@
 import { useState, useCallback, useEffect } from 'react'
 import { X, Plus, Trash2 } from 'lucide-react'
 import type { ActionData, ActionType, ActionConfig } from '@/lib/automations/types'
-import { ACTION_DEFINITIONS, getAvailableActions } from '@/lib/automations/actions'
+import { ACTION_DEFINITIONS, getAvailableActions, validateActionConfig } from '@/lib/automations/actions'
 
-type FieldUpdate = { field: string; value: string }
+type FieldUpdate = { field: string; value: string | number | boolean }
 
 function getFieldUpdates(config: ActionConfig): FieldUpdate[] {
   if (!config.field_updates) return []
@@ -14,7 +14,9 @@ function getFieldUpdates(config: ActionConfig): FieldUpdate[] {
   }
   return Object.entries(config.field_updates).map(([field, value]) => ({
     field,
-    value: String(value ?? ''),
+    value: typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean'
+      ? value
+      : String(value ?? ''),
   }))
 }
 
@@ -94,12 +96,25 @@ export function ActionConfigModal({
       e.preventDefault()
       setError(null)
 
-      // Validation basique
-      const def = ACTION_DEFINITIONS[currentAction.action_type]
-      for (const field of def.requiredConfig) {
-        const value = currentAction.action_config[field]
-        if (value === undefined || value === null || value === '') {
-          setError(`Le champ "${field}" est requis`)
+      // Validation via validateActionConfig (gere tous les types y compris wait)
+      const validation = validateActionConfig(currentAction.action_type, currentAction.action_config)
+      if (!validation.valid) {
+        // Message d'erreur specifique pour l'action wait
+        if (currentAction.action_type === 'wait' && validation.missingFields.includes('wait_duration')) {
+          setError('Veuillez definir un delai d\'attente (jours, heures ou minutes)')
+          return
+        }
+        // Message generique pour les autres champs manquants
+        setError(`Le champ "${validation.missingFields[0]}" est requis`)
+        return
+      }
+
+      // Validation pour update_lead/update_deal: au moins 1 field_update avec field_name non-vide
+      if (currentAction.action_type === 'update_lead' || currentAction.action_type === 'update_deal') {
+        const updates = getFieldUpdates(currentAction.action_config)
+        const validUpdates = updates.filter((u) => u.field && u.field.trim() !== '')
+        if (validUpdates.length === 0) {
+          setError('Au moins un champ avec un nom valide est requis')
           return
         }
       }
@@ -296,9 +311,10 @@ export function ActionConfigModal({
                     min="0"
                     max="365"
                     value={currentAction.action_config.due_days ?? 1}
-                    onChange={(e) =>
-                      handleConfigChange('due_days', parseInt(e.target.value, 10) || 1)
-                    }
+                    onChange={(e) => {
+                      const val = parseInt(e.target.value, 10)
+                      handleConfigChange('due_days', Number.isNaN(val) ? 1 : val)
+                    }}
                     className="w-32 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
                   />
                 </div>
@@ -479,7 +495,7 @@ export function ActionConfigModal({
                       />
                       <input
                         type="text"
-                        value={update.value}
+                        value={typeof update.value === 'boolean' ? String(update.value) : update.value}
                         onChange={(e) => {
                           const updates = [...(getFieldUpdates(currentAction.action_config) ?? [])]
                           updates[index] = { ...updates[index], value: e.target.value }

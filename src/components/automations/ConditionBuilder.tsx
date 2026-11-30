@@ -13,6 +13,8 @@ interface ConditionBuilderProps {
 function createEmptyCondition(displayOrder: number): ConditionData {
   return {
     condition_group: 0,
+    field_type: 'lead_field',
+    field_name: '',
     field_path: '',
     operator: 'equals',
     value: '',
@@ -37,23 +39,24 @@ export function ConditionBuilder({
     onChange(newConditions)
   }
 
-  const handlePreviousLogicChange = (index: number, logicOperator: LogicOperator) => {
-    // Modifier le logic_operator de la condition precedente
-    if (index > 0) {
-      const newConditions = [...conditions]
-      newConditions[index - 1] = {
-        ...newConditions[index - 1],
-        logic_operator: logicOperator,
-      }
-      onChange(newConditions)
-    }
-  }
-
   const handleRemoveCondition = (index: number) => {
     const newConditions = conditions.filter((_, i) => i !== index)
     // Recalculate display_order
     const reordered = newConditions.map((c, i) => ({ ...c, display_order: i }))
     onChange(reordered)
+  }
+
+  /**
+   * Modifie le logic_operator de la condition precedente.
+   * Le connector AND/OR affiche sur la row N definit comment elle se connecte a N-1.
+   */
+  const handlePreviousLogicChange = (index: number, logicOperator: LogicOperator) => {
+    if (index <= 0) return // Pas de condition precedente pour la premiere
+    const newConditions = [...conditions]
+    // Le logic_operator est stocke sur la condition courante mais represente
+    // la connexion avec la precedente, donc on le met sur l'index courant
+    newConditions[index] = { ...newConditions[index], logic_operator: logicOperator }
+    onChange(newConditions)
   }
 
   return (
@@ -92,7 +95,6 @@ export function ConditionBuilder({
                 onChange={(updated) => handleUpdateCondition(index, updated)}
                 onRemove={() => handleRemoveCondition(index)}
                 onPreviousLogicChange={(logicOp) => handlePreviousLogicChange(index, logicOp)}
-                previousLogicOperator={index > 0 ? conditions[index - 1]?.logic_operator : undefined}
               />
             ))}
 

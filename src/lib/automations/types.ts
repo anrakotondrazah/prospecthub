@@ -71,8 +71,12 @@ export interface ConditionData {
   id?: number
   /** Groupe de conditions (pour grouper avec AND/OR) */
   condition_group: number
+  /** Type de champ (lead_field, deal_field, form_field, custom_field) */
+  field_type?: 'lead_field' | 'deal_field' | 'form_field' | 'custom_field'
+  /** Nom du champ (ex: status, email, company) */
+  field_name: string
   /** Chemin du champ a evaluer (ex: lead.status) */
-  field_path: string
+  field_path?: string
   /** Operateur de comparaison */
   operator: ConditionOperator
   /** Valeur a comparer */

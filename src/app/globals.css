@@ -87,7 +87,43 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ============================================
+   FONT FAMILY CLASSES - For display settings
+   ============================================ */
+
+.font-inter {
+  font-family: 'Inter', var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+.font-geist {
+  font-family: var(--font-geist-sans), 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.font-roboto {
+  font-family: 'Roboto', var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+.font-open-sans {
+  font-family: 'Open Sans', var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+.font-lato {
+  font-family: 'Lato', var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+.font-poppins {
+  font-family: 'Poppins', var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+.font-source-sans-pro {
+  font-family: 'Source Sans 3', 'Source Sans Pro', var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
 
 /* Glass utilities */
@@ -661,4 +697,33 @@ body {
 
 .animate-ring-pulse {
   animation: ring-pulse 1.5s ease-in-out infinite;
+}
+
+/* Progress bar shimmer effect */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Progress bar smooth fill animation */
+@keyframes progress-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.animate-progress-shimmer {
+  background: linear-gradient(
+    90deg,
+    currentColor 0%,
+    currentColor 40%,
+    rgba(255, 255, 255, 0.3) 50%,
+    currentColor 60%,
+    currentColor 100%
+  );
+  background-size: 200% 100%;
+  animation: progress-shimmer 2s ease-in-out infinite;
 }

@@ -121,14 +121,9 @@ export function getActionDefinition(type: ActionType): ActionDefinition {
 
 /**
  * Recupere la liste des actions disponibles
- *
- * TODO Sprint 9: Re-activer update_lead et update_deal une fois l'editeur
- * de champs ameliore avec validation robuste des tableaux vides
  */
 export function getAvailableActions(): ActionDefinition[] {
-  return Object.values(ACTION_DEFINITIONS).filter(
-    (def) => def.type !== 'update_lead' && def.type !== 'update_deal'
-  )
+  return Object.values(ACTION_DEFINITIONS)
 }
 
 /**
@@ -168,6 +163,14 @@ export function validateActionConfig(
     const value = config[field]
     if (value === undefined || value === null || value === '') {
       missingFields.push(field)
+    }
+  }
+
+  // Validation specifique pour l'action wait: au moins une duree positive requise
+  if (type === 'wait') {
+    const totalDelay = calculateWaitDelayMinutes(config)
+    if (totalDelay <= 0) {
+      missingFields.push('wait_duration')
     }
   }
 

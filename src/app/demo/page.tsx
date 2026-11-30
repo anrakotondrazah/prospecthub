@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { AnimatedCheckbox } from '@/components/ui/buttons'
 
 const DEMO_LEADS = [
   { id: 1, first_name: 'Marie', last_name: 'Dupont', email: 'marie.dupont@techcorp.fr', company: 'TechCorp SAS', status: 'qualified', score: 9, is_hot: true, source: 'LinkedIn' },
@@ -210,7 +211,7 @@ export default function DemoPage() {
                 <thead>
                   <tr className="border-b border-[#E2E4E6]">
                     <th className="w-12 px-4 py-3">
-                      <input type="checkbox" className="w-4 h-4 rounded border-[#C9CCD0] accent-[#17191F]" />
+                      <AnimatedCheckbox />
                     </th>
                     <th className="px-4 py-3 text-left text-xs font-medium text-[#4E525A] uppercase">Contact</th>
                     <th className="px-4 py-3 text-left text-xs font-medium text-[#4E525A] uppercase">Entreprise</th>
@@ -230,13 +231,11 @@ export default function DemoPage() {
                     return (
                       <tr key={lead.id} className="border-b border-[#E2E4E6] hover:bg-[#F5F7F9] transition-colors">
                         <td className="px-4 py-3">
-                          <input
-                            type="checkbox"
+                          <AnimatedCheckbox
                             checked={selectedLeads.includes(lead.id)}
                             onChange={() => setSelectedLeads(prev =>
                               prev.includes(lead.id) ? prev.filter(id => id !== lead.id) : [...prev, lead.id]
                             )}
-                            className="w-4 h-4 rounded border-[#C9CCD0] accent-[#17191F]"
                           />
                         </td>
                         <td className="px-4 py-3">

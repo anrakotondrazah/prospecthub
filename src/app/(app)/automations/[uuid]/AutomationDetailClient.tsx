@@ -17,8 +17,6 @@ import type {
 interface AutomationDetailClientProps {
   initialAutomation: AutomationData
   initialLogs: Partial<AutomationLogData>[]
-  initialEmailTemplates: Array<{ id: number; name: string }>
-  initialSequences: Array<{ id: number; name: string }>
   organizationId: number
   userId: string
 }
@@ -63,8 +61,6 @@ const TRIGGER_TYPE_LABELS: Record<TriggerType, string> = {
 export function AutomationDetailClient({
   initialAutomation,
   initialLogs,
-  initialEmailTemplates,
-  initialSequences,
   organizationId,
   userId,
 }: AutomationDetailClientProps) {
@@ -81,28 +77,20 @@ export function AutomationDetailClient({
   const handleToggleStatus = async () => {
     setIsUpdating(true)
     try {
-      const requestedStatus = automation.status === 'active' ? 'paused' : 'active'
+      const newStatus = automation.status === 'active' ? 'paused' : 'active'
 
       const res = await fetch(`/api/automations/${automation.id}/toggle`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: requestedStatus }),
+        body: JSON.stringify({ status: newStatus }),
       })
 
-      if (!res.ok) {
-        const data = await res.json()
-        throw new Error(data.message || 'Erreur lors de la mise a jour')
-      }
+      if (!res.ok) throw new Error('Erreur lors de la mise a jour')
 
-      const data = await res.json()
-
-      // Use the status returned by the server, not the requested one
-      if (data.automation?.status) {
-        setAutomation((prev) => ({ ...prev, status: data.automation.status }))
-      }
+      setAutomation((prev) => ({ ...prev, status: newStatus }))
     } catch (err) {
       console.error('Toggle error:', err)
-      alert(err instanceof Error ? err.message : 'Erreur lors de la mise a jour du statut')
+      alert('Erreur lors de la mise a jour du statut')
     } finally {
       setIsUpdating(false)
     }
@@ -128,26 +116,66 @@ export function AutomationDetailClient({
   }
 
   const handleSave = async () => {
+    // Capture current values at save time (including status, conditions, actions)
+    const savedPayload = {
+      name: automation.name,
+      description: automation.description,
+      trigger_type: automation.trigger_type,
+      trigger_config: automation.trigger_config,
+      status: automation.status,
+    }
+    const savedConditions = automation.conditions
+    const savedActions = automation.actions
+
     setIsSaving(true)
     try {
+      // 1. Save main automation data
       const res = await fetch(`/api/automations/${automation.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: automation.name,
-          description: automation.description,
-          trigger_type: automation.trigger_type,
-          trigger_config: automation.trigger_config,
-        }),
+        body: JSON.stringify(savedPayload),
       })
 
-      if (!res.ok) throw new Error('Erreur lors de la sauvegarde')
+      if (!res.ok) throw new Error('Erreur lors de la sauvegarde de l\'automation')
 
-      setHasChanges(false)
+      // 2. Persist conditions via dedicated endpoint
+      const conditionsRes = await fetch(`/api/automations/${automation.id}/conditions`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ conditions: savedConditions ?? [] }),
+      })
+
+      if (!conditionsRes.ok) throw new Error('Erreur lors de la sauvegarde des conditions')
+
+      // 3. Persist actions via dedicated endpoint
+      const actionsRes = await fetch(`/api/automations/${automation.id}/actions`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ actions: savedActions ?? [] }),
+      })
+
+      if (!actionsRes.ok) throw new Error('Erreur lors de la sauvegarde des actions')
+
+      // Only clear hasChanges if current values match what was saved
+      // (user may have edited during save) - ALL 3 saves must succeed to reach here
+      setAutomation((current) => {
+        const unchanged =
+          current.name === savedPayload.name &&
+          current.description === savedPayload.description &&
+          current.trigger_type === savedPayload.trigger_type &&
+          current.status === savedPayload.status &&
+          JSON.stringify(current.trigger_config) === JSON.stringify(savedPayload.trigger_config) &&
+          JSON.stringify(current.conditions) === JSON.stringify(savedConditions) &&
+          JSON.stringify(current.actions) === JSON.stringify(savedActions)
+        if (unchanged) {
+          setHasChanges(false)
+        }
+        return current
+      })
       router.refresh()
     } catch (err) {
       console.error('Save error:', err)
-      alert('Erreur lors de la sauvegarde')
+      alert(err instanceof Error ? err.message : 'Erreur lors de la sauvegarde')
     } finally {
       setIsSaving(false)
     }
@@ -319,8 +347,6 @@ export function AutomationDetailClient({
             onUpdateActions={handleActionsChange}
             onSave={handleSave}
             isSaving={isSaving}
-            emailTemplates={initialEmailTemplates}
-            sequences={initialSequences}
           />
         </div>
 

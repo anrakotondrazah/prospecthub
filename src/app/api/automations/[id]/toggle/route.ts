@@ -11,8 +11,29 @@ export async function POST(
     const supabase = await createClient()
 
     // Parse request body for optional status override
-    const body = await request.json().catch(() => ({}))
-    const requestedStatus = body?.status as 'active' | 'paused' | undefined
+    // Read body once and distinguish empty body from malformed JSON
+    const text = await request.text()
+    let body: { status?: string } | null = null
+
+    if (text) {
+      try {
+        body = JSON.parse(text)
+      } catch {
+        return NextResponse.json(
+          { success: false, message: 'Corps de requete JSON invalide' },
+          { status: 400 }
+        )
+      }
+    }
+
+    // Validate status if provided
+    const requestedStatus = body?.status
+    if (requestedStatus !== undefined && !['active', 'paused'].includes(requestedStatus)) {
+      return NextResponse.json(
+        { success: false, message: 'status invalide (valeurs autorisees: active, paused)' },
+        { status: 400 }
+      )
+    }
 
     // Auth check
     const {
@@ -47,7 +68,7 @@ export async function POST(
       .single()
 
     if (fetchError) {
-      console.error('Error fetching automation:', fetchError?.code, fetchError?.message)
+      console.error('Error fetching automation:', fetchError)
       const isNotFound = fetchError.code === 'PGRST116' || fetchError.message?.includes('no rows')
       return NextResponse.json(
         { success: false, message: isNotFound ? 'Automation non trouvee' : 'Erreur base de donnees' },
@@ -56,18 +77,9 @@ export async function POST(
     }
 
     // Determine new status: use requested status if provided, otherwise toggle
-    // This prevents race conditions when multiple tabs are open
     let newStatus: 'active' | 'paused'
-    if (requestedStatus && ['active', 'paused'].includes(requestedStatus)) {
-      // Client explicitly requested this status - apply it directly
-      // Allowed transitions: draft->active, active->paused, paused->active
-      if (automation.status === 'archived') {
-        return NextResponse.json(
-          { success: false, message: 'Impossible de basculer une automation archivee' },
-          { status: 400 }
-        )
-      }
-      newStatus = requestedStatus
+    if (requestedStatus) {
+      newStatus = requestedStatus as 'active' | 'paused'
     } else if (automation.status === 'active') {
       newStatus = 'paused'
     } else if (automation.status === 'paused' || automation.status === 'draft') {
@@ -90,7 +102,7 @@ export async function POST(
       .single()
 
     if (updateError) {
-      console.error('Error toggling automation:', updateError?.code, updateError?.message)
+      console.error('Error toggling automation:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors du basculement de l\'automation' },
         { status: 500 }

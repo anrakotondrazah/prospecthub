@@ -132,7 +132,7 @@ export function ActionCard({
       </button>
 
       {/* Actions */}
-      <div className="flex-shrink-0 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="flex-shrink-0 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
         {onMoveUp && (
           <button
             onClick={onMoveUp}

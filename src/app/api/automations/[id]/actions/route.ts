@@ -22,37 +22,46 @@ const ALLOWED_ACTION_TYPES = [
 
 // Validation helper for action
 function validateAction(
-  data: Record<string, unknown>
+  data: unknown
 ): { valid: true } | { valid: false; message: string } {
+  // Reject null, undefined, arrays, non-objects
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    return { valid: false, message: 'Action invalide (doit etre un objet non-null)' }
+  }
+
+  const action = data as Record<string, unknown>
+
   // action_type validation
-  if (data.action_type !== undefined) {
-    if (!ALLOWED_ACTION_TYPES.includes(data.action_type as typeof ALLOWED_ACTION_TYPES[number])) {
+  if (action.action_type !== undefined) {
+    if (!ALLOWED_ACTION_TYPES.includes(action.action_type as typeof ALLOWED_ACTION_TYPES[number])) {
       return { valid: false, message: `action_type invalide (valeurs autorisees: ${ALLOWED_ACTION_TYPES.join(', ')})` }
     }
   }
 
-  // action_config validation (must be object or null/undefined)
-  if (data.action_config !== undefined && data.action_config !== null && typeof data.action_config !== 'object') {
-    return { valid: false, message: 'action_config invalide (doit etre un objet ou null)' }
+  // action_config validation (must be plain object, reject arrays)
+  if (action.action_config !== undefined && action.action_config !== null) {
+    if (typeof action.action_config !== 'object' || Array.isArray(action.action_config)) {
+      return { valid: false, message: 'action_config invalide (doit etre un objet, pas un tableau)' }
+    }
   }
 
   // display_order validation (must be number)
-  if (data.display_order !== undefined && data.display_order !== null) {
-    if (typeof data.display_order !== 'number' || data.display_order < 0) {
+  if (action.display_order !== undefined && action.display_order !== null) {
+    if (typeof action.display_order !== 'number' || action.display_order < 0) {
       return { valid: false, message: 'display_order invalide (doit etre un nombre >= 0)' }
     }
   }
 
   // delay_minutes validation (must be number >= 0)
-  if (data.delay_minutes !== undefined && data.delay_minutes !== null) {
-    if (typeof data.delay_minutes !== 'number' || data.delay_minutes < 0) {
+  if (action.delay_minutes !== undefined && action.delay_minutes !== null) {
+    if (typeof action.delay_minutes !== 'number' || action.delay_minutes < 0) {
       return { valid: false, message: 'delay_minutes invalide (doit etre un nombre >= 0)' }
     }
   }
 
   // is_enabled validation (must be boolean)
-  if (data.is_enabled !== undefined && data.is_enabled !== null) {
-    if (typeof data.is_enabled !== 'boolean') {
+  if (action.is_enabled !== undefined && action.is_enabled !== null) {
+    if (typeof action.is_enabled !== 'boolean') {
       return { valid: false, message: 'is_enabled invalide (doit etre un booleen)' }
     }
   }
@@ -140,9 +149,10 @@ export async function GET(
       )
     }
 
+    // Distinguish between failed lookup (error above) and empty list (actions is [])
     return NextResponse.json({
       success: true,
-      actions: actions || [],
+      actions: actions ?? [],
     })
   } catch (error) {
     console.error('Actions API error:', error)
@@ -400,15 +410,23 @@ export async function PUT(
     }
 
     // Fetch updated actions
-    const { data: updatedActions } = await supabase
+    const { data: updatedActions, error: readbackError } = await supabase
       .from('automation_actions')
       .select('*')
       .eq('automation_id', id)
       .order('display_order', { ascending: true })
 
+    if (readbackError) {
+      console.error('Error reading back actions:', readbackError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la relecture des actions' },
+        { status: 500 }
+      )
+    }
+
     return NextResponse.json({
       success: true,
-      actions: updatedActions || [],
+      actions: updatedActions ?? [],
     })
   } catch (error) {
     console.error('Actions API error:', error)

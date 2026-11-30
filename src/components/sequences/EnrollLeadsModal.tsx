@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { FillButton } from '@/components/ui/buttons'
+import { FillButton, AnimatedCheckbox } from '@/components/ui/buttons'
 
 interface EnrollLeadsModalProps {
   isOpen: boolean
@@ -111,6 +111,13 @@ export function EnrollLeadsModal({
     }
   }
 
+  const handleClose = useCallback(() => {
+    setSearchQuery('')
+    setSelectedLeadIds(new Set())
+    setError(null)
+    onClose()
+  }, [onClose])
+
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault()
 
@@ -146,14 +153,7 @@ export function EnrollLeadsModal({
     } finally {
       setIsSubmitting(false)
     }
-  }, [selectedLeadIds, sequenceId, onLeadsEnrolled])
-
-  const handleClose = useCallback(() => {
-    setSearchQuery('')
-    setSelectedLeadIds(new Set())
-    setError(null)
-    onClose()
-  }, [onClose])
+  }, [selectedLeadIds, sequenceId, onLeadsEnrolled, handleClose])
 
   if (!isOpen) return null
 
@@ -169,7 +169,7 @@ export function EnrollLeadsModal({
       <div
         role="dialog"
         aria-modal="true"
-        className="relative w-full max-w-2xl mx-4 max-h-[90vh] overflow-hidden bg-white dark:bg-[#161B22] rounded-2xl shadow-xl border border-black/[0.08] dark:border-[#30363D] flex flex-col"
+        className="relative w-full max-w-2xl mx-4 max-h-[90vh] overflow-hidden bg-white dark:bg-[#161B22] rounded-[14px] shadow-xl border border-black/[0.08] dark:border-[#30363D] flex flex-col"
       >
         {/* Header */}
         <div className="p-6 border-b border-black/[0.06] dark:border-[#30363D]">
@@ -228,12 +228,10 @@ export function EnrollLeadsModal({
             {/* Select all */}
             {filteredLeads.length > 0 && (
               <div className="flex items-center gap-2 pb-2 border-b border-black/[0.06] dark:border-[#30363D]">
-                <input
-                  type="checkbox"
+                <AnimatedCheckbox
                   id="select-all"
                   checked={filteredLeads.length > 0 && filteredLeads.every(lead => selectedLeadIds.has(lead.id))}
                   onChange={handleSelectAll}
-                  className="w-4 h-4 text-[#0066FF] border-black/[0.16] dark:border-[#30363D] rounded focus:ring-[#0066FF]/30"
                 />
                 <label htmlFor="select-all" className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] cursor-pointer">
                   Tout sélectionner ({filteredLeads.length})
@@ -276,11 +274,9 @@ export function EnrollLeadsModal({
                           : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.16] dark:hover:border-[#484F58]'
                       }`}
                     >
-                      <input
-                        type="checkbox"
+                      <AnimatedCheckbox
                         checked={isSelected}
                         onChange={() => toggleLead(lead.id)}
-                        className="w-4 h-4 text-[#0066FF] border-black/[0.16] dark:border-[#30363D] rounded focus:ring-[#0066FF]/30"
                       />
                       <div className="w-10 h-10 rounded-full bg-[#17191F] dark:bg-[#21262D] flex items-center justify-center text-white text-sm font-semibold flex-shrink-0">
                         {lead.first_name?.[0] || lead.last_name?.[0] || '?'}

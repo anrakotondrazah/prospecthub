@@ -19,8 +19,6 @@ interface ConditionRowProps {
   onRemove: () => void
   /** Callback pour modifier le logic_operator de la condition PRECEDENTE */
   onPreviousLogicChange?: (logicOperator: LogicOperator) => void
-  /** Valeur du logic_operator de la condition precedente a afficher dans le select */
-  previousLogicOperator?: LogicOperator
 }
 
 /**
@@ -34,6 +32,12 @@ function parseTypedValue(value: string): string | number | boolean {
   // Boolean detection
   if (trimmed.toLowerCase() === 'true') return true
   if (trimmed.toLowerCase() === 'false') return false
+
+  // Preserve incomplete decimal input (e.g., "1.", "1.0", "-.")
+  // Don't convert to number while user is still typing
+  if (trimmed.endsWith('.') || trimmed === '-' || trimmed === '-.') {
+    return value
+  }
 
   // Number detection (entier ou decimal)
   if (trimmed !== '' && !isNaN(Number(trimmed)) && isFinite(Number(trimmed))) {
@@ -68,19 +72,18 @@ export function ConditionRow({
   onChange,
   onRemove,
   onPreviousLogicChange,
-  previousLogicOperator,
 }: ConditionRowProps) {
   const triggerDefinition = TRIGGER_DEFINITIONS[triggerType]
   const availableFields = triggerDefinition?.availableFields || []
   const operatorDefinition = OPERATOR_DEFINITIONS[condition.operator]
   const needsValue = operatorDefinition?.needsValue ?? true
 
-  // Draft value pour permettre la saisie de decimaux (ex: "1." -> "1.5")
-  const [draftValue, setDraftValue] = useState<string>(String(condition.value ?? ''))
+  // Local state for value input to preserve decimal typing (e.g., "1.0", "1.05")
+  const [localValueText, setLocalValueText] = useState(String(condition.value ?? ''))
 
-  // Sync draftValue quand condition.value change de l'exterieur
+  // Sync local state when external value changes (e.g., parent reset)
   useEffect(() => {
-    setDraftValue(String(condition.value ?? ''))
+    setLocalValueText(String(condition.value ?? ''))
   }, [condition.value])
 
   const handleFieldChange = (key: keyof ConditionData, value: unknown) => {
@@ -90,24 +93,27 @@ export function ConditionRow({
     })
   }
 
+  // Commit parsed value on blur
   const handleValueBlur = () => {
-    // Convertir la valeur en type correct (number, boolean, ou string) sur blur
-    const typedValue = parseTypedValue(draftValue)
+    const typedValue = parseTypedValue(localValueText)
     handleFieldChange('value', typedValue)
   }
 
   return (
     <div className="flex items-start gap-3 group">
-      {/* Logic Operator - affiche et modifie la condition PRECEDENTE */}
+      {/* Logic Operator - modifie la condition PRECEDENTE si callback fourni */}
       <div className="flex-shrink-0 w-16">
         {!isFirst ? (
           <select
-            value={previousLogicOperator ?? 'AND'}
+            value={condition.logic_operator}
             onChange={(e) => {
               const newLogicOp = e.target.value as LogicOperator
-              // Modifier la condition precedente via callback
+              // Si callback pour condition precedente fourni, l'utiliser
+              // Sinon fallback sur modification de la condition actuelle
               if (onPreviousLogicChange) {
                 onPreviousLogicChange(newLogicOp)
+              } else {
+                handleFieldChange('logic_operator', newLogicOp)
               }
             }}
             className="w-full px-2 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-xs font-medium text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
@@ -156,16 +162,13 @@ export function ConditionRow({
         </select>
       </div>
 
-      {/* Value - converti automatiquement en number/boolean si applicable (sur blur) */}
+      {/* Value - local state preserves typing, commits on blur */}
       <div className="flex-1 min-w-0">
         {needsValue ? (
           <input
             type="text"
-            value={draftValue}
-            onChange={(e) => {
-              // Garder le texte brut pendant la saisie pour permettre "1." -> "1.5"
-              setDraftValue(e.target.value)
-            }}
+            value={localValueText}
+            onChange={(e) => setLocalValueText(e.target.value)}
             onBlur={handleValueBlur}
             placeholder="Valeur"
             className="w-full px-3 py-2 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"

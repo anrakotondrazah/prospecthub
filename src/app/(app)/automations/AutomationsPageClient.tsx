@@ -264,8 +264,8 @@ export function AutomationsPageClient({
           ))}
         </div>
 
-        {/* Trigger Type Filter */}
-        {triggerTypes.length > 1 && (
+        {/* Trigger Type Filter - visible si plusieurs triggers OU si filtre actif */}
+        {(triggerTypes.length > 1 || triggerFilter !== 'all') && (
           <select
             value={triggerFilter}
             onChange={(e) => setTriggerFilter(e.target.value)}

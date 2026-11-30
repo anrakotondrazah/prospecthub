@@ -19,14 +19,20 @@ function validateAutomationFields(
   data: Record<string, unknown>,
   isCreate: boolean
 ): { valid: true } | { valid: false; message: string } {
-  // Name validation
+  // Name validation (max 255 chars for database constraint)
   if (isCreate) {
     if (typeof data.name !== 'string' || data.name.trim() === '') {
       return { valid: false, message: 'Nom de l\'automation obligatoire (string non vide)' }
     }
+    if (data.name.length > 255) {
+      return { valid: false, message: 'Nom trop long (max 255 caracteres)' }
+    }
   } else if (data.name !== undefined) {
     if (typeof data.name !== 'string' || data.name.trim() === '') {
       return { valid: false, message: 'Nom invalide (doit etre une string non vide)' }
+    }
+    if (data.name.length > 255) {
+      return { valid: false, message: 'Nom trop long (max 255 caracteres)' }
     }
   }
 
@@ -49,14 +55,18 @@ function validateAutomationFields(
     return { valid: false, message: 'Description invalide (doit etre une string ou null)' }
   }
 
-  // trigger_config validation (must be object or null/undefined)
-  if (data.trigger_config !== undefined && data.trigger_config !== null && typeof data.trigger_config !== 'object') {
-    return { valid: false, message: 'trigger_config invalide (doit etre un objet ou null)' }
+  // trigger_config validation (must be plain object, reject arrays)
+  if (data.trigger_config !== undefined && data.trigger_config !== null) {
+    if (typeof data.trigger_config !== 'object' || Array.isArray(data.trigger_config)) {
+      return { valid: false, message: 'trigger_config invalide (doit etre un objet, pas un tableau)' }
+    }
   }
 
-  // settings validation (must be object or null/undefined)
-  if (data.settings !== undefined && data.settings !== null && typeof data.settings !== 'object') {
-    return { valid: false, message: 'settings invalide (doit etre un objet ou null)' }
+  // settings validation (must be plain object, reject arrays)
+  if (data.settings !== undefined && data.settings !== null) {
+    if (typeof data.settings !== 'object' || Array.isArray(data.settings)) {
+      return { valid: false, message: 'settings invalide (doit etre un objet, pas un tableau)' }
+    }
   }
 
   return { valid: true }
@@ -103,7 +113,7 @@ export async function GET() {
       .order('created_at', { ascending: false })
 
     if (fetchError) {
-      console.error('Error fetching automations:', fetchError?.code, fetchError?.message)
+      console.error('Error fetching automations:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des automations' },
         { status: 500 }
@@ -187,7 +197,7 @@ export async function POST(request: NextRequest) {
         name,
         description: description || null,
         trigger_type: trigger_type || 'lead_created',
-        trigger_config: trigger_config ?? {},
+        trigger_config: trigger_config || {},
         status: status || 'draft',
         settings: settings || null,
       })
@@ -195,7 +205,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error creating automation:', insertError?.code, insertError?.message)
+      console.error('Error creating automation:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de l\'automation' },
         { status: 500 }

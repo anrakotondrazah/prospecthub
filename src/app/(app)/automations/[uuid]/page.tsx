@@ -99,10 +99,26 @@ export default async function AutomationDetailPage({ params }: AutomationPagePro
     .order('started_at', { ascending: false })
     .limit(20)
 
+  // Fetch email templates for action selectors
+  const { data: emailTemplates } = await supabase
+    .from('email_templates')
+    .select('id, name')
+    .eq('organization_id', profile.organization_id)
+    .order('name')
+
+  // Fetch sequences for action selectors
+  const { data: sequences } = await supabase
+    .from('sequences')
+    .select('id, name')
+    .eq('organization_id', profile.organization_id)
+    .order('name')
+
   return (
     <AutomationDetailClient
       initialAutomation={automation}
       initialLogs={logs || []}
+      initialEmailTemplates={emailTemplates || []}
+      initialSequences={sequences || []}
       organizationId={profile.organization_id}
       userId={user.id}
     />

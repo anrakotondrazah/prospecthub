@@ -17,6 +17,8 @@ import type {
 interface AutomationDetailClientProps {
   initialAutomation: AutomationData
   initialLogs: Partial<AutomationLogData>[]
+  initialEmailTemplates: Array<{ id: number; name: string }>
+  initialSequences: Array<{ id: number; name: string }>
   organizationId: number
   userId: string
 }
@@ -61,6 +63,8 @@ const TRIGGER_TYPE_LABELS: Record<TriggerType, string> = {
 export function AutomationDetailClient({
   initialAutomation,
   initialLogs,
+  initialEmailTemplates,
+  initialSequences,
   organizationId,
   userId,
 }: AutomationDetailClientProps) {
@@ -315,6 +319,8 @@ export function AutomationDetailClient({
             onUpdateActions={handleActionsChange}
             onSave={handleSave}
             isSaving={isSaving}
+            emailTemplates={initialEmailTemplates}
+            sequences={initialSequences}
           />
         </div>
 

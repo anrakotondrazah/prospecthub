@@ -47,7 +47,7 @@ export async function POST(
       .single()
 
     if (fetchError) {
-      console.error('Error fetching automation:', fetchError)
+      console.error('Error fetching automation:', fetchError?.code, fetchError?.message)
       const isNotFound = fetchError.code === 'PGRST116' || fetchError.message?.includes('no rows')
       return NextResponse.json(
         { success: false, message: isNotFound ? 'Automation non trouvee' : 'Erreur base de donnees' },
@@ -56,8 +56,17 @@ export async function POST(
     }
 
     // Determine new status: use requested status if provided, otherwise toggle
+    // This prevents race conditions when multiple tabs are open
     let newStatus: 'active' | 'paused'
     if (requestedStatus && ['active', 'paused'].includes(requestedStatus)) {
+      // Client explicitly requested this status - apply it directly
+      // Allowed transitions: draft->active, active->paused, paused->active
+      if (automation.status === 'archived') {
+        return NextResponse.json(
+          { success: false, message: 'Impossible de basculer une automation archivee' },
+          { status: 400 }
+        )
+      }
       newStatus = requestedStatus
     } else if (automation.status === 'active') {
       newStatus = 'paused'
@@ -81,7 +90,7 @@ export async function POST(
       .single()
 
     if (updateError) {
-      console.error('Error toggling automation:', updateError)
+      console.error('Error toggling automation:', updateError?.code, updateError?.message)
       return NextResponse.json(
         { success: false, message: 'Erreur lors du basculement de l\'automation' },
         { status: 500 }

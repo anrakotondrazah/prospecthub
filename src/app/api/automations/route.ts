@@ -103,7 +103,7 @@ export async function GET() {
       .order('created_at', { ascending: false })
 
     if (fetchError) {
-      console.error('Error fetching automations:', fetchError)
+      console.error('Error fetching automations:', fetchError?.code, fetchError?.message)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des automations' },
         { status: 500 }
@@ -187,7 +187,7 @@ export async function POST(request: NextRequest) {
         name,
         description: description || null,
         trigger_type: trigger_type || 'lead_created',
-        trigger_config: trigger_config || {},
+        trigger_config: trigger_config ?? {},
         status: status || 'draft',
         settings: settings || null,
       })
@@ -195,7 +195,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error creating automation:', insertError)
+      console.error('Error creating automation:', insertError?.code, insertError?.message)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de l\'automation' },
         { status: 500 }

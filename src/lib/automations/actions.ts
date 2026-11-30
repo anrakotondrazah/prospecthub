@@ -121,9 +121,14 @@ export function getActionDefinition(type: ActionType): ActionDefinition {
 
 /**
  * Recupere la liste des actions disponibles
+ *
+ * TODO Sprint 9: Re-activer update_lead et update_deal une fois l'editeur
+ * de champs ameliore avec validation robuste des tableaux vides
  */
 export function getAvailableActions(): ActionDefinition[] {
-  return Object.values(ACTION_DEFINITIONS)
+  return Object.values(ACTION_DEFINITIONS).filter(
+    (def) => def.type !== 'update_lead' && def.type !== 'update_deal'
+  )
 }
 
 /**

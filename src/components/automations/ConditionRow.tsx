@@ -18,6 +18,8 @@ interface ConditionRowProps {
   onRemove: () => void
   /** Callback pour modifier le logic_operator de la condition PRECEDENTE */
   onPreviousLogicChange?: (logicOperator: LogicOperator) => void
+  /** Valeur du logic_operator de la condition precedente a afficher dans le select */
+  previousLogicOperator?: LogicOperator
 }
 
 /**
@@ -65,6 +67,7 @@ export function ConditionRow({
   onChange,
   onRemove,
   onPreviousLogicChange,
+  previousLogicOperator,
 }: ConditionRowProps) {
   const triggerDefinition = TRIGGER_DEFINITIONS[triggerType]
   const availableFields = triggerDefinition?.availableFields || []
@@ -80,19 +83,16 @@ export function ConditionRow({
 
   return (
     <div className="flex items-start gap-3 group">
-      {/* Logic Operator - modifie la condition PRECEDENTE si callback fourni */}
+      {/* Logic Operator - affiche et modifie la condition PRECEDENTE */}
       <div className="flex-shrink-0 w-16">
         {!isFirst ? (
           <select
-            value={condition.logic_operator}
+            value={previousLogicOperator ?? 'AND'}
             onChange={(e) => {
               const newLogicOp = e.target.value as LogicOperator
-              // Si callback pour condition precedente fourni, l'utiliser
-              // Sinon fallback sur modification de la condition actuelle
+              // Modifier la condition precedente via callback
               if (onPreviousLogicChange) {
                 onPreviousLogicChange(newLogicOp)
-              } else {
-                handleFieldChange('logic_operator', newLogicOp)
               }
             }}
             className="w-full px-2 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-xs font-medium text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"

@@ -1,7 +1,7 @@
 'use client'
 
 import { Plus } from 'lucide-react'
-import type { ConditionData, TriggerType } from '@/lib/automations/types'
+import type { ConditionData, TriggerType, LogicOperator } from '@/lib/automations/types'
 import { ConditionRow } from './ConditionRow'
 
 interface ConditionBuilderProps {
@@ -35,6 +35,18 @@ export function ConditionBuilder({
     const newConditions = [...conditions]
     newConditions[index] = updated
     onChange(newConditions)
+  }
+
+  const handlePreviousLogicChange = (index: number, logicOperator: LogicOperator) => {
+    // Modifier le logic_operator de la condition precedente
+    if (index > 0) {
+      const newConditions = [...conditions]
+      newConditions[index - 1] = {
+        ...newConditions[index - 1],
+        logic_operator: logicOperator,
+      }
+      onChange(newConditions)
+    }
   }
 
   const handleRemoveCondition = (index: number) => {
@@ -79,6 +91,8 @@ export function ConditionBuilder({
                 isFirst={index === 0}
                 onChange={(updated) => handleUpdateCondition(index, updated)}
                 onRemove={() => handleRemoveCondition(index)}
+                onPreviousLogicChange={(logicOp) => handlePreviousLogicChange(index, logicOp)}
+                previousLogicOperator={index > 0 ? conditions[index - 1]?.logic_operator : undefined}
               />
             ))}
 

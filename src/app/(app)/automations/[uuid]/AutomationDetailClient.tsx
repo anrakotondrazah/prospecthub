@@ -77,20 +77,28 @@ export function AutomationDetailClient({
   const handleToggleStatus = async () => {
     setIsUpdating(true)
     try {
-      const newStatus = automation.status === 'active' ? 'paused' : 'active'
+      const requestedStatus = automation.status === 'active' ? 'paused' : 'active'
 
       const res = await fetch(`/api/automations/${automation.id}/toggle`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: newStatus }),
+        body: JSON.stringify({ status: requestedStatus }),
       })
 
-      if (!res.ok) throw new Error('Erreur lors de la mise a jour')
+      if (!res.ok) {
+        const data = await res.json()
+        throw new Error(data.message || 'Erreur lors de la mise a jour')
+      }
 
-      setAutomation((prev) => ({ ...prev, status: newStatus }))
+      const data = await res.json()
+
+      // Use the status returned by the server, not the requested one
+      if (data.automation?.status) {
+        setAutomation((prev) => ({ ...prev, status: data.automation.status }))
+      }
     } catch (err) {
       console.error('Toggle error:', err)
-      alert('Erreur lors de la mise a jour du statut')
+      alert(err instanceof Error ? err.message : 'Erreur lors de la mise a jour du statut')
     } finally {
       setIsUpdating(false)
     }

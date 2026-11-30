@@ -1,0 +1,425 @@
+import { createClient } from '@/lib/supabase/server'
+import { NextRequest, NextResponse } from 'next/server'
+
+// Allowed condition fields (match database schema)
+const ALLOWED_FIELD_TYPES = [
+  'lead_field',
+  'deal_field',
+  'form_field',
+  'custom_field',
+] as const
+
+const ALLOWED_OPERATORS = [
+  'equals',
+  'not_equals',
+  'contains',
+  'not_contains',
+  'starts_with',
+  'ends_with',
+  'greater_than',
+  'less_than',
+  'is_empty',
+  'is_not_empty',
+  'in_list',
+  'not_in_list',
+] as const
+
+// Validation helper for condition
+function validateCondition(
+  data: Record<string, unknown>
+): { valid: true } | { valid: false; message: string } {
+  // field_type validation
+  if (data.field_type !== undefined) {
+    if (!ALLOWED_FIELD_TYPES.includes(data.field_type as typeof ALLOWED_FIELD_TYPES[number])) {
+      return { valid: false, message: `field_type invalide (valeurs autorisees: ${ALLOWED_FIELD_TYPES.join(', ')})` }
+    }
+  }
+
+  // field_name validation
+  if (data.field_name !== undefined && data.field_name !== null) {
+    if (typeof data.field_name !== 'string' || data.field_name.trim() === '') {
+      return { valid: false, message: 'field_name invalide (doit etre une string non vide)' }
+    }
+  }
+
+  // operator validation
+  if (data.operator !== undefined) {
+    if (!ALLOWED_OPERATORS.includes(data.operator as typeof ALLOWED_OPERATORS[number])) {
+      return { valid: false, message: `operator invalide (valeurs autorisees: ${ALLOWED_OPERATORS.join(', ')})` }
+    }
+  }
+
+  return { valid: true }
+}
+
+// Helper: verify automation belongs to organization
+async function verifyAutomationAccess(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  automationId: string,
+  organizationId: string
+): Promise<{ success: true } | { success: false; response: NextResponse }> {
+  const { data: automation, error } = await supabase
+    .from('automations')
+    .select('id')
+    .eq('id', automationId)
+    .eq('organization_id', organizationId)
+    .single()
+
+  if (error || !automation) {
+    return {
+      success: false,
+      response: NextResponse.json(
+        { success: false, message: 'Automation non trouvee' },
+        { status: 404 }
+      ),
+    }
+  }
+
+  return { success: true }
+}
+
+// GET - Fetch conditions for an automation
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params
+    const supabase = await createClient()
+
+    // Auth check
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser()
+
+    if (authError || !user) {
+      return NextResponse.json({ success: false, message: 'Non authentifie' }, { status: 401 })
+    }
+
+    // Get organization_id
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('organization_id')
+      .eq('id', user.id)
+      .single()
+
+    if (profileError || !profile?.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Organisation non trouvee' },
+        { status: 400 }
+      )
+    }
+
+    // Verify automation access
+    const accessCheck = await verifyAutomationAccess(supabase, id, profile.organization_id)
+    if (!accessCheck.success) {
+      return accessCheck.response
+    }
+
+    // Fetch conditions
+    const { data: conditions, error: fetchError } = await supabase
+      .from('automation_conditions')
+      .select('*')
+      .eq('automation_id', id)
+      .order('created_at', { ascending: true })
+
+    if (fetchError) {
+      console.error('Error fetching conditions:', fetchError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la recuperation des conditions' },
+        { status: 500 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      conditions: conditions || [],
+    })
+  } catch (error) {
+    console.error('Conditions API error:', error)
+    return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
+  }
+}
+
+// POST - Add a new condition to an automation
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params
+    const supabase = await createClient()
+
+    // Auth check
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser()
+
+    if (authError || !user) {
+      return NextResponse.json({ success: false, message: 'Non authentifie' }, { status: 401 })
+    }
+
+    // Get organization_id
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('organization_id')
+      .eq('id', user.id)
+      .single()
+
+    if (profileError || !profile?.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Organisation non trouvee' },
+        { status: 400 }
+      )
+    }
+
+    // Verify automation access
+    const accessCheck = await verifyAutomationAccess(supabase, id, profile.organization_id)
+    if (!accessCheck.success) {
+      return accessCheck.response
+    }
+
+    // Parse request body
+    const body = await request.json().catch(() => null)
+    if (!body || typeof body !== 'object') {
+      return NextResponse.json(
+        { success: false, message: 'Corps de requete invalide' },
+        { status: 400 }
+      )
+    }
+
+    const { field_type, field_name, operator, value, logic_operator } = body
+
+    // Validation
+    const validation = validateCondition(body)
+    if (!validation.valid) {
+      return NextResponse.json(
+        { success: false, message: validation.message },
+        { status: 400 }
+      )
+    }
+
+    // Insert condition
+    const { data: condition, error: insertError } = await supabase
+      .from('automation_conditions')
+      .insert({
+        automation_id: id,
+        field_type: field_type || 'lead_field',
+        field_name: field_name || null,
+        operator: operator || 'equals',
+        value: value !== undefined ? value : null,
+        logic_operator: logic_operator || 'and',
+      })
+      .select('*')
+      .single()
+
+    if (insertError) {
+      console.error('Error creating condition:', insertError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la creation de la condition' },
+        { status: 500 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      condition,
+    })
+  } catch (error) {
+    console.error('Conditions API error:', error)
+    return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
+  }
+}
+
+// PUT - Bulk update conditions for an automation
+export async function PUT(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params
+    const supabase = await createClient()
+
+    // Auth check
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser()
+
+    if (authError || !user) {
+      return NextResponse.json({ success: false, message: 'Non authentifie' }, { status: 401 })
+    }
+
+    // Get organization_id
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('organization_id')
+      .eq('id', user.id)
+      .single()
+
+    if (profileError || !profile?.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Organisation non trouvee' },
+        { status: 400 }
+      )
+    }
+
+    // Verify automation access
+    const accessCheck = await verifyAutomationAccess(supabase, id, profile.organization_id)
+    if (!accessCheck.success) {
+      return accessCheck.response
+    }
+
+    // Parse request body
+    const body = await request.json().catch(() => null)
+    if (!body || !Array.isArray(body.conditions)) {
+      return NextResponse.json(
+        { success: false, message: 'Corps de requete invalide (conditions doit etre un tableau)' },
+        { status: 400 }
+      )
+    }
+
+    const { conditions } = body
+
+    // Validate all conditions
+    for (const condition of conditions) {
+      const validation = validateCondition(condition)
+      if (!validation.valid) {
+        return NextResponse.json(
+          { success: false, message: validation.message },
+          { status: 400 }
+        )
+      }
+    }
+
+    // Delete existing conditions
+    const { error: deleteError } = await supabase
+      .from('automation_conditions')
+      .delete()
+      .eq('automation_id', id)
+
+    if (deleteError) {
+      console.error('Error deleting conditions:', deleteError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la mise a jour des conditions' },
+        { status: 500 }
+      )
+    }
+
+    // Insert new conditions if any
+    if (conditions.length > 0) {
+      const conditionsToInsert = conditions.map((c: Record<string, unknown>) => ({
+        automation_id: id,
+        field_type: c.field_type || 'lead_field',
+        field_name: c.field_name || null,
+        operator: c.operator || 'equals',
+        value: c.value !== undefined ? c.value : null,
+        logic_operator: c.logic_operator || 'and',
+      }))
+
+      const { error: insertError } = await supabase
+        .from('automation_conditions')
+        .insert(conditionsToInsert)
+
+      if (insertError) {
+        console.error('Error inserting conditions:', insertError)
+        return NextResponse.json(
+          { success: false, message: 'Erreur lors de la mise a jour des conditions' },
+          { status: 500 }
+        )
+      }
+    }
+
+    // Fetch updated conditions
+    const { data: updatedConditions } = await supabase
+      .from('automation_conditions')
+      .select('*')
+      .eq('automation_id', id)
+      .order('created_at', { ascending: true })
+
+    return NextResponse.json({
+      success: true,
+      conditions: updatedConditions || [],
+    })
+  } catch (error) {
+    console.error('Conditions API error:', error)
+    return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
+  }
+}
+
+// DELETE - Delete a specific condition
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params
+    const supabase = await createClient()
+
+    // Auth check
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser()
+
+    if (authError || !user) {
+      return NextResponse.json({ success: false, message: 'Non authentifie' }, { status: 401 })
+    }
+
+    // Get organization_id
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('organization_id')
+      .eq('id', user.id)
+      .single()
+
+    if (profileError || !profile?.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Organisation non trouvee' },
+        { status: 400 }
+      )
+    }
+
+    // Get condition_id from query params
+    const { searchParams } = new URL(request.url)
+    const conditionId = searchParams.get('condition_id')
+
+    if (!conditionId) {
+      return NextResponse.json(
+        { success: false, message: 'condition_id requis' },
+        { status: 400 }
+      )
+    }
+
+    // Verify automation access
+    const accessCheck = await verifyAutomationAccess(supabase, id, profile.organization_id)
+    if (!accessCheck.success) {
+      return accessCheck.response
+    }
+
+    // Delete condition
+    const { error: deleteError } = await supabase
+      .from('automation_conditions')
+      .delete()
+      .eq('id', conditionId)
+      .eq('automation_id', id)
+
+    if (deleteError) {
+      console.error('Error deleting condition:', deleteError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la suppression de la condition' },
+        { status: 500 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: 'Condition supprimee avec succes',
+    })
+  } catch (error) {
+    console.error('Conditions API error:', error)
+    return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
+  }
+}

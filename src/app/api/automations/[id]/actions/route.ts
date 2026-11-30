@@ -14,6 +14,10 @@ const ALLOWED_ACTION_TYPES = [
   'assign_owner',
   'webhook',
   'delay',
+  'update_lead',
+  'update_deal',
+  'add_to_sequence',
+  'wait',
 ] as const
 
 // Validation helper for action
@@ -32,10 +36,24 @@ function validateAction(
     return { valid: false, message: 'action_config invalide (doit etre un objet ou null)' }
   }
 
-  // order_index validation (must be number)
-  if (data.order_index !== undefined && data.order_index !== null) {
-    if (typeof data.order_index !== 'number' || data.order_index < 0) {
-      return { valid: false, message: 'order_index invalide (doit etre un nombre >= 0)' }
+  // display_order validation (must be number)
+  if (data.display_order !== undefined && data.display_order !== null) {
+    if (typeof data.display_order !== 'number' || data.display_order < 0) {
+      return { valid: false, message: 'display_order invalide (doit etre un nombre >= 0)' }
+    }
+  }
+
+  // delay_minutes validation (must be number >= 0)
+  if (data.delay_minutes !== undefined && data.delay_minutes !== null) {
+    if (typeof data.delay_minutes !== 'number' || data.delay_minutes < 0) {
+      return { valid: false, message: 'delay_minutes invalide (doit etre un nombre >= 0)' }
+    }
+  }
+
+  // is_enabled validation (must be boolean)
+  if (data.is_enabled !== undefined && data.is_enabled !== null) {
+    if (typeof data.is_enabled !== 'boolean') {
+      return { valid: false, message: 'is_enabled invalide (doit etre un booleen)' }
     }
   }
 
@@ -107,12 +125,12 @@ export async function GET(
       return accessCheck.response
     }
 
-    // Fetch actions ordered by order_index
+    // Fetch actions ordered by display_order
     const { data: actions, error: fetchError } = await supabase
       .from('automation_actions')
       .select('*')
       .eq('automation_id', id)
-      .order('order_index', { ascending: true })
+      .order('display_order', { ascending: true })
 
     if (fetchError) {
       console.error('Error fetching actions:', fetchError)
@@ -180,7 +198,7 @@ export async function POST(
       )
     }
 
-    const { action_type, action_config, order_index } = body
+    const { action_type, action_config, display_order, delay_minutes, is_enabled } = body
 
     // Validation
     const validation = validateAction(body)
@@ -191,28 +209,30 @@ export async function POST(
       )
     }
 
-    // Get max order_index if not provided
-    let finalOrderIndex = order_index
-    if (finalOrderIndex === undefined || finalOrderIndex === null) {
+    // Get max display_order if not provided
+    let finalDisplayOrder = display_order
+    if (finalDisplayOrder === undefined || finalDisplayOrder === null) {
       const { data: maxAction } = await supabase
         .from('automation_actions')
-        .select('order_index')
+        .select('display_order')
         .eq('automation_id', id)
-        .order('order_index', { ascending: false })
+        .order('display_order', { ascending: false })
         .limit(1)
         .single()
 
-      finalOrderIndex = maxAction ? (maxAction.order_index || 0) + 1 : 0
+      finalDisplayOrder = maxAction ? (maxAction.display_order || 0) + 1 : 0
     }
 
-    // Insert action
+    // Insert action with all fields
     const { data: action, error: insertError } = await supabase
       .from('automation_actions')
       .insert({
         automation_id: id,
         action_type: action_type || 'send_notification',
-        action_config: action_config || null,
-        order_index: finalOrderIndex,
+        action_config: action_config || {},
+        display_order: finalDisplayOrder,
+        delay_minutes: delay_minutes ?? 0,
+        is_enabled: is_enabled ?? true,
       })
       .select('*')
       .single()
@@ -296,32 +316,33 @@ export async function PUT(
       }
     }
 
-    // Delete existing actions
-    const { error: deleteError } = await supabase
+    // Safe update: Insert new actions first, then delete old ones
+    // This prevents data loss if insert fails
+
+    // Get existing action IDs to delete later
+    const { data: existingActions } = await supabase
       .from('automation_actions')
-      .delete()
+      .select('id')
       .eq('automation_id', id)
 
-    if (deleteError) {
-      console.error('Error deleting actions:', deleteError)
-      return NextResponse.json(
-        { success: false, message: 'Erreur lors de la mise a jour des actions' },
-        { status: 500 }
-      )
-    }
+    const existingIds = existingActions?.map(a => a.id) || []
 
     // Insert new actions if any
+    let insertedActions: Array<{ id: string }> = []
     if (actions.length > 0) {
       const actionsToInsert = actions.map((a: Record<string, unknown>, index: number) => ({
         automation_id: id,
         action_type: a.action_type || 'send_notification',
-        action_config: a.action_config || null,
-        order_index: a.order_index !== undefined ? a.order_index : index,
+        action_config: a.action_config || {},
+        display_order: a.display_order ?? index,
+        delay_minutes: (a.delay_minutes as number) ?? 0,
+        is_enabled: a.is_enabled ?? true,
       }))
 
-      const { error: insertError } = await supabase
+      const { data: inserted, error: insertError } = await supabase
         .from('automation_actions')
         .insert(actionsToInsert)
+        .select('id')
 
       if (insertError) {
         console.error('Error inserting actions:', insertError)
@@ -330,6 +351,22 @@ export async function PUT(
           { status: 500 }
         )
       }
+
+      insertedActions = inserted || []
+    }
+
+    // Delete old actions only after successful insert
+    if (existingIds.length > 0) {
+      const { error: deleteError } = await supabase
+        .from('automation_actions')
+        .delete()
+        .in('id', existingIds)
+
+      if (deleteError) {
+        console.error('Error deleting old actions:', deleteError)
+        // Non-fatal: new actions are already inserted
+        // Log but don't fail the request
+      }
     }
 
     // Fetch updated actions
@@ -337,7 +374,7 @@ export async function PUT(
       .from('automation_actions')
       .select('*')
       .eq('automation_id', id)
-      .order('order_index', { ascending: true })
+      .order('display_order', { ascending: true })
 
     return NextResponse.json({
       success: true,

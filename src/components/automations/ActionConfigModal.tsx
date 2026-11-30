@@ -1,9 +1,22 @@
 'use client'
 
 import { useState, useCallback, useEffect } from 'react'
-import { X } from 'lucide-react'
+import { X, Plus, Trash2 } from 'lucide-react'
 import type { ActionData, ActionType, ActionConfig } from '@/lib/automations/types'
 import { ACTION_DEFINITIONS, getAvailableActions } from '@/lib/automations/actions'
+
+type FieldUpdate = { field: string; value: string }
+
+function getFieldUpdates(config: ActionConfig): FieldUpdate[] {
+  if (!config.field_updates) return []
+  if (Array.isArray(config.field_updates)) {
+    return config.field_updates as FieldUpdate[]
+  }
+  return Object.entries(config.field_updates).map(([field, value]) => ({
+    field,
+    value: String(value ?? ''),
+  }))
+}
 
 interface ActionConfigModalProps {
   isOpen: boolean
@@ -439,10 +452,80 @@ export function ActionConfigModal({
 
             {(currentAction.action_type === 'update_lead' ||
               currentAction.action_type === 'update_deal') && (
-              <div className="p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] border border-black/[0.08] dark:border-[#30363D]">
-                <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-                  Configuration des mises a jour de champs disponible dans une version ulterieure.
-                </p>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+                    Champs a modifier *
+                  </label>
+                  <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-3">
+                    Definissez les champs a mettre a jour sur {currentAction.action_type === 'update_lead' ? 'le lead' : 'le deal'}.
+                  </p>
+                </div>
+
+                {/* Liste des field_updates */}
+                <div className="space-y-3">
+                  {(getFieldUpdates(currentAction.action_config) ?? []).map((update, index) => (
+                    <div key={index} className="flex items-center gap-3">
+                      <input
+                        type="text"
+                        value={update.field}
+                        onChange={(e) => {
+                          const updates = [...(getFieldUpdates(currentAction.action_config) ?? [])]
+                          updates[index] = { ...updates[index], field: e.target.value }
+                          handleConfigChange('field_updates', updates)
+                        }}
+                        placeholder="Nom du champ (ex: status)"
+                        className="flex-1 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                      />
+                      <input
+                        type="text"
+                        value={update.value}
+                        onChange={(e) => {
+                          const updates = [...(getFieldUpdates(currentAction.action_config) ?? [])]
+                          updates[index] = { ...updates[index], value: e.target.value }
+                          handleConfigChange('field_updates', updates)
+                        }}
+                        placeholder="Nouvelle valeur"
+                        className="flex-1 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const updates = [...(getFieldUpdates(currentAction.action_config) ?? [])]
+                          updates.splice(index, 1)
+                          handleConfigChange('field_updates', updates)
+                        }}
+                        className="p-2 rounded-lg hover:bg-[#FDE8E5] transition-colors"
+                        aria-label="Supprimer ce champ"
+                      >
+                        <Trash2 className="w-4 h-4 text-[#B42318]" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Bouton ajouter un champ */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const updates = [...(getFieldUpdates(currentAction.action_config) ?? [])]
+                    updates.push({ field: '', value: '' })
+                    handleConfigChange('field_updates', updates)
+                  }}
+                  className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/5 rounded-[10px] transition-colors"
+                >
+                  <Plus className="w-4 h-4" />
+                  Ajouter un champ
+                </button>
+
+                {/* Message si aucun champ */}
+                {(!currentAction.action_config.field_updates || (getFieldUpdates(currentAction.action_config)).length === 0) && (
+                  <div className="p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] border border-dashed border-black/[0.12] dark:border-[#30363D]">
+                    <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E] text-center">
+                      Aucun champ configure. Cliquez sur &quot;Ajouter un champ&quot; pour commencer.
+                    </p>
+                  </div>
+                )}
               </div>
             )}
 

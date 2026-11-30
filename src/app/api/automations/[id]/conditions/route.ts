@@ -18,6 +18,10 @@ const ALLOWED_OPERATORS = [
   'ends_with',
   'greater_than',
   'less_than',
+  'gt',
+  'gte',
+  'lt',
+  'lte',
   'is_empty',
   'is_not_empty',
   'in_list',
@@ -190,7 +194,7 @@ export async function POST(
       )
     }
 
-    const { field_type, field_name, operator, value, logic_operator } = body
+    const { field_type, field_name, field_path, operator, value, condition_group, logic_operator, display_order } = body
 
     // Validation
     const validation = validateCondition(body)
@@ -208,9 +212,12 @@ export async function POST(
         automation_id: id,
         field_type: field_type || 'lead_field',
         field_name: field_name || null,
+        field_path: field_path || null,
         operator: operator || 'equals',
         value: value !== undefined ? value : null,
-        logic_operator: logic_operator || 'and',
+        condition_group: condition_group ?? 0,
+        logic_operator: logic_operator || 'AND',
+        display_order: display_order ?? 0,
       })
       .select('*')
       .single()
@@ -294,34 +301,33 @@ export async function PUT(
       }
     }
 
-    // Delete existing conditions
-    const { error: deleteError } = await supabase
+    // Get existing condition IDs to delete after successful insert
+    const { data: existingConditions } = await supabase
       .from('automation_conditions')
-      .delete()
+      .select('id')
       .eq('automation_id', id)
 
-    if (deleteError) {
-      console.error('Error deleting conditions:', deleteError)
-      return NextResponse.json(
-        { success: false, message: 'Erreur lors de la mise a jour des conditions' },
-        { status: 500 }
-      )
-    }
+    const existingIds = existingConditions?.map((c) => c.id) || []
 
-    // Insert new conditions if any
+    // Insert new conditions first (safe approach - old data preserved if insert fails)
+    let newConditionIds: string[] = []
     if (conditions.length > 0) {
-      const conditionsToInsert = conditions.map((c: Record<string, unknown>) => ({
+      const conditionsToInsert = conditions.map((c: Record<string, unknown>, index: number) => ({
         automation_id: id,
         field_type: c.field_type || 'lead_field',
         field_name: c.field_name || null,
+        field_path: c.field_path || null,
         operator: c.operator || 'equals',
         value: c.value !== undefined ? c.value : null,
-        logic_operator: c.logic_operator || 'and',
+        condition_group: c.condition_group ?? 0,
+        logic_operator: c.logic_operator || 'AND',
+        display_order: c.display_order ?? index,
       }))
 
-      const { error: insertError } = await supabase
+      const { data: insertedConditions, error: insertError } = await supabase
         .from('automation_conditions')
         .insert(conditionsToInsert)
+        .select('id')
 
       if (insertError) {
         console.error('Error inserting conditions:', insertError)
@@ -330,6 +336,22 @@ export async function PUT(
           { status: 500 }
         )
       }
+
+      newConditionIds = insertedConditions?.map((c) => c.id) || []
+    }
+
+    // Delete old conditions only after successful insert
+    if (existingIds.length > 0) {
+      const { error: deleteError } = await supabase
+        .from('automation_conditions')
+        .delete()
+        .in('id', existingIds)
+
+      if (deleteError) {
+        console.error('Error deleting old conditions:', deleteError)
+        // Non-fatal: new conditions are already inserted, just log the error
+        // In production, you might want to handle this differently
+      }
     }
 
     // Fetch updated conditions
@@ -337,7 +359,7 @@ export async function PUT(
       .from('automation_conditions')
       .select('*')
       .eq('automation_id', id)
-      .order('created_at', { ascending: true })
+      .order('display_order', { ascending: true })
 
     return NextResponse.json({
       success: true,

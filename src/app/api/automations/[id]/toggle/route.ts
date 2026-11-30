@@ -10,6 +10,10 @@ export async function POST(
     const { id } = await params
     const supabase = await createClient()
 
+    // Parse request body for optional status override
+    const body = await request.json().catch(() => ({}))
+    const requestedStatus = body?.status as 'active' | 'paused' | undefined
+
     // Auth check
     const {
       data: { user },
@@ -51,9 +55,11 @@ export async function POST(
       )
     }
 
-    // Determine new status
+    // Determine new status: use requested status if provided, otherwise toggle
     let newStatus: 'active' | 'paused'
-    if (automation.status === 'active') {
+    if (requestedStatus && ['active', 'paused'].includes(requestedStatus)) {
+      newStatus = requestedStatus
+    } else if (automation.status === 'active') {
       newStatus = 'paused'
     } else if (automation.status === 'paused' || automation.status === 'draft') {
       newStatus = 'active'

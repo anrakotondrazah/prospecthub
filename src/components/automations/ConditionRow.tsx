@@ -16,6 +16,29 @@ interface ConditionRowProps {
   isFirst: boolean
   onChange: (condition: ConditionData) => void
   onRemove: () => void
+  /** Callback pour modifier le logic_operator de la condition PRECEDENTE */
+  onPreviousLogicChange?: (logicOperator: LogicOperator) => void
+}
+
+/**
+ * Convertit une valeur string vers le type attendu (number, boolean, ou string)
+ * basee sur le contenu de la valeur
+ */
+function parseTypedValue(value: string): string | number | boolean {
+  // Trim pour eviter les espaces
+  const trimmed = value.trim()
+
+  // Boolean detection
+  if (trimmed.toLowerCase() === 'true') return true
+  if (trimmed.toLowerCase() === 'false') return false
+
+  // Number detection (entier ou decimal)
+  if (trimmed !== '' && !isNaN(Number(trimmed)) && isFinite(Number(trimmed))) {
+    return Number(trimmed)
+  }
+
+  // Par defaut, retourner la string originale
+  return value
 }
 
 const operatorOptions: ConditionOperator[] = [
@@ -41,6 +64,7 @@ export function ConditionRow({
   isFirst,
   onChange,
   onRemove,
+  onPreviousLogicChange,
 }: ConditionRowProps) {
   const triggerDefinition = TRIGGER_DEFINITIONS[triggerType]
   const availableFields = triggerDefinition?.availableFields || []
@@ -56,12 +80,21 @@ export function ConditionRow({
 
   return (
     <div className="flex items-start gap-3 group">
-      {/* Logic Operator */}
+      {/* Logic Operator - modifie la condition PRECEDENTE si callback fourni */}
       <div className="flex-shrink-0 w-16">
         {!isFirst ? (
           <select
             value={condition.logic_operator}
-            onChange={(e) => handleFieldChange('logic_operator', e.target.value as LogicOperator)}
+            onChange={(e) => {
+              const newLogicOp = e.target.value as LogicOperator
+              // Si callback pour condition precedente fourni, l'utiliser
+              // Sinon fallback sur modification de la condition actuelle
+              if (onPreviousLogicChange) {
+                onPreviousLogicChange(newLogicOp)
+              } else {
+                handleFieldChange('logic_operator', newLogicOp)
+              }
+            }}
             className="w-full px-2 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-xs font-medium text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
           >
             {logicOptions.map((op) => (
@@ -108,13 +141,17 @@ export function ConditionRow({
         </select>
       </div>
 
-      {/* Value */}
+      {/* Value - converti automatiquement en number/boolean si applicable */}
       <div className="flex-1 min-w-0">
         {needsValue ? (
           <input
             type="text"
             value={String(condition.value ?? '')}
-            onChange={(e) => handleFieldChange('value', e.target.value)}
+            onChange={(e) => {
+              // Convertir la valeur en type correct (number, boolean, ou string)
+              const typedValue = parseTypedValue(e.target.value)
+              handleFieldChange('value', typedValue)
+            }}
             placeholder="Valeur"
             className="w-full px-3 py-2 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
           />

@@ -187,7 +187,7 @@ export async function PATCH(
     if (name !== undefined) updateData.name = name
     if (description !== undefined) updateData.description = description
     if (trigger_type !== undefined) updateData.trigger_type = trigger_type
-    if (trigger_config !== undefined) updateData.trigger_config = trigger_config
+    if (trigger_config !== undefined) updateData.trigger_config = trigger_config || {}
     if (status !== undefined) updateData.status = status
     if (settings !== undefined) updateData.settings = settings
 

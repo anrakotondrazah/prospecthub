@@ -187,7 +187,7 @@ export async function POST(request: NextRequest) {
         name,
         description: description || null,
         trigger_type: trigger_type || 'lead_created',
-        trigger_config: trigger_config || null,
+        trigger_config: trigger_config || {},
         status: status || 'draft',
         settings: settings || null,
       })

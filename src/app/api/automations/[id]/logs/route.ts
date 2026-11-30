@@ -77,7 +77,7 @@ export async function GET(
       .from('automation_logs')
       .select('*', { count: 'exact' })
       .eq('automation_id', id)
-      .order('executed_at', { ascending: false })
+      .order('started_at', { ascending: false })
       .range(offset, offset + limit - 1)
 
     // Apply status filter if provided
@@ -152,7 +152,16 @@ export async function DELETE(
 
     // Parse query params for optional filters
     const { searchParams } = new URL(request.url)
-    const olderThanDays = parseInt(searchParams.get('older_than_days') || '0', 10)
+    const olderThanDaysParam = searchParams.get('older_than_days')
+    const olderThanDays = olderThanDaysParam ? parseInt(olderThanDaysParam, 10) : 0
+
+    // Validate older_than_days
+    if (olderThanDaysParam !== null && (isNaN(olderThanDays) || olderThanDays <= 0)) {
+      return NextResponse.json(
+        { success: false, message: 'older_than_days doit etre un nombre entier positif' },
+        { status: 400 }
+      )
+    }
 
     let query = supabase
       .from('automation_logs')
@@ -163,7 +172,7 @@ export async function DELETE(
     if (olderThanDays > 0) {
       const cutoffDate = new Date()
       cutoffDate.setDate(cutoffDate.getDate() - olderThanDays)
-      query = query.lt('executed_at', cutoffDate.toISOString())
+      query = query.lt('started_at', cutoffDate.toISOString())
     }
 
     const { error: deleteError } = await query

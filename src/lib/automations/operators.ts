@@ -156,6 +156,40 @@ export function isOperatorCompatible(
 }
 
 /**
+ * Convertit une valeur en nombre comparable (supporte dates et nombres)
+ * Retourne null si la conversion echoue
+ */
+function toComparableNumber(value: unknown): number | null {
+  if (value === null || value === undefined) return null
+
+  // Deja un nombre
+  if (typeof value === 'number') {
+    return isNaN(value) ? null : value
+  }
+
+  // String - peut etre une date ISO ou un nombre
+  if (typeof value === 'string') {
+    // Tenter de parser comme date ISO
+    const dateMatch = /^\d{4}-\d{2}-\d{2}/.test(value)
+    if (dateMatch) {
+      const timestamp = Date.parse(value)
+      return isNaN(timestamp) ? null : timestamp
+    }
+    // Sinon tenter comme nombre
+    const num = Number(value)
+    return isNaN(num) ? null : num
+  }
+
+  // Date object
+  if (value instanceof Date) {
+    const timestamp = value.getTime()
+    return isNaN(timestamp) ? null : timestamp
+  }
+
+  return null
+}
+
+/**
  * Evalue une condition
  * Retourne true si la condition est satisfaite
  */
@@ -201,17 +235,33 @@ export function evaluateCondition(
       }
       return false
 
-    case 'gt':
-      return Number(value) > Number(compareValue)
+    case 'gt': {
+      const numVal = toComparableNumber(value)
+      const numCompare = toComparableNumber(compareValue)
+      if (numVal === null || numCompare === null) return false
+      return numVal > numCompare
+    }
 
-    case 'gte':
-      return Number(value) >= Number(compareValue)
+    case 'gte': {
+      const numVal = toComparableNumber(value)
+      const numCompare = toComparableNumber(compareValue)
+      if (numVal === null || numCompare === null) return false
+      return numVal >= numCompare
+    }
 
-    case 'lt':
-      return Number(value) < Number(compareValue)
+    case 'lt': {
+      const numVal = toComparableNumber(value)
+      const numCompare = toComparableNumber(compareValue)
+      if (numVal === null || numCompare === null) return false
+      return numVal < numCompare
+    }
 
-    case 'lte':
-      return Number(value) <= Number(compareValue)
+    case 'lte': {
+      const numVal = toComparableNumber(value)
+      const numCompare = toComparableNumber(compareValue)
+      if (numVal === null || numCompare === null) return false
+      return numVal <= numCompare
+    }
 
     case 'is_empty':
       if (value === null || value === undefined) return true

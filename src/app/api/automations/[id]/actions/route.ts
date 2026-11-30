@@ -316,56 +316,85 @@ export async function PUT(
       }
     }
 
-    // Safe update: Insert new actions first, then delete old ones
-    // This prevents data loss if insert fails
+    // Smart update: preserve existing IDs, update in place, insert new, delete removed
+    // This maintains referential integrity for logs and other FK references
 
-    // Get existing action IDs to delete later
+    // Get existing action IDs
     const { data: existingActions } = await supabase
       .from('automation_actions')
       .select('id')
       .eq('automation_id', id)
 
-    const existingIds = existingActions?.map(a => a.id) || []
+    const existingIds = new Set(existingActions?.map(a => a.id) || [])
 
-    // Insert new actions if any
-    let insertedActions: Array<{ id: string }> = []
-    if (actions.length > 0) {
-      const actionsToInsert = actions.map((a: Record<string, unknown>, index: number) => ({
+    // Separate actions into updates vs inserts
+    const actionsWithId: Array<{ id: string; data: Record<string, unknown> }> = []
+    const actionsToInsert: Array<Record<string, unknown>> = []
+    const preservedIds = new Set<string>()
+
+    actions.forEach((a: Record<string, unknown>, index: number) => {
+      const actionData = {
         automation_id: id,
         action_type: a.action_type || 'send_notification',
         action_config: a.action_config || {},
         display_order: a.display_order ?? index,
         delay_minutes: (a.delay_minutes as number) ?? 0,
         is_enabled: a.is_enabled ?? true,
-      }))
+      }
 
-      const { data: inserted, error: insertError } = await supabase
+      if (a.id && typeof a.id === 'string' && existingIds.has(a.id)) {
+        // Existing action - update it
+        actionsWithId.push({ id: a.id, data: actionData })
+        preservedIds.add(a.id)
+      } else {
+        // New action - insert it
+        actionsToInsert.push(actionData)
+      }
+    })
+
+    // Update existing actions
+    for (const action of actionsWithId) {
+      const { error: updateError } = await supabase
         .from('automation_actions')
-        .insert(actionsToInsert)
-        .select('id')
+        .update(action.data)
+        .eq('id', action.id)
+        .eq('automation_id', id)
 
-      if (insertError) {
-        console.error('Error inserting actions:', insertError)
+      if (updateError) {
+        console.error('Error updating action:', updateError)
         return NextResponse.json(
           { success: false, message: 'Erreur lors de la mise a jour des actions' },
           { status: 500 }
         )
       }
-
-      insertedActions = inserted || []
     }
 
-    // Delete old actions only after successful insert
-    if (existingIds.length > 0) {
+    // Insert new actions
+    if (actionsToInsert.length > 0) {
+      const { error: insertError } = await supabase
+        .from('automation_actions')
+        .insert(actionsToInsert)
+
+      if (insertError) {
+        console.error('Error inserting actions:', insertError)
+        return NextResponse.json(
+          { success: false, message: 'Erreur lors de la creation des actions' },
+          { status: 500 }
+        )
+      }
+    }
+
+    // Delete removed actions (IDs that existed but are not in the new list)
+    const idsToDelete = [...existingIds].filter(id => !preservedIds.has(id))
+    if (idsToDelete.length > 0) {
       const { error: deleteError } = await supabase
         .from('automation_actions')
         .delete()
-        .in('id', existingIds)
+        .in('id', idsToDelete)
 
       if (deleteError) {
         console.error('Error deleting old actions:', deleteError)
-        // Non-fatal: new actions are already inserted
-        // Log but don't fail the request
+        // Non-fatal - log but continue
       }
     }
 

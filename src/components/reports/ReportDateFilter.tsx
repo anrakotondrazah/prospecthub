@@ -2,8 +2,7 @@
 
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback } from 'react'
-
-type DateRangePreset = '7d' | '30d' | '90d' | '365d' | 'ytd'
+import type { DateRangePreset } from './types'
 
 interface ReportDateFilterProps {
   currentRange: DateRangePreset
@@ -38,6 +37,8 @@ export function ReportDateFilter({ currentRange }: ReportDateFilterProps) {
         return (
           <button
             key={preset.value}
+            type="button"
+            aria-pressed={isSelected}
             onClick={() => handleRangeChange(preset.value)}
             className={`
               px-3 py-1.5 rounded-[8px] text-sm font-medium transition-all

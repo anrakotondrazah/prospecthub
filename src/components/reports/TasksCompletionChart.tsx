@@ -106,25 +106,20 @@ export function TasksCompletionChart({
               iconType="rect"
               iconSize={12}
               wrapperStyle={{ paddingTop: '20px' }}
-              formatter={(value: string) => (
-                <span style={{ color: 'var(--muted-foreground)', fontSize: '12px' }}>
-                  {value === 'completed' ? 'Terminees' : 'En attente'}
-                </span>
-              )}
             />
             <Bar
               dataKey="completed"
               stackId="tasks"
               fill={COLORS.completed}
               radius={[0, 0, 0, 0]}
-              name="completed"
+              name="Terminees"
             />
             <Bar
               dataKey="pending"
               stackId="tasks"
               fill={COLORS.pending}
               radius={[4, 4, 0, 0]}
-              name="pending"
+              name="En attente"
             />
           </BarChart>
         </ResponsiveContainer>

@@ -1,6 +1,6 @@
 // Types for Reports module
 
-export type DateRangePreset = '7d' | '30d' | '90d' | '365d' | 'ytd' | 'custom'
+export type DateRangePreset = '7d' | '30d' | '90d' | '365d' | 'ytd'
 
 export interface DateRange {
   from: Date
@@ -18,13 +18,6 @@ export interface ActivityBreakdown {
   count: number
   color: string
   label: string
-}
-
-export interface KPIWithTrend {
-  value: number
-  previousValue: number
-  trend: number // percentage change
-  isPositive: boolean
 }
 
 export interface TasksTimeSeriesPoint {

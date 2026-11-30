@@ -12,6 +12,7 @@ import {
   CampaignStatsCard,
 } from '@/components/reports'
 import type {
+  DateRangePreset,
   TimeSeriesPoint,
   ActivityBreakdown,
   TasksTimeSeriesPoint,
@@ -21,10 +22,15 @@ import { DownloadButton } from '@/components/ui/buttons'
 
 export const instant = false
 
-type DateRange = '7d' | '30d' | '90d' | '365d' | 'ytd'
+const VALID_RANGES: readonly DateRangePreset[] = ['7d', '30d', '90d', '365d', 'ytd']
+
+function parseRange(value: string | string[] | undefined): DateRangePreset {
+  const v = Array.isArray(value) ? value[0] : value
+  return VALID_RANGES.find((r) => r === v) ?? '30d'
+}
 
 interface SearchParams {
-  range?: DateRange
+  range?: string
 }
 
 interface PipelineStageRow {
@@ -57,7 +63,7 @@ export default async function ReportsPage({
   searchParams: Promise<SearchParams>
 }) {
   const params = await searchParams
-  const range: DateRange = params.range || '30d'
+  const range = parseRange(params.range)
 
   // Calculate date range
   const now = new Date()
@@ -201,9 +207,10 @@ export default async function ReportsPage({
       // Tasks over time
       supabase
         .from('tasks')
-        .select('completed_at, status')
+        .select('created_at, completed_at, status')
         .eq('organization_id', orgId)
-        .gte('created_at', startDateISO),
+        .gte('created_at', startDateISO)
+        .order('created_at', { ascending: true }),
       // Campaigns stats
       supabase
         .from('campaigns')
@@ -212,8 +219,17 @@ export default async function ReportsPage({
         .eq('status', 'sent'),
     ])
 
-    // Check for errors
-    if (totalLeadsRes.error || dealsRes.error || stagesRes.error) {
+    // Check for errors (include all chart queries)
+    if (
+      totalLeadsRes.error ||
+      dealsRes.error ||
+      stagesRes.error ||
+      leadsOverTimeRes.error ||
+      activitiesRes.error ||
+      dealsClosedRes.error ||
+      tasksRes.error ||
+      campaignsRes.error
+    ) {
       hasError = true
     }
 
@@ -261,7 +277,9 @@ export default async function ReportsPage({
         const date = format(new Date(item.created_at), 'yyyy-MM-dd')
         grouped[date] = (grouped[date] || 0) + 1
       })
-      leadsOverTime = Object.entries(grouped).map(([date, value]) => ({ date, value }))
+      leadsOverTime = Object.entries(grouped)
+        .map(([date, value]) => ({ date, value }))
+        .sort((a, b) => a.date.localeCompare(b.date))
     }
 
     // Group activities by type
@@ -304,16 +322,18 @@ export default async function ReportsPage({
           grouped[date] = (grouped[date] || 0) + (item.value || 0)
         }
       })
-      revenueOverTime = Object.entries(grouped).map(([date, value]) => ({ date, value }))
+      revenueOverTime = Object.entries(grouped)
+        .map(([date, value]) => ({ date, value }))
+        .sort((a, b) => a.date.localeCompare(b.date))
     }
 
-    // Group tasks by date
+    // Group tasks by date (use created_at as fallback for pending tasks)
     if (!tasksRes.error && tasksRes.data) {
       const grouped: Record<string, { completed: number; pending: number }> = {}
-      tasksRes.data.forEach((item: { completed_at: string | null; status: string }) => {
+      tasksRes.data.forEach((item: { created_at: string; completed_at: string | null; status: string }) => {
         const dateKey = item.completed_at
           ? format(new Date(item.completed_at), 'yyyy-MM-dd')
-          : format(now, 'yyyy-MM-dd')
+          : format(new Date(item.created_at), 'yyyy-MM-dd')
         if (!grouped[dateKey]) {
           grouped[dateKey] = { completed: 0, pending: 0 }
         }
@@ -323,11 +343,13 @@ export default async function ReportsPage({
           grouped[dateKey].pending += 1
         }
       })
-      tasksOverTime = Object.entries(grouped).map(([date, data]) => ({
-        date,
-        completed: data.completed,
-        pending: data.pending,
-      }))
+      tasksOverTime = Object.entries(grouped)
+        .map(([date, data]) => ({
+          date,
+          completed: data.completed,
+          pending: data.pending,
+        }))
+        .sort((a, b) => a.date.localeCompare(b.date))
     }
 
     // Aggregate campaign stats

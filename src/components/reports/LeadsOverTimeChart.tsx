@@ -17,14 +17,15 @@ interface LeadsOverTimeChartProps {
 }
 
 // Format date to short French format (e.g., "12 nov")
+// Parse without UTC shift by extracting year/month/day components
 function formatDateShort(dateStr: string): string {
-  const date = new Date(dateStr)
-  const day = date.getDate()
+  const [year, month, day] = dateStr.split('-').map(Number)
+  const date = new Date(year, month - 1, day)
   const months = [
-    'jan', 'fév', 'mar', 'avr', 'mai', 'juin',
-    'juil', 'août', 'sept', 'oct', 'nov', 'déc',
+    'jan', 'fev', 'mar', 'avr', 'mai', 'juin',
+    'juil', 'aout', 'sept', 'oct', 'nov', 'dec',
   ]
-  return `${day} ${months[date.getMonth()]}`
+  return `${date.getDate()} ${months[date.getMonth()]}`
 }
 
 export function LeadsOverTimeChart({

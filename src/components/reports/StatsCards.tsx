@@ -1,5 +1,17 @@
 'use client'
 
+interface StatCardData {
+  label: string
+  value: string | number
+  icon: React.ReactNode
+  bgColor: string
+  iconColor: string
+  trend?: {
+    value: number
+    isPositive: boolean
+  }
+}
+
 interface StatsCardsProps {
   totalLeads: number
   conversionRate: number
@@ -7,6 +19,12 @@ interface StatsCardsProps {
   tasksCompleted: number
   leadsThisMonth: number
   dealsWon: number
+  trends?: {
+    leadsThisMonth?: { value: number; isPositive: boolean }
+    conversionRate?: { value: number; isPositive: boolean }
+    totalRevenue?: { value: number; isPositive: boolean }
+    tasksCompleted?: { value: number; isPositive: boolean }
+  }
 }
 
 export function StatsCards({
@@ -16,8 +34,9 @@ export function StatsCards({
   tasksCompleted,
   leadsThisMonth,
   dealsWon,
+  trends,
 }: StatsCardsProps) {
-  const stats = [
+  const stats: StatCardData[] = [
     {
       label: 'Leads ce mois',
       value: leadsThisMonth.toString(),
@@ -31,6 +50,7 @@ export function StatsCards({
       ),
       bgColor: 'bg-[#E3F2FD]',
       iconColor: '#1565C0',
+      trend: trends?.leadsThisMonth,
     },
     {
       label: 'Taux de conversion',
@@ -43,6 +63,7 @@ export function StatsCards({
       ),
       bgColor: 'bg-[#E8F5E9]',
       iconColor: '#147A3A',
+      trend: trends?.conversionRate,
     },
     {
       label: 'Revenue total',
@@ -56,9 +77,10 @@ export function StatsCards({
       ),
       bgColor: 'bg-[#FFF3E0]',
       iconColor: '#E65100',
+      trend: trends?.totalRevenue,
     },
     {
-      label: 'Tâches completees',
+      label: 'Taches completees',
       value: tasksCompleted.toString(),
       icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -68,6 +90,7 @@ export function StatsCards({
       ),
       bgColor: 'bg-[#F3E8FF]',
       iconColor: '#7C3AED',
+      trend: trends?.tasksCompleted,
     },
   ]
 
@@ -90,6 +113,20 @@ export function StatsCards({
           <span className="text-3xl font-semibold text-foreground">
             {stat.value}
           </span>
+          {stat.trend && (
+            <div className={`flex items-center gap-1 text-xs mt-1 ${stat.trend.isPositive ? 'text-[#147A3A]' : 'text-[#B42318]'}`}>
+              {stat.trend.isPositive ? (
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+              ) : (
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              )}
+              <span>{stat.trend.isPositive ? '+' : ''}{stat.trend.value}%</span>
+            </div>
+          )}
         </div>
       ))}
     </div>

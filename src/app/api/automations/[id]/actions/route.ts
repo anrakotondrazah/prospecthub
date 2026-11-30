@@ -328,9 +328,9 @@ export async function PUT(
     const existingIds = new Set(existingActions?.map(a => a.id) || [])
 
     // Separate actions into updates vs inserts
-    const actionsWithId: Array<{ id: string; data: Record<string, unknown> }> = []
+    const actionsWithId: Array<{ id: number; data: Record<string, unknown> }> = []
     const actionsToInsert: Array<Record<string, unknown>> = []
-    const preservedIds = new Set<string>()
+    const preservedIds = new Set<number>()
 
     actions.forEach((a: Record<string, unknown>, index: number) => {
       const actionData = {
@@ -342,10 +342,11 @@ export async function PUT(
         is_enabled: a.is_enabled ?? true,
       }
 
-      if (a.id && typeof a.id === 'string' && existingIds.has(a.id)) {
+      const actionId = Number(a.id)
+      if (a.id != null && Number.isInteger(actionId) && existingIds.has(actionId)) {
         // Existing action - update it
-        actionsWithId.push({ id: a.id, data: actionData })
-        preservedIds.add(a.id)
+        actionsWithId.push({ id: actionId, data: actionData })
+        preservedIds.add(actionId)
       } else {
         // New action - insert it
         actionsToInsert.push(actionData)

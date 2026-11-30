@@ -148,7 +148,7 @@ export async function GET(
       .from('automation_conditions')
       .select('*')
       .eq('automation_id', id)
-      .order('created_at', { ascending: true })
+      .order('display_order', { ascending: true })
 
     if (fetchError) {
       console.error('Error fetching conditions:', fetchError?.code, fetchError?.message)
@@ -338,9 +338,9 @@ export async function PUT(
     const existingIds = new Set(existingConditions?.map((c) => c.id) || [])
 
     // Separate conditions into updates vs inserts
-    const conditionsWithId: Array<{ id: string; data: Record<string, unknown> }> = []
+    const conditionsWithId: Array<{ id: number; data: Record<string, unknown> }> = []
     const conditionsToInsert: Array<Record<string, unknown>> = []
-    const preservedIds = new Set<string>()
+    const preservedIds = new Set<number>()
 
     // Valider que toutes les conditions ont un field_path
     for (let i = 0; i < conditions.length; i++) {
@@ -367,9 +367,10 @@ export async function PUT(
         display_order: c.display_order ?? index,
       }
 
-      if (c.id && typeof c.id === 'string' && existingIds.has(c.id)) {
-        conditionsWithId.push({ id: c.id, data: conditionData })
-        preservedIds.add(c.id)
+      const conditionId = Number(c.id)
+      if (c.id != null && Number.isInteger(conditionId) && existingIds.has(conditionId)) {
+        conditionsWithId.push({ id: conditionId, data: conditionData })
+        preservedIds.add(conditionId)
       } else {
         conditionsToInsert.push(conditionData)
       }

@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import { Trash2 } from 'lucide-react'
 import type {
   ConditionData,
@@ -74,11 +75,25 @@ export function ConditionRow({
   const operatorDefinition = OPERATOR_DEFINITIONS[condition.operator]
   const needsValue = operatorDefinition?.needsValue ?? true
 
+  // Draft value pour permettre la saisie de decimaux (ex: "1." -> "1.5")
+  const [draftValue, setDraftValue] = useState<string>(String(condition.value ?? ''))
+
+  // Sync draftValue quand condition.value change de l'exterieur
+  useEffect(() => {
+    setDraftValue(String(condition.value ?? ''))
+  }, [condition.value])
+
   const handleFieldChange = (key: keyof ConditionData, value: unknown) => {
     onChange({
       ...condition,
       [key]: value,
     })
+  }
+
+  const handleValueBlur = () => {
+    // Convertir la valeur en type correct (number, boolean, ou string) sur blur
+    const typedValue = parseTypedValue(draftValue)
+    handleFieldChange('value', typedValue)
   }
 
   return (
@@ -141,17 +156,17 @@ export function ConditionRow({
         </select>
       </div>
 
-      {/* Value - converti automatiquement en number/boolean si applicable */}
+      {/* Value - converti automatiquement en number/boolean si applicable (sur blur) */}
       <div className="flex-1 min-w-0">
         {needsValue ? (
           <input
             type="text"
-            value={String(condition.value ?? '')}
+            value={draftValue}
             onChange={(e) => {
-              // Convertir la valeur en type correct (number, boolean, ou string)
-              const typedValue = parseTypedValue(e.target.value)
-              handleFieldChange('value', typedValue)
+              // Garder le texte brut pendant la saisie pour permettre "1." -> "1.5"
+              setDraftValue(e.target.value)
             }}
+            onBlur={handleValueBlur}
             placeholder="Valeur"
             className="w-full px-3 py-2 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
           />

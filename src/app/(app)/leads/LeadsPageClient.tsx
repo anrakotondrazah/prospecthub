@@ -1,12 +1,14 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import Link from 'next/link'
 import { LeadsTable } from './LeadsTable'
 import { ImportCSVModal } from '@/components/modals/ImportCSVModal'
 import { generateCSV, downloadCSV } from '@/lib/utils/csv'
 import { createClient } from '@/lib/supabase/client'
 import { DownloadButton, UploadButton, FillButton } from '@/components/ui/buttons'
+import { usePagination } from '@/hooks'
+import { PaginationControls } from '@/components/ui/PaginationControls'
 
 interface Lead {
   id: number
@@ -27,10 +29,18 @@ interface Lead {
 interface LeadsPageClientProps {
   initialLeads: Lead[]
   organizationId: number
+  totalCount: number
 }
 
-export function LeadsPageClient({ initialLeads, organizationId }: LeadsPageClientProps) {
+export function LeadsPageClient({ initialLeads, organizationId, totalCount }: LeadsPageClientProps) {
   const [leads, setLeads] = useState<Lead[]>(initialLeads)
+
+  // Sync leads when pagination changes (server re-fetches with new offset)
+  useEffect(() => {
+    setLeads(initialLeads)
+  }, [initialLeads])
+
+  const pagination = usePagination({ totalCount, defaultLimit: 50 })
   const [isImportModalOpen, setIsImportModalOpen] = useState(false)
   const [isExporting, setIsExporting] = useState(false)
 
@@ -108,7 +118,7 @@ export function LeadsPageClient({ initialLeads, organizationId }: LeadsPageClien
         <div>
           <h1 className="text-[23.5px] font-semibold text-foreground mb-1">Leads</h1>
           <p className="text-sm text-muted-foreground">
-            {leads.length} lead{leads.length !== 1 ? 's' : ''}
+            {totalCount.toLocaleString('fr-FR')} lead{totalCount !== 1 ? 's' : ''}
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -136,6 +146,19 @@ export function LeadsPageClient({ initialLeads, organizationId }: LeadsPageClien
       </div>
 
       <LeadsTable leads={leads} />
+
+      <PaginationControls
+        page={pagination.page}
+        totalPages={pagination.totalPages}
+        totalCount={pagination.totalCount}
+        startIndex={pagination.startIndex}
+        endIndex={pagination.endIndex}
+        hasPreviousPage={pagination.hasPreviousPage}
+        hasNextPage={pagination.hasNextPage}
+        onPageChange={pagination.goToPage}
+        onPreviousPage={pagination.previousPage}
+        onNextPage={pagination.nextPage}
+      />
 
       <ImportCSVModal
         isOpen={isImportModalOpen}

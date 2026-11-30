@@ -4,6 +4,7 @@ import { useState, useCallback, useRef } from 'react'
 import { FillButton } from '@/components/ui/buttons'
 import { parseCSV, autoMapColumns, LEAD_FIELD_MAPPINGS } from '@/lib/utils/csv'
 import { Loader } from '@/components/ui/Loader'
+import { ProgressBar } from '@/components/ui/ProgressBar'
 
 interface ImportCSVModalProps {
   isOpen: boolean
@@ -48,6 +49,7 @@ export function ImportCSVModal({ isOpen, onClose, onImport, fieldLabels, title =
   const [parseErrors, setParseErrors] = useState<string[]>([])
   const [importResult, setImportResult] = useState<{ success: number; errors: number } | null>(null)
   const [isProcessing, setIsProcessing] = useState(false)
+  const [importProgress, setImportProgress] = useState({ current: 0, total: 0 })
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const reset = useCallback(() => {
@@ -58,6 +60,7 @@ export function ImportCSVModal({ isOpen, onClose, onImport, fieldLabels, title =
     setParseErrors([])
     setImportResult(null)
     setIsProcessing(false)
+    setImportProgress({ current: 0, total: 0 })
     if (fileInputRef.current) {
       fileInputRef.current.value = ''
     }
@@ -116,7 +119,23 @@ export function ImportCSVModal({ isOpen, onClose, onImport, fieldLabels, title =
 
     try {
       const leads = getMappedLeads()
+      const total = leads.length
+      setImportProgress({ current: 0, total })
+
+      // Simulate progress updates during import
+      const progressInterval = setInterval(() => {
+        setImportProgress((prev) => {
+          if (prev.current >= prev.total - 1) {
+            clearInterval(progressInterval)
+            return prev
+          }
+          return { ...prev, current: Math.min(prev.current + Math.ceil(total / 10), prev.total - 1) }
+        })
+      }, 200)
+
       const result = await onImport(leads)
+      clearInterval(progressInterval)
+      setImportProgress({ current: total, total })
       setImportResult(result)
       setStep('done')
     } catch (err) {
@@ -267,11 +286,18 @@ export function ImportCSVModal({ isOpen, onClose, onImport, fieldLabels, title =
             )}
 
             {step === 'importing' && (
-              <div className="text-center py-12">
-                <div className="flex justify-center mb-4">
+              <div className="py-12 px-4">
+                <div className="flex justify-center mb-6">
                   <Loader size="lg" />
                 </div>
-                <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Import en cours...</p>
+                <ProgressBar
+                  value={importProgress.total > 0 ? (importProgress.current / importProgress.total) * 100 : 0}
+                  label={`Import de ${importProgress.current} leads sur ${importProgress.total}...`}
+                  showPercentage
+                  size="lg"
+                  animated
+                  className="max-w-md mx-auto"
+                />
               </div>
             )}
 

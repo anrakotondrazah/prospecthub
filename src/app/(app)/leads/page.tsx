@@ -4,7 +4,16 @@ import { LeadsPageClient } from './LeadsPageClient'
 
 export const instant = false
 
-export default async function LeadsPage() {
+interface LeadsPageProps {
+  searchParams: Promise<{ page?: string; limit?: string }>
+}
+
+export default async function LeadsPage({ searchParams }: LeadsPageProps) {
+  const params = await searchParams
+  const page = Math.max(1, parseInt(params.page || '1', 10))
+  const limit = Math.max(1, Math.min(100, parseInt(params.limit || '50', 10)))
+  const offset = (page - 1) * limit
+
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
@@ -59,13 +68,19 @@ export default async function LeadsPage() {
     )
   }
 
+  // Get total count for pagination
+  const { count: totalCount, error: countError } = await supabase
+    .from('leads')
+    .select('*', { count: 'exact', head: true })
+    .eq('organization_id', orgId)
+
   // Get leads with valid columns only (no invalid foreign key relations)
   const { data: leads, error: leadsError } = await supabase
     .from('leads')
     .select('id, uuid, first_name, last_name, email, phone, status, score, is_hot, source, company_name, created_at, owner_id')
     .eq('organization_id', orgId)
     .order('created_at', { ascending: false })
-    .limit(50)
+    .range(offset, offset + limit - 1)
 
   // Handle leads query error
   if (leadsError) {
@@ -97,5 +112,5 @@ export default async function LeadsPage() {
     )
   }
 
-  return <LeadsPageClient initialLeads={leads || []} organizationId={orgId} />
+  return <LeadsPageClient initialLeads={leads || []} organizationId={orgId} totalCount={totalCount ?? 0} />
 }

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
+import { AnimatedCheckbox } from '@/components/ui/buttons'
 import {
   Key,
   Webhook,
@@ -289,7 +290,7 @@ export default function ApiKeysPage() {
             </div>
             <button
               onClick={() => setShowNewKeyModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0066FF] rounded-xl hover:bg-[#0052CC] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
               Generer une cle
@@ -405,7 +406,7 @@ export default function ApiKeysPage() {
             </div>
             <button
               onClick={() => setShowNewWebhookModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-xl hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
               Ajouter un webhook
@@ -679,14 +680,14 @@ function ApiKeyModal({
                 onClick={() => {
                   navigator.clipboard.writeText(generatedKey)
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 h-10 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-xl hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 h-10 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
               >
                 <Copy className="w-4 h-4" aria-hidden="true" />
                 Copier
               </button>
               <button
                 onClick={onClose}
-                className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-xl hover:bg-[#0052CC] transition-colors"
+                className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
               >
                 Terminer
               </button>
@@ -728,34 +729,30 @@ function ApiKeyModal({
                 </legend>
                 <div className="space-y-2">
                   <label className="flex items-center gap-3 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <AnimatedCheckbox
                       checked={newKeyPermissions.includes('read')}
-                      onChange={(e) => {
-                        if (e.target.checked) {
+                      onChange={(checked) => {
+                        if (checked) {
                           setNewKeyPermissions((prev) => [...prev, 'read'])
                         } else {
                           setNewKeyPermissions((prev) => prev.filter((p) => p !== 'read'))
                         }
                       }}
-                      className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]"
                     />
                     <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
                       Lecture (read)
                     </span>
                   </label>
                   <label className="flex items-center gap-3 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <AnimatedCheckbox
                       checked={newKeyPermissions.includes('write')}
-                      onChange={(e) => {
-                        if (e.target.checked) {
+                      onChange={(checked) => {
+                        if (checked) {
                           setNewKeyPermissions((prev) => [...prev, 'write'])
                         } else {
                           setNewKeyPermissions((prev) => prev.filter((p) => p !== 'write'))
                         }
                       }}
-                      className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]"
                     />
                     <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
                       Ecriture (write)
@@ -768,14 +765,14 @@ function ApiKeyModal({
             <div className="flex gap-3 mt-6">
               <button
                 onClick={onClose}
-                className="flex-1 h-10 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-xl hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
+                className="flex-1 h-10 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
               >
                 Annuler
               </button>
               <button
                 onClick={onGenerate}
                 disabled={!newKeyName}
-                className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-xl hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 Generer
               </button>
@@ -877,11 +874,9 @@ function WebhookModal({
             <div className="max-h-48 overflow-y-auto border border-[#E2E4E6] dark:border-[#30363D] rounded-lg p-3 space-y-2">
               {availableEvents.map((event) => (
                 <label key={event.value} className="flex items-center gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
+                  <AnimatedCheckbox
                     checked={newWebhookEvents.includes(event.value)}
                     onChange={() => toggleWebhookEvent(event.value)}
-                    className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#0066FF] focus:ring-[#0066FF]"
                   />
                   <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
                     {event.label}
@@ -898,14 +893,14 @@ function WebhookModal({
         <div className="flex gap-3 mt-6">
           <button
             onClick={onClose}
-            className="flex-1 h-10 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-xl hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
+            className="flex-1 h-10 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
           >
             Annuler
           </button>
           <button
             onClick={onAdd}
             disabled={!newWebhookUrl || newWebhookEvents.length === 0}
-            className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-xl hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             Ajouter
           </button>

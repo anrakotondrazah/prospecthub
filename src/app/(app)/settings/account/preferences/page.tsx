@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
 import { ThemeSettings } from '../../ThemeSettings'
+import { TextSizeSelector, FontPicker } from '@/components/settings'
 
 type Language = 'fr' | 'en'
 type HomePage = 'dashboard' | 'leads' | 'tasks'
@@ -129,6 +130,12 @@ export default function PreferencesPage() {
       <div className="space-y-6">
         {/* Theme */}
         <ThemeSettings />
+
+        {/* Text Size */}
+        <TextSizeSelector />
+
+        {/* Font Family */}
+        <FontPicker />
 
         {/* Langue et Page d'accueil */}
         <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-4 lg:p-6 transition-colors duration-200">

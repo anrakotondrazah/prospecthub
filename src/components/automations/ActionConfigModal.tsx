@@ -5,7 +5,7 @@ import { X, Plus, Trash2 } from 'lucide-react'
 import type { ActionData, ActionType, ActionConfig } from '@/lib/automations/types'
 import { ACTION_DEFINITIONS, getAvailableActions } from '@/lib/automations/actions'
 
-type FieldUpdate = { field: string; value: string }
+type FieldUpdate = { field: string; value: string | number | boolean }
 
 function getFieldUpdates(config: ActionConfig): FieldUpdate[] {
   if (!config.field_updates) return []
@@ -14,7 +14,9 @@ function getFieldUpdates(config: ActionConfig): FieldUpdate[] {
   }
   return Object.entries(config.field_updates).map(([field, value]) => ({
     field,
-    value: String(value ?? ''),
+    value: typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean'
+      ? value
+      : String(value ?? ''),
   }))
 }
 
@@ -479,7 +481,7 @@ export function ActionConfigModal({
                       />
                       <input
                         type="text"
-                        value={update.value}
+                        value={typeof update.value === 'boolean' ? String(update.value) : update.value}
                         onChange={(e) => {
                           const updates = [...(getFieldUpdates(currentAction.action_config) ?? [])]
                           updates[index] = { ...updates[index], value: e.target.value }

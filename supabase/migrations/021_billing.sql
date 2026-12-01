@@ -49,7 +49,7 @@ ON CONFLICT (code) DO NOTHING;
 -- =====================================================
 CREATE TABLE IF NOT EXISTS subscriptions (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+  organization_id INT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
   plan_id UUID NOT NULL REFERENCES plans(id),
   status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'past_due', 'canceled', 'trialing', 'paused')),
   billing_cycle TEXT NOT NULL DEFAULT 'monthly' CHECK (billing_cycle IN ('monthly', 'yearly')),
@@ -71,7 +71,7 @@ CREATE TABLE IF NOT EXISTS subscriptions (
 -- =====================================================
 CREATE TABLE IF NOT EXISTS invoices (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+  organization_id INT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
   subscription_id UUID REFERENCES subscriptions(id) ON DELETE SET NULL,
   invoice_number TEXT NOT NULL UNIQUE,
   status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'pending', 'paid', 'failed', 'void', 'refunded')),
@@ -91,16 +91,25 @@ CREATE TABLE IF NOT EXISTS invoices (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Generate invoice number
+-- Generate invoice number atomically using advisory lock
 CREATE OR REPLACE FUNCTION generate_invoice_number()
 RETURNS TRIGGER AS $$
+DECLARE
+  next_num INTEGER;
+  year_prefix TEXT;
 BEGIN
   IF NEW.invoice_number IS NULL THEN
-    NEW.invoice_number := 'INV-' || TO_CHAR(NOW(), 'YYYY') || '-' || LPAD(
-      (SELECT COALESCE(MAX(SUBSTRING(invoice_number FROM 10)::INTEGER), 0) + 1
-       FROM invoices WHERE invoice_number LIKE 'INV-' || TO_CHAR(NOW(), 'YYYY') || '-%')::TEXT,
-      4, '0'
-    );
+    year_prefix := 'INV-' || TO_CHAR(NOW(), 'YYYY') || '-';
+    -- Use advisory lock to prevent race condition
+    PERFORM pg_advisory_xact_lock(hashtext('invoice_number_gen'));
+
+    SELECT COALESCE(MAX(SUBSTRING(invoice_number FROM 10)::INTEGER), 0) + 1
+    INTO next_num
+    FROM invoices
+    WHERE invoice_number LIKE year_prefix || '%';
+
+    -- Use LPAD with 5 digits to support > 9999 invoices/year
+    NEW.invoice_number := year_prefix || LPAD(next_num::TEXT, 5, '0');
   END IF;
   RETURN NEW;
 END;
@@ -116,7 +125,7 @@ CREATE TRIGGER trigger_generate_invoice_number
 -- =====================================================
 CREATE TABLE IF NOT EXISTS payment_methods (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+  organization_id INT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
   type TEXT NOT NULL DEFAULT 'card' CHECK (type IN ('card', 'sepa_debit', 'bank_transfer')),
   is_default BOOLEAN NOT NULL DEFAULT false,
   brand TEXT, -- visa, mastercard, amex
@@ -139,7 +148,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS unique_default_payment_method
 -- =====================================================
 CREATE TABLE IF NOT EXISTS billing_addresses (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+  organization_id INT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
   company_name TEXT,
   address_line1 TEXT NOT NULL,
   address_line2 TEXT,
@@ -177,7 +186,7 @@ CREATE TABLE IF NOT EXISTS subscription_add_ons (
 -- =====================================================
 CREATE TABLE IF NOT EXISTS usage_records (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+  organization_id INT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
   metric TEXT NOT NULL CHECK (metric IN ('users', 'contacts', 'emails_sent', 'storage_bytes', 'ai_credits_used', 'api_calls')),
   value BIGINT NOT NULL DEFAULT 0,
   period_start TIMESTAMPTZ NOT NULL,
@@ -282,7 +291,7 @@ CREATE POLICY "Usage records created by service role only" ON usage_records
 -- =====================================================
 
 -- Get current subscription with plan details (with auth check)
-CREATE OR REPLACE FUNCTION get_current_subscription(org_id UUID)
+CREATE OR REPLACE FUNCTION get_current_subscription(org_id INT)
 RETURNS JSONB AS $$
 DECLARE
   result JSONB;
@@ -315,7 +324,7 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- Get usage for current period (with auth check)
-CREATE OR REPLACE FUNCTION get_current_usage(org_id UUID)
+CREATE OR REPLACE FUNCTION get_current_usage(org_id INT)
 RETURNS JSONB AS $$
 DECLARE
   period_start_ts TIMESTAMPTZ;

@@ -22,37 +22,62 @@ export async function GET() {
 
     const orgId = profile.organization_id
 
-    // Get subscription with plan
-    const { data: subscription } = await supabase
+    // Get subscription with plan (handle errors)
+    const { data: subscription, error: subscriptionError } = await supabase
       .from('subscriptions')
       .select(`
         *,
         plan:plans(*)
       `)
       .eq('organization_id', orgId)
-      .single()
+      .maybeSingle()
 
-    // Get usage counts
-    const [
-      { count: usersCount },
-      { count: contactsCount },
-      { count: emailsCount }
-    ] = await Promise.all([
+    if (subscriptionError) {
+      console.error('Subscription query error:', { message: subscriptionError.message, code: subscriptionError.code })
+      return NextResponse.json({ success: false, error: 'Erreur lors du chargement de l\'abonnement' }, { status: 500 })
+    }
+
+    // Get current month start for email usage
+    const monthStart = new Date()
+    monthStart.setDate(1)
+    monthStart.setHours(0, 0, 0, 0)
+
+    // Get usage counts (handle errors)
+    const [usersResult, contactsResult, emailsResult] = await Promise.all([
       supabase.from('profiles').select('*', { count: 'exact', head: true }).eq('organization_id', orgId),
       supabase.from('leads').select('*', { count: 'exact', head: true }).eq('organization_id', orgId),
-      supabase.from('activities').select('*', { count: 'exact', head: true }).eq('organization_id', orgId).eq('type', 'email')
+      supabase.from('activities')
+        .select('*', { count: 'exact', head: true })
+        .eq('organization_id', orgId)
+        .eq('type', 'email')
+        .gte('created_at', monthStart.toISOString()) // Only current month emails
     ])
 
-    // Get storage usage (placeholder - would need Supabase storage API)
-    const storageUsedGb = 0.5
+    if (usersResult.error || contactsResult.error || emailsResult.error) {
+      console.error('Usage query errors:', {
+        users: usersResult.error?.message,
+        contacts: contactsResult.error?.message,
+        emails: emailsResult.error?.message
+      })
+    }
 
-    // Build response
+    // Storage: 0 until real Supabase storage API is integrated
+    const storageUsedGb = 0
+
+    // Build response with fallback to Free plan
     const plan = subscription?.plan || { name: 'Free', price_monthly: 0 }
     const limits = subscription?.plan?.limits || {
       users: 1,
       contacts: 100,
       emails_per_month: 50,
       storage_gb: 0.5
+    }
+
+    // Helper to convert -1 (unlimited) to a large displayable number for JSON
+    // JSON.stringify converts Infinity to null which breaks frontend
+    const formatLimit = (value: number): number => {
+      if (value === -1) return 999999 // Unlimited represented as large number
+      return value
     }
 
     return NextResponse.json({
@@ -69,26 +94,30 @@ export async function GET() {
       limits: [
         {
           name: 'Utilisateurs',
-          current: usersCount || 0,
-          max: limits.users === -1 ? Infinity : limits.users,
+          current: usersResult.count || 0,
+          max: formatLimit(limits.users),
+          unlimited: limits.users === -1,
           unit: 'utilisateurs'
         },
         {
           name: 'Contacts',
-          current: contactsCount || 0,
-          max: limits.contacts === -1 ? Infinity : limits.contacts,
+          current: contactsResult.count || 0,
+          max: formatLimit(limits.contacts),
+          unlimited: limits.contacts === -1,
           unit: 'contacts'
         },
         {
           name: 'Emails/mois',
-          current: emailsCount || 0,
-          max: limits.emails_per_month === -1 ? Infinity : limits.emails_per_month,
+          current: emailsResult.count || 0,
+          max: formatLimit(limits.emails_per_month),
+          unlimited: limits.emails_per_month === -1,
           unit: 'emails'
         },
         {
           name: 'Stockage',
           current: storageUsedGb,
-          max: limits.storage_gb === -1 ? Infinity : limits.storage_gb,
+          max: formatLimit(limits.storage_gb),
+          unlimited: limits.storage_gb === -1,
           unit: 'Go'
         }
       ],
@@ -100,7 +129,7 @@ export async function GET() {
       } : null
     })
   } catch (error) {
-    console.error('Billing API error:', error)
+    console.error('Billing API error:', { message: error instanceof Error ? error.message : 'Unknown error' })
     return NextResponse.json({ success: false, error: 'Erreur serveur' }, { status: 500 })
   }
 }

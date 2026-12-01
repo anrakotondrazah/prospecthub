@@ -28,7 +28,7 @@ export async function DELETE(request: Request) {
 
     const { data: profile } = await supabase
       .from('profiles')
-      .select('organization_id, role')
+      .select('organization_id, role:roles(code)')
       .eq('id', user.id)
       .single()
 
@@ -40,8 +40,10 @@ export async function DELETE(request: Request) {
     }
 
     // Check role - only admin/superadmin can delete imports
+    const roleData = profile.role as { code: string } | { code: string }[] | null
+    const roleCode = Array.isArray(roleData) ? roleData[0]?.code : roleData?.code
     const allowedRoles = ['admin', 'superadmin']
-    if (!profile.role || !allowedRoles.includes(profile.role)) {
+    if (!roleCode || !allowedRoles.includes(roleCode)) {
       return NextResponse.json(
         { success: false, message: 'Acces refuse - role admin ou superadmin requis' },
         { status: 403 }

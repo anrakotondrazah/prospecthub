@@ -195,19 +195,19 @@ export function CampaignCard({
       {/* Stats Row (only for sent campaigns) */}
       {campaign.status === 'sent' && campaign.stats && (
         <div className="mt-4 grid grid-cols-3 gap-2">
-          <div className="text-center p-2 rounded-[10px] bg-[#F5F7F9] dark:bg-[#0D1117]">
+          <div className="text-center p-2 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117]">
             <p className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               {campaign.stats.sent}
             </p>
             <p className="text-[10px] text-[#9BA0A6] dark:text-[#8B949E] uppercase">Envoyes</p>
           </div>
-          <div className="text-center p-2 rounded-[10px] bg-[#F5F7F9] dark:bg-[#0D1117]">
+          <div className="text-center p-2 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117]">
             <p className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               {openRate}%
             </p>
             <p className="text-[10px] text-[#9BA0A6] dark:text-[#8B949E] uppercase">Ouverture</p>
           </div>
-          <div className="text-center p-2 rounded-[10px] bg-[#F5F7F9] dark:bg-[#0D1117]">
+          <div className="text-center p-2 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117]">
             <p className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               {clickRate}%
             </p>

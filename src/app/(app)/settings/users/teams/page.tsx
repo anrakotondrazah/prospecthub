@@ -276,7 +276,7 @@ function CreateTeamModal({ onClose, onSuccess }: CreateTeamModalProps) {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="p-3 rounded-[10px] bg-red-50 dark:bg-red-900/20 text-sm text-[#B42318] dark:text-red-400">
+            <div className="p-3 rounded-[14px] bg-red-50 dark:bg-red-900/20 text-sm text-[#B42318] dark:text-red-400">
               {error}
             </div>
           )}

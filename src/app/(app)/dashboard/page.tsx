@@ -587,7 +587,7 @@ export default async function DashboardPage() {
                       </div>
                       <p className="text-xs text-muted-foreground truncate">{lead.company || 'Entreprise inconnue'}</p>
                     </div>
-                    <div className={`px-2 py-1 rounded-md flex items-center gap-1 ${scoreColor}`}>
+                    <div className={`px-2 py-1 rounded-full flex items-center gap-1 ${scoreColor}`}>
                       <span className="text-xs font-semibold">{score}</span>
                       <span className="text-[10px]">{scoreIcon}</span>
                     </div>

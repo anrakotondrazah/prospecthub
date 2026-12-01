@@ -200,20 +200,20 @@ export default function MarketplacePage() {
     switch (status) {
       case 'connected':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-md">
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-full">
             <CheckCircle2 className="w-3 h-3" />
             Connecte
           </span>
         )
       case 'available':
         return (
-          <span className="px-2 py-1 text-xs font-medium bg-[#0066FF]/10 text-[#0066FF] dark:bg-[#58A6FF]/10 dark:text-[#58A6FF] rounded-md">
+          <span className="px-2 py-1 text-xs font-medium bg-[#0066FF]/10 text-[#0066FF] dark:bg-[#58A6FF]/10 dark:text-[#58A6FF] rounded-full">
             Disponible
           </span>
         )
       case 'coming_soon':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-md">
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-full">
             <Clock className="w-3 h-3" />
             Bientot
           </span>

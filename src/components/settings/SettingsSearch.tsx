@@ -88,7 +88,7 @@ export function SettingsSearch({
             type="button"
             onClick={handleClear}
             className={cn(
-              'p-1 rounded-md',
+              'p-1 rounded-[10px]',
               'text-[#9BA0A6] dark:text-[#6E7681]',
               'hover:text-[#4E525A] dark:hover:text-[#8B949E]',
               'hover:bg-[#E2E4E6] dark:hover:bg-[#30363D]',

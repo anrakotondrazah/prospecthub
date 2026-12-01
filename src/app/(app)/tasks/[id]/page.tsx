@@ -157,14 +157,14 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
             {task.title}
           </h1>
           <div className="flex items-center gap-2 text-sm">
-            <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${status.bg} ${status.text}`}>
+            <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${status.bg} ${status.text}`}>
               {status.label}
             </span>
-            <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${priority.bg} ${priority.text}`}>
+            <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${priority.bg} ${priority.text}`}>
               {priority.label}
             </span>
             {isOverdue && (
-              <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-[#FDE8E5] text-[#B42318]">
+              <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#FDE8E5] text-[#B42318]">
                 En retard
               </span>
             )}

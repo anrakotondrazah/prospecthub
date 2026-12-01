@@ -25,7 +25,7 @@ export function QuoteStatusBadge({ status, size = 'md' }: QuoteStatusBadgeProps)
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-md font-medium ${config.bg} ${config.text} ${sizeClasses}`}
+      className={`inline-flex items-center gap-1.5 rounded-full font-medium ${config.bg} ${config.text} ${sizeClasses}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${config.text.replace('text-', 'bg-')}`}></span>
       {config.label}

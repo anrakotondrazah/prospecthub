@@ -223,7 +223,7 @@ export function GlobalSearch({ organizationId }: GlobalSearchProps) {
                         <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] truncate">{result.subtitle}</p>
                       )}
                     </div>
-                    <span className="text-[10px] font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase px-2 py-1 bg-black/[0.03] dark:bg-white/[0.05] rounded-md">
+                    <span className="text-[10px] font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase px-2 py-1 bg-black/[0.03] dark:bg-white/[0.05] rounded-full">
                       {typeLabels[result.type]}
                     </span>
                   </button>

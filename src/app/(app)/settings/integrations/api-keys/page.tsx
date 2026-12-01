@@ -464,12 +464,12 @@ export default function ApiKeysPage() {
                       </td>
                       <td className="py-3 px-4">
                         {webhook.active ? (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-md">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-full">
                             <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
                             Actif
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-md">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-full">
                             <XCircle className="w-3 h-3" aria-hidden="true" />
                             Inactif
                           </span>

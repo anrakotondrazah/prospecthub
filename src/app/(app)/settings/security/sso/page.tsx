@@ -111,20 +111,20 @@ export default function SSOPage() {
     switch (settings.status) {
       case 'active':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[#E8F5E9] text-[#147A3A] dark:bg-[#147A3A]/20 dark:text-[#4ADE80] rounded-md">
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[#E8F5E9] text-[#147A3A] dark:bg-[#147A3A]/20 dark:text-[#4ADE80] rounded-full">
             <CheckCircle className="w-3 h-3" />
             Actif
           </span>
         )
       case 'configured':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[#E3F2FD] text-[#1565C0] dark:bg-[#1565C0]/20 dark:text-[#64B5F6] rounded-md">
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[#E3F2FD] text-[#1565C0] dark:bg-[#1565C0]/20 dark:text-[#64B5F6] rounded-full">
             Configure
           </span>
         )
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-md">
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-full">
             <XCircle className="w-3 h-3" />
             Non configure
           </span>
@@ -144,7 +144,7 @@ export default function SSOPage() {
         {/* Badge Enterprise */}
         <div className="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-[14px] p-4">
           <div className="flex items-center gap-3">
-            <span className="px-2 py-1 text-xs font-semibold bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400 rounded-md">
+            <span className="px-2 py-1 text-xs font-semibold bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400 rounded-full">
               Enterprise
             </span>
             <p className="text-sm text-purple-700 dark:text-purple-300">

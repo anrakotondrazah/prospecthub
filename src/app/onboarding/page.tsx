@@ -248,7 +248,7 @@ export default function OnboardingPage() {
                           : 'border-[#E2E4E6] hover:border-[#C9CCD0]'
                       }`}
                     >
-                      <div className="w-8 h-8 rounded-[8px] bg-white flex items-center justify-center flex-shrink-0">
+                      <div className="w-8 h-8 rounded-[10px] bg-white flex items-center justify-center flex-shrink-0">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#17191F" strokeWidth="2">
                           <path d={item.icon} />
                         </svg>
@@ -375,7 +375,7 @@ export default function OnboardingPage() {
               {mockLeads.map((lead) => (
                 <div
                   key={lead.id}
-                  className="p-5 rounded-[12px] border-2 border-[#E2E4E6] bg-white hover:border-[#C9CCD0] transition-all"
+                  className="p-5 rounded-[14px] border-2 border-[#E2E4E6] bg-white hover:border-[#C9CCD0] transition-all"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div className="w-10 h-10 rounded-[10px] bg-[#F5F7F9] flex items-center justify-center">
@@ -415,7 +415,7 @@ export default function OnboardingPage() {
               </div>
             ) : (
               <div className="text-center space-y-4">
-                <div className="p-4 rounded-[12px] bg-[#E8F5E9] text-[#147A3A] font-medium">
+                <div className="p-4 rounded-[14px] bg-[#E8F5E9] text-[#147A3A] font-medium">
                   Lead révélé! Vous pouvez maintenant voir toutes les coordonnées.
                 </div>
                 <div className="flex justify-center gap-3">
@@ -454,7 +454,7 @@ export default function OnboardingPage() {
                 <button
                   key={template.id}
                   onClick={() => setSelectedTemplate(template.id)}
-                  className={`w-full text-left p-5 rounded-[12px] border-2 transition-all ${
+                  className={`w-full text-left p-5 rounded-[14px] border-2 transition-all ${
                     selectedTemplate === template.id
                       ? 'border-[#17191F] bg-[#F5F7F9]'
                       : 'border-[#E2E4E6] hover:border-[#C9CCD0]'

@@ -170,7 +170,7 @@ export function CompaniesPageClient({ initialCompanies, organizationId }: Compan
             <input
               type="text"
               placeholder="Rechercher une entreprise..."
-              className="w-full sm:w-80 h-9 pl-9 pr-3 text-sm bg-background text-foreground border border-border rounded-[8px] focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
+              className="w-full sm:w-80 h-9 pl-9 pr-3 text-sm bg-background text-foreground border border-border rounded-[10px] focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
               aria-label="Rechercher une entreprise"
             />
           </div>

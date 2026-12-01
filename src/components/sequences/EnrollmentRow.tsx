@@ -157,7 +157,7 @@ export function EnrollmentRow({
         {/* Expand Button */}
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="flex-shrink-0 w-6 h-6 rounded-md hover:bg-black/[0.06] dark:hover:bg-white/[0.06] flex items-center justify-center transition-colors"
+          className="flex-shrink-0 w-6 h-6 rounded-full hover:bg-black/[0.06] dark:hover:bg-white/[0.06] flex items-center justify-center transition-colors"
           aria-label={isExpanded ? 'Reduire' : 'Etendre'}
         >
           <svg
@@ -210,7 +210,7 @@ export function EnrollmentRow({
 
         {/* Status Badge */}
         <span
-          className={`flex-shrink-0 px-2 py-1 text-xs font-medium rounded-md ${statusConfig.bg} ${statusConfig.darkBg} ${statusConfig.text}`}
+          className={`flex-shrink-0 px-2 py-1 text-xs font-medium rounded-full ${statusConfig.bg} ${statusConfig.darkBg} ${statusConfig.text}`}
         >
           {statusConfig.label}
         </span>

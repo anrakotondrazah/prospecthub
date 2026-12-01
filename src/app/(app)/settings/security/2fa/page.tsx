@@ -229,7 +229,7 @@ export default function TwoFactorAuthPage() {
                   </p>
                 </div>
               </div>
-              <span className="px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-md">
+              <span className="px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-full">
                 Bientôt
               </span>
             </div>

@@ -316,7 +316,7 @@ export default function SecurityPage() {
             </div>
 
             {twoFactorEnabled ? (
-              <span className="px-2 py-1 text-xs font-medium bg-[#E8F5E9] dark:bg-[#147A3A]/20 text-[#147A3A] dark:text-[#4ADE80] rounded-md">
+              <span className="px-2 py-1 text-xs font-medium bg-[#E8F5E9] dark:bg-[#147A3A]/20 text-[#147A3A] dark:text-[#4ADE80] rounded-full">
                 Active
               </span>
             ) : (
@@ -401,7 +401,7 @@ export default function SecurityPage() {
                 </div>
 
                 {session.isCurrent ? (
-                  <span className="px-2 py-1 text-xs font-medium bg-[#E8F5E9] dark:bg-[#147A3A]/20 text-[#147A3A] dark:text-[#4ADE80] rounded-md">
+                  <span className="px-2 py-1 text-xs font-medium bg-[#E8F5E9] dark:bg-[#147A3A]/20 text-[#147A3A] dark:text-[#4ADE80] rounded-full">
                     Active
                   </span>
                 ) : (

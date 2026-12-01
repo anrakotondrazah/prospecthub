@@ -126,7 +126,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
               <span>{stage.name}</span>
             </div>
             <span>•</span>
-            <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${priority.bg} ${priority.text}`}>
+            <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${priority.bg} ${priority.text}`}>
               {priority.label}
             </span>
           </div>

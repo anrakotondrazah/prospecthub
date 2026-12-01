@@ -44,7 +44,7 @@ export default function CalendarIntegrationPage() {
                 <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
                   Synchronisez vos reunions et disponibilites
                 </p>
-                <span className="inline-flex items-center gap-1.5 mt-2 px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-md">
+                <span className="inline-flex items-center gap-1.5 mt-2 px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-full">
                   <Clock className="w-3 h-3" />
                   Fonctionnalite non disponible
                 </span>
@@ -76,7 +76,7 @@ export default function CalendarIntegrationPage() {
                 <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
                   Integrez votre calendrier Microsoft
                 </p>
-                <span className="inline-flex items-center gap-1.5 mt-2 px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-md">
+                <span className="inline-flex items-center gap-1.5 mt-2 px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-full">
                   <Clock className="w-3 h-3" />
                   Bientot disponible
                 </span>

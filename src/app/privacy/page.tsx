@@ -56,7 +56,7 @@ export default function PrivacyPage() {
         <div className="max-w-4xl mx-auto">
           <div className="space-y-8">
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 1. Responsable du traitement
               </h2>
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 2. Données collectées
               </h2>
@@ -115,7 +115,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 3. Finalités du traitement
               </h2>
@@ -157,7 +157,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 4. Base légale
               </h2>
@@ -193,7 +193,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 5. Destinataires des données
               </h2>
@@ -226,7 +226,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 6. Durée de conservation
               </h2>
@@ -259,7 +259,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 7. Vos droits RGPD
               </h2>
@@ -316,7 +316,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 8. Sécurité
               </h2>
@@ -355,7 +355,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 9. Cookies
               </h2>
@@ -368,7 +368,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 10. Modifications
               </h2>
@@ -378,7 +378,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 11. Réclamation
               </h2>

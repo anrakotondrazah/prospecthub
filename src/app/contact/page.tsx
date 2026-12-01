@@ -56,7 +56,7 @@ export default function ContactPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-6 mb-12">
             {/* Support */}
-            <div className="group relative overflow-hidden rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#0066FF] dark:hover:border-[#0066FF] transition-all hover:shadow-lg hover:shadow-[#0066FF]/10">
+            <div className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#0066FF] dark:hover:border-[#0066FF] transition-all hover:shadow-lg hover:shadow-[#0066FF]/10">
               <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
               <div className="relative">
@@ -88,7 +88,7 @@ export default function ContactPage() {
             </div>
 
             {/* Commercial */}
-            <div className="group relative overflow-hidden rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#0066FF] dark:hover:border-[#0066FF] transition-all hover:shadow-lg hover:shadow-[#0066FF]/10">
+            <div className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#0066FF] dark:hover:border-[#0066FF] transition-all hover:shadow-lg hover:shadow-[#0066FF]/10">
               <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
               <div className="relative">
@@ -123,7 +123,7 @@ export default function ContactPage() {
             </div>
 
             {/* DPO */}
-            <div className="group relative overflow-hidden rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#0066FF] dark:hover:border-[#0066FF] transition-all hover:shadow-lg hover:shadow-[#0066FF]/10">
+            <div className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#0066FF] dark:hover:border-[#0066FF] transition-all hover:shadow-lg hover:shadow-[#0066FF]/10">
               <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
               <div className="relative">
@@ -157,7 +157,7 @@ export default function ContactPage() {
 
           {/* Additional Info */}
           <div className="max-w-3xl mx-auto">
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-6 text-center">
                 Informations pratiques
               </h2>

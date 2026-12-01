@@ -160,13 +160,13 @@ export default function LandingPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/auth/register"
-              className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-[#0066FF] rounded-[12px] shadow-lg shadow-[#0066FF]/20 overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[12px] before:bg-white before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-[#0066FF] active:scale-95"
+              className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-[#0066FF] rounded-[10px] shadow-lg shadow-[#0066FF]/20 overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-white before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-[#0066FF] active:scale-95"
             >
               Commencer gratuitement - 10 crédits offerts
             </Link>
             <Link
               href="/demo"
-              className="relative w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-foreground bg-card/80 backdrop-blur-sm border-2 border-border rounded-[12px] overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[12px] before:bg-[#0066FF] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-white hover:border-[#0066FF] active:scale-95"
+              className="relative w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-foreground bg-card/80 backdrop-blur-sm border-2 border-border rounded-[10px] overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-[#0066FF] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-white hover:border-[#0066FF] active:scale-95"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="10" />
@@ -207,8 +207,8 @@ export default function LandingPage() {
             pour des résultats incertains
           </h2>
           <div className="grid md:grid-cols-3 gap-6 mt-12">
-            <div className="p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[16px]">
-              <div className="w-12 h-12 mb-4 mx-auto rounded-[12px] bg-[#FEF2F2] flex items-center justify-center">
+            <div className="p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[14px]">
+              <div className="w-12 h-12 mb-4 mx-auto rounded-[10px] bg-[#FEF2F2] flex items-center justify-center">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DC2626" strokeWidth="2">
                   <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
                 </svg>
@@ -216,8 +216,8 @@ export default function LandingPage() {
               <h3 className="font-semibold text-foreground mb-2">Fichiers périmés</h3>
               <p className="text-sm text-muted-foreground">Données obsolètes sans date de vérification</p>
             </div>
-            <div className="p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[16px]">
-              <div className="w-12 h-12 mb-4 mx-auto rounded-[12px] bg-[#FEF2F2] flex items-center justify-center">
+            <div className="p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[14px]">
+              <div className="w-12 h-12 mb-4 mx-auto rounded-[10px] bg-[#FEF2F2] flex items-center justify-center">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DC2626" strokeWidth="2">
                   <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   <line x1="23" y1="1" x2="1" y2="23" />
@@ -226,8 +226,8 @@ export default function LandingPage() {
               <h3 className="font-semibold text-foreground mb-2">Numéros qui ne répondent plus</h3>
               <p className="text-sm text-muted-foreground">Contacts non à jour, temps perdu</p>
             </div>
-            <div className="p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[16px]">
-              <div className="w-12 h-12 mb-4 mx-auto rounded-[12px] bg-[#FEF2F2] flex items-center justify-center">
+            <div className="p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[14px]">
+              <div className="w-12 h-12 mb-4 mx-auto rounded-[10px] bg-[#FEF2F2] flex items-center justify-center">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DC2626" strokeWidth="2">
                   <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
                   <line x1="9" y1="22" x2="15" y2="22" />
@@ -326,7 +326,7 @@ export default function LandingPage() {
               <div className="flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-[#0066FF] to-[#0052CC] flex items-center justify-center text-white text-2xl font-bold shadow-lg">
                 1
               </div>
-              <div className="flex-1 p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[16px]">
+              <div className="flex-1 p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[14px]">
                 <h3 className="text-xl font-bold text-foreground mb-2">
                   Recherchez
                 </h3>
@@ -340,7 +340,7 @@ export default function LandingPage() {
               <div className="flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-[#0066FF] to-[#0052CC] flex items-center justify-center text-white text-2xl font-bold shadow-lg">
                 2
               </div>
-              <div className="flex-1 p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[16px]">
+              <div className="flex-1 p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[14px]">
                 <h3 className="text-xl font-bold text-foreground mb-2">
                   Révélez
                 </h3>
@@ -354,7 +354,7 @@ export default function LandingPage() {
               <div className="flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-[#0066FF] to-[#0052CC] flex items-center justify-center text-white text-2xl font-bold shadow-lg">
                 3
               </div>
-              <div className="flex-1 p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[16px]">
+              <div className="flex-1 p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[14px]">
                 <h3 className="text-xl font-bold text-foreground mb-2">
                   Contactez
                 </h3>
@@ -383,9 +383,9 @@ export default function LandingPage() {
             {features.map((feature, i) => (
               <div
                 key={i}
-                className="p-6 bg-card border border-border rounded-[16px] hover:border-[#17191F] hover:shadow-lg transition-all"
+                className="p-6 bg-card border border-border rounded-[14px] hover:border-[#17191F] hover:shadow-lg transition-all"
               >
-                <div className="w-12 h-12 mb-4 rounded-[12px] bg-muted flex items-center justify-center">
+                <div className="w-12 h-12 mb-4 rounded-[10px] bg-muted flex items-center justify-center">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17191F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d={feature.icon} />
                   </svg>
@@ -486,7 +486,7 @@ export default function LandingPage() {
             {testimonials.map((testimonial, i) => (
               <div
                 key={i}
-                className="p-6 bg-card border border-border rounded-[16px]"
+                className="p-6 bg-card border border-border rounded-[14px]"
               >
                 <div className="flex gap-1 mb-4">
                   {[1, 2, 3, 4, 5].map((star) => (
@@ -525,13 +525,13 @@ export default function LandingPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/auth/register"
-              className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-[#0066FF] bg-white rounded-[12px] shadow-xl overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[12px] before:bg-[#0066FF] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-white hover:shadow-2xl active:scale-95"
+              className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-[#0066FF] bg-white rounded-[10px] shadow-xl overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-[#0066FF] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-white hover:shadow-2xl active:scale-95"
             >
               Créer mon compte gratuit
             </Link>
             <Link
               href="/demo"
-              className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white border-2 border-white/40 rounded-[12px] backdrop-blur-sm overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[12px] before:bg-white before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-[#0066FF] hover:border-white active:scale-95"
+              className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white border-2 border-white/40 rounded-[10px] backdrop-blur-sm overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-white before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-[#0066FF] hover:border-white active:scale-95"
             >
               Voir en 2 min
             </Link>
@@ -547,7 +547,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-[#17191F] rounded-[8px] flex items-center justify-center">
+              <div className="w-8 h-8 bg-[#17191F] rounded-[10px] flex items-center justify-center">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <path d="M12 2L2 7l10 5 10-5-10-5z" fill="#fff" />
                   <path d="M2 17l10 5 10-5" stroke="#fff" strokeWidth="2" />

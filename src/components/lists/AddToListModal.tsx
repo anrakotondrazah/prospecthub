@@ -261,7 +261,7 @@ export function AddToListModal({
               {leads.map((lead) => (
                 <span
                   key={lead.id}
-                  className="px-2 py-1 bg-white border border-[#E2E4E6] rounded-md text-xs text-[#0D0F14]"
+                  className="px-2 py-1 bg-white border border-[#E2E4E6] rounded-full text-xs text-[#0D0F14]"
                 >
                   {getLeadName(lead)}
                 </span>

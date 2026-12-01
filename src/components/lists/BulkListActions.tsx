@@ -112,7 +112,7 @@ export function BulkListActions({
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setIsActionsOpen(!isActionsOpen)}
-              className="px-3 py-2 bg-white border border-[#E2E4E6] text-[#0D0F14] rounded-[8px] text-sm font-medium hover:bg-[#F5F7F9] transition-colors flex items-center gap-2"
+              className="px-3 py-2 bg-white border border-[#E2E4E6] text-[#0D0F14] rounded-[10px] text-sm font-medium hover:bg-[#F5F7F9] transition-colors flex items-center gap-2"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="1" />
@@ -184,7 +184,7 @@ export function BulkListActions({
           {/* Remove button */}
           <button
             onClick={() => setShowConfirmRemove(true)}
-            className="px-3 py-2 bg-[#FDE8E5] border border-[#B42318]/20 text-[#B42318] rounded-[8px] text-sm font-medium hover:bg-[#FCE4EC] transition-colors flex items-center gap-2"
+            className="px-3 py-2 bg-[#FDE8E5] border border-[#B42318]/20 text-[#B42318] rounded-[10px] text-sm font-medium hover:bg-[#FCE4EC] transition-colors flex items-center gap-2"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M18 6L6 18M6 6l12 12" />

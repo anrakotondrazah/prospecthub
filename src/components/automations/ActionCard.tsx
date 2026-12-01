@@ -100,7 +100,7 @@ export function ActionCard({
 
       {/* Delay Badge */}
       {action.delay_minutes > 0 && (
-        <div className="flex-shrink-0 px-2 py-1 rounded-md bg-[#F5F7F9] dark:bg-[#21262D]">
+        <div className="flex-shrink-0 px-2 py-1 rounded-full bg-[#F5F7F9] dark:bg-[#21262D]">
           <span className="text-[10px] font-medium text-[#4E525A] dark:text-[#8B949E]">
             +{action.delay_minutes >= 60
               ? `${Math.floor(action.delay_minutes / 60)}h`

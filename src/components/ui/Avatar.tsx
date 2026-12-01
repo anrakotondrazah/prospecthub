@@ -47,7 +47,7 @@ const SIZE_CONFIG: Record<AvatarSize, { container: string; text: string; icon: s
 
 const SHAPE_CONFIG: Record<AvatarShape, Record<AvatarSize, string>> = {
   circle: { '2xs': 'rounded-full', 'xs': 'rounded-full', 'sm': 'rounded-full', 'md': 'rounded-full', 'lg': 'rounded-full', 'xl': 'rounded-full', '2xl': 'rounded-full' },
-  rounded: { '2xs': 'rounded', 'xs': 'rounded', 'sm': 'rounded-md', 'md': 'rounded-[10px]', 'lg': 'rounded-[14px]', 'xl': 'rounded-[14px]', '2xl': 'rounded-[14px]' },
+  rounded: { '2xs': 'rounded', 'xs': 'rounded', 'sm': 'rounded-[10px]', 'md': 'rounded-[10px]', 'lg': 'rounded-[14px]', 'xl': 'rounded-[14px]', '2xl': 'rounded-[14px]' },
 }
 
 const VARIANT_CONFIG: Record<AvatarVariant, { bg: string; text: string }> = {

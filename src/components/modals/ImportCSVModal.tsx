@@ -147,7 +147,7 @@ export function ImportCSVModal({ isOpen, onClose, onImport, fieldLabels, title =
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">{title}</h2>
             <button
               onClick={handleClose}
-              className="p-2 rounded-[8px] hover:bg-[#F5F7F9] dark:hover:bg-white/[0.05] transition-colors"
+              className="p-2 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-white/[0.05] transition-colors"
               aria-label="Fermer"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]">
@@ -216,7 +216,7 @@ export function ImportCSVModal({ isOpen, onClose, onImport, fieldLabels, title =
                       <select
                         value={mapping[field] || ''}
                         onChange={(e) => handleMappingChange(field, e.target.value)}
-                        className="flex-1 px-3 py-2 text-sm border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] text-[#0D0F14] dark:text-[#E6EDF3] rounded-[8px] focus:outline-none focus:ring-2 focus:ring-[#17191F]/10 dark:focus:ring-white/10"
+                        className="flex-1 px-3 py-2 text-sm border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] text-[#0D0F14] dark:text-[#E6EDF3] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#17191F]/10 dark:focus:ring-white/10"
                       >
                         <option value="">-- Ne pas importer --</option>
                         {headers.map((h) => (

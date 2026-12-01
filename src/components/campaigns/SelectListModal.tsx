@@ -226,7 +226,7 @@ export function SelectListModal({
                   </div>
 
                   {/* Type Badge */}
-                  <span className={`px-2 py-1 rounded-md text-[10px] font-semibold uppercase ${getTypeBadgeStyle(list.type)}`}>
+                  <span className={`px-2 py-1 rounded-full text-[10px] font-semibold uppercase ${getTypeBadgeStyle(list.type)}`}>
                     {getTypeLabel(list.type)}
                   </span>
                 </button>

@@ -145,7 +145,7 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
         </div>
 
         {/* Status Badge */}
-        <span className={`flex-shrink-0 px-2 py-1 rounded-md text-[10px] font-semibold uppercase ${statusConfig.bg} ${statusConfig.text}`}>
+        <span className={`flex-shrink-0 px-2 py-1 rounded-full text-[10px] font-semibold uppercase ${statusConfig.bg} ${statusConfig.text}`}>
           {isHappening ? 'En cours' : statusConfig.label}
         </span>
       </div>

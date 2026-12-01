@@ -125,7 +125,7 @@ export default function LoginMethodsPage() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="px-2 py-1 text-xs font-medium bg-[#E8F5E9] dark:bg-[#147A3A]/20 text-[#147A3A] dark:text-[#4ADE80] rounded-md">
+                <span className="px-2 py-1 text-xs font-medium bg-[#E8F5E9] dark:bg-[#147A3A]/20 text-[#147A3A] dark:text-[#4ADE80] rounded-full">
                   Toujours actif
                 </span>
               </div>
@@ -169,7 +169,7 @@ export default function LoginMethodsPage() {
                   </p>
                 </div>
               </div>
-              <span className="px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-md">
+              <span className="px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-full">
                 Bientot
               </span>
             </div>

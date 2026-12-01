@@ -232,7 +232,7 @@ export function ListDetailClient({ list, initialMembers, availableLeads, organiz
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-2">
               <h1 className="text-2xl font-semibold text-foreground">{list.name}</h1>
-              <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium ${
+              <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${
                 list.type === 'static' ? 'bg-[#E8F5E9] text-[#147A3A]' : 'bg-[#E3F2FD] text-[#1565C0]'
               }`}>
                 {list.type === 'static' ? 'Statique' : 'Dynamique'}
@@ -350,7 +350,7 @@ export function ListDetailClient({ list, initialMembers, availableLeads, organiz
                   <td className="px-5 py-4 text-foreground">{member.leads.company_name || '-'}</td>
                   <td className="px-5 py-4 text-sm text-muted-foreground">{member.leads.email || '-'}</td>
                   <td className="px-5 py-4">
-                    <span className={`inline-block px-2 py-1 rounded-md text-xs font-medium ${getStatusColor(member.leads.status)}`}>
+                    <span className={`inline-block px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(member.leads.status)}`}>
                       {STATUS_LABELS[member.leads.status] || 'Nouveau'}
                     </span>
                   </td>
@@ -504,7 +504,7 @@ function AddLeadsModal({ isOpen, onClose, onAddLeads, availableLeads }: {
                       <p className="font-medium text-foreground">{displayName}</p>
                       {lead.company_name && <p className="text-sm text-muted-foreground">{lead.company_name}</p>}
                     </div>
-                    <span className={`text-xs px-2 py-1 rounded-md ${
+                    <span className={`text-xs px-2 py-1 rounded-full ${
                       lead.status === 'new' ? 'bg-[#E8F5E9] text-[#147A3A]' :
                       lead.status === 'contacted' ? 'bg-[#E3F2FD] text-[#1565C0]' :
                       'bg-[#F5F7F9] text-[#4E525A]'

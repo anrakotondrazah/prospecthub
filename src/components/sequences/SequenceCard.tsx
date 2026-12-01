@@ -114,7 +114,7 @@ export function SequenceCard({
         </div>
 
         {/* Status Badge */}
-        <span className={`flex-shrink-0 px-2 py-1 rounded-md text-[10px] font-semibold uppercase ${statusConfig.bg} ${statusConfig.darkBg} ${statusConfig.text}`}>
+        <span className={`flex-shrink-0 px-2 py-1 rounded-full text-[10px] font-semibold uppercase ${statusConfig.bg} ${statusConfig.darkBg} ${statusConfig.text}`}>
           {statusConfig.label}
         </span>
       </div>

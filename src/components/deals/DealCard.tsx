@@ -70,7 +70,7 @@ export function DealCard({ deal }: DealCardProps) {
               {deal.name}
             </h4>
             <span
-              className={`flex-shrink-0 text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md ${priority.bg} ${priority.text}`}
+              className={`flex-shrink-0 text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full ${priority.bg} ${priority.text}`}
             >
               {priority.label}
             </span>

@@ -151,7 +151,7 @@ export function EnrollmentRow({
   }
 
   return (
-    <div className="border border-black/[0.08] dark:border-[#30363D] rounded-[10px] overflow-hidden bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm hover:bg-white dark:hover:bg-[#161B22] transition-all">
+    <div className="border border-black/[0.08] dark:border-[#30363D] rounded-[14px] overflow-hidden bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm hover:bg-white dark:hover:bg-[#161B22] transition-all">
       {/* Main Row */}
       <div className="flex items-center gap-3 p-3">
         {/* Expand Button */}

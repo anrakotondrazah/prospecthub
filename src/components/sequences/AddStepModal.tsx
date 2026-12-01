@@ -159,7 +159,7 @@ export function AddStepModal({
       <div
         role="dialog"
         aria-modal="true"
-        className="relative w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto bg-white dark:bg-[#161B22] rounded-[10px] shadow-xl border border-black/[0.08] dark:border-[#30363D]"
+        className="relative w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto bg-white dark:bg-[#161B22] rounded-[14px] shadow-xl border border-black/[0.08] dark:border-[#30363D]"
       >
         {/* Header */}
         <div className="p-6 border-b border-black/[0.06] dark:border-[#30363D]">

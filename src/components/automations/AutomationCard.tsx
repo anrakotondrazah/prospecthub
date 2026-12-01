@@ -95,7 +95,7 @@ export function AutomationCard({
 
       {/* Trigger Badge */}
       <div className="mt-3 flex items-center gap-2">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[10px] bg-[#F5F7F9] dark:bg-[#21262D]">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F5F7F9] dark:bg-[#21262D]">
           {TriggerIcon && <TriggerIcon className="w-3.5 h-3.5 text-[#4E525A] dark:text-[#8B949E]" />}
           <span className="text-xs text-[#4E525A] dark:text-[#8B949E]">
             {getTriggerLabel(automation.trigger_type)}
@@ -105,7 +105,7 @@ export function AutomationCard({
 
       {/* Stats Row */}
       <div className="mt-4 grid grid-cols-3 gap-2">
-        <div className="text-center p-2 rounded-[10px] bg-[#F5F7F9] dark:bg-[#0D1117]">
+        <div className="text-center p-2 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117]">
           <div className="flex items-center justify-center gap-1.5 mb-1">
             <Zap className="w-3.5 h-3.5 text-[#0066FF]" />
           </div>
@@ -114,7 +114,7 @@ export function AutomationCard({
           </p>
           <p className="text-[10px] text-[#9BA0A6] dark:text-[#8B949E] uppercase">Declenchees</p>
         </div>
-        <div className="text-center p-2 rounded-[10px] bg-[#F5F7F9] dark:bg-[#0D1117]">
+        <div className="text-center p-2 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117]">
           <div className="flex items-center justify-center gap-1.5 mb-1">
             <CheckCircle className="w-3.5 h-3.5 text-[#147A3A]" />
           </div>
@@ -123,7 +123,7 @@ export function AutomationCard({
           </p>
           <p className="text-[10px] text-[#9BA0A6] dark:text-[#8B949E] uppercase">Terminees</p>
         </div>
-        <div className="text-center p-2 rounded-[10px] bg-[#F5F7F9] dark:bg-[#0D1117]">
+        <div className="text-center p-2 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117]">
           <div className="flex items-center justify-center gap-1.5 mb-1">
             <XCircle className="w-3.5 h-3.5 text-[#B42318]" />
           </div>

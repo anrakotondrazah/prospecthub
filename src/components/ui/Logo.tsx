@@ -58,9 +58,15 @@ export function LogoText({ className }: { className?: string }) {
   return (
     <span className={cn('text-lg font-semibold tracking-tight', className)}>
       <span className="text-[#7C3AED]">ur</span>
-      <span className="text-[#0D0F14] dark:text-white">crm</span>
+      <span className="text-foreground dark:text-white">crm</span>
     </span>
   )
+}
+
+const logoContainerSizes = {
+  sm: 'w-8 h-8',
+  md: 'w-9 h-9',
+  lg: 'w-10 h-10',
 }
 
 export function LogoWithText({
@@ -71,7 +77,7 @@ export function LogoWithText({
 }: Omit<LogoProps, 'color'> & { className?: string; showTagline?: boolean }) {
   return (
     <div className={cn('flex items-center gap-3', className)}>
-      <div className="w-9 h-9 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center flex-shrink-0 shadow-lg shadow-[#7C3AED]/20 group-hover:shadow-xl group-hover:shadow-[#7C3AED]/30 transition-all duration-300">
+      <div className={cn(logoContainerSizes[size], 'bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center flex-shrink-0 shadow-lg shadow-[#7C3AED]/20 group-hover:shadow-xl group-hover:shadow-[#7C3AED]/30 transition-all duration-300')}>
         <Logo size="sm" color="white" animated={animated} />
       </div>
       <div className="flex flex-col">

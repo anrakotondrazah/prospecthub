@@ -235,6 +235,12 @@ body {
   transform-origin: center;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-urcrm-ellipse {
+    animation: none;
+  }
+}
+
 /* ============================================
    SCROLLBAR - Ghost style (truly invisible, no arrows)
    ============================================ */

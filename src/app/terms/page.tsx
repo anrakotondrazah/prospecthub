@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Logo } from '@/components/ui/Logo'
+import { Logo, LogoText } from '@/components/ui/Logo'
 
 export const metadata = {
   title: 'Conditions Générales d\'Utilisation | urcrm',
@@ -16,7 +16,10 @@ export default function TermsPage() {
             <div className="w-10 h-10 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center shadow-lg shadow-[#7C3AED]/20 group-hover:shadow-xl group-hover:shadow-[#7C3AED]/30 transition-all duration-300">
               <Logo size="sm" color="white" animated />
             </div>
-            <span className="text-xl font-semibold bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] bg-clip-text text-transparent">urcrm</span>
+            <div className="flex flex-col">
+              <LogoText className="text-xl" />
+              <span className="text-[9px] text-[#6B7280] dark:text-[#8B949E] tracking-wide">Our CRM is Your CRM.</span>
+            </div>
           </Link>
 
           <div className="flex items-center gap-3">

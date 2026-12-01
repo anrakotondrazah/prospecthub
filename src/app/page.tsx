@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Logo } from '@/components/ui/Logo'
+import { Logo, LogoText } from '@/components/ui/Logo'
 
 export const instant = false
 
@@ -94,7 +94,10 @@ export default function LandingPage() {
             <div className="w-10 h-10 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center shadow-lg shadow-[#7C3AED]/20 group-hover:shadow-xl group-hover:shadow-[#7C3AED]/30 transition-all duration-300">
               <Logo size="sm" color="white" animated />
             </div>
-            <span className="text-xl font-semibold text-foreground bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] bg-clip-text text-transparent">urcrm</span>
+            <div className="flex flex-col">
+              <LogoText className="text-xl" />
+              <span className="text-[9px] text-muted-foreground/70 tracking-wide hidden sm:block">Our CRM is Your CRM.</span>
+            </div>
           </Link>
 
           <div className="hidden md:flex items-center gap-1">
@@ -547,7 +550,7 @@ export default function LandingPage() {
               <div className="w-8 h-8 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center shadow-sm">
                 <Logo size="sm" color="white" />
               </div>
-              <span className="font-semibold bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] bg-clip-text text-transparent">urcrm</span>
+              <LogoText className="text-base" />
             </div>
 
             <div className="flex items-center gap-6 text-sm text-muted-foreground">

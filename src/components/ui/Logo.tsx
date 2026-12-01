@@ -27,7 +27,7 @@ export function Logo({ size = 'md', animated = false, color = 'primary', classNa
       <svg
         viewBox="0 0 256 256"
         fill="none"
-        className="w-full h-full"
+        className="w-full h-full overflow-visible"
         aria-label="urcrm logo"
       >
         {/* Grand cercle (our/plateforme) */}
@@ -37,24 +37,29 @@ export function Logo({ size = 'md', animated = false, color = 'primary', classNa
           r="88"
           fill="none"
           stroke="currentColor"
-          strokeWidth="28"
+          strokeWidth="14"
         />
-        {/* Petit cercle (your/toi) - avec animation optionnelle */}
+        {/* Petit cercle (your/toi) - animation ellipse orbitale */}
         <circle
           cx="192"
           cy="128"
           r="52"
           fill="none"
           stroke="currentColor"
-          strokeWidth="24"
-          className={cn(
-            'origin-center',
-            animated && 'animate-urcrm-ellipse'
-          )}
-          style={animated ? { transformOrigin: '192px 128px' } : undefined}
+          strokeWidth="12"
+          className={animated ? 'animate-urcrm-ellipse' : ''}
         />
       </svg>
     </div>
+  )
+}
+
+export function LogoText({ className }: { className?: string }) {
+  return (
+    <span className={cn('text-lg font-semibold tracking-tight', className)}>
+      <span className="text-[#7C3AED]">ur</span>
+      <span className="text-[#0D0F14] dark:text-white">crm</span>
+    </span>
   )
 }
 
@@ -62,15 +67,21 @@ export function LogoWithText({
   size = 'md',
   animated = false,
   className,
-}: Omit<LogoProps, 'color'> & { className?: string }) {
+  showTagline = false,
+}: Omit<LogoProps, 'color'> & { className?: string; showTagline?: boolean }) {
   return (
     <div className={cn('flex items-center gap-3', className)}>
-      <div className="w-9 h-9 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center flex-shrink-0 shadow-sm group-hover:shadow-md transition-shadow duration-200">
+      <div className="w-9 h-9 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center flex-shrink-0 shadow-lg shadow-[#7C3AED]/20 group-hover:shadow-xl group-hover:shadow-[#7C3AED]/30 transition-all duration-300">
         <Logo size="sm" color="white" animated={animated} />
       </div>
-      <span className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] tracking-tight">
-        urcrm
-      </span>
+      <div className="flex flex-col">
+        <LogoText />
+        {showTagline && (
+          <span className="text-[10px] text-[#6B7280] dark:text-[#8B949E] tracking-wide">
+            Our CRM is Your CRM.
+          </span>
+        )}
+      </div>
     </div>
   )
 }

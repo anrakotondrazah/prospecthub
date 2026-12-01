@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
-import { Logo } from '@/components/ui/Logo'
+import { Logo, LogoText } from '@/components/ui/Logo'
 
 function VerifyEmailContent() {
   const [code, setCode] = useState(['', '', '', '', '', ''])
@@ -102,11 +102,12 @@ function VerifyEmailContent() {
       <div className="w-full max-w-[420px]">
         <div className="bg-white rounded-[20px] shadow-[0_12px_32px_-4px_rgba(13,15,20,0.12)] p-8">
           {/* Logo */}
-          <div className="flex items-center justify-center gap-3 mb-8">
-            <div className="w-10 h-10 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center shadow-lg shadow-[#7C3AED]/20">
-              <Logo size="sm" color="white" animated />
+          <div className="flex flex-col items-center justify-center gap-2 mb-8">
+            <div className="w-12 h-12 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[14px] flex items-center justify-center shadow-lg shadow-[#7C3AED]/20">
+              <Logo size="md" color="white" animated />
             </div>
-            <span className="text-xl font-semibold bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] bg-clip-text text-transparent">urcrm</span>
+            <LogoText className="text-2xl" />
+            <span className="text-xs text-[#6B7280]">Our CRM is Your CRM.</span>
           </div>
 
           {/* Email Icon */}

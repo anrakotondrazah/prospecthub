@@ -222,16 +222,17 @@ body {
   animation: scale-in 0.2s ease-out;
 }
 
-/* urcrm logo animation - ellipse orbitale */
+/* urcrm logo animation - ellipse orbitale (orbite en 8) */
 @keyframes urcrm-ellipse {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  25% { transform: translate(-3px, -5px) scale(0.97); }
-  50% { transform: translate(-5px, 0) scale(0.95); }
-  75% { transform: translate(-3px, 5px) scale(0.97); }
+  25% { transform: translate(-12px, -20px) scale(0.97); }
+  50% { transform: translate(-20px, 0) scale(0.95); }
+  75% { transform: translate(-12px, 20px) scale(0.97); }
 }
 
 .animate-urcrm-ellipse {
   animation: urcrm-ellipse 8s ease-in-out infinite;
+  transform-origin: center;
 }
 
 /* ============================================

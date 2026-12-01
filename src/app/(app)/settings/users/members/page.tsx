@@ -251,7 +251,7 @@ export default function MembersPage() {
                   </button>
 
                   {openMenuId === member.id && (
-                    <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] shadow-lg z-10 py-1">
+                    <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] shadow-lg z-10 py-1">
                       <button className="w-full px-3 py-2 text-left text-sm text-[#0D0F14] dark:text-[#E6EDF3] hover:bg-[#F8F9FA] dark:hover:bg-[#21262D] flex items-center gap-2">
                         <Shield className="w-4 h-4" aria-hidden="true" />
                         Modifier rôle

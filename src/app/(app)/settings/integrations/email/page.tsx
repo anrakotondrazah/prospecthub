@@ -409,7 +409,7 @@ export default function EmailIntegrationPage() {
 
           {/* Warning: domain must be configured first */}
           {provider === 'resend' && !resendConfig.domain && (
-            <div className="mb-4 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-[10px]">
+            <div className="mb-4 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-[14px]">
               <p className="text-sm text-amber-700 dark:text-amber-400">
                 Configurez d&apos;abord votre domaine dans la section Resend ci-dessus.
               </p>

@@ -659,7 +659,7 @@ function ApiKeyModal({
               </h3>
             </div>
 
-            <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-[10px] p-3 mb-4" role="alert">
+            <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-[14px] p-3 mb-4" role="alert">
               <div className="flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5" aria-hidden="true" />
                 <p className="text-xs text-amber-700 dark:text-amber-300">
@@ -668,7 +668,7 @@ function ApiKeyModal({
               </div>
             </div>
 
-            <div className="bg-[#F5F6F8] dark:bg-[#0D1117] rounded-[10px] p-3 mb-4">
+            <div className="bg-[#F5F6F8] dark:bg-[#0D1117] rounded-[14px] p-3 mb-4">
               <code className="text-sm font-mono text-[#0D0F14] dark:text-[#E6EDF3] break-all">
                 {generatedKey}
               </code>

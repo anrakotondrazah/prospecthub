@@ -206,7 +206,7 @@ export function GlobalSearch({ organizationId }: GlobalSearchProps) {
                   <button
                     key={`${result.type}-${result.id}`}
                     onClick={() => handleResultClick(result)}
-                    className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-all duration-200 rounded-[14px] mx-2 ${
+                    className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-all duration-200 rounded-[10px] mx-2 ${
                       index === selectedIndex
                         ? 'bg-black/[0.06] dark:bg-white/[0.1] shadow-sm'
                         : 'hover:bg-black/[0.03] dark:hover:bg-white/[0.05]'

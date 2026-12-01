@@ -135,7 +135,7 @@ export function CreateViewModal({
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-[14px] hover:bg-black/[0.04] flex items-center justify-center transition-all duration-200 active:scale-95"
+            className="w-8 h-8 rounded-[10px] hover:bg-black/[0.04] flex items-center justify-center transition-all duration-200 active:scale-95"
             aria-label="Fermer"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4E525A" strokeWidth="2">
@@ -171,7 +171,7 @@ export function CreateViewModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ex: Leads qualifiés Q4"
-                className="w-full px-4 py-2.5 bg-white/80 backdrop-blur-sm border border-black/[0.08] rounded-[14px] text-sm focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12]"
+                className="w-full px-4 py-2.5 bg-white/80 backdrop-blur-sm border border-black/[0.08] rounded-[10px] text-sm focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12]"
                 disabled={isLoading}
                 maxLength={255}
               />
@@ -187,7 +187,7 @@ export function CreateViewModal({
                   type="button"
                   onClick={() => setIsShared(false)}
                   disabled={isLoading}
-                  className={`p-4 rounded-[14px] border transition-all duration-200 ${
+                  className={`p-4 rounded-[10px] border transition-all duration-200 ${
                     !isShared
                       ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
                       : 'border-black/[0.08] hover:border-black/[0.12] hover:bg-black/[0.02]'
@@ -206,7 +206,7 @@ export function CreateViewModal({
                   type="button"
                   onClick={() => setIsShared(true)}
                   disabled={isLoading}
-                  className={`p-4 rounded-[14px] border transition-all duration-200 ${
+                  className={`p-4 rounded-[10px] border transition-all duration-200 ${
                     isShared
                       ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
                       : 'border-black/[0.08] hover:border-black/[0.12] hover:bg-black/[0.02]'
@@ -294,7 +294,7 @@ export function CreateViewModal({
               type="button"
               onClick={onClose}
               disabled={isLoading}
-              className="flex-1 px-4 py-2.5 bg-transparent border border-black/[0.08] text-[#4E525A] rounded-[14px] font-medium hover:bg-black/[0.03] transition-all duration-200 disabled:opacity-50 active:scale-[0.98]"
+              className="flex-1 px-4 py-2.5 bg-transparent border border-black/[0.08] text-[#4E525A] rounded-[10px] font-medium hover:bg-black/[0.03] transition-all duration-200 disabled:opacity-50 active:scale-[0.98]"
             >
               Annuler
             </button>

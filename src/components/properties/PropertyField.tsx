@@ -92,7 +92,7 @@ export function PropertyField({
 
   const renderField = () => {
     const baseInputClasses = `
-      w-full px-3 py-2 bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm border rounded-lg text-sm text-[#0D0F14] dark:text-[#E6EDF3]
+      w-full px-3 py-2 bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm border rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3]
       focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10
       transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed
       ${error ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/10' : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.12] dark:hover:border-[#484F58]'}
@@ -139,7 +139,7 @@ export function PropertyField({
               <ChevronDown className={`w-4 h-4 text-[#9BA0A6] dark:text-[#8B949E] transition-transform ${isSelectOpen ? 'rotate-180' : ''}`} />
             </button>
             {isSelectOpen && (
-              <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-[#161B22] rounded-lg border border-black/[0.08] dark:border-[#30363D] shadow-lg z-10 max-h-48 overflow-y-auto">
+              <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-[#161B22] rounded-[14px] border border-black/[0.08] dark:border-[#30363D] shadow-lg z-10 max-h-48 overflow-y-auto">
                 {property.options?.map((option) => (
                   <button
                     key={option.value}
@@ -165,7 +165,7 @@ export function PropertyField({
         const selectedValues = (getCurrentValue() as string[]) || []
         return (
           <div className="space-y-2">
-            <div className="flex flex-wrap gap-1.5 min-h-[38px] p-2 bg-white/80 dark:bg-[#0D1117]/80 border border-black/[0.08] dark:border-[#30363D] rounded-lg">
+            <div className="flex flex-wrap gap-1.5 min-h-[38px] p-2 bg-white/80 dark:bg-[#0D1117]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[14px]">
               {selectedValues.length > 0 ? (
                 selectedValues.map((val) => {
                   const option = property.options?.find(o => o.value === val)

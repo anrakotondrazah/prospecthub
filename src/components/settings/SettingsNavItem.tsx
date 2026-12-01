@@ -25,7 +25,7 @@ export function SettingsNavItem({ item, active }: SettingsNavItemProps) {
     <Link
       href={item.href}
       className={cn(
-        'group flex items-center gap-2.5 px-3 py-2 rounded-lg',
+        'group flex items-center gap-2.5 px-3 py-2 rounded-[10px]',
         'text-sm transition-all duration-200',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-inset',
         active

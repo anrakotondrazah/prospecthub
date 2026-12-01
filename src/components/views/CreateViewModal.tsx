@@ -122,7 +122,7 @@ export function CreateViewModal({
 
       {/* Modal */}
       <div
-        className="relative bg-white/95 backdrop-blur-xl rounded-2xl shadow-lg max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col"
+        className="relative bg-white/95 backdrop-blur-xl rounded-[14px] shadow-lg max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -135,7 +135,7 @@ export function CreateViewModal({
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-xl hover:bg-black/[0.04] flex items-center justify-center transition-all duration-200 active:scale-95"
+            className="w-8 h-8 rounded-[10px] hover:bg-black/[0.04] flex items-center justify-center transition-all duration-200 active:scale-95"
             aria-label="Fermer"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4E525A" strokeWidth="2">
@@ -150,7 +150,7 @@ export function CreateViewModal({
           <div className="p-6 space-y-5">
             {/* Error Message */}
             {error && (
-              <div className="p-4 bg-[#FDE8E5] border border-[#B42318]/20 rounded-xl flex items-start gap-3 shadow-sm">
+              <div className="p-4 bg-[#FDE8E5] border border-[#B42318]/20 rounded-[14px] flex items-start gap-3 shadow-sm">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2" className="flex-shrink-0 mt-0.5">
                   <circle cx="12" cy="12" r="10" />
                   <line x1="12" y1="8" x2="12" y2="12" />
@@ -171,7 +171,7 @@ export function CreateViewModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ex: Leads qualifiés Q4"
-                className="w-full px-4 py-2.5 bg-white/80 backdrop-blur-sm border border-black/[0.08] rounded-xl text-sm focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12]"
+                className="w-full px-4 py-2.5 bg-white/80 backdrop-blur-sm border border-black/[0.08] rounded-[10px] text-sm focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12]"
                 disabled={isLoading}
                 maxLength={255}
               />
@@ -187,7 +187,7 @@ export function CreateViewModal({
                   type="button"
                   onClick={() => setIsShared(false)}
                   disabled={isLoading}
-                  className={`p-4 rounded-xl border transition-all duration-200 ${
+                  className={`p-4 rounded-[14px] border transition-all duration-200 ${
                     !isShared
                       ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
                       : 'border-black/[0.08] hover:border-black/[0.12] hover:bg-black/[0.02]'
@@ -206,7 +206,7 @@ export function CreateViewModal({
                   type="button"
                   onClick={() => setIsShared(true)}
                   disabled={isLoading}
-                  className={`p-4 rounded-xl border transition-all duration-200 ${
+                  className={`p-4 rounded-[14px] border transition-all duration-200 ${
                     isShared
                       ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
                       : 'border-black/[0.08] hover:border-black/[0.12] hover:bg-black/[0.02]'
@@ -245,7 +245,7 @@ export function CreateViewModal({
                 {availableColumns.map((col) => (
                   <label
                     key={col.key}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-lg cursor-pointer transition-all ${
+                    className={`flex items-center gap-2 px-3 py-2 rounded-[10px] cursor-pointer transition-all ${
                       selectedColumns.includes(col.key)
                         ? 'bg-[#0066FF]/10 border border-[#0066FF]/30'
                         : 'bg-[#F5F7F9] border border-transparent hover:bg-[#E8EAED]'
@@ -280,7 +280,7 @@ export function CreateViewModal({
 
             {/* Current Filters Info */}
             {currentFilters.length > 0 && (
-              <div className="p-3 bg-[#F5F7F9] rounded-xl">
+              <div className="p-3 bg-[#F5F7F9] rounded-[14px]">
                 <p className="text-sm text-[#4E525A]">
                   <span className="font-medium">{currentFilters.length} filtre{currentFilters.length > 1 ? 's' : ''}</span> sera{currentFilters.length > 1 ? 'ont' : ''} enregistre{currentFilters.length > 1 ? 's' : ''} avec cette vue
                 </p>
@@ -294,7 +294,7 @@ export function CreateViewModal({
               type="button"
               onClick={onClose}
               disabled={isLoading}
-              className="flex-1 px-4 py-2.5 bg-transparent border border-black/[0.08] text-[#4E525A] rounded-xl font-medium hover:bg-black/[0.03] transition-all duration-200 disabled:opacity-50 active:scale-[0.98]"
+              className="flex-1 px-4 py-2.5 bg-transparent border border-black/[0.08] text-[#4E525A] rounded-[10px] font-medium hover:bg-black/[0.03] transition-all duration-200 disabled:opacity-50 active:scale-[0.98]"
             >
               Annuler
             </button>

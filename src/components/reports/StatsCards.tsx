@@ -104,7 +104,7 @@ export function StatsCards({
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-muted-foreground">{stat.label}</span>
             <div
-              className={`w-8 h-8 rounded-lg ${stat.bgColor} flex items-center justify-center`}
+              className={`w-8 h-8 rounded-[10px] ${stat.bgColor} flex items-center justify-center`}
               style={{ color: stat.iconColor }}
             >
               {stat.icon}

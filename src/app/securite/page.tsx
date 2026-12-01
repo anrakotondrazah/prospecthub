@@ -159,7 +159,7 @@ export default function SecurityPage() {
             {securitySections.map((section) => (
               <div
                 key={section.id}
-                className="group relative overflow-hidden rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#0066FF] dark:hover:border-[#0066FF] transition-all hover:shadow-lg hover:shadow-[#0066FF]/10"
+                className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#0066FF] dark:hover:border-[#0066FF] transition-all hover:shadow-lg hover:shadow-[#0066FF]/10"
               >
                 {/* Glass effect overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
@@ -239,7 +239,7 @@ export default function SecurityPage() {
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#0066FF] bg-white rounded-[12px] hover:bg-[#F5F7F9] transition-all shadow-lg"
+                className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#0066FF] bg-white rounded-[10px] hover:bg-[#F5F7F9] transition-all shadow-lg"
               >
                 Contactez-nous
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

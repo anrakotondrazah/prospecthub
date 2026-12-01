@@ -64,7 +64,7 @@ export function ListMemberActions({
       <button
         onClick={() => setIsOpen(!isOpen)}
         disabled={isRemoving}
-        className="p-1.5 rounded-[8px] hover:bg-[#F5F7F9] text-[#4E525A] hover:text-[#0D0F14] transition-colors disabled:opacity-50"
+        className="p-1.5 rounded-[10px] hover:bg-[#F5F7F9] text-[#4E525A] hover:text-[#0D0F14] transition-colors disabled:opacity-50"
         aria-label="Actions"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -75,7 +75,7 @@ export function ListMemberActions({
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-[12px] border border-[#E2E4E6] shadow-lg z-20 py-1.5">
+        <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-[14px] border border-[#E2E4E6] shadow-lg z-20 py-1.5">
           <Link
             href={`/leads/${member.leads.id}`}
             className="flex items-center gap-2.5 px-3 py-2 text-sm text-[#0D0F14] hover:bg-[#F5F7F9] transition-colors"

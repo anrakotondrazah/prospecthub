@@ -207,12 +207,12 @@ export function QuoteEditor({
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 mb-6 bg-[#F5F7F9] p-1 rounded-xl w-fit">
+      <div className="flex gap-1 mb-6 bg-[#F5F7F9] p-1 rounded-[14px] w-fit">
         {(['details', 'content', 'preview'] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+            className={`px-4 py-2 rounded-[10px] text-sm font-medium transition-colors ${
               activeTab === tab
                 ? 'bg-white text-[#0D0F14] shadow-sm'
                 : 'text-[#4E525A] hover:text-[#0D0F14]'
@@ -228,7 +228,7 @@ export function QuoteEditor({
         <div className="grid grid-cols-2 gap-6">
           {/* Left column */}
           <div className="space-y-6">
-            <div className="bg-white rounded-xl border border-[#E2E4E6] p-5">
+            <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-5">
               <h3 className="text-sm font-semibold text-[#0D0F14] mb-4">Informations</h3>
               <div className="space-y-4">
                 <div>
@@ -238,7 +238,7 @@ export function QuoteEditor({
                     value={quote.quote_date}
                     onChange={(e) => updateQuote({ quote_date: e.target.value })}
                     disabled={disabled}
-                    className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-lg text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+                    className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
                   />
                 </div>
                 <div>
@@ -248,7 +248,7 @@ export function QuoteEditor({
                     value={quote.valid_until}
                     onChange={(e) => updateQuote({ valid_until: e.target.value })}
                     disabled={disabled}
-                    className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-lg text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+                    className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
                   />
                 </div>
                 {deals.length > 0 && (
@@ -258,7 +258,7 @@ export function QuoteEditor({
                       value={quote.deal_id || ''}
                       onChange={(e) => updateQuote({ deal_id: e.target.value ? parseInt(e.target.value) : null })}
                       disabled={disabled}
-                      className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-lg text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+                      className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
                     >
                       <option value="">Aucun</option>
                       {deals.map((deal) => (
@@ -273,7 +273,7 @@ export function QuoteEditor({
 
           {/* Right column */}
           <div className="space-y-6">
-            <div className="bg-white rounded-xl border border-[#E2E4E6] p-5">
+            <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-5">
               <h3 className="text-sm font-semibold text-[#0D0F14] mb-4">Destinataire</h3>
               <div className="space-y-4">
                 {companies.length > 0 && (
@@ -290,7 +290,7 @@ export function QuoteEditor({
                         })
                       }}
                       disabled={disabled}
-                      className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-lg text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+                      className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
                     >
                       <option value="">Sélectionnez...</option>
                       {companies.map((company) => (
@@ -307,7 +307,7 @@ export function QuoteEditor({
                     onChange={(e) => updateQuote({ recipient_name: e.target.value })}
                     placeholder="Jean Dupont"
                     disabled={disabled}
-                    className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-lg text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+                    className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
                   />
                 </div>
                 <div>
@@ -318,7 +318,7 @@ export function QuoteEditor({
                     onChange={(e) => updateQuote({ recipient_email: e.target.value })}
                     placeholder="jean@entreprise.fr"
                     disabled={disabled}
-                    className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-lg text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+                    className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
                   />
                 </div>
                 <div>
@@ -329,7 +329,7 @@ export function QuoteEditor({
                     onChange={(e) => updateQuote({ recipient_phone: e.target.value })}
                     placeholder="+33 1 23 45 67 89"
                     disabled={disabled}
-                    className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-lg text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+                    className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
                   />
                 </div>
               </div>
@@ -344,7 +344,7 @@ export function QuoteEditor({
           {/* Lines */}
           <div className="col-span-2 space-y-4">
             {/* Introduction */}
-            <div className="bg-white rounded-xl border border-[#E2E4E6] p-5">
+            <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-5">
               <label className="block text-sm font-semibold text-[#0D0F14] mb-3">Introduction</label>
               <textarea
                 value={quote.introduction}
@@ -352,7 +352,7 @@ export function QuoteEditor({
                 placeholder="Message d'introduction du devis..."
                 rows={3}
                 disabled={disabled}
-                className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-lg text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors resize-none disabled:opacity-50"
+                className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors resize-none disabled:opacity-50"
               />
             </div>
 
@@ -363,7 +363,7 @@ export function QuoteEditor({
                 <button
                   onClick={() => setIsProductPickerOpen(true)}
                   disabled={disabled}
-                  className="px-3 py-1.5 bg-[#17191F] text-white rounded-lg text-sm font-medium hover:bg-[#2A2D35] transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                  className="px-3 py-1.5 bg-[#17191F] text-white rounded-[10px] text-sm font-medium hover:bg-[#2A2D35] transition-colors flex items-center gap-1.5 disabled:opacity-50"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <line x1="12" y1="5" x2="12" y2="19" />
@@ -374,8 +374,8 @@ export function QuoteEditor({
               </div>
 
               {quote.lines.length === 0 ? (
-                <div className="bg-white rounded-xl border border-dashed border-[#E2E4E6] p-8 text-center">
-                  <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-[#F5F7F9] flex items-center justify-center">
+                <div className="bg-white rounded-[14px] border border-dashed border-[#E2E4E6] p-8 text-center">
+                  <div className="w-12 h-12 mx-auto mb-3 rounded-[14px] bg-[#F5F7F9] flex items-center justify-center">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9BA0A6" strokeWidth="1.5">
                       <rect x="3" y="3" width="18" height="18" rx="2" />
                       <line x1="12" y1="8" x2="12" y2="16" />
@@ -412,7 +412,7 @@ export function QuoteEditor({
             </div>
 
             {/* Terms */}
-            <div className="bg-white rounded-xl border border-[#E2E4E6] p-5">
+            <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-5">
               <label className="block text-sm font-semibold text-[#0D0F14] mb-3">Conditions</label>
               <textarea
                 value={quote.terms}
@@ -420,7 +420,7 @@ export function QuoteEditor({
                 placeholder="Conditions de vente, modalites de paiement..."
                 rows={3}
                 disabled={disabled}
-                className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-lg text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors resize-none disabled:opacity-50"
+                className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors resize-none disabled:opacity-50"
               />
             </div>
           </div>
@@ -447,7 +447,7 @@ export function QuoteEditor({
 
       {/* Preview Tab */}
       {activeTab === 'preview' && (
-        <div className="bg-white rounded-xl border border-[#E2E4E6] p-8">
+        <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-8">
           <div className="max-w-2xl mx-auto">
             {/* Header */}
             <div className="flex justify-between items-start mb-8 pb-6 border-b border-[#E2E4E6]">

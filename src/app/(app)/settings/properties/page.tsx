@@ -181,13 +181,13 @@ export default function PropertiesSettingsPage() {
       </div>
 
       {/* Entity Tabs */}
-      <div className="flex flex-wrap gap-2 mb-6 p-1 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-xl">
+      <div className="flex flex-wrap gap-2 mb-6 p-1 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
         {ENTITY_TABS.map((tab) => (
           <button
             key={tab.type}
             onClick={() => setActiveTab(tab.type)}
             className={`
-              flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all
+              flex items-center gap-2 px-4 py-2.5 rounded-[10px] text-sm font-medium transition-all
               ${activeTab === tab.type
                 ? 'bg-white dark:bg-[#161B22] text-[#0D0F14] dark:text-[#E6EDF3] shadow-sm'
                 : 'text-[#4E525A] dark:text-[#8B949E] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] hover:bg-white/50 dark:hover:bg-[#161B22]/50'
@@ -213,7 +213,7 @@ export default function PropertiesSettingsPage() {
 
       {/* Error */}
       {error && (
-        <div className="mb-6 p-4 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 dark:border-[#B42318]/30 rounded-xl flex items-start gap-3">
+        <div className="mb-6 p-4 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 dark:border-[#B42318]/30 rounded-[14px] flex items-start gap-3">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2">
             <circle cx="12" cy="12" r="10" />
             <line x1="12" y1="8" x2="12" y2="12" />

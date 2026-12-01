@@ -178,7 +178,7 @@ export function SequenceDetailClient({
           {/* Header */}
           <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
             <div className="flex items-start gap-4 mb-6">
-              <div className="w-16 h-16 rounded-xl bg-[#0066FF]/10 flex items-center justify-center flex-shrink-0">
+              <div className="w-16 h-16 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center flex-shrink-0">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0066FF" strokeWidth="1.5">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
@@ -229,7 +229,7 @@ export function SequenceDetailClient({
                   </FillButton>
                   <button
                     onClick={() => setShowEnrollModal(true)}
-                    className="px-4 py-2.5 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/5 rounded-xl transition-colors"
+                    className="px-4 py-2.5 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/5 rounded-[10px] transition-colors"
                   >
                     Inscrire des leads
                   </button>
@@ -237,7 +237,7 @@ export function SequenceDetailClient({
               )}
               <button
                 onClick={handleDelete}
-                className="ml-auto p-2.5 text-[#B42318] hover:bg-[#FDE8E5] rounded-xl transition-colors"
+                className="ml-auto p-2.5 text-[#B42318] hover:bg-[#FDE8E5] rounded-[10px] transition-colors"
                 title="Supprimer"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -284,7 +284,7 @@ export function SequenceDetailClient({
               </h2>
               <button
                 onClick={() => setShowAddStepModal(true)}
-                className="px-3 py-1.5 text-xs font-medium text-[#0066FF] hover:bg-[#0066FF]/5 rounded-lg transition-colors"
+                className="px-3 py-1.5 text-xs font-medium text-[#0066FF] hover:bg-[#0066FF]/5 rounded-[10px] transition-colors"
               >
                 + Ajouter une étape
               </button>
@@ -312,7 +312,7 @@ export function SequenceDetailClient({
                   return (
                     <div
                       key={enrollment.id}
-                      className="flex items-center justify-between p-3 rounded-lg hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
+                      className="flex items-center justify-between p-3 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
                     >
                       <div className="flex items-center gap-3 flex-1 min-w-0">
                         <div className="w-10 h-10 rounded-full bg-[#17191F] dark:bg-[#21262D] flex items-center justify-center text-white text-sm font-semibold">

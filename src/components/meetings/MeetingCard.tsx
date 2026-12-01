@@ -82,7 +82,7 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
   if (compact) {
     return (
       <div
-        className="p-3 rounded-xl border-l-4 bg-white/80 dark:bg-[#161B22]/80 hover:bg-white dark:hover:bg-[#161B22] hover:shadow-sm transition-all duration-200 cursor-default"
+        className="p-3 rounded-[14px] border-l-4 bg-white/80 dark:bg-[#161B22]/80 hover:bg-white dark:hover:bg-[#161B22] hover:shadow-sm transition-all duration-200 cursor-default"
         style={{ borderLeftColor: meeting.color }}
       >
         <div className="flex items-center justify-between gap-2">
@@ -110,13 +110,13 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
   }
 
   return (
-    <div className="group p-4 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl hover:bg-white dark:hover:bg-[#161B22] hover:shadow-md hover:border-black/[0.12] dark:hover:border-[#30363D] transition-all duration-200">
+    <div className="group p-4 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] hover:bg-white dark:hover:bg-[#161B22] hover:shadow-md hover:border-black/[0.12] dark:hover:border-[#30363D] transition-all duration-200">
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           {/* Type Icon */}
           <div
-            className="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center"
+            className="flex-shrink-0 w-10 h-10 rounded-[14px] flex items-center justify-center"
             style={{ backgroundColor: `${meeting.color}15` }}
           >
             <svg
@@ -145,7 +145,7 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
         </div>
 
         {/* Status Badge */}
-        <span className={`flex-shrink-0 px-2 py-1 rounded-md text-[10px] font-semibold uppercase ${statusConfig.bg} ${statusConfig.text}`}>
+        <span className={`flex-shrink-0 px-2 py-1 rounded-full text-[10px] font-semibold uppercase ${statusConfig.bg} ${statusConfig.text}`}>
           {isHappening ? 'En cours' : statusConfig.label}
         </span>
       </div>
@@ -191,7 +191,7 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
 
       {/* Deal Info */}
       {meeting.associated_deal && (
-        <div className="mt-3 p-2 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-lg flex items-center justify-between">
+        <div className="mt-3 p-2 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] flex items-center justify-between">
           <span className="text-xs text-[#4E525A] dark:text-[#8B949E]">
             {meeting.associated_deal.name}
           </span>
@@ -235,7 +235,7 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
             {isStartingSoon && meeting.video_link && onJoin && (
               <button
                 onClick={() => onJoin(meeting)}
-                className="px-3 py-1.5 bg-[#16A34A] text-white rounded-lg text-xs font-medium hover:bg-[#15803D] transition-colors flex items-center gap-1.5"
+                className="px-3 py-1.5 bg-[#16A34A] text-white rounded-[10px] text-xs font-medium hover:bg-[#15803D] transition-colors flex items-center gap-1.5"
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <polygon points="5,3 19,12 5,21" />
@@ -247,7 +247,7 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
               {onReschedule && (
                 <button
                   onClick={() => onReschedule(meeting)}
-                  className="p-1.5 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
+                  className="p-1.5 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
                   title="Reporter"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]">
@@ -258,7 +258,7 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
               {onCancel && (
                 <button
                   onClick={() => onCancel(meeting)}
-                  className="p-1.5 rounded-lg hover:bg-[#FDE8E5] transition-colors"
+                  className="p-1.5 rounded-[10px] hover:bg-[#FDE8E5] transition-colors"
                   title="Annuler"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2">

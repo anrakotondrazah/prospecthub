@@ -119,7 +119,7 @@ export function SequencesPageClient({
             </p>
           </div>
         </div>
-        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-2xl p-12">
+        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-12">
           <div className="text-center">
             <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-[#FDE8E5] dark:bg-[#B42318]/10 flex items-center justify-center">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2">
@@ -161,10 +161,10 @@ export function SequencesPageClient({
 
       {/* Stats Cards */}
       <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl p-5">
+        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Actives</span>
-            <div className="w-8 h-8 rounded-lg bg-[#DCFCE7] dark:bg-[#16A34A]/10 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-[10px] bg-[#DCFCE7] dark:bg-[#16A34A]/10 flex items-center justify-center">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16A34A" strokeWidth="2">
                 <polygon points="5,3 19,12 5,21" />
               </svg>
@@ -175,10 +175,10 @@ export function SequencesPageClient({
           </span>
         </div>
 
-        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl p-5">
+        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">En pause</span>
-            <div className="w-8 h-8 rounded-lg bg-[#FFF3E0] dark:bg-[#E65100]/10 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-[10px] bg-[#FFF3E0] dark:bg-[#E65100]/10 flex items-center justify-center">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E65100" strokeWidth="2">
                 <rect x="6" y="4" width="4" height="16" />
                 <rect x="14" y="4" width="4" height="16" />
@@ -190,10 +190,10 @@ export function SequencesPageClient({
           </span>
         </div>
 
-        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl p-5">
+        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Total inscrits</span>
-            <div className="w-8 h-8 rounded-lg bg-[#E3F2FD] dark:bg-[#1565C0]/10 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-[10px] bg-[#E3F2FD] dark:bg-[#1565C0]/10 flex items-center justify-center">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1565C0" strokeWidth="2">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
@@ -214,7 +214,7 @@ export function SequencesPageClient({
           <button
             key={tab}
             onClick={() => setFilter(tab)}
-            className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+            className={`px-4 py-2 rounded-[10px] text-sm font-medium transition-all ${
               filter === tab
                 ? 'bg-[#0D0F14] dark:bg-[#E6EDF3] text-white dark:text-[#0D0F14]'
                 : 'bg-[#F5F7F9] dark:bg-[#21262D] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E5E7EB] dark:hover:bg-[#30363D]'
@@ -235,7 +235,7 @@ export function SequencesPageClient({
 
       {/* Sequences List */}
       {filteredSequences.length === 0 ? (
-        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-2xl p-12">
+        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-12">
           <div className="text-center">
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#F5F7F9] dark:bg-[#21262D] flex items-center justify-center">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-[#9BA0A6] dark:text-[#8B949E]">
@@ -255,7 +255,7 @@ export function SequencesPageClient({
             {filter === 'all' && (
               <button
                 onClick={() => setIsModalOpen(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-xl transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-[10px] transition-colors"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <line x1="12" y1="5" x2="12" y2="19" />

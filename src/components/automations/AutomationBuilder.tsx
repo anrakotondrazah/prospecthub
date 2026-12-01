@@ -76,7 +76,7 @@ export function AutomationBuilder({
         <div className="max-w-4xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
                 <Zap className="w-5 h-5 text-[#0066FF]" />
               </div>
               <div>

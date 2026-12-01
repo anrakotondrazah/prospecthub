@@ -145,7 +145,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
       <div className="flex items-center gap-3 mb-6">
         <Link
           href="/tasks"
-          className="w-9 h-9 rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.05] flex items-center justify-center transition-all duration-200 active:scale-95"
+          className="w-9 h-9 rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] flex items-center justify-center transition-all duration-200 active:scale-95"
           aria-label="Retour aux taches"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -157,14 +157,14 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
             {task.title}
           </h1>
           <div className="flex items-center gap-2 text-sm">
-            <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${status.bg} ${status.text}`}>
+            <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${status.bg} ${status.text}`}>
               {status.label}
             </span>
-            <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${priority.bg} ${priority.text}`}>
+            <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${priority.bg} ${priority.text}`}>
               {priority.label}
             </span>
             {isOverdue && (
-              <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-[#FDE8E5] text-[#B42318]">
+              <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#FDE8E5] text-[#B42318]">
                 En retard
               </span>
             )}
@@ -177,7 +177,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
         {/* Main Info */}
         <div className="lg:col-span-2 space-y-6">
           {/* Description */}
-          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-2xl border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
+          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
             <h2 className="text-sm font-medium text-[#9BA0A6] dark:text-[#8B949E] mb-2">Description</h2>
             <p className="text-sm text-[#0D0F14] dark:text-[#E6EDF3] whitespace-pre-wrap">
               {task.description || 'Aucune description'}
@@ -203,7 +203,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
         {/* Sidebar */}
         <div className="space-y-6">
           {/* Details Card */}
-          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-2xl border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm space-y-4">
+          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm space-y-4">
             <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
               Details
             </h2>
@@ -278,7 +278,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
           </div>
 
           {/* Associations Card */}
-          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-2xl border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm space-y-4">
+          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm space-y-4">
             <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
               Associe a
             </h2>

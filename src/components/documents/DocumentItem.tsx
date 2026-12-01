@@ -112,11 +112,11 @@ export function DocumentItem({ document, onView, onDownload, onDelete }: Documen
   })
 
   return (
-    <div className="group p-4 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl hover:bg-white dark:hover:bg-[#161B22] hover:shadow-md hover:border-black/[0.12] dark:hover:border-[#30363D] transition-all duration-200">
+    <div className="group p-4 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] hover:bg-white dark:hover:bg-[#161B22] hover:shadow-md hover:border-black/[0.12] dark:hover:border-[#30363D] transition-all duration-200">
       <div className="flex items-start gap-4">
         {/* File Type Icon */}
         <div
-          className="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center"
+          className="flex-shrink-0 w-12 h-12 rounded-[14px] flex items-center justify-center"
           style={{ backgroundColor: config.bg }}
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={config.color} strokeWidth="1.5">
@@ -143,7 +143,7 @@ export function DocumentItem({ document, onView, onDownload, onDelete }: Documen
               {onView && (
                 <button
                   onClick={() => onView(document)}
-                  className="p-1.5 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
+                  className="p-1.5 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
                   title="Voir"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]">
@@ -155,7 +155,7 @@ export function DocumentItem({ document, onView, onDownload, onDelete }: Documen
               {onDownload && (
                 <button
                   onClick={() => onDownload(document)}
-                  className="p-1.5 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
+                  className="p-1.5 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
                   title="Télécharger"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]">
@@ -166,7 +166,7 @@ export function DocumentItem({ document, onView, onDownload, onDelete }: Documen
               {onDelete && (
                 <button
                   onClick={() => onDelete(document)}
-                  className="p-1.5 rounded-lg hover:bg-[#FDE8E5] transition-colors"
+                  className="p-1.5 rounded-[10px] hover:bg-[#FDE8E5] transition-colors"
                   title="Supprimer"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2">

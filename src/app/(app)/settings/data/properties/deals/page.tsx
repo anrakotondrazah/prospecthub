@@ -188,13 +188,13 @@ export default function DealPropertiesPage() {
                               <td className="px-4 py-3">
                                 <div className="flex items-center justify-end gap-2">
                                   <button
-                                    className="p-1.5 rounded-lg text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E8EAED] dark:hover:bg-[#30363D] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors"
+                                    className="p-1.5 rounded-[10px] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E8EAED] dark:hover:bg-[#30363D] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors"
                                     title="Modifier"
                                   >
                                     <Pencil className="w-4 h-4" />
                                   </button>
                                   <button
-                                    className="p-1.5 rounded-lg text-[#4E525A] dark:text-[#8B949E] hover:bg-red-100 dark:hover:bg-red-900/30 hover:text-red-600 transition-colors"
+                                    className="p-1.5 rounded-[10px] text-[#4E525A] dark:text-[#8B949E] hover:bg-red-100 dark:hover:bg-red-900/30 hover:text-red-600 transition-colors"
                                     title="Supprimer"
                                   >
                                     <Trash2 className="w-4 h-4" />

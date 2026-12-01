@@ -48,13 +48,13 @@ export default function PaymentPage() {
             </h2>
             <button
               onClick={() => setShowEditCard(true)}
-              className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-lg hover:bg-[#0066FF]/10 transition-colors"
+              className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/10 transition-colors"
             >
               Modifier la carte
             </button>
           </div>
 
-          <div className="flex items-center gap-4 p-4 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#FAFAFA] dark:bg-[#0D1117]">
+          <div className="flex items-center gap-4 p-4 rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#FAFAFA] dark:bg-[#0D1117]">
             <div className="w-12 h-8 bg-gradient-to-br from-[#1A1F71] to-[#1434CB] rounded flex items-center justify-center">
               <span className="text-white text-xs font-bold">VISA</span>
             </div>
@@ -215,7 +215,7 @@ export default function PaymentPage() {
             </p>
             <button
               onClick={() => setShowEditCard(false)}
-              className="w-full h-10 text-sm font-medium text-white bg-[#0066FF] rounded-lg hover:bg-[#0052CC] transition-colors"
+              className="w-full h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
             >
               Fermer
             </button>

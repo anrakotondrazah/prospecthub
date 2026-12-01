@@ -206,13 +206,13 @@ export function GlobalSearch({ organizationId }: GlobalSearchProps) {
                   <button
                     key={`${result.type}-${result.id}`}
                     onClick={() => handleResultClick(result)}
-                    className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-all duration-200 rounded-xl mx-2 ${
+                    className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-all duration-200 rounded-[10px] mx-2 ${
                       index === selectedIndex
                         ? 'bg-black/[0.06] dark:bg-white/[0.1] shadow-sm'
                         : 'hover:bg-black/[0.03] dark:hover:bg-white/[0.05]'
                     }`}
                   >
-                    <div className="w-8 h-8 rounded-lg bg-black/[0.03] dark:bg-white/[0.05] backdrop-blur-sm flex items-center justify-center flex-shrink-0 border border-black/[0.06] dark:border-white/[0.06]">
+                    <div className="w-8 h-8 rounded-[10px] bg-black/[0.03] dark:bg-white/[0.05] backdrop-blur-sm flex items-center justify-center flex-shrink-0 border border-black/[0.06] dark:border-white/[0.06]">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]">
                         <path d={typeIcons[result.type]} />
                       </svg>
@@ -223,7 +223,7 @@ export function GlobalSearch({ organizationId }: GlobalSearchProps) {
                         <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] truncate">{result.subtitle}</p>
                       )}
                     </div>
-                    <span className="text-[10px] font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase px-2 py-1 bg-black/[0.03] dark:bg-white/[0.05] rounded-md">
+                    <span className="text-[10px] font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase px-2 py-1 bg-black/[0.03] dark:bg-white/[0.05] rounded-full">
                       {typeLabels[result.type]}
                     </span>
                   </button>

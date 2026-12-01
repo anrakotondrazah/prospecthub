@@ -202,7 +202,7 @@ export function ProfileImageUpload({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={isUploading}
-            className="px-3 py-1.5 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/5 rounded-lg transition-colors disabled:opacity-50"
+            className="px-3 py-1.5 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/5 rounded-[10px] transition-colors disabled:opacity-50"
           >
             {isUploading ? 'Telechargement...' : 'Changer la photo'}
           </button>
@@ -212,7 +212,7 @@ export function ProfileImageUpload({
               type="button"
               onClick={handleRemoveAvatar}
               disabled={isUploading}
-              className="px-3 py-1.5 text-sm font-medium text-[#B42318] hover:bg-[#FDE8E5] rounded-lg transition-colors disabled:opacity-50"
+              className="px-3 py-1.5 text-sm font-medium text-[#B42318] hover:bg-[#FDE8E5] rounded-[10px] transition-colors disabled:opacity-50"
             >
               Supprimer
             </button>

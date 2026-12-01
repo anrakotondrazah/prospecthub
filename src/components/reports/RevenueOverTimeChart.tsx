@@ -43,7 +43,7 @@ function CustomTooltip({ active, payload, currency }: CustomTooltipProps) {
 
   const data = payload[0]
   return (
-    <div className="bg-card border border-border rounded-lg px-3 py-2 shadow-lg">
+    <div className="bg-card border border-border rounded-[14px] px-3 py-2 shadow-lg">
       <p className="text-xs text-muted-foreground mb-1">
         {formatDate(data.payload.date)}
       </p>

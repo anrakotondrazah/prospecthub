@@ -89,7 +89,7 @@ export function BulkListActions({
 
   return (
     <>
-      <div className="sticky top-0 z-10 bg-[#E3F2FD] border border-[#1565C0]/20 rounded-[12px] p-4 mb-4 flex items-center justify-between">
+      <div className="sticky top-0 z-10 bg-[#E3F2FD] border border-[#1565C0]/20 rounded-[14px] p-4 mb-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-full bg-[#1565C0] text-white flex items-center justify-center text-sm font-medium">
             {selectedMembers.length}
@@ -112,7 +112,7 @@ export function BulkListActions({
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setIsActionsOpen(!isActionsOpen)}
-              className="px-3 py-2 bg-white border border-[#E2E4E6] text-[#0D0F14] rounded-[8px] text-sm font-medium hover:bg-[#F5F7F9] transition-colors flex items-center gap-2"
+              className="px-3 py-2 bg-white border border-[#E2E4E6] text-[#0D0F14] rounded-[10px] text-sm font-medium hover:bg-[#F5F7F9] transition-colors flex items-center gap-2"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="1" />
@@ -134,7 +134,7 @@ export function BulkListActions({
             </button>
 
             {isActionsOpen && (
-              <div className="absolute right-0 top-full mt-1 w-56 bg-white rounded-[12px] border border-[#E2E4E6] shadow-lg z-20 py-1.5">
+              <div className="absolute right-0 top-full mt-1 w-56 bg-white rounded-[14px] border border-[#E2E4E6] shadow-lg z-20 py-1.5">
                 <button
                   onClick={handleExportCSV}
                   className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-[#0D0F14] hover:bg-[#F5F7F9] transition-colors"
@@ -184,7 +184,7 @@ export function BulkListActions({
           {/* Remove button */}
           <button
             onClick={() => setShowConfirmRemove(true)}
-            className="px-3 py-2 bg-[#FDE8E5] border border-[#B42318]/20 text-[#B42318] rounded-[8px] text-sm font-medium hover:bg-[#FCE4EC] transition-colors flex items-center gap-2"
+            className="px-3 py-2 bg-[#FDE8E5] border border-[#B42318]/20 text-[#B42318] rounded-[10px] text-sm font-medium hover:bg-[#FCE4EC] transition-colors flex items-center gap-2"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M18 6L6 18M6 6l12 12" />

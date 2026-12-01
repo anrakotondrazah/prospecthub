@@ -166,7 +166,7 @@ export function AddToListModal({
 
         {/* Error */}
         {error && (
-          <div className="mx-6 mt-4 p-3 bg-[#FDE8E5] border border-[#B42318]/20 rounded-[10px] flex items-center gap-2">
+          <div className="mx-6 mt-4 p-3 bg-[#FDE8E5] border border-[#B42318]/20 rounded-[14px] flex items-center gap-2">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2">
               <circle cx="12" cy="12" r="10" />
               <line x1="12" y1="8" x2="12" y2="12" />
@@ -224,7 +224,7 @@ export function AddToListModal({
                 <button
                   key={list.id}
                   onClick={() => setSelectedListId(list.id)}
-                  className={`w-full flex items-center justify-between p-4 rounded-[12px] border-2 transition-all ${
+                  className={`w-full flex items-center justify-between p-4 rounded-[14px] border-2 transition-all ${
                     selectedListId === list.id
                       ? 'border-[#17191F] bg-[#F5F7F9]'
                       : 'border-[#E2E4E6] hover:border-[#C5C9CE]'
@@ -261,7 +261,7 @@ export function AddToListModal({
               {leads.map((lead) => (
                 <span
                   key={lead.id}
-                  className="px-2 py-1 bg-white border border-[#E2E4E6] rounded-md text-xs text-[#0D0F14]"
+                  className="px-2 py-1 bg-white border border-[#E2E4E6] rounded-full text-xs text-[#0D0F14]"
                 >
                   {getLeadName(lead)}
                 </span>

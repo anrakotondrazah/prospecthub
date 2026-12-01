@@ -83,7 +83,7 @@ export function QuoteLineItem({
   }
 
   return (
-    <div className="bg-white border border-[#E2E4E6] rounded-xl p-4 hover:border-[#17191F]/20 transition-colors">
+    <div className="bg-white border border-[#E2E4E6] rounded-[14px] p-4 hover:border-[#17191F]/20 transition-colors">
       {/* Main row */}
       <div className="flex items-start gap-4">
         {/* Drag handle & order */}
@@ -121,7 +121,7 @@ export function QuoteLineItem({
             onChange={(e) => handleChange('name', e.target.value)}
             placeholder="Nom du produit"
             disabled={disabled}
-            className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-lg text-sm font-medium focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+            className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm font-medium focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
           />
           {isExpanded && (
             <textarea
@@ -130,7 +130,7 @@ export function QuoteLineItem({
               placeholder="Description (optionnel)"
               disabled={disabled}
               rows={2}
-              className="w-full mt-2 px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-lg text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors resize-none disabled:opacity-50"
+              className="w-full mt-2 px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors resize-none disabled:opacity-50"
             />
           )}
         </div>
@@ -145,7 +145,7 @@ export function QuoteLineItem({
             min="0"
             step="0.01"
             disabled={disabled}
-            className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-lg text-sm text-right focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+            className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm text-right focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
           />
         </div>
 
@@ -160,7 +160,7 @@ export function QuoteLineItem({
               min="0"
               step="0.01"
               disabled={disabled}
-              className="w-full px-3 py-2 pr-7 bg-[#F5F7F9] border border-transparent rounded-lg text-sm text-right focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+              className="w-full px-3 py-2 pr-7 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm text-right focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
             />
             <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#9BA0A6]">EUR</span>
           </div>
@@ -179,7 +179,7 @@ export function QuoteLineItem({
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[#F5F7F9] transition-colors"
+            className="w-8 h-8 rounded-[10px] flex items-center justify-center hover:bg-[#F5F7F9] transition-colors"
             title={isExpanded ? 'Réduire' : 'Etendre'}
           >
             <svg
@@ -198,7 +198,7 @@ export function QuoteLineItem({
             type="button"
             onClick={() => onRemove(index)}
             disabled={disabled}
-            className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[#FDE8E5] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-8 h-8 rounded-[10px] flex items-center justify-center hover:bg-[#FDE8E5] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             title="Supprimer"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2">
@@ -220,7 +220,7 @@ export function QuoteLineItem({
               onChange={(e) => handleChange('sku', e.target.value)}
               placeholder="REF-001"
               disabled={disabled}
-              className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-lg text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+              className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
             />
           </div>
           <div>
@@ -229,7 +229,7 @@ export function QuoteLineItem({
               value={line.unit}
               onChange={(e) => handleChange('unit', e.target.value)}
               disabled={disabled}
-              className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-lg text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+              className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
             >
               <option value="unit">Unite</option>
               <option value="hour">Heure</option>
@@ -250,13 +250,13 @@ export function QuoteLineItem({
                 min="0"
                 step="0.01"
                 disabled={disabled}
-                className="flex-1 px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-lg text-sm text-right focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+                className="flex-1 px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm text-right focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
               />
               <select
                 value={line.discount_type}
                 onChange={(e) => handleChange('discount_type', e.target.value)}
                 disabled={disabled}
-                className="w-16 px-2 py-2 bg-[#F5F7F9] border border-transparent rounded-lg text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+                className="w-16 px-2 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
               >
                 <option value="percentage">%</option>
                 <option value="fixed">EUR</option>
@@ -269,7 +269,7 @@ export function QuoteLineItem({
               value={line.tax_rate}
               onChange={(e) => handleChange('tax_rate', parseFloat(e.target.value))}
               disabled={disabled}
-              className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-lg text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+              className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
             >
               <option value="0">0%</option>
               <option value="5.5">5.5%</option>

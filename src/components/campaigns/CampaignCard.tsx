@@ -163,7 +163,7 @@ export function CampaignCard({
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           {/* Type Icon */}
-          <div className={`flex-shrink-0 w-10 h-10 rounded-xl ${typeConfig.bg} flex items-center justify-center`}>
+          <div className={`flex-shrink-0 w-10 h-10 rounded-[14px] ${typeConfig.bg} flex items-center justify-center`}>
             <TypeIcon className={`w-5 h-5 ${typeConfig.iconColor}`} />
           </div>
 
@@ -195,19 +195,19 @@ export function CampaignCard({
       {/* Stats Row (only for sent campaigns) */}
       {campaign.status === 'sent' && campaign.stats && (
         <div className="mt-4 grid grid-cols-3 gap-2">
-          <div className="text-center p-2 rounded-lg bg-[#F5F7F9] dark:bg-[#0D1117]">
+          <div className="text-center p-2 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117]">
             <p className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               {campaign.stats.sent}
             </p>
             <p className="text-[10px] text-[#9BA0A6] dark:text-[#8B949E] uppercase">Envoyes</p>
           </div>
-          <div className="text-center p-2 rounded-lg bg-[#F5F7F9] dark:bg-[#0D1117]">
+          <div className="text-center p-2 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117]">
             <p className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               {openRate}%
             </p>
             <p className="text-[10px] text-[#9BA0A6] dark:text-[#8B949E] uppercase">Ouverture</p>
           </div>
-          <div className="text-center p-2 rounded-lg bg-[#F5F7F9] dark:bg-[#0D1117]">
+          <div className="text-center p-2 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117]">
             <p className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               {clickRate}%
             </p>
@@ -249,7 +249,7 @@ export function CampaignCard({
         <div className="relative">
           <button
             onClick={handleMenuToggle}
-            className="p-1.5 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors opacity-0 group-hover:opacity-100"
+            className="p-1.5 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors opacity-0 group-hover:opacity-100"
             aria-label="Actions"
           >
             <MoreHorizontal className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />

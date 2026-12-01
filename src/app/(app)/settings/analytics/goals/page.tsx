@@ -81,7 +81,7 @@ export default function GoalsPage() {
             </h2>
             <button
               onClick={() => setShowCreateModal(true)}
-              className="h-9 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-lg hover:bg-[#0052CC] transition-colors"
+              className="h-9 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
             >
               Creer un objectif
             </button>
@@ -138,7 +138,7 @@ export default function GoalsPage() {
             {Object.entries(metricsLabels).map(([key, label]) => (
               <div
                 key={key}
-                className="p-4 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#FAFAFA] dark:bg-[#0D1117]"
+                className="p-4 rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#FAFAFA] dark:bg-[#0D1117]"
               >
                 <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">{label}</p>
                 <p className="text-xs text-[#4E525A] dark:text-[#8B949E] mt-1">
@@ -219,7 +219,7 @@ export default function GoalsPage() {
             </p>
             <button
               onClick={() => setShowCreateModal(false)}
-              className="w-full h-10 text-sm font-medium text-white bg-[#0066FF] rounded-lg hover:bg-[#0052CC] transition-colors"
+              className="w-full h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
             >
               Fermer
             </button>

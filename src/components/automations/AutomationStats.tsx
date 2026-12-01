@@ -24,7 +24,7 @@ export function AutomationStats({ stats, lastTriggeredAt }: AutomationStatsProps
         {/* Triggered */}
         <div className="p-4 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[14px]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
               <Zap className="w-5 h-5 text-[#0066FF]" />
             </div>
             <div>
@@ -39,7 +39,7 @@ export function AutomationStats({ stats, lastTriggeredAt }: AutomationStatsProps
         {/* Completed */}
         <div className="p-4 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[14px]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#147A3A]/10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[14px] bg-[#147A3A]/10 flex items-center justify-center">
               <CheckCircle className="w-5 h-5 text-[#147A3A]" />
             </div>
             <div>
@@ -54,7 +54,7 @@ export function AutomationStats({ stats, lastTriggeredAt }: AutomationStatsProps
         {/* Failed */}
         <div className="p-4 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[14px]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#B42318]/10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[14px] bg-[#B42318]/10 flex items-center justify-center">
               <XCircle className="w-5 h-5 text-[#B42318]" />
             </div>
             <div>

@@ -374,7 +374,7 @@ export default function ApiKeysPage() {
                       <td className="py-3 px-4 text-right">
                         <button
                           onClick={() => handleRevokeKey(key.id)}
-                          className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                          className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-[10px] transition-colors"
                           aria-label="Revoquer la cle API"
                         >
                           <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -465,12 +465,12 @@ export default function ApiKeysPage() {
                       </td>
                       <td className="py-3 px-4">
                         {webhook.active ? (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-md">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-full">
                             <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
                             Actif
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-md">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-medium bg-[#F5F6F8] text-[#9BA0A6] dark:bg-[#0D1117] dark:text-[#8B949E] rounded-full">
                             <XCircle className="w-3 h-3" aria-hidden="true" />
                             Inactif
                           </span>
@@ -495,7 +495,7 @@ export default function ApiKeysPage() {
                       <td className="py-3 px-4 text-right">
                         <button
                           onClick={() => handleDeleteWebhook(webhook.id)}
-                          className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                          className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-[10px] transition-colors"
                           aria-label="Supprimer le webhook"
                         >
                           <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -520,7 +520,7 @@ export default function ApiKeysPage() {
         {/* Documentation Link */}
         <div className="bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] p-6">
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-lg bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
               <ExternalLink className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
             </div>
             <div>
@@ -660,7 +660,7 @@ function ApiKeyModal({
               </h3>
             </div>
 
-            <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg p-3 mb-4" role="alert">
+            <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-[14px] p-3 mb-4" role="alert">
               <div className="flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5" aria-hidden="true" />
                 <p className="text-xs text-amber-700 dark:text-amber-300">
@@ -669,7 +669,7 @@ function ApiKeyModal({
               </div>
             </div>
 
-            <div className="bg-[#F5F6F8] dark:bg-[#0D1117] rounded-[10px] p-3 mb-4">
+            <div className="bg-[#F5F6F8] dark:bg-[#0D1117] rounded-[14px] p-3 mb-4">
               <code className="text-sm font-mono text-[#0D0F14] dark:text-[#E6EDF3] break-all">
                 {generatedKey}
               </code>
@@ -700,7 +700,7 @@ function ApiKeyModal({
             </h3>
 
             {errorMessage && (
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3 mb-4" role="alert">
+              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-[14px] p-3 mb-4" role="alert">
                 <div className="flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400" aria-hidden="true" />
                   <p className="text-sm text-red-700 dark:text-red-300">{errorMessage}</p>
@@ -871,7 +871,7 @@ function WebhookModal({
             <legend className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
               Events a ecouter
             </legend>
-            <div className="max-h-48 overflow-y-auto border border-[#E2E4E6] dark:border-[#30363D] rounded-lg p-3 space-y-2">
+            <div className="max-h-48 overflow-y-auto border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] p-3 space-y-2">
               {availableEvents.map((event) => (
                 <label key={event.value} className="flex items-center gap-3 cursor-pointer">
                   <AnimatedCheckbox

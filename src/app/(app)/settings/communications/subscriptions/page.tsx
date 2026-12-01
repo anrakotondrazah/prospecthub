@@ -213,7 +213,7 @@ export default function SubscriptionsPage() {
           </h2>
           <button
             onClick={handleCreateNew}
-            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-xl hover:bg-[#0052CC] transition-colors"
+            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
           >
             <Plus className="w-4 h-4" />
             Creer type

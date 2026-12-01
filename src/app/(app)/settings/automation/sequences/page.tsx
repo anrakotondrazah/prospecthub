@@ -171,7 +171,7 @@ export default function SequencesSettingsPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
                 <Send className="w-5 h-5 text-[#0066FF]" />
               </div>
               <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Emails envoyes</span>
@@ -183,7 +183,7 @@ export default function SequencesSettingsPage() {
 
           <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[14px] bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
                 <Eye className="w-5 h-5 text-green-600 dark:text-green-400" />
               </div>
               <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Taux d&apos;ouverture</span>
@@ -195,7 +195,7 @@ export default function SequencesSettingsPage() {
 
           <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[14px] bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
                 <MessageSquare className="w-5 h-5 text-purple-600 dark:text-purple-400" />
               </div>
               <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Taux de reponse</span>
@@ -214,7 +214,7 @@ export default function SequencesSettingsPage() {
             </h2>
             <Link
               href="/sequences/new"
-              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-xl hover:bg-[#0052CC] transition-colors"
+              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[14px] hover:bg-[#0052CC] transition-colors"
             >
               <Plus className="w-4 h-4" />
               Creer sequence
@@ -225,7 +225,7 @@ export default function SequencesSettingsPage() {
             {mockSequences.map((sequence) => (
               <div
                 key={sequence.id}
-                className="rounded-xl border border-[#E2E4E6] dark:border-[#30363D] p-5 hover:border-[#0066FF]/50 transition-colors"
+                className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5 hover:border-[#0066FF]/50 transition-colors"
               >
                 <div className="flex items-start justify-between mb-4">
                   <div>

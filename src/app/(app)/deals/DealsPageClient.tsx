@@ -144,7 +144,7 @@ export function DealsPageClient({
 
       {/* Kanban Board */}
       {deals.length === 0 ? (
-        <div className="bg-white dark:bg-[#0D1117] rounded-2xl border border-[#E2E4E6] dark:border-[#30363D]">
+        <div className="bg-white dark:bg-[#0D1117] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D]">
           <EmptyState type="pipeline" action={() => setIsCreateModalOpen(true)} actionLabel="Créer une affaire" />
         </div>
       ) : (
@@ -181,7 +181,7 @@ export function DealsPageClient({
               return (
                 <div
                   key={stage.id}
-                  className="flex-shrink-0 w-[240px] bg-white/60 dark:bg-[#0D1117]/60 backdrop-blur-sm rounded-2xl border border-black/[0.06] dark:border-[#30363D] opacity-60"
+                  className="flex-shrink-0 w-[240px] bg-white/60 dark:bg-[#0D1117]/60 backdrop-blur-sm rounded-[14px] border border-black/[0.06] dark:border-[#30363D] opacity-60"
                 >
                   <div className="flex items-center justify-between p-4 border-b border-black/[0.06] dark:border-[#30363D]">
                     <div className="flex items-center gap-2">
@@ -211,7 +211,7 @@ export function DealsPageClient({
                       stageDeals.slice(0, 3).map((deal) => (
                         <div
                           key={deal.id}
-                          className="p-2 bg-white/80 dark:bg-[#161B22]/80 rounded-lg text-xs text-[#616161] dark:text-[#8B949E] truncate"
+                          className="p-2 bg-white/80 dark:bg-[#161B22]/80 rounded-[10px] text-xs text-[#616161] dark:text-[#8B949E] truncate"
                         >
                           {deal.name}
                         </div>

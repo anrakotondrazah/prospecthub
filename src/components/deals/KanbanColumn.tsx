@@ -27,7 +27,7 @@ export function KanbanColumn({ stage, deals, totalValue }: KanbanColumnProps) {
 
   return (
     <div
-      className={`flex-shrink-0 w-[300px] bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-2xl border border-black/[0.08] dark:border-[#30363D] shadow-sm ${
+      className={`flex-shrink-0 w-[300px] bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] shadow-sm ${
         stage.is_lost ? 'opacity-60' : ''
       }`}
     >

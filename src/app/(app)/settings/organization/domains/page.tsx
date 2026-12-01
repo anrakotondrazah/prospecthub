@@ -70,7 +70,7 @@ export default function DomainsPage() {
                 <h3 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                   Fonctionnalité Enterprise
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-purple-600 text-white">
+                <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-[#5B21B6] dark:bg-[#5B21B6]/20 text-white dark:text-[#A78BFA]">
                   Enterprise
                 </span>
               </div>
@@ -92,7 +92,7 @@ export default function DomainsPage() {
               type="button"
               disabled
               title="Plan Enterprise requis"
-              className="inline-flex items-center gap-2 h-10 px-4 rounded-lg text-sm font-medium bg-[#F5F6F8] dark:bg-[#0D1117] text-[#9BA0A6] cursor-not-allowed"
+              className="inline-flex items-center gap-2 h-10 px-4 rounded-[10px] text-sm font-medium bg-[#F5F6F8] dark:bg-[#0D1117] text-[#9BA0A6] cursor-not-allowed"
             >
               <Plus className="w-4 h-4" />
               Ajouter domaine
@@ -145,7 +145,7 @@ export default function DomainsPage() {
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               Redirections
             </h2>
-            <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-purple-600 text-white">
+            <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-[#5B21B6] dark:bg-[#5B21B6]/20 text-white dark:text-[#A78BFA]">
               Enterprise
             </span>
           </div>

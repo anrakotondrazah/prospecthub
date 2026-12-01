@@ -170,7 +170,7 @@ export default function PresetsPage() {
               <button
                 key={preset.id}
                 onClick={() => setSelectedPresetId(preset.id === selectedPresetId ? null : preset.id)}
-                className={`text-left rounded-[12px] border p-4 transition-all ${
+                className={`text-left rounded-[14px] border p-4 transition-all ${
                   selectedPresetId === preset.id
                     ? 'border-[#0066FF] dark:border-[#58A6FF] bg-[#0066FF]/5 dark:bg-[#58A6FF]/5'
                     : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/50 dark:hover:border-[#58A6FF]/50'
@@ -297,7 +297,7 @@ export default function PresetsPage() {
             {onboardingSteps.map((step) => (
               <div
                 key={step.id}
-                className={`flex items-center gap-3 p-3 rounded-[10px] border transition-colors ${
+                className={`flex items-center gap-3 p-3 rounded-[14px] border transition-colors ${
                   step.completed
                     ? 'border-green-200 dark:border-green-900/50 bg-green-50 dark:bg-green-900/10'
                     : 'border-[#E2E4E6] dark:border-[#30363D]'

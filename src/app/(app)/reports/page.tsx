@@ -400,7 +400,7 @@ export default async function ReportsPage({
 
       {/* Error Banner */}
       {hasError && (
-        <div className="p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl">
+        <div className="p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-[14px]">
           <p className="text-sm text-amber-800 dark:text-amber-200">
             Certaines donnees n&apos;ont pas pu etre chargees. Les metriques affichees peuvent etre partielles.
           </p>

@@ -23,12 +23,12 @@ interface Pipeline {
 }
 
 const STAGE_COLORS = [
-  'bg-gray-400',
-  'bg-blue-400',
-  'bg-cyan-400',
-  'bg-purple-400',
-  'bg-green-400',
-  'bg-red-400',
+  'bg-[#9BA0A6]',
+  'bg-[#0066FF]',
+  'bg-[#58A6FF]',
+  'bg-[#8B5CF6]',
+  'bg-[#147A3A]',
+  'bg-[#B42318]',
 ]
 
 const mockPipelines: Pipeline[] = [
@@ -40,11 +40,11 @@ const mockPipelines: Pipeline[] = [
     dealsCount: 42,
     totalValue: 185000,
     stages: [
-      { id: 's1', name: 'Qualification', color: 'bg-gray-400', dealsCount: 12 },
-      { id: 's2', name: 'Découverte', color: 'bg-blue-400', dealsCount: 8 },
-      { id: 's3', name: 'Proposition', color: 'bg-cyan-400', dealsCount: 10 },
-      { id: 's4', name: 'Négociation', color: 'bg-purple-400', dealsCount: 7 },
-      { id: 's5', name: 'Gagné', color: 'bg-green-400', dealsCount: 5 },
+      { id: 's1', name: 'Qualification', color: 'bg-[#9BA0A6]', dealsCount: 12 },
+      { id: 's2', name: 'Découverte', color: 'bg-[#0066FF]', dealsCount: 8 },
+      { id: 's3', name: 'Proposition', color: 'bg-[#58A6FF]', dealsCount: 10 },
+      { id: 's4', name: 'Négociation', color: 'bg-[#8B5CF6]', dealsCount: 7 },
+      { id: 's5', name: 'Gagné', color: 'bg-[#147A3A]', dealsCount: 5 },
     ],
   },
   {
@@ -55,10 +55,10 @@ const mockPipelines: Pipeline[] = [
     dealsCount: 15,
     totalValue: 65000,
     stages: [
-      { id: 's1', name: 'Premier contact', color: 'bg-gray-400', dealsCount: 5 },
-      { id: 's2', name: 'Discussion', color: 'bg-blue-400', dealsCount: 4 },
-      { id: 's3', name: 'Accord', color: 'bg-cyan-400', dealsCount: 3 },
-      { id: 's4', name: 'Signature', color: 'bg-green-400', dealsCount: 3 },
+      { id: 's1', name: 'Premier contact', color: 'bg-[#9BA0A6]', dealsCount: 5 },
+      { id: 's2', name: 'Discussion', color: 'bg-[#0066FF]', dealsCount: 4 },
+      { id: 's3', name: 'Accord', color: 'bg-[#58A6FF]', dealsCount: 3 },
+      { id: 's4', name: 'Signature', color: 'bg-[#147A3A]', dealsCount: 3 },
     ],
   },
   {
@@ -69,10 +69,10 @@ const mockPipelines: Pipeline[] = [
     dealsCount: 28,
     totalValue: 92000,
     stages: [
-      { id: 's1', name: 'A recontacter', color: 'bg-gray-400', dealsCount: 10 },
-      { id: 's2', name: 'En discussion', color: 'bg-blue-400', dealsCount: 8 },
-      { id: 's3', name: 'Renouvelé', color: 'bg-green-400', dealsCount: 7 },
-      { id: 's4', name: 'Perdu', color: 'bg-red-400', dealsCount: 3 },
+      { id: 's1', name: 'A recontacter', color: 'bg-[#9BA0A6]', dealsCount: 10 },
+      { id: 's2', name: 'En discussion', color: 'bg-[#0066FF]', dealsCount: 8 },
+      { id: 's3', name: 'Renouvelé', color: 'bg-[#147A3A]', dealsCount: 7 },
+      { id: 's4', name: 'Perdu', color: 'bg-[#B42318]', dealsCount: 3 },
     ],
   },
 ]
@@ -137,20 +137,20 @@ export default function PipelinesPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <button
-                    className="p-2 rounded-lg text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors"
+                    className="p-2 rounded-[10px] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors"
                     title="Paramètres"
                   >
                     <Settings className="w-4 h-4" />
                   </button>
                   <button
-                    className="p-2 rounded-lg text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors"
+                    className="p-2 rounded-[10px] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors"
                     title="Dupliquer"
                   >
                     <Copy className="w-4 h-4" />
                   </button>
                   {!pipeline.isDefault && (
                     <button
-                      className="p-2 rounded-lg text-[#4E525A] dark:text-[#8B949E] hover:bg-red-100 dark:hover:bg-red-900/30 hover:text-red-600 transition-colors"
+                      className="p-2 rounded-[10px] text-[#4E525A] dark:text-[#8B949E] hover:bg-red-100 dark:hover:bg-red-900/30 hover:text-red-600 transition-colors"
                       title="Supprimer"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -189,7 +189,7 @@ export default function PipelinesPage() {
                   {pipeline.stages.map((stage, index) => (
                     <div
                       key={stage.id}
-                      className="flex-shrink-0 w-[140px] rounded-lg border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F7F9] dark:bg-[#0D1117] p-3"
+                      className="flex-shrink-0 w-[140px] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F7F9] dark:bg-[#0D1117] p-3"
                     >
                       <div className="flex items-center gap-2 mb-2">
                         <div className={`w-2 h-2 rounded-full ${stage.color}`} />

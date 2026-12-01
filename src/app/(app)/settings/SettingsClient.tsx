@@ -438,7 +438,7 @@ export function SettingsClient({
                     <p className="text-sm text-[#B42318] dark:text-red-400 mb-3">{preferencesError}</p>
                     <button
                       onClick={retryLoadPreferences}
-                      className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-lg hover:bg-[#0066FF]/10 transition-colors"
+                      className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/10 transition-colors"
                     >
                       Reessayer
                     </button>
@@ -504,7 +504,7 @@ export function SettingsClient({
               <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-4 lg:p-6 transition-colors duration-200">
                 <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">Changer le mot de passe</h2>
                 {passwordMessage && (
-                  <div className={`mb-4 p-3 rounded-lg text-sm ${
+                  <div className={`mb-4 p-3 rounded-[14px] text-sm ${
                     passwordMessage.type === 'success'
                       ? 'bg-[#E8F5E9] text-[#147A3A] dark:bg-[#147A3A]/20 dark:text-[#4ADE80]'
                       : 'bg-red-50 text-[#B42318] dark:bg-red-900/20 dark:text-red-400'
@@ -569,7 +569,7 @@ export function SettingsClient({
                 <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-4">
                   Renforcez la securite de votre compte avec la verification en deux etapes.
                 </p>
-                <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-xl">
+                <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-[#FFF3E0] dark:bg-[#E65100]/20 flex items-center justify-center">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E65100" strokeWidth="2">
@@ -582,7 +582,7 @@ export function SettingsClient({
                     </div>
                   </div>
                   <button
-                    className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-lg cursor-not-allowed"
+                    className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-not-allowed"
                     disabled
                     title="Bientot disponible"
                   >
@@ -597,9 +597,9 @@ export function SettingsClient({
                   Gerez les appareils connectes a votre compte.
                 </p>
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between p-3 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-xl">
+                  <div className="flex items-center justify-between p-3 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-[#E8F5E9] dark:bg-[#147A3A]/20 flex items-center justify-center">
+                      <div className="w-8 h-8 rounded-[10px] bg-[#E8F5E9] dark:bg-[#147A3A]/20 flex items-center justify-center">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#147A3A" strokeWidth="2">
                           <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
                           <line x1="8" y1="21" x2="16" y2="21" />
@@ -611,7 +611,7 @@ export function SettingsClient({
                         <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">Navigateur - En ligne</p>
                       </div>
                     </div>
-                    <span className="px-2 py-1 text-xs font-medium bg-[#E8F5E9] dark:bg-[#147A3A]/20 text-[#147A3A] dark:text-[#4ADE80] rounded-md">
+                    <span className="px-2 py-1 text-xs font-medium bg-[#E8F5E9] dark:bg-[#147A3A]/20 text-[#147A3A] dark:text-[#4ADE80] rounded-full">
                       Active
                     </span>
                   </div>
@@ -639,7 +639,7 @@ export function SettingsClient({
                       <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">Membres ({members.length})</h2>
                       {isOwner && (
                         <button
-                          className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-lg cursor-not-allowed"
+                          className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-not-allowed"
                           disabled
                           title="Bientot disponible"
                         >
@@ -654,7 +654,7 @@ export function SettingsClient({
                         {members.map((member) => (
                           <div
                             key={member.id}
-                            className="flex items-center gap-3 p-3 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-xl"
+                            className="flex items-center gap-3 p-3 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]"
                           >
                             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#0066FF] to-[#0052CC] flex items-center justify-center text-white text-sm font-medium">
                               {member.first_name?.[0] || member.last_name?.[0] || '?'}
@@ -688,7 +688,7 @@ export function SettingsClient({
                     <div className="flex items-center justify-between mb-4">
                       <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">Equipes ({teams.length})</h2>
                       <button
-                        className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-lg cursor-not-allowed"
+                        className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-not-allowed"
                         disabled
                         title="Bientot disponible"
                       >
@@ -711,9 +711,9 @@ export function SettingsClient({
                         {teams.map((team) => (
                           <div
                             key={team.id}
-                            className="flex items-center gap-3 p-3 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-xl"
+                            className="flex items-center gap-3 p-3 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]"
                           >
-                            <div className="w-10 h-10 rounded-lg bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+                            <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
                               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0066FF" strokeWidth="2" className="dark:stroke-[#58A6FF]">
                                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                                 <circle cx="9" cy="7" r="4" />
@@ -816,7 +816,7 @@ export function SettingsClient({
               <li>
                 <a
                   href="/settings/properties"
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-all"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-[14px] text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-all"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7m0-18H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7m0-18v18" />
@@ -830,7 +830,7 @@ export function SettingsClient({
               <li>
                 <a
                   href="/settings/integrations"
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-all"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-[14px] text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-all"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
@@ -844,7 +844,7 @@ export function SettingsClient({
               <li>
                 <a
                   href="/settings/brand"
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-all"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-[14px] text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-all"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="12" cy="12" r="10" />

@@ -136,7 +136,7 @@ export function AssociateRecordModal({
       />
 
       {/* Modal */}
-      <div className="relative bg-white dark:bg-[#0D1117] rounded-2xl shadow-xl w-full max-w-md border border-black/[0.08] dark:border-[#30363D]">
+      <div className="relative bg-white dark:bg-[#0D1117] rounded-[14px] shadow-xl w-full max-w-md border border-black/[0.08] dark:border-[#30363D]">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-black/[0.08] dark:border-[#30363D]">
           <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -144,7 +144,7 @@ export function AssociateRecordModal({
           </h2>
           <button
             onClick={handleClose}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-black/[0.04] dark:hover:bg-white/[0.05] text-[#9BA0A6] transition-colors"
+            className="w-8 h-8 flex items-center justify-center rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] text-[#9BA0A6] transition-colors"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M18 6L6 18M6 6l12 12" />
@@ -155,7 +155,7 @@ export function AssociateRecordModal({
         {/* Content */}
         <div className="p-6 space-y-4">
           {error && (
-            <div className="p-3 bg-[#FDE8E5] rounded-xl text-sm text-[#B42318]">
+            <div className="p-3 bg-[#FDE8E5] rounded-[14px] text-sm text-[#B42318]">
               {error}
             </div>
           )}
@@ -184,7 +184,7 @@ export function AssociateRecordModal({
                 {selectedEntities.map((entity) => (
                   <div
                     key={`${entity.type}-${entity.id}`}
-                    className="flex items-center gap-2 p-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] rounded-xl"
+                    className="flex items-center gap-2 p-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] rounded-[14px]"
                   >
                     <span className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${getTypeColor(entity.type)}`}>
                       {getTypeLabel(entity.type)}
@@ -201,7 +201,7 @@ export function AssociateRecordModal({
                     </div>
                     <button
                       onClick={() => handleRemove(entity)}
-                      className="w-6 h-6 flex items-center justify-center rounded-lg hover:bg-[#FDE8E5] text-[#9BA0A6] hover:text-[#B42318] transition-colors"
+                      className="w-6 h-6 flex items-center justify-center rounded-[10px] hover:bg-[#FDE8E5] text-[#9BA0A6] hover:text-[#B42318] transition-colors"
                     >
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M18 6L6 18M6 6l12 12" />
@@ -218,7 +218,7 @@ export function AssociateRecordModal({
         <div className="flex gap-2 p-6 border-t border-black/[0.08] dark:border-[#30363D]">
           <button
             onClick={handleClose}
-            className="flex-1 px-4 py-2.5 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-[#30363D] text-[#0D0F14] dark:text-[#E6EDF3] rounded-xl text-sm font-medium hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
+            className="flex-1 px-4 py-2.5 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-[#30363D] text-[#0D0F14] dark:text-[#E6EDF3] rounded-[10px] text-sm font-medium hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
           >
             Annuler
           </button>

@@ -118,7 +118,7 @@ export function SelectListModal({
 
         {/* Error */}
         {error && (
-          <div className="mx-6 mt-4 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[10px] flex items-center gap-2">
+          <div className="mx-6 mt-4 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[14px] flex items-center gap-2">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2">
               <circle cx="12" cy="12" r="10" />
               <line x1="12" y1="8" x2="12" y2="12" />
@@ -150,7 +150,7 @@ export function SelectListModal({
                 <button
                   key={type}
                   onClick={() => setTypeFilter(type)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  className={`px-3 py-1.5 rounded-[10px] text-xs font-medium transition-all ${
                     typeFilter === type
                       ? 'bg-[#0D0F14] dark:bg-[#E6EDF3] text-white dark:text-[#0D0F14]'
                       : 'bg-[#F5F7F9] dark:bg-[#21262D] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E5E7EB] dark:hover:bg-[#30363D]'
@@ -192,7 +192,7 @@ export function SelectListModal({
                 <button
                   key={list.id}
                   onClick={() => setSelectedId(list.id)}
-                  className={`w-full flex items-center justify-between p-4 rounded-[12px] border-2 transition-all ${
+                  className={`w-full flex items-center justify-between p-4 rounded-[14px] border-2 transition-all ${
                     selectedId === list.id
                       ? 'border-[#0066FF] bg-[#0066FF]/5'
                       : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/50'
@@ -226,7 +226,7 @@ export function SelectListModal({
                   </div>
 
                   {/* Type Badge */}
-                  <span className={`px-2 py-1 rounded-md text-[10px] font-semibold uppercase ${getTypeBadgeStyle(list.type)}`}>
+                  <span className={`px-2 py-1 rounded-full text-[10px] font-semibold uppercase ${getTypeBadgeStyle(list.type)}`}>
                     {getTypeLabel(list.type)}
                   </span>
                 </button>

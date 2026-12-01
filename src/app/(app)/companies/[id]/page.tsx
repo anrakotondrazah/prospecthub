@@ -107,7 +107,7 @@ export default async function CompanyDetailPage({ params }: CompanyPageProps) {
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-6">
             <div className="flex items-start gap-4 mb-6">
-              <div className="w-16 h-16 rounded-[12px] bg-[#17191F] flex items-center justify-center text-white text-xl font-semibold flex-shrink-0">
+              <div className="w-16 h-16 rounded-full bg-[#17191F] flex items-center justify-center text-white text-xl font-semibold flex-shrink-0">
                 {initials}
               </div>
               <div className="flex-1 min-w-0">

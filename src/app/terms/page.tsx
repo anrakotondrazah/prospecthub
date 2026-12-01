@@ -56,7 +56,7 @@ export default function TermsPage() {
         <div className="max-w-4xl mx-auto">
           <div className="space-y-8">
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 1. Objet
               </h2>
@@ -69,7 +69,7 @@ export default function TermsPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 2. Définitions
               </h2>
@@ -102,7 +102,7 @@ export default function TermsPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 3. Inscription et compte
               </h2>
@@ -115,7 +115,7 @@ export default function TermsPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 4. Utilisation du service
               </h2>
@@ -158,7 +158,7 @@ export default function TermsPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 5. Propriété intellectuelle
               </h2>
@@ -171,7 +171,7 @@ export default function TermsPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 6. Responsabilité
               </h2>
@@ -184,7 +184,7 @@ export default function TermsPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 7. Résiliation
               </h2>
@@ -197,7 +197,7 @@ export default function TermsPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 8. Modification des CGU
               </h2>
@@ -207,7 +207,7 @@ export default function TermsPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 9. Droit applicable
               </h2>
@@ -233,7 +233,7 @@ export default function TermsPage() {
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#0066FF] bg-white rounded-[12px] hover:bg-[#F5F7F9] transition-all shadow-lg"
+                className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#0066FF] bg-white rounded-[10px] hover:bg-[#F5F7F9] transition-all shadow-lg"
               >
                 Contactez-nous
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

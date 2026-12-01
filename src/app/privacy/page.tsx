@@ -56,14 +56,14 @@ export default function PrivacyPage() {
         <div className="max-w-4xl mx-auto">
           <div className="space-y-8">
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 1. Responsable du traitement
               </h2>
               <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed mb-4">
                 Le responsable du traitement des données personnelles collectées sur ProspectHub est :
               </p>
-              <div className="bg-[#F5F7F9] dark:bg-[#0D0F14] rounded-[12px] p-6 border border-[#E2E4E6] dark:border-[#2D3039]">
+              <div className="bg-[#F5F7F9] dark:bg-[#0D0F14] rounded-[14px] p-6 border border-[#E2E4E6] dark:border-[#2D3039]">
                 <p className="text-[#0D0F14] dark:text-white font-medium mb-2">ProspectHub SAS</p>
                 <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm mb-1">Antananarivo, Madagascar</p>
                 <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Email : contact@prospecthub.fr</p>
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 2. Données collectées
               </h2>
@@ -115,7 +115,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 3. Finalités du traitement
               </h2>
@@ -157,7 +157,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 4. Base légale
               </h2>
@@ -193,7 +193,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 5. Destinataires des données
               </h2>
@@ -226,7 +226,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 6. Durée de conservation
               </h2>
@@ -259,7 +259,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 7. Vos droits RGPD
               </h2>
@@ -308,7 +308,7 @@ export default function PrivacyPage() {
                   </span>
                 </li>
               </ul>
-              <div className="mt-6 bg-[#F5F7F9] dark:bg-[#0D0F14] rounded-[12px] p-6 border border-[#E2E4E6] dark:border-[#2D3039]">
+              <div className="mt-6 bg-[#F5F7F9] dark:bg-[#0D0F14] rounded-[14px] p-6 border border-[#E2E4E6] dark:border-[#2D3039]">
                 <p className="text-[#0D0F14] dark:text-white font-medium mb-2">Pour exercer vos droits :</p>
                 <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Email : dpo@prospecthub.fr</p>
                 <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm mt-2">Délai de réponse : 1 mois maximum</p>
@@ -316,7 +316,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 8. Sécurité
               </h2>
@@ -355,7 +355,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 9. Cookies
               </h2>
@@ -368,7 +368,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 10. Modifications
               </h2>
@@ -378,7 +378,7 @@ export default function PrivacyPage() {
             </div>
 
             {/* Section */}
-            <div className="rounded-[16px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
+            <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
                 11. Réclamation
               </h2>
@@ -404,7 +404,7 @@ export default function PrivacyPage() {
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#0066FF] bg-white rounded-[12px] hover:bg-[#F5F7F9] transition-all shadow-lg"
+                className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#0066FF] bg-white rounded-[10px] hover:bg-[#F5F7F9] transition-all shadow-lg"
               >
                 Contacter le DPO
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

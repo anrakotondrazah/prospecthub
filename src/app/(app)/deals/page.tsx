@@ -103,7 +103,7 @@ export default async function DealsPage() {
             <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Gérez votre pipeline commercial</p>
           </div>
         </div>
-        <div className="bg-white dark:bg-[#0D1117] rounded-2xl border border-[#E2E4E6] dark:border-[#30363D] p-12">
+        <div className="bg-white dark:bg-[#0D1117] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-12">
           <div className="text-center">
             <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-[#FDE8E5] dark:bg-[#B42318]/10 flex items-center justify-center">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2">

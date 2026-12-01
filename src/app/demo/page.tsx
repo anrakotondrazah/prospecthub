@@ -115,12 +115,12 @@ export default function DemoPage() {
           </nav>
 
           <div className="absolute bottom-4 left-4 right-4">
-            <div className="p-4 bg-[#F5F7F9] rounded-[12px]">
+            <div className="p-4 bg-[#F5F7F9] rounded-[14px]">
               <p className="text-sm font-medium text-[#0D0F14] mb-2">Passer en production ?</p>
               <p className="text-xs text-[#4E525A] mb-3">Creez votre compte pour sauvegarder vos données.</p>
               <Link
                 href="/auth/register"
-                className="block w-full py-2 text-center text-sm font-medium text-white bg-[#17191F] rounded-[8px] hover:bg-[#2D3039]"
+                className="block w-full py-2 text-center text-sm font-medium text-white bg-[#17191F] rounded-[10px] hover:bg-[#2D3039]"
               >
                 Créer un compte
               </Link>
@@ -200,7 +200,7 @@ export default function DemoPage() {
                 <input
                   type="text"
                   placeholder="Rechercher..."
-                  className="w-64 h-9 pl-9 pr-3 text-sm border border-[#E2E4E6] rounded-[8px] focus:outline-none focus:ring-2 focus:ring-[#17191F]"
+                  className="w-64 h-9 pl-9 pr-3 text-sm border border-[#E2E4E6] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#17191F]"
                 />
               </div>
             </div>
@@ -286,10 +286,10 @@ export default function DemoPage() {
             <div className="flex items-center justify-between px-4 py-3 border-t border-[#E2E4E6]">
               <p className="text-sm text-[#4E525A]">{filteredLeads.length} leads</p>
               <div className="flex items-center gap-2">
-                <button disabled className="px-3 py-1.5 text-sm text-[#9BA0A6] border border-[#E2E4E6] rounded-[8px] cursor-not-allowed">
+                <button disabled className="px-3 py-1.5 text-sm text-[#9BA0A6] border border-[#E2E4E6] rounded-[10px] cursor-not-allowed">
                   Précédent
                 </button>
-                <button disabled className="px-3 py-1.5 text-sm text-[#9BA0A6] border border-[#E2E4E6] rounded-[8px] cursor-not-allowed">
+                <button disabled className="px-3 py-1.5 text-sm text-[#9BA0A6] border border-[#E2E4E6] rounded-[10px] cursor-not-allowed">
                   Suivant
                 </button>
               </div>

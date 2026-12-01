@@ -107,7 +107,7 @@ export function ViewFilters({
   }
 
   return (
-    <div className="bg-white/95 backdrop-blur-xl rounded-xl border border-black/[0.08] shadow-sm">
+    <div className="bg-white/95 backdrop-blur-xl rounded-[14px] border border-black/[0.08] shadow-sm">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-black/[0.06]">
         <div className="flex items-center gap-2">
@@ -141,7 +141,7 @@ export function ViewFilters({
           return (
             <div
               key={filter.id}
-              className="bg-[#F5F7F9] rounded-lg overflow-hidden"
+              className="bg-[#F5F7F9] rounded-[14px] overflow-hidden"
             >
               {/* Filter Summary */}
               <div
@@ -190,7 +190,7 @@ export function ViewFilters({
                           value: '',
                         })
                       }}
-                      className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-lg text-sm focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
+                      className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-[10px] text-sm focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
                     >
                       {availableFields.map((f) => (
                         <option key={f.key} value={f.key}>{f.label}</option>
@@ -204,7 +204,7 @@ export function ViewFilters({
                     <select
                       value={filter.operator}
                       onChange={(e) => updateFilter(filter.id, { operator: e.target.value as FilterOperator })}
-                      className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-lg text-sm focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
+                      className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-[10px] text-sm focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
                     >
                       {operators.map((op) => (
                         <option key={op.value} value={op.value}>{op.label}</option>
@@ -220,7 +220,7 @@ export function ViewFilters({
                         <select
                           value={String(filter.value)}
                           onChange={(e) => updateFilter(filter.id, { value: e.target.value })}
-                          className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-lg text-sm focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
+                          className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-[10px] text-sm focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
                         >
                           <option value="">Selectionner...</option>
                           {fieldOptions.map((opt) => (
@@ -231,7 +231,7 @@ export function ViewFilters({
                         <select
                           value={String(filter.value)}
                           onChange={(e) => updateFilter(filter.id, { value: e.target.value === 'true' })}
-                          className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-lg text-sm focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
+                          className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-[10px] text-sm focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
                         >
                           <option value="true">Oui</option>
                           <option value="false">Non</option>
@@ -241,7 +241,7 @@ export function ViewFilters({
                           type="date"
                           value={String(filter.value)}
                           onChange={(e) => updateFilter(filter.id, { value: e.target.value })}
-                          className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-lg text-sm focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
+                          className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-[10px] text-sm focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
                         />
                       ) : fieldType === 'number' ? (
                         <input
@@ -249,7 +249,7 @@ export function ViewFilters({
                           value={String(filter.value)}
                           onChange={(e) => updateFilter(filter.id, { value: parseFloat(e.target.value) || '' })}
                           placeholder="Valeur..."
-                          className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-lg text-sm focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
+                          className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-[10px] text-sm focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
                         />
                       ) : (
                         <input
@@ -257,7 +257,7 @@ export function ViewFilters({
                           value={String(filter.value)}
                           onChange={(e) => updateFilter(filter.id, { value: e.target.value })}
                           placeholder="Valeur..."
-                          className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-lg text-sm focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
+                          className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-[10px] text-sm focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
                         />
                       )}
                     </div>
@@ -271,7 +271,7 @@ export function ViewFilters({
         {/* Add Filter Button */}
         <button
           onClick={addFilter}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2.5 text-sm text-[#0066FF] hover:bg-[#0066FF]/5 rounded-lg transition-colors"
+          className="w-full flex items-center justify-center gap-2 px-3 py-2.5 text-sm text-[#0066FF] hover:bg-[#0066FF]/5 rounded-[10px] transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>Ajouter un filtre</span>
@@ -283,7 +283,7 @@ export function ViewFilters({
         <div className="px-3 pb-3">
           <button
             onClick={onApply}
-            className="w-full px-4 py-2.5 bg-[#0066FF] text-white rounded-lg font-medium hover:bg-[#0052CC] transition-colors"
+            className="w-full px-4 py-2.5 bg-[#0066FF] text-white rounded-[10px] font-medium hover:bg-[#0052CC] transition-colors"
           >
             Appliquer les filtres
           </button>

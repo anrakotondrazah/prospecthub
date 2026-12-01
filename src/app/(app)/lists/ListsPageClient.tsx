@@ -208,7 +208,7 @@ export function ListsPageClient({ initialLists, organizationId, userId }: ListsP
                     </Link>
                   </td>
                   <td className="px-5 py-4">
-                    <span className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium ${
+                    <span className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium ${
                       list.type === 'static'
                         ? 'bg-[#E8F5E9] dark:bg-[#147A3A]/20 text-[#147A3A]'
                         : 'bg-[#E3F2FD] dark:bg-[#1565C0]/20 text-[#1565C0]'

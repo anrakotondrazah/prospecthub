@@ -129,7 +129,7 @@ export default function AssociationsPage() {
           <div className="flex items-center justify-center gap-8 py-8">
             {/* Contact */}
             <div className="flex flex-col items-center gap-2">
-              <div className={`w-16 h-16 rounded-2xl flex items-center justify-center ${OBJECT_COLORS.contact}`}>
+              <div className={`w-16 h-16 rounded-[14px] flex items-center justify-center ${OBJECT_COLORS.contact}`}>
                 {OBJECT_ICONS.contact}
               </div>
               <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Contact</span>
@@ -140,7 +140,7 @@ export default function AssociationsPage() {
 
             {/* Company */}
             <div className="flex flex-col items-center gap-2">
-              <div className={`w-16 h-16 rounded-2xl flex items-center justify-center ${OBJECT_COLORS.company}`}>
+              <div className={`w-16 h-16 rounded-[14px] flex items-center justify-center ${OBJECT_COLORS.company}`}>
                 {OBJECT_ICONS.company}
               </div>
               <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Entreprise</span>
@@ -151,7 +151,7 @@ export default function AssociationsPage() {
 
             {/* Deal */}
             <div className="flex flex-col items-center gap-2">
-              <div className={`w-16 h-16 rounded-2xl flex items-center justify-center ${OBJECT_COLORS.deal}`}>
+              <div className={`w-16 h-16 rounded-[14px] flex items-center justify-center ${OBJECT_COLORS.deal}`}>
                 {OBJECT_ICONS.deal}
               </div>
               <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Transaction</span>
@@ -187,11 +187,11 @@ export default function AssociationsPage() {
                 <div className="flex items-start gap-6">
                   {/* Objects visual */}
                   <div className="flex items-center gap-3 shrink-0">
-                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${OBJECT_COLORS[assoc.from]}`}>
+                    <div className={`w-10 h-10 rounded-[10px] flex items-center justify-center ${OBJECT_COLORS[assoc.from]}`}>
                       {OBJECT_ICONS[assoc.from]}
                     </div>
                     <ArrowLeftRight className="w-4 h-4 text-[#9BA0A6]" />
-                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${OBJECT_COLORS[assoc.to]}`}>
+                    <div className={`w-10 h-10 rounded-[10px] flex items-center justify-center ${OBJECT_COLORS[assoc.to]}`}>
                       {OBJECT_ICONS[assoc.to]}
                     </div>
                   </div>
@@ -207,7 +207,7 @@ export default function AssociationsPage() {
                         type="text"
                         value={assoc.label}
                         onChange={(e) => handleLabelChange(assoc.id, 'label', e.target.value)}
-                        className="w-full h-9 px-3 rounded-lg border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+                        className="w-full h-9 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
                       />
                     </div>
 
@@ -220,7 +220,7 @@ export default function AssociationsPage() {
                         type="text"
                         value={assoc.reverseLabel}
                         onChange={(e) => handleLabelChange(assoc.id, 'reverseLabel', e.target.value)}
-                        className="w-full h-9 px-3 rounded-lg border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+                        className="w-full h-9 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
                       />
                     </div>
 
@@ -238,7 +238,7 @@ export default function AssociationsPage() {
                         value={assoc.limit ?? ''}
                         onChange={(e) => handleLimitChange(assoc.id, e.target.value)}
                         placeholder="Illimite"
-                        className="w-full h-9 px-3 rounded-lg border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+                        className="w-full h-9 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
                       />
                     </div>
                   </div>

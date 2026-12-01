@@ -151,13 +151,13 @@ export function EnrollmentRow({
   }
 
   return (
-    <div className="border border-black/[0.08] dark:border-[#30363D] rounded-lg overflow-hidden bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm hover:bg-white dark:hover:bg-[#161B22] transition-all">
+    <div className="border border-black/[0.08] dark:border-[#30363D] rounded-[14px] overflow-hidden bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm hover:bg-white dark:hover:bg-[#161B22] transition-all">
       {/* Main Row */}
       <div className="flex items-center gap-3 p-3">
         {/* Expand Button */}
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="flex-shrink-0 w-6 h-6 rounded-md hover:bg-black/[0.06] dark:hover:bg-white/[0.06] flex items-center justify-center transition-colors"
+          className="flex-shrink-0 w-6 h-6 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] flex items-center justify-center transition-colors"
           aria-label={isExpanded ? 'Reduire' : 'Etendre'}
         >
           <svg
@@ -210,7 +210,7 @@ export function EnrollmentRow({
 
         {/* Status Badge */}
         <span
-          className={`flex-shrink-0 px-2 py-1 text-xs font-medium rounded-md ${statusConfig.bg} ${statusConfig.darkBg} ${statusConfig.text}`}
+          className={`flex-shrink-0 px-2 py-1 text-xs font-medium rounded-full ${statusConfig.bg} ${statusConfig.darkBg} ${statusConfig.text}`}
         >
           {statusConfig.label}
         </span>
@@ -222,7 +222,7 @@ export function EnrollmentRow({
             <button
               onClick={handleTogglePause}
               disabled={isUpdating}
-              className="p-1.5 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.06] disabled:opacity-50 transition-colors"
+              className="p-1.5 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] disabled:opacity-50 transition-colors"
               title={enrollment.status === 'active' ? 'Mettre en pause' : 'Reprendre'}
             >
               {enrollment.status === 'active' ? (
@@ -259,7 +259,7 @@ export function EnrollmentRow({
             <button
               onClick={handleUnenroll}
               disabled={isUpdating}
-              className="p-1.5 rounded-lg hover:bg-[#FDE8E5] dark:hover:bg-[#DC2626]/10 disabled:opacity-50 transition-colors"
+              className="p-1.5 rounded-[10px] hover:bg-[#FDE8E5] dark:hover:bg-[#DC2626]/10 disabled:opacity-50 transition-colors"
               title="Desinscrire"
             >
               <svg

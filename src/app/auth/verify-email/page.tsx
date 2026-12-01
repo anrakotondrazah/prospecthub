@@ -129,7 +129,7 @@ function VerifyEmailContent() {
           </p>
 
           {error && (
-            <div className="p-3 rounded-[10px] bg-[#FDE8E5] text-[#B42318] text-sm text-center mb-6">
+            <div className="p-3 rounded-[14px] bg-[#FDE8E5] text-[#B42318] text-sm text-center mb-6">
               {error}
             </div>
           )}

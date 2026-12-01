@@ -37,7 +37,7 @@ export function ActivityFilters({ selectedType, onTypeChange, counts }: Activity
             key={option.type}
             onClick={() => onTypeChange(option.type)}
             className={`
-              flex items-center gap-2 px-3 py-1.5 rounded-[8px] text-sm font-medium transition-all
+              flex items-center gap-2 px-3 py-1.5 rounded-[10px] text-sm font-medium transition-all
               ${isSelected
                 ? 'bg-[#17191F] text-white shadow-sm'
                 : 'bg-white/60 text-[#4E525A] hover:bg-white/80 border border-[#E2E4E6]'

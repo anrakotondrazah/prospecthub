@@ -232,7 +232,7 @@ export function FormDetailClient({
 
       {/* Error Message */}
       {error && (
-        <div className="mb-4 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[10px]">
+        <div className="mb-4 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[14px]">
           <p className="text-sm text-[#B42318]">{error}</p>
         </div>
       )}
@@ -338,7 +338,7 @@ export function FormDetailClient({
                           </div>
                           <button
                             onClick={() => handleRemoveField(field.name)}
-                            className="opacity-0 group-hover:opacity-100 p-2 rounded-lg hover:bg-[#FDE8E5] dark:hover:bg-[#B42318]/10 transition-all"
+                            className="opacity-0 group-hover:opacity-100 p-2 rounded-[10px] hover:bg-[#FDE8E5] dark:hover:bg-[#B42318]/10 transition-all"
                             aria-label="Supprimer"
                           >
                             <Trash2 className="w-4 h-4 text-[#B42318]" />

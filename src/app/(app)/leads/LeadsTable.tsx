@@ -34,13 +34,13 @@ const TABS = [
 ]
 
 const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
-  new: { bg: 'bg-[#E3F2FD]', text: 'text-[#1565C0]' },
-  contacted: { bg: 'bg-[#FFF3E0]', text: 'text-[#E65100]' },
-  qualified: { bg: 'bg-[#E8F5E9]', text: 'text-[#147A3A]' },
-  unqualified: { bg: 'bg-[#F5F5F5]', text: 'text-[#616161]' },
-  nurturing: { bg: 'bg-[#E8EAF6]', text: 'text-[#3949AB]' },
-  converted: { bg: 'bg-[#E8F5E9]', text: 'text-[#147A3A]' },
-  lost: { bg: 'bg-[#F5F5F5]', text: 'text-[#616161]' },
+  new: { bg: 'bg-[#0066FF]/10 dark:bg-[#58A6FF]/20', text: 'text-[#0066FF] dark:text-[#58A6FF]' },
+  contacted: { bg: 'bg-[#E65100]/10 dark:bg-[#E65100]/20', text: 'text-[#E65100] dark:text-[#FB923C]' },
+  qualified: { bg: 'bg-[#147A3A]/10 dark:bg-[#16A34A]/20', text: 'text-[#147A3A] dark:text-[#4ADE80]' },
+  unqualified: { bg: 'bg-[#4E525A]/10 dark:bg-[#8B949E]/20', text: 'text-[#4E525A] dark:text-[#8B949E]' },
+  nurturing: { bg: 'bg-[#7C3AED]/10 dark:bg-[#A78BFA]/20', text: 'text-[#7C3AED] dark:text-[#A78BFA]' },
+  converted: { bg: 'bg-[#147A3A]/10 dark:bg-[#16A34A]/20', text: 'text-[#147A3A] dark:text-[#4ADE80]' },
+  lost: { bg: 'bg-[#4E525A]/10 dark:bg-[#8B949E]/20', text: 'text-[#4E525A] dark:text-[#8B949E]' },
 }
 
 const STATUS_LABELS: Record<string, string> = {
@@ -54,10 +54,10 @@ const STATUS_LABELS: Record<string, string> = {
 }
 
 const SCORE_COLORS: Record<string, { bg: string; text: string }> = {
-  poor: { bg: 'bg-[#FFEBEE]', text: 'text-[#C62828]' },
-  fair: { bg: 'bg-[#FFF3E0]', text: 'text-[#E65100]' },
-  good: { bg: 'bg-[#F1F8E9]', text: 'text-[#558B2F]' },
-  excellent: { bg: 'bg-[#E8F5E9]', text: 'text-[#147A3A]' },
+  poor: { bg: 'bg-[#B42318]/10 dark:bg-[#B42318]/20', text: 'text-[#B42318] dark:text-[#F87171]' },
+  fair: { bg: 'bg-[#E65100]/10 dark:bg-[#E65100]/20', text: 'text-[#E65100] dark:text-[#FB923C]' },
+  good: { bg: 'bg-[#147A3A]/10 dark:bg-[#16A34A]/20', text: 'text-[#147A3A] dark:text-[#4ADE80]' },
+  excellent: { bg: 'bg-[#147A3A]/10 dark:bg-[#16A34A]/20', text: 'text-[#147A3A] dark:text-[#4ADE80]' },
 }
 
 function getScoreTier(score: number | null): string {
@@ -96,7 +96,7 @@ function LeadDetailPanel({ lead, onClose }: { lead: Lead; onClose: () => void })
           <h2 className="text-lg font-semibold text-foreground">Detail du lead</h2>
           <button
             onClick={onClose}
-            className="p-2 rounded-[8px] hover:bg-muted transition-colors"
+            className="p-2 rounded-[10px] hover:bg-muted transition-colors"
             aria-label="Fermer le panel"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground">
@@ -110,7 +110,7 @@ function LeadDetailPanel({ lead, onClose }: { lead: Lead; onClose: () => void })
         <div className="p-6">
           {/* Profile */}
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-16 h-16 rounded-full bg-[#17191F] flex items-center justify-center text-white text-xl font-semibold">
+            <div className="w-16 h-16 rounded-full bg-[#0066FF] dark:bg-[#58A6FF] flex items-center justify-center text-white text-xl font-semibold">
               {initials}
             </div>
             <div>
@@ -123,7 +123,7 @@ function LeadDetailPanel({ lead, onClose }: { lead: Lead; onClose: () => void })
                   {STATUS_LABELS[lead.status] || 'Nouveau'}
                 </span>
                 {lead.is_hot && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded bg-[#FFEBEE] text-[#C62828]">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded bg-[#B42318]/10 dark:bg-[#B42318]/20 text-[#B42318] dark:text-[#F87171]">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
                     </svg>
@@ -179,7 +179,7 @@ function LeadDetailPanel({ lead, onClose }: { lead: Lead; onClose: () => void })
             </h4>
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-[8px] bg-muted flex items-center justify-center">
+                <div className="w-8 h-8 rounded-[10px] bg-muted flex items-center justify-center">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                     <polyline points="22,6 12,13 2,6" />
@@ -191,7 +191,7 @@ function LeadDetailPanel({ lead, onClose }: { lead: Lead; onClose: () => void })
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-[8px] bg-muted flex items-center justify-center">
+                <div className="w-8 h-8 rounded-[10px] bg-muted flex items-center justify-center">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
@@ -207,7 +207,7 @@ function LeadDetailPanel({ lead, onClose }: { lead: Lead; onClose: () => void })
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-[8px] bg-muted flex items-center justify-center">
+                <div className="w-8 h-8 rounded-[10px] bg-muted flex items-center justify-center">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground">
                     <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5" />
                   </svg>
@@ -279,7 +279,7 @@ function LeadDetailPanel({ lead, onClose }: { lead: Lead; onClose: () => void })
           <div className="mt-6 pt-6 border-t border-border">
             <Link
               href={`/leads/${lead.id}`}
-              className="flex items-center justify-center gap-2 w-full py-3 text-sm font-medium text-white bg-[#17191F] rounded-[10px] hover:bg-[#2D3038] transition-colors"
+              className="flex items-center justify-center gap-2 w-full py-3 text-sm font-medium text-white bg-[#0066FF] dark:bg-[#58A6FF] dark:text-[#0D1117] rounded-[10px] hover:bg-[#0052CC] dark:hover:bg-[#79C0FF] transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
@@ -300,6 +300,7 @@ export function LeadsTable({ leads }: LeadsTableProps) {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedLeads, setSelectedLeads] = useState<number[]>([])
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null)
+  const [openMenuId, setOpenMenuId] = useState<number | null>(null)
 
   const tabCounts = {
     all: leads.length,
@@ -352,7 +353,7 @@ export function LeadsTable({ leads }: LeadsTableProps) {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-[10px] text-sm font-medium whitespace-nowrap transition-all duration-200 ${
                 activeTab === tab.id
                   ? 'bg-foreground text-background'
                   : 'bg-muted text-muted-foreground hover:bg-muted/80'
@@ -393,12 +394,12 @@ export function LeadsTable({ leads }: LeadsTableProps) {
                 placeholder="Rechercher..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full sm:w-64 h-9 pl-9 pr-3 text-sm bg-background border border-border rounded-[8px] focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
+                className="w-full sm:w-64 h-9 pl-9 pr-3 text-sm bg-background border border-border rounded-[10px] focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
                 aria-label="Rechercher des leads"
               />
             </div>
             <button
-              className="hidden sm:flex items-center gap-2 h-9 px-3 text-sm text-muted-foreground border border-border rounded-[8px] cursor-not-allowed"
+              className="hidden sm:flex items-center gap-2 h-9 px-3 text-sm text-muted-foreground border border-border rounded-[10px] cursor-not-allowed"
               disabled
               title="Bientôt disponible"
             >
@@ -529,10 +530,13 @@ export function LeadsTable({ leads }: LeadsTableProps) {
                       <td className="px-4 py-3 text-muted-foreground hidden lg:table-cell">
                         {lead.source || '-'}
                       </td>
-                      <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
+                      <td className="px-4 py-3 relative" onClick={(e) => e.stopPropagation()}>
                         <button
-                          className="p-1 rounded hover:bg-muted"
+                          onClick={() => setOpenMenuId(openMenuId === lead.id ? null : lead.id)}
+                          className="p-1 rounded-[10px] hover:bg-muted transition-colors"
                           aria-label={`Actions pour ${fullName}`}
+                          aria-expanded={openMenuId === lead.id}
+                          aria-haspopup="true"
                         >
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground">
                             <circle cx="12" cy="12" r="1" />
@@ -540,6 +544,70 @@ export function LeadsTable({ leads }: LeadsTableProps) {
                             <circle cx="12" cy="19" r="1" />
                           </svg>
                         </button>
+                        {openMenuId === lead.id && (
+                          <>
+                            <div
+                              className="fixed inset-0 z-10"
+                              onClick={() => setOpenMenuId(null)}
+                            />
+                            <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-[#161B22] rounded-[14px] shadow-lg border border-[#E2E4E6] dark:border-[#30363D] py-1 z-20">
+                              <Link
+                                href={`/leads/${lead.uuid}`}
+                                className="flex items-center gap-2 px-4 py-2 text-sm text-[#0D0F14] dark:text-[#E6EDF3] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
+                                onClick={() => setOpenMenuId(null)}
+                              >
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                  <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                Voir detail
+                              </Link>
+                              <button
+                                onClick={() => {
+                                  setSelectedLead(lead)
+                                  setOpenMenuId(null)
+                                }}
+                                className="flex items-center gap-2 w-full px-4 py-2 text-sm text-[#0D0F14] dark:text-[#E6EDF3] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
+                              >
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                </svg>
+                                Modifier
+                              </button>
+                              <button
+                                onClick={() => {
+                                  if (lead.email) {
+                                    window.location.href = `mailto:${lead.email}`
+                                  }
+                                  setOpenMenuId(null)
+                                }}
+                                disabled={!lead.email}
+                                className="flex items-center gap-2 w-full px-4 py-2 text-sm text-[#0D0F14] dark:text-[#E6EDF3] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                              >
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                  <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                                Envoyer email
+                              </button>
+                              <div className="border-t border-[#E2E4E6] dark:border-[#30363D] my-1" />
+                              <button
+                                onClick={() => {
+                                  // TODO: Implement delete
+                                  setOpenMenuId(null)
+                                }}
+                                className="flex items-center gap-2 w-full px-4 py-2 text-sm text-[#B42318] dark:text-[#F87171] hover:bg-[#FDE8E5] dark:hover:bg-[#B42318]/10 transition-colors"
+                              >
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                  <polyline points="3 6 5 6 21 6" />
+                                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                </svg>
+                                Supprimer
+                              </button>
+                            </div>
+                          </>
+                        )}
                       </td>
                     </tr>
                   )
@@ -560,13 +628,13 @@ export function LeadsTable({ leads }: LeadsTableProps) {
             <div className="flex items-center gap-2">
               <button
                 disabled
-                className="px-3 py-1.5 text-sm text-muted-foreground border border-border rounded-[8px] cursor-not-allowed"
+                className="px-3 py-1.5 text-sm text-muted-foreground border border-border rounded-[10px] cursor-not-allowed"
               >
                 Précédent
               </button>
               <button
                 disabled
-                className="px-3 py-1.5 text-sm text-muted-foreground border border-border rounded-[8px] cursor-not-allowed"
+                className="px-3 py-1.5 text-sm text-muted-foreground border border-border rounded-[10px] cursor-not-allowed"
               >
                 Suivant
               </button>

@@ -87,7 +87,7 @@ export default function TeamsPage() {
           <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">{error}</p>
           <button
             onClick={fetchTeams}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#0066FF] rounded-lg hover:bg-[#0052CC] transition-colors"
+            className="px-4 py-2 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
           >
             Réessayer
           </button>
@@ -127,7 +127,7 @@ export default function TeamsPage() {
                   key={team.id}
                   className="flex items-center gap-3 p-4 hover:bg-[#F8F9FA] dark:hover:bg-[#21262D]/50 transition-colors"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
                     <Users className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" aria-hidden="true" />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -276,7 +276,7 @@ function CreateTeamModal({ onClose, onSuccess }: CreateTeamModalProps) {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-sm text-[#B42318] dark:text-red-400">
+            <div className="p-3 rounded-[14px] bg-red-50 dark:bg-red-900/20 text-sm text-[#B42318] dark:text-red-400">
               {error}
             </div>
           )}

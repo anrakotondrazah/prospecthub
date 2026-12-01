@@ -204,16 +204,16 @@ export default function BaseEntreprisesPage() {
               placeholder="Rechercher une entreprise..."
               value={filters.search}
               onChange={(e) => setFilters(f => ({ ...f, search: e.target.value }))}
-              className="flex-1 min-w-[200px] px-3 py-2 text-sm border border-border rounded-[8px] bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20"
+              className="flex-1 min-w-[200px] px-3 py-2 text-sm border border-border rounded-[10px] bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20"
             />
             <input
               type="text"
               placeholder="Ville..."
               value={filters.city}
               onChange={(e) => setFilters(f => ({ ...f, city: e.target.value }))}
-              className="w-[150px] px-3 py-2 text-sm border border-border rounded-[8px] bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20"
+              className="w-[150px] px-3 py-2 text-sm border border-border rounded-[10px] bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20"
             />
-            <div className="flex items-center px-3 py-2 bg-muted rounded-[8px]">
+            <div className="flex items-center px-3 py-2 bg-muted rounded-[10px]">
               <AnimatedCheckbox
                 checked={filters.isRge}
                 onChange={(checked) => setFilters(f => ({ ...f, isRge: checked }))}
@@ -226,7 +226,7 @@ export default function BaseEntreprisesPage() {
       </div>
 
       {error && (
-        <div className="bg-[#FDE8E5] text-[#B42318] p-4 rounded-[10px] mb-4">
+        <div className="bg-[#FDE8E5] text-[#B42318] p-4 rounded-[14px] mb-4">
           {error}
         </div>
       )}
@@ -324,7 +324,7 @@ export default function BaseEntreprisesPage() {
                       </td>
                       <td className="px-4 py-3 text-right">
                         {isUnlocked ? (
-                          <span className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#147A3A] bg-[#E8F5E9] rounded-[8px]">
+                          <span className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#147A3A] bg-[#E8F5E9] rounded-full">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                               <polyline points="20 6 9 17 4 12" />
                             </svg>

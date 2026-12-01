@@ -63,14 +63,14 @@ export function DealCard({ deal }: DealCardProps) {
       className={`group relative ${isDragging ? 'opacity-50 z-50' : ''}`}
     >
       <Link href={`/deals/${deal.uuid}`}>
-        <div className="p-3 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl hover:bg-white dark:hover:bg-[#161B22] hover:shadow-md hover:border-black/[0.12] dark:hover:border-[#30363D] transition-all duration-200 cursor-grab active:cursor-grabbing">
+        <div className="p-3 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] hover:bg-white dark:hover:bg-[#161B22] hover:shadow-md hover:border-black/[0.12] dark:hover:border-[#30363D] transition-all duration-200 cursor-grab active:cursor-grabbing">
           {/* Header: Title + Priority */}
           <div className="flex items-start justify-between gap-2 mb-3">
             <h4 className="font-medium text-sm text-[#0D0F14] dark:text-[#E6EDF3] line-clamp-2 flex-1">
               {deal.name}
             </h4>
             <span
-              className={`flex-shrink-0 text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md ${priority.bg} ${priority.text}`}
+              className={`flex-shrink-0 text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full ${priority.bg} ${priority.text}`}
             >
               {priority.label}
             </span>

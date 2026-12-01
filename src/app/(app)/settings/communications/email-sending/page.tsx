@@ -251,7 +251,7 @@ export default function EmailSendingPage() {
               <button
                 onClick={handleVerifyDns}
                 disabled={isVerifying}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-xl hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors disabled:opacity-50"
               >
                 <RefreshCw className={`w-4 h-4 ${isVerifying ? 'animate-spin' : ''}`} aria-hidden="true" />
                 {isVerifying ? <span role="status">Verification...</span> : 'Verifier DNS'}

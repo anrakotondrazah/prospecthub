@@ -79,7 +79,7 @@ export function AssociationList({
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="p-3 bg-[#F5F7F9] dark:bg-white/[0.05] rounded-xl animate-pulse"
+            className="p-3 bg-[#F5F7F9] dark:bg-white/[0.05] rounded-[14px] animate-pulse"
           >
             <div className="flex items-center gap-2">
               <div className="w-16 h-4 bg-black/[0.08] dark:bg-white/[0.1] rounded" />
@@ -107,7 +107,7 @@ export function AssociationList({
       {associations.map((association) => (
         <div
           key={association.id}
-          className="p-3 bg-[#F5F7F9] dark:bg-white/[0.05] rounded-xl group hover:bg-[#EFF1F3] dark:hover:bg-white/[0.08] transition-colors"
+          className="p-3 bg-[#F5F7F9] dark:bg-white/[0.05] rounded-[14px] group hover:bg-[#EFF1F3] dark:hover:bg-white/[0.08] transition-colors"
         >
           <div className="flex items-center gap-2">
             <span className={`px-1.5 py-0.5 rounded text-[10px] font-semibold flex-shrink-0 ${getTypeColor(association.related_type)}`}>
@@ -130,7 +130,7 @@ export function AssociationList({
               <button
                 onClick={() => handleRemove(association.id)}
                 disabled={removingId === association.id}
-                className="opacity-0 group-hover:opacity-100 w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#FDE8E5] text-[#9BA0A6] hover:text-[#B42318] transition-all disabled:opacity-50"
+                className="opacity-0 group-hover:opacity-100 w-7 h-7 flex items-center justify-center rounded-[10px] hover:bg-[#FDE8E5] text-[#9BA0A6] hover:text-[#B42318] transition-all disabled:opacity-50"
                 title="Supprimer l'association"
               >
                 {removingId === association.id ? (

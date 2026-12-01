@@ -129,7 +129,7 @@ export function PropertyEditor({
       {/* Header */}
       <div className="flex items-center justify-between p-4 lg:p-6 border-b border-[#E2E4E6] dark:border-[#30363D]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
             <Settings className="w-5 h-5 text-[#0066FF]" />
           </div>
           <div>
@@ -143,7 +143,7 @@ export function PropertyEditor({
         </div>
         <button
           onClick={onCreateProperty}
-          className="flex items-center gap-2 px-4 py-2 bg-[#0066FF] text-white rounded-xl font-medium hover:bg-[#0052CC] transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-[#0066FF] text-white rounded-[10px] font-medium hover:bg-[#0052CC] transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span className="hidden sm:inline">Ajouter</span>
@@ -152,7 +152,7 @@ export function PropertyEditor({
 
       {/* Error */}
       {error && (
-        <div className="mx-4 mt-4 p-3 bg-[#FDE8E5] border border-[#B42318]/20 rounded-lg flex items-center gap-2">
+        <div className="mx-4 mt-4 p-3 bg-[#FDE8E5] border border-[#B42318]/20 rounded-[14px] flex items-center gap-2">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2">
             <circle cx="12" cy="12" r="10" />
             <line x1="12" y1="8" x2="12" y2="12" />
@@ -186,7 +186,7 @@ export function PropertyEditor({
               .map((property, index) => (
                 <div
                   key={property.id}
-                  className="flex items-center gap-3 p-3 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-lg group"
+                  className="flex items-center gap-3 p-3 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] group"
                 >
                   {/* Drag Handle */}
                   <button

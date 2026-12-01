@@ -142,7 +142,7 @@ export function MobileTabBar({ tabs, defaultTab, onChange }: TabBarProps) {
           <button
             key={tab.id}
             onClick={() => handleChange(tab.id)}
-            className={`flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl transition-all duration-300 ${
+            className={`flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-[10px] transition-all duration-300 ${
               activeTab === tab.id
                 ? 'text-foreground bg-muted'
                 : 'text-muted-foreground'

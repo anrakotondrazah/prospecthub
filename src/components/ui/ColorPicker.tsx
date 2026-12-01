@@ -280,7 +280,7 @@ export function ColorPicker({ value, onChange, label, className = '' }: ColorPic
         className="flex items-center gap-3 w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors"
       >
         <div
-          className="w-6 h-6 rounded-md border border-[#E2E4E6] dark:border-[#30363D] shadow-sm"
+          className="w-6 h-6 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] shadow-sm"
           style={{ backgroundColor: value || currentHex }}
         />
         <span className="flex-1 text-left text-sm text-[#0D0F14] dark:text-[#E6EDF3] font-mono">
@@ -350,7 +350,7 @@ export function ColorPicker({ value, onChange, label, className = '' }: ColorPic
                             handleColorSelect(color.value)
                             setSearchQuery('')
                           }}
-                          className="flex items-center gap-2 w-full px-2 py-1.5 rounded-lg hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
+                          className="flex items-center gap-2 w-full px-2 py-1.5 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
                         >
                           <div
                             className="w-5 h-5 rounded border border-[#E2E4E6] dark:border-[#30363D]"
@@ -374,7 +374,7 @@ export function ColorPicker({ value, onChange, label, className = '' }: ColorPic
                             key={color}
                             type="button"
                             onClick={() => handleColorSelect(color)}
-                            className={`w-7 h-7 rounded-md border transition-transform hover:scale-110 hover:z-10 ${
+                            className={`w-7 h-7 rounded-[10px] border transition-transform hover:scale-110 hover:z-10 ${
                               (value || currentHex).toUpperCase() === color.toUpperCase()
                                 ? 'border-[#0066FF] dark:border-[#58A6FF] ring-2 ring-[#0066FF]/30 dark:ring-[#58A6FF]/30'
                                 : 'border-transparent hover:border-[#E2E4E6] dark:hover:border-[#30363D]'

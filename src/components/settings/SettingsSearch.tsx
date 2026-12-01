@@ -69,7 +69,7 @@ export function SettingsSearch({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         className={cn(
-          'w-full h-10 pl-9 pr-16 rounded-lg',
+          'w-full h-10 pl-9 pr-16 rounded-[10px]',
           'text-sm text-[#0D0F14] dark:text-[#E6EDF3]',
           'placeholder:text-[#9BA0A6] dark:placeholder:text-[#6E7681]',
           'bg-[#F5F6F8] dark:bg-[#21262D]',
@@ -88,7 +88,7 @@ export function SettingsSearch({
             type="button"
             onClick={handleClear}
             className={cn(
-              'p-1 rounded-md',
+              'p-1 rounded-[10px]',
               'text-[#9BA0A6] dark:text-[#6E7681]',
               'hover:text-[#4E525A] dark:hover:text-[#8B949E]',
               'hover:bg-[#E2E4E6] dark:hover:bg-[#30363D]',

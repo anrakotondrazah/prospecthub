@@ -144,7 +144,7 @@ export function TemplateEditor({
           onClick={() => handleSelectionChange('subject')}
           placeholder="Ex: Bonjour [Prénom], découvrez notre solution"
           disabled={disabled}
-          className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-xl text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 disabled:bg-[#F5F7F9] dark:disabled:bg-[#21262D] disabled:cursor-not-allowed"
+          className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 disabled:bg-[#F5F7F9] dark:disabled:bg-[#21262D] disabled:cursor-not-allowed"
         />
       </div>
 
@@ -182,7 +182,7 @@ Cordialement,
 [Votre société]`}
           rows={12}
           disabled={disabled}
-          className="w-full px-4 py-3 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-xl text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 resize-y min-h-[200px] disabled:bg-[#F5F7F9] dark:disabled:bg-[#21262D] disabled:cursor-not-allowed font-mono"
+          className="w-full px-4 py-3 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 resize-y min-h-[200px] disabled:bg-[#F5F7F9] dark:disabled:bg-[#21262D] disabled:cursor-not-allowed font-mono"
         />
         <div className="flex items-center justify-between mt-2 text-xs text-[#9BA0A6] dark:text-[#8B949E]">
           <span>
@@ -198,7 +198,7 @@ Cordialement,
           {validation.errors.map((error, i) => (
             <div
               key={`error-${i}`}
-              className="flex items-start gap-2 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 rounded-lg"
+              className="flex items-start gap-2 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 rounded-[14px]"
             >
               <AlertCircle className="w-4 h-4 text-[#B42318] dark:text-[#F87171] mt-0.5 flex-shrink-0" />
               <span className="text-sm text-[#B42318] dark:text-[#F87171]">{error}</span>
@@ -207,7 +207,7 @@ Cordialement,
           {validation.warnings.map((warning, i) => (
             <div
               key={`warning-${i}`}
-              className="flex items-start gap-2 p-3 bg-[#FEF3C7] dark:bg-[#92400E]/10 rounded-lg"
+              className="flex items-start gap-2 p-3 bg-[#FEF3C7] dark:bg-[#92400E]/10 rounded-[14px]"
             >
               <AlertCircle className="w-4 h-4 text-[#92400E] dark:text-[#F59E0B] mt-0.5 flex-shrink-0" />
               <span className="text-sm text-[#92400E] dark:text-[#F59E0B]">{warning}</span>
@@ -218,7 +218,7 @@ Cordialement,
 
       {/* Success indicator */}
       {validation.isValid && validation.usedTokens.length > 0 && (
-        <div className="flex items-center gap-2 p-3 bg-[#ECFDF5] dark:bg-[#059669]/10 rounded-lg">
+        <div className="flex items-center gap-2 p-3 bg-[#ECFDF5] dark:bg-[#059669]/10 rounded-[14px]">
           <CheckCircle className="w-4 h-4 text-[#059669]" />
           <span className="text-sm text-[#059669]">
             Template valide avec {validation.usedTokens.length} token{validation.usedTokens.length > 1 ? 's' : ''} de personnalisation

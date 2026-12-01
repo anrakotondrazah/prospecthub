@@ -123,7 +123,7 @@ export function TokenPicker({
   return (
     <div
       ref={containerRef}
-      className="bg-white dark:bg-[#0D1117] rounded-xl shadow-xl border border-black/[0.08] dark:border-[#30363D] w-80 max-h-[400px] overflow-hidden flex flex-col"
+      className="bg-white dark:bg-[#0D1117] rounded-[14px] shadow-xl border border-black/[0.08] dark:border-[#30363D] w-80 max-h-[400px] overflow-hidden flex flex-col"
       style={style}
     >
       {/* Header */}
@@ -132,7 +132,7 @@ export function TokenPicker({
           <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Insérer un token</span>
           <button
             onClick={onClose}
-            className="w-6 h-6 rounded-lg hover:bg-black/[0.04] dark:hover:bg-white/[0.05] flex items-center justify-center transition-colors"
+            className="w-6 h-6 rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] flex items-center justify-center transition-colors"
           >
             <X className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />
           </button>
@@ -147,7 +147,7 @@ export function TokenPicker({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Rechercher un token..."
-            className="w-full pl-9 pr-3 py-2 bg-[#F5F7F9] dark:bg-[#161B22] border-none rounded-lg text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20"
+            className="w-full pl-9 pr-3 py-2 bg-[#F5F7F9] dark:bg-[#161B22] border-none rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20"
           />
         </div>
       </div>
@@ -156,7 +156,7 @@ export function TokenPicker({
       <div className="flex gap-1 p-2 border-b border-black/[0.06] dark:border-[#30363D] overflow-x-auto scrollbar-hide">
         <button
           onClick={() => setActiveCategory('all')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
+          className={`px-3 py-1.5 rounded-[10px] text-xs font-medium whitespace-nowrap transition-colors ${
             activeCategory === 'all'
               ? 'bg-[#0066FF] text-white'
               : 'bg-[#F5F7F9] dark:bg-[#21262D] text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.06] dark:hover:bg-[#30363D]'
@@ -168,7 +168,7 @@ export function TokenPicker({
           <button
             key={category}
             onClick={() => setActiveCategory(category)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-[10px] text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 ${
               activeCategory === category
                 ? 'bg-[#0066FF] text-white'
                 : 'bg-[#F5F7F9] dark:bg-[#21262D] text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.06] dark:hover:bg-[#30363D]'
@@ -192,7 +192,7 @@ export function TokenPicker({
               <button
                 key={token.id}
                 onClick={() => handleSelect(token)}
-                className="w-full text-left p-2.5 rounded-lg hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors group"
+                className="w-full text-left p-2.5 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors group"
               >
                 <div className="flex items-start justify-between">
                   <div className="flex-1 min-w-0">

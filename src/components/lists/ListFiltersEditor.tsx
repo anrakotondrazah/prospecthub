@@ -194,7 +194,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
           value={condition.value}
           onChange={(e) => handleUpdateCondition(groupId, condition.id, { value: e.target.value })}
           disabled={disabled}
-          className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[8px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
+          className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
         >
           {STATUS_OPTIONS.map(opt => (
             <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -209,7 +209,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
           value={condition.value}
           onChange={(e) => handleUpdateCondition(groupId, condition.id, { value: e.target.value })}
           disabled={disabled}
-          className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[8px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
+          className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
         >
           <option value="true">Oui</option>
           <option value="false">Non</option>
@@ -225,7 +225,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
           onChange={(e) => handleUpdateCondition(groupId, condition.id, { value: e.target.value })}
           disabled={disabled}
           placeholder="Valeur"
-          className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[8px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
+          className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
         />
       )
     }
@@ -237,7 +237,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
           value={condition.value}
           onChange={(e) => handleUpdateCondition(groupId, condition.id, { value: e.target.value })}
           disabled={disabled}
-          className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[8px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
+          className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
         />
       )
     }
@@ -249,7 +249,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
         onChange={(e) => handleUpdateCondition(groupId, condition.id, { value: e.target.value })}
         disabled={disabled}
         placeholder="Valeur"
-        className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[8px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
+        className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
       />
     )
   }
@@ -289,7 +289,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
             </div>
           )}
 
-          <div className="border border-[#E2E4E6] rounded-[12px] p-4 bg-white">
+          <div className="border border-[#E2E4E6] rounded-[14px] p-4 bg-white">
             <div className="space-y-3">
               {group.conditions.map((condition, conditionIndex) => {
                 const fieldType = getFieldType(condition.field)
@@ -330,7 +330,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
                       value={condition.field}
                       onChange={(e) => handleUpdateCondition(group.id, condition.id, { field: e.target.value })}
                       disabled={disabled}
-                      className="w-36 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[8px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
+                      className="w-36 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
                     >
                       {FIELD_OPTIONS.map(opt => (
                         <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -341,7 +341,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
                       value={condition.operator}
                       onChange={(e) => handleUpdateCondition(group.id, condition.id, { operator: e.target.value as FilterOperator })}
                       disabled={disabled}
-                      className="w-40 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[8px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
+                      className="w-40 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
                     >
                       {operators.map(opt => (
                         <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -354,7 +354,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
                       type="button"
                       onClick={() => handleRemoveCondition(group.id, condition.id)}
                       disabled={disabled}
-                      className="p-2 text-[#9BA0A6] hover:text-[#B42318] hover:bg-[#FDE8E5] rounded-[8px] transition-colors disabled:opacity-50"
+                      className="p-2 text-[#9BA0A6] hover:text-[#B42318] hover:bg-[#FDE8E5] rounded-[10px] transition-colors disabled:opacity-50"
                       aria-label="Supprimer la condition"
                     >
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

@@ -144,7 +144,7 @@ export function Sidebar({ user, organizationId, organizationName, plan = 'Free' 
       {/* Header */}
       <div className="p-5 border-b border-black/[0.06] dark:border-[#30363D]">
         <Link href="/dashboard" className="flex items-center gap-3 group" aria-label="ProspectHub - Accueil">
-          <div className="w-9 h-9 bg-gradient-to-br from-[#0066FF] to-[#0052CC] rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm group-hover:shadow-md transition-shadow duration-200">
+          <div className="w-9 h-9 bg-gradient-to-br from-[#0066FF] to-[#0052CC] rounded-[10px] flex items-center justify-center flex-shrink-0 shadow-sm group-hover:shadow-md transition-shadow duration-200">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 2L2 7l10 5 10-5-10-5z" fill="#fff" />
               <path d="M2 17l10 5 10-5" stroke="#fff" strokeWidth="2" />
@@ -154,7 +154,7 @@ export function Sidebar({ user, organizationId, organizationName, plan = 'Free' 
           {!isCollapsed && (
             <>
               <span className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">ProspectHub</span>
-              <span className={`ml-auto text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded-md ${planColors[plan]}`}>
+              <span className={`ml-auto text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded-full ${planColors[plan]}`}>
                 {plan}
               </span>
             </>
@@ -166,7 +166,7 @@ export function Sidebar({ user, organizationId, organizationName, plan = 'Free' 
       {!isCollapsed && (
         <div className="px-4 py-3">
           <button
-            className="flex items-center gap-2 w-full px-3 py-2 bg-black/[0.03] dark:bg-white/[0.05] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] rounded-xl text-[#9BA0A6] dark:text-[#8B949E] transition-all duration-200 border border-black/[0.06] dark:border-[#30363D]"
+            className="flex items-center gap-2 w-full px-3 py-2 bg-black/[0.03] dark:bg-white/[0.05] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] rounded-[10px] text-[#9BA0A6] dark:text-[#8B949E] transition-all duration-200 border border-black/[0.06] dark:border-[#30363D]"
             aria-label="Ouvrir la recherche (Ctrl+K)"
             onClick={() => {
               const event = new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })
@@ -178,7 +178,7 @@ export function Sidebar({ user, organizationId, organizationName, plan = 'Free' 
               <path d="M21 21l-4.35-4.35" />
             </svg>
             <span className="text-sm">Rechercher...</span>
-            <span className="ml-auto text-xs bg-white/80 dark:bg-[#161B22] px-1.5 py-0.5 rounded-md border border-black/[0.08] dark:border-[#30363D] shadow-sm">Ctrl+K</span>
+            <span className="ml-auto text-xs bg-white/80 dark:bg-[#161B22] px-1.5 py-0.5 rounded-full border border-black/[0.08] dark:border-[#30363D] shadow-sm">Ctrl+K</span>
           </button>
         </div>
       )}
@@ -193,7 +193,7 @@ export function Sidebar({ user, organizationId, organizationName, plan = 'Free' 
                 <Link
                   href={item.href}
                   prefetch={['/dashboard', '/leads', '/deals', '/inbox'].includes(item.href) ? undefined : false}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 ${
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-[10px] transition-all duration-200 ${
                     isActive
                       ? 'bg-black/[0.06] dark:bg-white/[0.1] text-[#0D0F14] dark:text-[#E6EDF3] font-medium shadow-sm'
                       : 'text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] active:scale-[0.98]'
@@ -235,7 +235,7 @@ export function Sidebar({ user, organizationId, organizationName, plan = 'Free' 
                   <Link
                     href={item.href}
                     prefetch={false}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 text-[#9BA0A6] dark:text-[#8B949E] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] opacity-60 cursor-default pointer-events-none"
+                    className="flex items-center gap-3 px-3 py-2.5 rounded-[10px] transition-all duration-200 text-[#9BA0A6] dark:text-[#8B949E] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] opacity-60 cursor-default pointer-events-none"
                     aria-label={item.label}
                     title={`${item.label} - Bientôt disponible`}
                   >
@@ -253,7 +253,7 @@ export function Sidebar({ user, organizationId, organizationName, plan = 'Free' 
                       <path d={item.icon} />
                     </svg>
                     <span>{item.label}</span>
-                    <span className="ml-auto px-1.5 py-0.5 text-[9px] font-medium bg-[#FFF3E0] text-[#E65100] rounded-md">
+                    <span className="ml-auto px-1.5 py-0.5 text-[9px] font-medium bg-[#FFF3E0] text-[#E65100] rounded-full">
                       Bientôt
                     </span>
                   </Link>
@@ -308,7 +308,7 @@ export function Sidebar({ user, organizationId, organizationName, plan = 'Free' 
           <div className="flex items-center gap-2 px-3 py-2">
             <button
               onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-              className="w-9 h-9 rounded-xl bg-black/[0.03] dark:bg-white/[0.05] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] flex items-center justify-center transition-all duration-200 text-[#4E525A] dark:text-[#8B949E]"
+              className="w-9 h-9 rounded-[10px] bg-black/[0.03] dark:bg-white/[0.05] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] flex items-center justify-center transition-all duration-200 text-[#4E525A] dark:text-[#8B949E]"
               aria-label={`Basculer en mode ${resolvedTheme === 'dark' ? 'clair' : 'sombre'}`}
             >
               {resolvedTheme === 'dark' ? (

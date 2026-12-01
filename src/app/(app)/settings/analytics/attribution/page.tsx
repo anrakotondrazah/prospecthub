@@ -116,7 +116,7 @@ export default function AttributionPage() {
             {models.map((model) => (
               <label
                 key={model.id}
-                className={`flex items-start gap-4 p-4 rounded-[10px] border cursor-pointer transition-all ${
+                className={`flex items-start gap-4 p-4 rounded-[14px] border cursor-pointer transition-all ${
                   selectedModel === model.id
                     ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10'
                     : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/50'

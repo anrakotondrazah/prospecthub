@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { useTheme } from '@/components/providers/ThemeProvider'
 import { TrustBadge } from '@/components/ui/TrustBadge'
 import { UserMenu } from './UserMenu'
-import { Logo } from '@/components/ui/Logo'
+import { Logo, LogoText } from '@/components/ui/Logo'
 
 const navItems = [
   {
@@ -145,12 +145,12 @@ export function Sidebar({ user, organizationId, organizationName, plan = 'Free' 
       {/* Header */}
       <div className="p-5 border-b border-black/[0.06] dark:border-[#30363D]">
         <Link href="/dashboard" className="flex items-center gap-3 group" aria-label="urcrm - Accueil">
-          <div className="w-9 h-9 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center flex-shrink-0 shadow-sm group-hover:shadow-md transition-shadow duration-200">
+          <div className="w-9 h-9 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center flex-shrink-0 shadow-lg shadow-[#7C3AED]/15 group-hover:shadow-xl group-hover:shadow-[#7C3AED]/25 transition-all duration-300">
             <Logo size="sm" color="white" animated />
           </div>
           {!isCollapsed && (
             <>
-              <span className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] tracking-tight">urcrm</span>
+              <LogoText />
               <span className={`ml-auto text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded-full ${planColors[plan]}`}>
                 {plan}
               </span>

@@ -7,7 +7,7 @@ import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Logo } from '@/components/ui/Logo'
+import { Logo, LogoText } from '@/components/ui/Logo'
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
@@ -54,11 +54,12 @@ export default function LoginPage() {
       <div className="w-full max-w-[420px]">
         <div className="bg-card rounded-[20px] shadow-[0_12px_32px_-4px_rgba(13,15,20,0.12)] dark:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.4)] p-8">
           {/* Logo */}
-          <div className="flex items-center justify-center gap-3 mb-8">
-            <div className="w-10 h-10 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center shadow-lg shadow-[#7C3AED]/20">
-              <Logo size="sm" color="white" animated />
+          <div className="flex flex-col items-center justify-center gap-2 mb-8">
+            <div className="w-12 h-12 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[14px] flex items-center justify-center shadow-lg shadow-[#7C3AED]/20">
+              <Logo size="md" color="white" animated />
             </div>
-            <span className="text-xl font-semibold bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] bg-clip-text text-transparent">urcrm</span>
+            <LogoText className="text-2xl" />
+            <span className="text-xs text-muted-foreground">Our CRM is Your CRM.</span>
           </div>
 
           <h1 className="text-[23.5px] font-semibold text-foreground text-center mb-2">

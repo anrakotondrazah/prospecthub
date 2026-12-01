@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
-import { Logo } from '@/components/ui/Logo'
+import { Logo, LogoText } from '@/components/ui/Logo'
 
 interface PasswordStrength {
   hasLength: boolean
@@ -126,7 +126,10 @@ export default function RegisterPage() {
           <div className="w-10 h-10 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center shadow-lg shadow-[#7C3AED]/20 group-hover:shadow-xl group-hover:shadow-[#7C3AED]/30 transition-all duration-300">
             <Logo size="sm" color="white" animated />
           </div>
-          <span className="text-xl font-semibold bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] bg-clip-text text-transparent">urcrm</span>
+          <div className="flex flex-col">
+            <LogoText className="text-xl" />
+            <span className="text-[9px] text-muted-foreground/70 tracking-wide">Our CRM is Your CRM.</span>
+          </div>
         </Link>
 
         <div className="flex-1 flex flex-col justify-center max-w-[400px] mx-auto w-full">

@@ -197,7 +197,7 @@ export function TemplatesPageClient({
         </div>
 
         {/* Type filter */}
-        <div className="flex items-center gap-2 p-1 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[10px]">
+        <div className="flex items-center gap-2 p-1 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[14px]">
           <button
             onClick={() => setFilterType('all')}
             className={`px-4 py-2 rounded-[10px] text-sm font-medium whitespace-nowrap transition-all duration-200 ${

@@ -293,7 +293,7 @@ export function CreateProductModal({
           </div>
 
           {/* Recurring toggle */}
-          <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[10px]">
+          <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[14px]">
             <div>
               <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Produit recurrent</p>
               <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">Ce produit est facture de maniere recurrente</p>

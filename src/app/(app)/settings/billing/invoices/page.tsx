@@ -185,19 +185,19 @@ export default function InvoicesPage() {
             Resume de l'annee
           </h2>
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="p-4 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#FAFAFA] dark:bg-[#0D1117]">
+            <div className="p-4 rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#FAFAFA] dark:bg-[#0D1117]">
               <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">Total paye</p>
               <p className="text-2xl font-bold text-[#0D0F14] dark:text-[#E6EDF3] mt-1">
                 {filteredInvoices.filter(i => i.status === 'paid').reduce((sum, i) => sum + i.amount, 0).toFixed(2)} EUR
               </p>
             </div>
-            <div className="p-4 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#FAFAFA] dark:bg-[#0D1117]">
+            <div className="p-4 rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#FAFAFA] dark:bg-[#0D1117]">
               <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">Nombre de factures</p>
               <p className="text-2xl font-bold text-[#0D0F14] dark:text-[#E6EDF3] mt-1">
                 {filteredInvoices.length}
               </p>
             </div>
-            <div className="p-4 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#FAFAFA] dark:bg-[#0D1117]">
+            <div className="p-4 rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#FAFAFA] dark:bg-[#0D1117]">
               <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">Moyenne mensuelle</p>
               <p className="text-2xl font-bold text-[#0D0F14] dark:text-[#E6EDF3] mt-1">
                 {filteredInvoices.length > 0

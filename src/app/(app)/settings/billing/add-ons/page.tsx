@@ -122,7 +122,7 @@ export default function AddOnsPage() {
               {activeAddOns.map((addOn) => (
                 <div
                   key={addOn.id}
-                  className="p-4 rounded-[10px] border border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10"
+                  className="p-4 rounded-[14px] border border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10"
                 >
                   <div className="flex items-start gap-3">
                     <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 flex items-center justify-center text-[#0066FF]">
@@ -178,7 +178,7 @@ export default function AddOnsPage() {
             {availableAddOns.map((addOn) => (
               <div
                 key={addOn.id}
-                className="p-4 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D]"
+                className="p-4 rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D]"
               >
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-[10px] bg-[#E2E4E6] dark:bg-[#30363D] flex items-center justify-center text-[#4E525A] dark:text-[#8B949E]">

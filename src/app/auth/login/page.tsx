@@ -108,7 +108,7 @@ export default function LoginPage() {
           {/* Login Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
-              <div className="p-3 rounded-[10px] bg-[#FDE8E5] text-[#B42318] text-sm">
+              <div className="p-3 rounded-[14px] bg-[#FDE8E5] text-[#B42318] text-sm">
                 {error}
               </div>
             )}

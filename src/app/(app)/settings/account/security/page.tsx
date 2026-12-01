@@ -195,7 +195,7 @@ export default function SecurityPage() {
 
           {passwordMessage && (
             <div
-              className={`mb-4 p-3 rounded-[10px] text-sm ${
+              className={`mb-4 p-3 rounded-[14px] text-sm ${
                 passwordMessage.type === 'success'
                   ? 'bg-[#E8F5E9] text-[#147A3A] dark:bg-[#147A3A]/20 dark:text-[#4ADE80]'
                   : 'bg-red-50 text-[#B42318] dark:bg-red-900/20 dark:text-red-400'

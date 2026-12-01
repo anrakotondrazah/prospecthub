@@ -54,7 +54,7 @@ export default function PaymentPage() {
             </button>
           </div>
 
-          <div className="flex items-center gap-4 p-4 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#FAFAFA] dark:bg-[#0D1117]">
+          <div className="flex items-center gap-4 p-4 rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#FAFAFA] dark:bg-[#0D1117]">
             <div className="w-12 h-8 bg-gradient-to-br from-[#1A1F71] to-[#1434CB] rounded flex items-center justify-center">
               <span className="text-white text-xs font-bold">VISA</span>
             </div>

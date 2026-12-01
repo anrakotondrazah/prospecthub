@@ -102,7 +102,7 @@ export default function AgentsPage() {
             {agents.map((agent) => (
               <div
                 key={agent.id}
-                className="flex items-center justify-between p-4 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#FAFAFA] dark:bg-[#0D1117]"
+                className="flex items-center justify-between p-4 rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#FAFAFA] dark:bg-[#0D1117]"
               >
                 <div className="flex-1">
                   <div className="flex items-center gap-3">

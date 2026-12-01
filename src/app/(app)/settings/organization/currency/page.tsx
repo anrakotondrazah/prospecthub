@@ -275,7 +275,7 @@ export default function CurrencyPage() {
               ))}
             </select>
 
-            <div className="mt-4 p-4 rounded-[10px] bg-[#F5F6F8] dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D]">
+            <div className="mt-4 p-4 rounded-[14px] bg-[#F5F6F8] dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D]">
               <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E] mb-2">Apercu:</p>
               <p className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                 {formatAmount(1234.56)}

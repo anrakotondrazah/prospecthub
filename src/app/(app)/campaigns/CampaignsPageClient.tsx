@@ -426,7 +426,7 @@ export function CampaignsPageClient({
             </div>
 
             {createError && (
-              <div className="mb-4 p-3 rounded-[10px] bg-[#FDE8E5] dark:bg-[#B42318]/10 text-[#B42318] text-sm">
+              <div className="mb-4 p-3 rounded-[14px] bg-[#FDE8E5] dark:bg-[#B42318]/10 text-[#B42318] text-sm">
                 {createError}
               </div>
             )}

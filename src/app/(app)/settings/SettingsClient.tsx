@@ -504,7 +504,7 @@ export function SettingsClient({
               <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-4 lg:p-6 transition-colors duration-200">
                 <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">Changer le mot de passe</h2>
                 {passwordMessage && (
-                  <div className={`mb-4 p-3 rounded-[10px] text-sm ${
+                  <div className={`mb-4 p-3 rounded-[14px] text-sm ${
                     passwordMessage.type === 'success'
                       ? 'bg-[#E8F5E9] text-[#147A3A] dark:bg-[#147A3A]/20 dark:text-[#4ADE80]'
                       : 'bg-red-50 text-[#B42318] dark:bg-red-900/20 dark:text-red-400'

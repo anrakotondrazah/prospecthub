@@ -53,7 +53,7 @@ export default function CalendarIntegrationPage() {
 
             <button
               disabled
-              className="px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] cursor-not-allowed"
+              className="px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-not-allowed"
             >
               Connecter
             </button>
@@ -85,7 +85,7 @@ export default function CalendarIntegrationPage() {
 
             <button
               disabled
-              className="px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] cursor-not-allowed"
+              className="px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-not-allowed"
             >
               Connecter
             </button>

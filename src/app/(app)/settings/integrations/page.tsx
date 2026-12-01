@@ -196,7 +196,7 @@ export default function IntegrationsPage() {
       <div className="flex flex-wrap gap-2 mb-6">
         <button
           onClick={() => setSelectedCategory(null)}
-          className={`px-4 py-2 text-sm font-medium rounded-[14px] transition-all ${
+          className={`px-4 py-2 text-sm font-medium rounded-[10px] transition-all ${
             selectedCategory === null
               ? 'bg-[#0066FF] text-white'
               : 'bg-[#F5F7F9] dark:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E8EAED] dark:hover:bg-[#161B22]'
@@ -208,7 +208,7 @@ export default function IntegrationsPage() {
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
-            className={`px-4 py-2 text-sm font-medium rounded-[14px] transition-all ${
+            className={`px-4 py-2 text-sm font-medium rounded-[10px] transition-all ${
               selectedCategory === cat
                 ? 'bg-[#0066FF] text-white'
                 : 'bg-[#F5F7F9] dark:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E8EAED] dark:hover:bg-[#161B22]'

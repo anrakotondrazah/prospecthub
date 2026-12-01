@@ -225,13 +225,13 @@ export default function MarketplacePage() {
     switch (app.status) {
       case 'connected':
         return (
-          <button className="px-4 py-2 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors">
+          <button className="px-4 py-2 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors">
             Gerer
           </button>
         )
       case 'available':
         return (
-          <button className="px-4 py-2 text-sm font-medium text-white bg-[#0066FF] rounded-[14px] hover:bg-[#0052CC] transition-colors">
+          <button className="px-4 py-2 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors">
             Connecter
           </button>
         )
@@ -239,7 +239,7 @@ export default function MarketplacePage() {
         return (
           <button
             disabled
-            className="px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] cursor-not-allowed"
+            className="px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-not-allowed"
           >
             Bientot
           </button>
@@ -265,7 +265,7 @@ export default function MarketplacePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-10 pl-10 pr-4 border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent placeholder:text-[#9BA0A6] dark:placeholder:text-[#6E7681]"
+              className="w-full h-10 pl-10 pr-4 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent placeholder:text-[#9BA0A6] dark:placeholder:text-[#6E7681]"
               placeholder="Rechercher une application..."
             />
           </div>
@@ -276,7 +276,7 @@ export default function MarketplacePage() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 text-sm font-medium rounded-[14px] transition-all ${
+                className={`px-4 py-2 text-sm font-medium rounded-[10px] transition-all ${
                   selectedCategory === cat
                     ? 'bg-[#0066FF] text-white'
                     : 'bg-[#F5F7F9] dark:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E8EAED] dark:hover:bg-[#161B22]'
@@ -298,7 +298,7 @@ export default function MarketplacePage() {
               {popularApps.map((app) => (
                 <div
                   key={app.id}
-                  className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5 hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors cursor-pointer"
+                  className="bg-white dark:bg-[#161B22] rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] p-5 hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors cursor-pointer"
                 >
                   <div className="flex items-start gap-4">
                     <div className="shrink-0">{app.logo}</div>
@@ -335,7 +335,7 @@ export default function MarketplacePage() {
               {filteredApps.map((app) => (
                 <div
                   key={app.id}
-                  className={`bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5 transition-colors ${
+                  className={`bg-white dark:bg-[#161B22] rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] p-5 transition-colors ${
                     app.status !== 'coming_soon'
                       ? 'hover:border-[#0066FF] dark:hover:border-[#58A6FF] cursor-pointer'
                       : 'opacity-80'
@@ -363,7 +363,7 @@ export default function MarketplacePage() {
               ))}
             </div>
           ) : (
-            <div className="text-center py-12 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
+            <div className="text-center py-12 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px]">
               <Store className="w-12 h-12 mx-auto text-[#9BA0A6] dark:text-[#6E7681] mb-3" />
               <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
                 Aucune application trouvee pour cette recherche.
@@ -373,7 +373,7 @@ export default function MarketplacePage() {
         </div>
 
         {/* Request Integration */}
-        <div className="bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] p-6">
+        <div className="bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px] p-6">
           <div className="flex items-start gap-4">
             <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
               <Store className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />

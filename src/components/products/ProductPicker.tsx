@@ -121,7 +121,7 @@ export function ProductPicker({
               placeholder="Rechercher un produit..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[14px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors"
             />
           </div>
 

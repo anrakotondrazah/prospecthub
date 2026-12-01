@@ -245,7 +245,7 @@ export function AutomationsPageClient({
             <button
               key={tab}
               onClick={() => setStatusFilter(tab)}
-              className={`px-4 py-2 rounded-[14px] text-sm font-medium transition-all ${
+              className={`px-4 py-2 rounded-[10px] text-sm font-medium transition-all ${
                 statusFilter === tab
                   ? 'bg-[#0D0F14] dark:bg-[#E6EDF3] text-white dark:text-[#0D0F14]'
                   : 'bg-[#F5F7F9] dark:bg-[#21262D] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E5E7EB] dark:hover:bg-[#30363D]'
@@ -269,7 +269,7 @@ export function AutomationsPageClient({
           <select
             value={triggerFilter}
             onChange={(e) => setTriggerFilter(e.target.value)}
-            className="px-4 py-2 rounded-[14px] text-sm font-medium bg-[#F5F7F9] dark:bg-[#21262D] text-[#4E525A] dark:text-[#8B949E] border-0 focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
+            className="px-4 py-2 rounded-[10px] text-sm font-medium bg-[#F5F7F9] dark:bg-[#21262D] text-[#4E525A] dark:text-[#8B949E] border-0 focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
           >
             <option value="all">Tous les declencheurs</option>
             {triggerTypes.map((type) => (
@@ -310,7 +310,7 @@ export function AutomationsPageClient({
             {statusFilter === 'all' && triggerFilter === 'all' && (
               <button
                 onClick={() => setIsModalOpen(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-[14px] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-[10px] transition-colors"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <line x1="12" y1="5" x2="12" y2="19" />

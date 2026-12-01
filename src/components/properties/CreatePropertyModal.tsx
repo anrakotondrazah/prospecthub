@@ -196,7 +196,7 @@ export function CreatePropertyModal({
                 value={fieldLabel}
                 onChange={(e) => setFieldLabel(e.target.value)}
                 placeholder="Ex: Secteur d'activité"
-                className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#484F58]"
+                className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#484F58]"
                 disabled={isLoading}
                 maxLength={255}
               />

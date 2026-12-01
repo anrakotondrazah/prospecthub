@@ -143,7 +143,7 @@ export function PropertyEditor({
         </div>
         <button
           onClick={onCreateProperty}
-          className="flex items-center gap-2 px-4 py-2 bg-[#0066FF] text-white rounded-[14px] font-medium hover:bg-[#0052CC] transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-[#0066FF] text-white rounded-[10px] font-medium hover:bg-[#0052CC] transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span className="hidden sm:inline">Ajouter</span>

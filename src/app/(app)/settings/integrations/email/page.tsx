@@ -468,7 +468,7 @@ export default function EmailIntegrationPage() {
           </div>
 
           <div className="mt-4 flex items-center gap-3">
-            <button className="px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-[14px] hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors">
+            <button className="px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors">
               Revérifier DNS
             </button>
             <a
@@ -503,7 +503,7 @@ export default function EmailIntegrationPage() {
             <button
               onClick={handleSendTest}
               disabled={isTesting || !testEmail}
-              className="h-10 px-6 text-sm font-medium text-white bg-[#0066FF] rounded-[14px] hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors inline-flex items-center gap-2"
+              className="h-10 px-6 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors inline-flex items-center gap-2"
             >
               {isTesting ? (
                 <>

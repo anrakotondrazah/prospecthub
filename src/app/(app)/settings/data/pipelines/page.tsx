@@ -23,12 +23,12 @@ interface Pipeline {
 }
 
 const STAGE_COLORS = [
-  'bg-gray-400',
-  'bg-blue-400',
-  'bg-cyan-400',
-  'bg-purple-400',
-  'bg-green-400',
-  'bg-red-400',
+  'bg-[#9BA0A6]',
+  'bg-[#0066FF]',
+  'bg-[#58A6FF]',
+  'bg-[#8B5CF6]',
+  'bg-[#147A3A]',
+  'bg-[#B42318]',
 ]
 
 const mockPipelines: Pipeline[] = [
@@ -40,11 +40,11 @@ const mockPipelines: Pipeline[] = [
     dealsCount: 42,
     totalValue: 185000,
     stages: [
-      { id: 's1', name: 'Qualification', color: 'bg-gray-400', dealsCount: 12 },
-      { id: 's2', name: 'Découverte', color: 'bg-blue-400', dealsCount: 8 },
-      { id: 's3', name: 'Proposition', color: 'bg-cyan-400', dealsCount: 10 },
-      { id: 's4', name: 'Négociation', color: 'bg-purple-400', dealsCount: 7 },
-      { id: 's5', name: 'Gagné', color: 'bg-green-400', dealsCount: 5 },
+      { id: 's1', name: 'Qualification', color: 'bg-[#9BA0A6]', dealsCount: 12 },
+      { id: 's2', name: 'Découverte', color: 'bg-[#0066FF]', dealsCount: 8 },
+      { id: 's3', name: 'Proposition', color: 'bg-[#58A6FF]', dealsCount: 10 },
+      { id: 's4', name: 'Négociation', color: 'bg-[#8B5CF6]', dealsCount: 7 },
+      { id: 's5', name: 'Gagné', color: 'bg-[#147A3A]', dealsCount: 5 },
     ],
   },
   {
@@ -55,10 +55,10 @@ const mockPipelines: Pipeline[] = [
     dealsCount: 15,
     totalValue: 65000,
     stages: [
-      { id: 's1', name: 'Premier contact', color: 'bg-gray-400', dealsCount: 5 },
-      { id: 's2', name: 'Discussion', color: 'bg-blue-400', dealsCount: 4 },
-      { id: 's3', name: 'Accord', color: 'bg-cyan-400', dealsCount: 3 },
-      { id: 's4', name: 'Signature', color: 'bg-green-400', dealsCount: 3 },
+      { id: 's1', name: 'Premier contact', color: 'bg-[#9BA0A6]', dealsCount: 5 },
+      { id: 's2', name: 'Discussion', color: 'bg-[#0066FF]', dealsCount: 4 },
+      { id: 's3', name: 'Accord', color: 'bg-[#58A6FF]', dealsCount: 3 },
+      { id: 's4', name: 'Signature', color: 'bg-[#147A3A]', dealsCount: 3 },
     ],
   },
   {
@@ -69,10 +69,10 @@ const mockPipelines: Pipeline[] = [
     dealsCount: 28,
     totalValue: 92000,
     stages: [
-      { id: 's1', name: 'A recontacter', color: 'bg-gray-400', dealsCount: 10 },
-      { id: 's2', name: 'En discussion', color: 'bg-blue-400', dealsCount: 8 },
-      { id: 's3', name: 'Renouvelé', color: 'bg-green-400', dealsCount: 7 },
-      { id: 's4', name: 'Perdu', color: 'bg-red-400', dealsCount: 3 },
+      { id: 's1', name: 'A recontacter', color: 'bg-[#9BA0A6]', dealsCount: 10 },
+      { id: 's2', name: 'En discussion', color: 'bg-[#0066FF]', dealsCount: 8 },
+      { id: 's3', name: 'Renouvelé', color: 'bg-[#147A3A]', dealsCount: 7 },
+      { id: 's4', name: 'Perdu', color: 'bg-[#B42318]', dealsCount: 3 },
     ],
   },
 ]

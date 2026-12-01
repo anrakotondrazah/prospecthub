@@ -297,7 +297,7 @@ export default function PresetsPage() {
             {onboardingSteps.map((step) => (
               <div
                 key={step.id}
-                className={`flex items-center gap-3 p-3 rounded-[10px] border transition-colors ${
+                className={`flex items-center gap-3 p-3 rounded-[14px] border transition-colors ${
                   step.completed
                     ? 'border-green-200 dark:border-green-900/50 bg-green-50 dark:bg-green-900/10'
                     : 'border-[#E2E4E6] dark:border-[#30363D]'

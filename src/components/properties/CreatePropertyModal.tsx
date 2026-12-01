@@ -225,7 +225,7 @@ export function CreatePropertyModal({
                       }
                     }}
                     disabled={isLoading}
-                    className={`p-3 rounded-[10px] border transition-all duration-200 text-left ${
+                    className={`p-3 rounded-[14px] border transition-all duration-200 text-left ${
                       fieldType === type.value
                         ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
                         : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.12] dark:hover:border-[#484F58] hover:bg-black/[0.02] dark:hover:bg-white/[0.03]'

@@ -462,7 +462,7 @@ export function CampaignsPageClient({
                     <button
                       key={value}
                       onClick={() => setNewCampaignType(value)}
-                      className={`flex flex-col items-center gap-2 p-3 rounded-[10px] border transition-all ${
+                      className={`flex flex-col items-center gap-2 p-3 rounded-[14px] border transition-all ${
                         newCampaignType === value
                           ? 'border-[#0066FF] bg-[#0066FF]/5 text-[#0066FF]'
                           : 'border-[#E2E4E6] dark:border-[#30363D] text-[#4E525A] dark:text-[#8B949E] hover:border-[#0066FF]/50'

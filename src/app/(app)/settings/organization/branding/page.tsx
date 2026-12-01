@@ -178,7 +178,7 @@ export default function BrandingPage() {
       />
 
       {!apiAvailable && (
-        <div className="mb-4 flex items-center gap-2 px-4 py-3 rounded-[10px] bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-400">
+        <div className="mb-4 flex items-center gap-2 px-4 py-3 rounded-[14px] bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-400">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span className="text-sm">Configuration locale uniquement - Les données seront synchronisées une fois le serveur disponible</span>
         </div>

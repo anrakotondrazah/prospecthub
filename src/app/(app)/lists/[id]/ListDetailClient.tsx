@@ -487,7 +487,7 @@ function AddLeadsModal({ isOpen, onClose, onAddLeads, availableLeads }: {
                   <button
                     key={lead.id}
                     onClick={() => toggleLead(lead.id)}
-                    className={`w-full flex items-center gap-3 p-3 rounded-[10px] border-2 transition-all ${
+                    className={`w-full flex items-center gap-3 p-3 rounded-[14px] border-2 transition-all ${
                       isSelected ? 'border-foreground bg-muted' : 'border-border hover:border-muted-foreground'
                     }`}
                   >

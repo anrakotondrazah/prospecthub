@@ -187,7 +187,7 @@ export function CreateViewModal({
                   type="button"
                   onClick={() => setIsShared(false)}
                   disabled={isLoading}
-                  className={`p-4 rounded-[10px] border transition-all duration-200 ${
+                  className={`p-4 rounded-[14px] border transition-all duration-200 ${
                     !isShared
                       ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
                       : 'border-black/[0.08] hover:border-black/[0.12] hover:bg-black/[0.02]'
@@ -206,7 +206,7 @@ export function CreateViewModal({
                   type="button"
                   onClick={() => setIsShared(true)}
                   disabled={isLoading}
-                  className={`p-4 rounded-[10px] border transition-all duration-200 ${
+                  className={`p-4 rounded-[14px] border transition-all duration-200 ${
                     isShared
                       ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
                       : 'border-black/[0.08] hover:border-black/[0.12] hover:bg-black/[0.02]'

@@ -242,7 +242,7 @@ export default function OnboardingPage() {
                     <button
                       key={item.id}
                       onClick={() => toggleIndustry(item.id)}
-                      className={`flex items-center gap-3 p-3 rounded-[10px] border-2 transition-all text-left ${
+                      className={`flex items-center gap-3 p-3 rounded-[14px] border-2 transition-all text-left ${
                         selectedIndustries.includes(item.id)
                           ? 'border-[#17191F] bg-[#F5F7F9]'
                           : 'border-[#E2E4E6] hover:border-[#C9CCD0]'
@@ -271,7 +271,7 @@ export default function OnboardingPage() {
                     <button
                       key={item.id}
                       onClick={() => { setCompanySize(item.id); setError(null) }}
-                      className={`p-3 rounded-[10px] border text-sm transition-all ${
+                      className={`p-3 rounded-[14px] border text-sm transition-all ${
                         companySize === item.id
                           ? 'border-[#17191F] bg-[#F5F7F9] font-medium'
                           : 'border-[#E2E4E6] hover:border-[#C9CCD0]'
@@ -311,7 +311,7 @@ export default function OnboardingPage() {
                     <button
                       key={item.id}
                       onClick={() => toggleIndustry(item.id)}
-                      className={`p-3 rounded-[10px] border text-sm transition-all text-left ${
+                      className={`p-3 rounded-[14px] border text-sm transition-all text-left ${
                         selectedIndustries.includes(item.id)
                           ? 'border-[#17191F] bg-[#F5F7F9] font-medium'
                           : 'border-[#E2E4E6] hover:border-[#C9CCD0]'
@@ -330,7 +330,7 @@ export default function OnboardingPage() {
                     <button
                       key={item.id}
                       onClick={() => toggleRegion(item.id)}
-                      className={`p-3 rounded-[10px] border text-sm transition-all ${
+                      className={`p-3 rounded-[14px] border text-sm transition-all ${
                         selectedRegions.includes(item.id)
                           ? 'border-[#17191F] bg-[#F5F7F9] font-medium'
                           : 'border-[#E2E4E6] hover:border-[#C9CCD0]'

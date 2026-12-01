@@ -34,7 +34,7 @@ export function ThemeSettings() {
           <button
             key={option.value}
             onClick={() => setTheme(option.value)}
-            className={`flex flex-col items-center gap-2 p-4 rounded-[10px] border-2 transition-all duration-200 ${
+            className={`flex flex-col items-center gap-2 p-4 rounded-[14px] border-2 transition-all duration-200 ${
               theme === option.value
                 ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#58A6FF]/10'
                 : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/30 dark:hover:border-[#58A6FF]/30'

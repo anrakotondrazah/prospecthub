@@ -165,7 +165,7 @@ export function PropertyField({
         const selectedValues = (getCurrentValue() as string[]) || []
         return (
           <div className="space-y-2">
-            <div className="flex flex-wrap gap-1.5 min-h-[38px] p-2 bg-white/80 dark:bg-[#0D1117]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px]">
+            <div className="flex flex-wrap gap-1.5 min-h-[38px] p-2 bg-white/80 dark:bg-[#0D1117]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[14px]">
               {selectedValues.length > 0 ? (
                 selectedValues.map((val) => {
                   const option = property.options?.find(o => o.value === val)

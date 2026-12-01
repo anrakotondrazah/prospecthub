@@ -521,7 +521,7 @@ export default function EmailIntegrationPage() {
 
           {testResult && (
             <div
-              className={`mt-3 p-3 rounded-[10px] text-sm ${
+              className={`mt-3 p-3 rounded-[14px] text-sm ${
                 testResult.success
                   ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
                   : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'

@@ -144,7 +144,7 @@ export default function TwoFactorAuthPage() {
             ].map((option) => (
               <label
                 key={option.value}
-                className={`flex items-center justify-between p-4 rounded-[10px] border-2 cursor-pointer transition-all ${
+                className={`flex items-center justify-between p-4 rounded-[14px] border-2 cursor-pointer transition-all ${
                   settings.policy === option.value
                     ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#58A6FF]/10'
                     : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/30'

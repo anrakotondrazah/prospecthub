@@ -211,7 +211,7 @@ export function AddStepModal({
                 {STEP_TYPE_OPTIONS.map((option) => (
                   <label
                     key={option.value}
-                    className={`flex flex-col items-center gap-2 p-3 rounded-[10px] border cursor-pointer transition-all ${
+                    className={`flex flex-col items-center gap-2 p-3 rounded-[14px] border cursor-pointer transition-all ${
                       stepType === option.value
                         ? 'border-[#0066FF] bg-[#0066FF]/5'
                         : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.16] dark:hover:border-[#484F58]'

@@ -178,7 +178,7 @@ export default function SubscriptionPage() {
             {limits.map((limit) => {
               const percentage = (limit.current / limit.max) * 100
               return (
-                <div key={limit.name} className="p-4 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D]">
+                <div key={limit.name} className="p-4 rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D]">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
                       {limit.name}
@@ -210,7 +210,7 @@ export default function SubscriptionPage() {
             {plans.map((plan) => (
               <div
                 key={plan.id}
-                className={`p-4 rounded-[10px] border ${
+                className={`p-4 rounded-[14px] border ${
                   plan.current
                     ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10'
                     : 'border-[#E2E4E6] dark:border-[#30363D]'

@@ -184,7 +184,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
                 type="button"
                 onClick={() => setType('static')}
                 disabled={isLoading}
-                className={`p-4 rounded-[10px] border transition-all duration-200 ${
+                className={`p-4 rounded-[14px] border transition-all duration-200 ${
                   type === 'static'
                     ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
                     : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.12] dark:hover:border-[#30363D] hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
@@ -209,7 +209,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
                 type="button"
                 onClick={() => setType('dynamic')}
                 disabled={isLoading}
-                className={`p-4 rounded-[10px] border transition-all duration-200 ${
+                className={`p-4 rounded-[14px] border transition-all duration-200 ${
                   type === 'dynamic'
                     ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
                     : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.12] dark:hover:border-[#30363D] hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'

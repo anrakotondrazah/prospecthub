@@ -157,7 +157,7 @@ function SortableStepItem({ step, onEdit, onDelete }: SortableStepItemProps) {
         <div className="flex-1 min-w-0">
           {/* Header: type badge + step number */}
           <div className="flex items-center gap-2 mb-2">
-            <span className={`inline-flex px-2 py-0.5 text-[10px] font-semibold uppercase rounded ${config.lightColor} text-[#0D0F14] dark:text-[#E6EDF3]`}>
+            <span className={`inline-flex px-2 py-0.5 text-[10px] font-semibold uppercase rounded-full ${config.lightColor} text-[#0D0F14] dark:text-[#E6EDF3]`}>
               {config.label}
             </span>
             <span className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">

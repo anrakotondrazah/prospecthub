@@ -149,12 +149,12 @@ const mockRoles: Role[] = [
 
 // Role badge colors
 const roleBadgeColors: Record<string, string> = {
-  Admin: 'bg-red-500 dark:bg-red-600',
-  Manager: 'bg-blue-500 dark:bg-blue-600',
-  Sales: 'bg-green-500 dark:bg-green-600',
-  Marketing: 'bg-purple-500 dark:bg-purple-600',
-  Support: 'bg-orange-500 dark:bg-orange-600',
-  Viewer: 'bg-gray-500 dark:bg-gray-600',
+  Admin: 'bg-[#B42318] dark:bg-[#F87171]',
+  Manager: 'bg-[#0066FF] dark:bg-[#58A6FF] dark:bg-blue-600',
+  Sales: 'bg-[#147A3A] dark:bg-[#4ADE80] dark:bg-green-600',
+  Marketing: 'bg-[#8B5CF6] dark:bg-[#A78BFA] dark:bg-purple-600',
+  Support: 'bg-[#F97316] dark:bg-[#FB923C] dark:bg-orange-600',
+  Viewer: 'bg-[#9BA0A6] dark:bg-[#8B949E]',
 }
 
 export default function RolesPage() {
@@ -237,7 +237,7 @@ export default function RolesPage() {
                 <div className="flex items-start gap-3">
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                      roleBadgeColors[role.name] || 'bg-gray-500'
+                      roleBadgeColors[role.name] || 'bg-[#9BA0A6]'
                     }`}
                   >
                     <Shield className="w-5 h-5 text-white" />
@@ -276,7 +276,7 @@ export default function RolesPage() {
                 <div className="flex items-center gap-3">
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                      roleBadgeColors[selectedRole.name] || 'bg-gray-500'
+                      roleBadgeColors[selectedRole.name] || 'bg-[#9BA0A6]'
                     }`}
                   >
                     <Shield className="w-5 h-5 text-white" />

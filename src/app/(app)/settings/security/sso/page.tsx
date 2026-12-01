@@ -365,7 +365,7 @@ export default function SSOPage() {
 
           {testResult && (
             <div
-              className={`mt-4 p-3 rounded-[10px] ${
+              className={`mt-4 p-3 rounded-[14px] ${
                 testResult.success
                   ? 'bg-[#E8F5E9] dark:bg-[#147A3A]/20 text-[#147A3A] dark:text-[#4ADE80]'
                   : 'bg-red-50 dark:bg-red-900/20 text-[#B42318] dark:text-red-400'

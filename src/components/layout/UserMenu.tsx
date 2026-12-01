@@ -138,7 +138,7 @@ export function UserMenu({ user, organizationName }: UserMenuProps) {
         aria-haspopup="menu"
         aria-label={`Menu de ${displayName}`}
       >
-        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#0066FF] to-[#0052CC] dark:from-[#58A6FF] dark:to-[#1F6FEB] flex items-center justify-center text-white text-sm font-medium shadow-sm">
+        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] dark:from-[#58A6FF] dark:to-[#1F6FEB] flex items-center justify-center text-white text-sm font-medium shadow-sm">
           {initials}
         </div>
         <div className="flex-1 min-w-0">

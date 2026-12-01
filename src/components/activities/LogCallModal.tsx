@@ -140,7 +140,7 @@ export function LogCallModal({
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="Ex: Appel de qualification"
-              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
               disabled={isLoading}
               maxLength={255}
             />
@@ -160,11 +160,11 @@ export function LogCallModal({
                   disabled={isLoading}
                   className={`flex items-center gap-2 px-4 py-3 rounded-[10px] text-sm font-medium transition-all duration-200 ${
                     outcome === o.value
-                      ? 'bg-[#0066FF]/10 border-2 border-[#0066FF] text-[#0066FF]'
+                      ? 'bg-[#7C3AED]/10 border-2 border-[#7C3AED] text-[#7C3AED]'
                       : 'bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
                   }`}
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={outcome === o.value ? '#0066FF' : o.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={outcome === o.value ? '#7C3AED' : o.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d={o.icon} />
                   </svg>
                   {o.label}
@@ -187,7 +187,7 @@ export function LogCallModal({
                   disabled={isLoading}
                   className={`px-4 py-2 rounded-[10px] text-sm font-medium transition-all duration-200 ${
                     duration === d.toString()
-                      ? 'bg-[#0066FF]/10 border-2 border-[#0066FF] text-[#0066FF]'
+                      ? 'bg-[#7C3AED]/10 border-2 border-[#7C3AED] text-[#7C3AED]'
                       : 'bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
                   }`}
                 >
@@ -202,7 +202,7 @@ export function LogCallModal({
                 value={duration}
                 onChange={(e) => setDuration(e.target.value)}
                 placeholder="Autre"
-                className="flex-1 px-4 py-2 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+                className="flex-1 px-4 py-2 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
                 disabled={isLoading}
               />
             </div>
@@ -219,7 +219,7 @@ export function LogCallModal({
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Résumez la conversation..."
               rows={3}
-              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D] resize-none"
+              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D] resize-none"
               disabled={isLoading}
             />
           </div>

@@ -24,8 +24,8 @@ export function AutomationStats({ stats, lastTriggeredAt }: AutomationStatsProps
         {/* Triggered */}
         <div className="p-4 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[14px]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
-              <Zap className="w-5 h-5 text-[#0066FF]" />
+            <div className="w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 flex items-center justify-center">
+              <Zap className="w-5 h-5 text-[#7C3AED]" />
             </div>
             <div>
               <p className="text-2xl font-bold text-[#0D0F14] dark:text-[#E6EDF3]">

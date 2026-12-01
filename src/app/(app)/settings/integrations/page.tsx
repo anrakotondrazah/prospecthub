@@ -179,9 +179,9 @@ export default function IntegrationsPage() {
           <Link
             key={link.href}
             href={link.href}
-            className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-4 hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors group"
+            className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-4 hover:border-[#7C3AED] dark:hover:border-[#58A6FF] transition-colors group"
           >
-            <div className="w-10 h-10 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117] flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] mb-3 group-hover:bg-[#0066FF]/10 group-hover:text-[#0066FF] dark:group-hover:bg-[#58A6FF]/10 dark:group-hover:text-[#58A6FF] transition-colors">
+            <div className="w-10 h-10 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117] flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] mb-3 group-hover:bg-[#7C3AED]/10 group-hover:text-[#7C3AED] dark:group-hover:bg-[#58A6FF]/10 dark:group-hover:text-[#58A6FF] transition-colors">
               {link.icon}
             </div>
             <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-0.5">
@@ -198,7 +198,7 @@ export default function IntegrationsPage() {
           onClick={() => setSelectedCategory(null)}
           className={`px-4 py-2 text-sm font-medium rounded-[10px] transition-all ${
             selectedCategory === null
-              ? 'bg-[#0066FF] text-white'
+              ? 'bg-[#7C3AED] text-white'
               : 'bg-[#F5F7F9] dark:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E8EAED] dark:hover:bg-[#161B22]'
           }`}
         >
@@ -210,7 +210,7 @@ export default function IntegrationsPage() {
             onClick={() => setSelectedCategory(cat)}
             className={`px-4 py-2 text-sm font-medium rounded-[10px] transition-all ${
               selectedCategory === cat
-                ? 'bg-[#0066FF] text-white'
+                ? 'bg-[#7C3AED] text-white'
                 : 'bg-[#F5F7F9] dark:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E8EAED] dark:hover:bg-[#161B22]'
             }`}
           >
@@ -225,7 +225,7 @@ export default function IntegrationsPage() {
           const isClickable = integration.status !== 'coming_soon' && integration.href
           const cardClassName = `bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5 transition-all ${
             isClickable
-              ? 'hover:border-[#0066FF] dark:hover:border-[#58A6FF] hover:shadow-md cursor-pointer'
+              ? 'hover:border-[#7C3AED] dark:hover:border-[#58A6FF] hover:shadow-md cursor-pointer'
               : 'opacity-70'
           }`
 
@@ -254,7 +254,7 @@ export default function IntegrationsPage() {
                 </div>
               </div>
               {isClickable && (
-                <div className="mt-4 flex items-center justify-end gap-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF]">
+                <div className="mt-4 flex items-center justify-end gap-2 text-sm font-medium text-[#7C3AED] dark:text-[#58A6FF]">
                   <span>Configurer</span>
                   <ArrowRight className="w-4 h-4" />
                 </div>
@@ -281,7 +281,7 @@ export default function IntegrationsPage() {
         </h2>
         <Link
           href="/settings/integrations/api-keys"
-          className="block bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6 hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors group"
+          className="block bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6 hover:border-[#7C3AED] dark:hover:border-[#58A6FF] transition-colors group"
         >
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-[14px] bg-[#0D1117] dark:bg-[#F5F7F9] flex items-center justify-center">
@@ -294,7 +294,7 @@ export default function IntegrationsPage() {
               <p className="text-xs text-[#4E525A] dark:text-[#8B949E] mb-3">
                 Generez des cles API et configurez des webhooks pour integrer ProspectHub
               </p>
-              <span className="inline-flex items-center gap-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] group-hover:gap-3 transition-all">
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-[#7C3AED] dark:text-[#58A6FF] group-hover:gap-3 transition-all">
                 Gerer les cles
                 <ArrowRight className="w-4 h-4" />
               </span>

@@ -122,10 +122,10 @@ export default function AddOnsPage() {
               {activeAddOns.map((addOn) => (
                 <div
                   key={addOn.id}
-                  className="p-4 rounded-[14px] border border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10"
+                  className="p-4 rounded-[14px] border border-[#7C3AED] bg-[#7C3AED]/5 dark:bg-[#7C3AED]/10"
                 >
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 flex items-center justify-center text-[#0066FF]">
+                    <div className="w-10 h-10 rounded-[10px] bg-[#7C3AED]/10 flex items-center justify-center text-[#7C3AED]">
                       {getTypeIcon(addOn.type)}
                     </div>
                     <div className="flex-1">
@@ -156,7 +156,7 @@ export default function AddOnsPage() {
                         </div>
                         <button
                           onClick={() => handleModify(addOn)}
-                          className="h-8 px-3 text-xs font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/10 transition-colors"
+                          className="h-8 px-3 text-xs font-medium text-[#7C3AED] border border-[#7C3AED] rounded-[10px] hover:bg-[#7C3AED]/10 transition-colors"
                         >
                           Modifier
                         </button>
@@ -202,7 +202,7 @@ export default function AddOnsPage() {
                       </div>
                       <button
                         onClick={() => handlePurchase(addOn)}
-                        className="h-8 px-3 text-xs font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
+                        className="h-8 px-3 text-xs font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
                       >
                         Ajouter
                       </button>
@@ -251,7 +251,7 @@ export default function AddOnsPage() {
               </button>
               <button
                 onClick={() => setShowModifyModal(false)}
-                className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
+                className="flex-1 h-10 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
               >
                 Confirmer
               </button>

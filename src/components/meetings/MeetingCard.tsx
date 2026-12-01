@@ -214,8 +214,8 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
                   className="w-5 h-5 rounded-full"
                 />
               ) : (
-                <div className="w-5 h-5 rounded-full bg-[#0066FF]/10 flex items-center justify-center">
-                  <span className="text-[9px] font-medium text-[#0066FF]">
+                <div className="w-5 h-5 rounded-full bg-[#7C3AED]/10 flex items-center justify-center">
+                  <span className="text-[9px] font-medium text-[#7C3AED]">
                     {meeting.organizer.first_name?.[0]}{meeting.organizer.last_name?.[0]}
                   </span>
                 </div>

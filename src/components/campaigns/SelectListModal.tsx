@@ -138,7 +138,7 @@ export function SelectListModal({
               placeholder="Rechercher une liste..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF] text-sm"
+              className="w-full pl-10 pr-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] text-sm"
             />
           </div>
 
@@ -194,8 +194,8 @@ export function SelectListModal({
                   onClick={() => setSelectedId(list.id)}
                   className={`w-full flex items-center justify-between p-4 rounded-[14px] border-2 transition-all ${
                     selectedId === list.id
-                      ? 'border-[#0066FF] bg-[#0066FF]/5'
-                      : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/50'
+                      ? 'border-[#7C3AED] bg-[#7C3AED]/5'
+                      : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#7C3AED]/50'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -203,7 +203,7 @@ export function SelectListModal({
                     <div
                       className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
                         selectedId === list.id
-                          ? 'border-[#0066FF] bg-[#0066FF]'
+                          ? 'border-[#7C3AED] bg-[#7C3AED]'
                           : 'border-[#C5C9CE] dark:border-[#484F58]'
                       }`}
                     >

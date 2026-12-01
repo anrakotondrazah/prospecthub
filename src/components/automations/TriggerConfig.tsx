@@ -61,7 +61,7 @@ export function TriggerConfig({
                 onChange={(e) =>
                   handleChange('from_stage_id', e.target.value ? Number(e.target.value) : undefined)
                 }
-                className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
               >
                 <option value="">Toutes les etapes</option>
                 {pipelineStages.map((stage) => (
@@ -80,7 +80,7 @@ export function TriggerConfig({
                 onChange={(e) =>
                   handleChange('to_stage_id', e.target.value ? Number(e.target.value) : undefined)
                 }
-                className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
               >
                 <option value="">Selectionnez une etape</option>
                 {pipelineStages.map((stage) => (
@@ -111,7 +111,7 @@ export function TriggerConfig({
                   const clamped = Number.isNaN(val) ? 7 : Math.min(365, Math.max(1, val))
                   handleChange('stale_days', clamped)
                 }}
-                className="w-32 px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                className="w-32 px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
               />
               <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">jours</span>
             </div>
@@ -132,7 +132,7 @@ export function TriggerConfig({
               onChange={(e) =>
                 handleChange('form_id', e.target.value ? Number(e.target.value) : undefined)
               }
-              className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+              className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
             >
               <option value="">Selectionnez un formulaire</option>
               {forms.map((form) => (
@@ -153,7 +153,7 @@ export function TriggerConfig({
             <select
               value={config.field_changed ?? ''}
               onChange={(e) => handleChange('field_changed', e.target.value || undefined)}
-              className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+              className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
             >
               <option value="">Tous les champs</option>
               {availableFields.length > 0 ? (

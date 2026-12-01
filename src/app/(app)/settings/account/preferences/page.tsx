@@ -97,7 +97,7 @@ export default function PreferencesPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div
-          className="animate-spin w-8 h-8 border-2 border-[#0066FF] border-t-transparent rounded-full"
+          className="animate-spin w-8 h-8 border-2 border-[#7C3AED] border-t-transparent rounded-full"
           role="status"
           aria-label="Chargement en cours"
         />
@@ -111,7 +111,7 @@ export default function PreferencesPage() {
         <p className="text-sm text-[#B42318] dark:text-red-400 mb-3">{error}</p>
         <button
           onClick={() => window.location.reload()}
-          className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/10 transition-colors"
+          className="h-9 px-4 text-sm font-medium text-[#7C3AED] border border-[#7C3AED] rounded-[10px] hover:bg-[#7C3AED]/10 transition-colors"
         >
           Réessayer
         </button>
@@ -176,7 +176,7 @@ export default function PreferencesPage() {
                 id="language"
                 value={form.language}
                 onChange={(e) => setForm((prev) => ({ ...prev, language: e.target.value as Language }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors cursor-pointer"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors cursor-pointer"
               >
                 {languageOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -197,7 +197,7 @@ export default function PreferencesPage() {
                 id="homePage"
                 value={form.homePage}
                 onChange={(e) => setForm((prev) => ({ ...prev, homePage: e.target.value as HomePage }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors cursor-pointer"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors cursor-pointer"
               >
                 {homePageOptions.map((option) => (
                   <option key={option.value} value={option.value}>

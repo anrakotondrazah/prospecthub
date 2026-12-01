@@ -3,8 +3,7 @@
 import { useState, useCallback, useRef } from 'react'
 import { FillButton } from '@/components/ui/buttons'
 import { parseCSV, autoMapColumns, LEAD_FIELD_MAPPINGS } from '@/lib/utils/csv'
-import { Loader } from '@/components/ui/Loader'
-import { ProgressBar } from '@/components/ui/ProgressBar'
+import { LogoProgress } from '@/components/ui/LogoProgress'
 
 interface ImportCSVModalProps {
   isOpen: boolean
@@ -120,23 +119,21 @@ export function ImportCSVModal({ isOpen, onClose, onImport, fieldLabels, title =
     try {
       const leads = getMappedLeads()
       const total = leads.length
+      const BATCH_SIZE = 25
+      let successCount = 0
+      let errorCount = 0
+
       setImportProgress({ current: 0, total })
 
-      // Simulate progress updates during import
-      const progressInterval = setInterval(() => {
-        setImportProgress((prev) => {
-          if (prev.current >= prev.total - 1) {
-            clearInterval(progressInterval)
-            return prev
-          }
-          return { ...prev, current: Math.min(prev.current + Math.ceil(total / 10), prev.total - 1) }
-        })
-      }, 200)
+      for (let i = 0; i < leads.length; i += BATCH_SIZE) {
+        const batch = leads.slice(i, i + BATCH_SIZE)
+        const result = await onImport(batch)
+        successCount += result.success
+        errorCount += result.errors
+        setImportProgress({ current: Math.min(i + BATCH_SIZE, total), total })
+      }
 
-      const result = await onImport(leads)
-      clearInterval(progressInterval)
-      setImportProgress({ current: total, total })
-      setImportResult(result)
+      setImportResult({ success: successCount, errors: errorCount })
       setStep('done')
     } catch (err) {
       console.error('Erreur import CSV:', err)
@@ -287,17 +284,16 @@ export function ImportCSVModal({ isOpen, onClose, onImport, fieldLabels, title =
 
             {step === 'importing' && (
               <div className="py-12 px-4">
-                <div className="flex justify-center mb-6">
-                  <Loader size="lg" />
+                <div className="flex flex-col items-center gap-6">
+                  <LogoProgress
+                    value={importProgress.total > 0 ? (importProgress.current / importProgress.total) * 100 : 0}
+                    label="Import en cours"
+                    className="w-32 h-32"
+                  />
+                  <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
+                    Import de {importProgress.current} leads sur {importProgress.total}...
+                  </p>
                 </div>
-                <ProgressBar
-                  value={importProgress.total > 0 ? (importProgress.current / importProgress.total) * 100 : 0}
-                  label={`Import de ${importProgress.current} leads sur ${importProgress.total}...`}
-                  showPercentage
-                  size="lg"
-                  animated
-                  className="max-w-md mx-auto"
-                />
               </div>
             )}
 

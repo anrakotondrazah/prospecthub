@@ -62,7 +62,7 @@ export function KanbanColumn({ stage, deals, totalValue }: KanbanColumnProps) {
       <div
         ref={setNodeRef}
         className={`p-3 space-y-2.5 min-h-[400px] transition-colors duration-200 ${
-          isOver ? 'bg-[#0066FF]/5 dark:bg-[#58A6FF]/5' : ''
+          isOver ? 'bg-[#7C3AED]/5 dark:bg-[#58A6FF]/5' : ''
         }`}
       >
         <SortableContext items={deals.map((d) => d.id)} strategy={verticalListSortingStrategy}>

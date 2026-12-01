@@ -27,8 +27,8 @@ export function TextSizeSelector() {
             onClick={() => setTextSize(option.value)}
             className={`flex-1 flex flex-col items-center gap-1 p-4 rounded-[10px] border-2 transition-all duration-200 ${
               textSize === option.value
-                ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#58A6FF]/10'
-                : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/30 dark:hover:border-[#58A6FF]/30'
+                ? 'border-[#7C3AED] bg-[#7C3AED]/5 dark:bg-[#58A6FF]/10'
+                : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#7C3AED]/30 dark:hover:border-[#58A6FF]/30'
             }`}
             aria-label={`Taille ${option.label}`}
             aria-pressed={textSize === option.value}
@@ -36,7 +36,7 @@ export function TextSizeSelector() {
             <span
               className={`font-medium transition-colors ${
                 textSize === option.value
-                  ? 'text-[#0066FF] dark:text-[#58A6FF]'
+                  ? 'text-[#7C3AED] dark:text-[#58A6FF]'
                   : 'text-[#0D0F14] dark:text-[#E6EDF3]'
               }`}
               style={{
@@ -53,7 +53,7 @@ export function TextSizeSelector() {
             <span
               className={`text-sm ${
                 textSize === option.value
-                  ? 'text-[#0066FF] dark:text-[#58A6FF]'
+                  ? 'text-[#7C3AED] dark:text-[#58A6FF]'
                   : 'text-[#0D0F14] dark:text-[#E6EDF3]'
               }`}
             >

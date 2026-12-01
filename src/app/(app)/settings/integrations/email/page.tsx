@@ -145,8 +145,8 @@ export default function EmailIntegrationPage() {
               onClick={() => setProvider('resend')}
               className={`p-4 rounded-[14px] border-2 text-left transition-all ${
                 provider === 'resend'
-                  ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10'
-                  : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/50'
+                  ? 'border-[#7C3AED] bg-[#7C3AED]/5 dark:bg-[#7C3AED]/10'
+                  : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#7C3AED]/50'
               }`}
             >
               <div className="flex items-center gap-3 mb-2">
@@ -170,8 +170,8 @@ export default function EmailIntegrationPage() {
               onClick={() => setProvider('smtp')}
               className={`p-4 rounded-[14px] border-2 text-left transition-all ${
                 provider === 'smtp'
-                  ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10'
-                  : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/50'
+                  ? 'border-[#7C3AED] bg-[#7C3AED]/5 dark:bg-[#7C3AED]/10'
+                  : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#7C3AED]/50'
               }`}
             >
               <div className="flex items-center gap-3 mb-2">
@@ -194,8 +194,8 @@ export default function EmailIntegrationPage() {
               onClick={() => setProvider('sendgrid')}
               className={`p-4 rounded-[14px] border-2 text-left transition-all ${
                 provider === 'sendgrid'
-                  ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10'
-                  : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/50'
+                  ? 'border-[#7C3AED] bg-[#7C3AED]/5 dark:bg-[#7C3AED]/10'
+                  : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#7C3AED]/50'
               }`}
             >
               <div className="flex items-center gap-3 mb-2">
@@ -243,7 +243,7 @@ export default function EmailIntegrationPage() {
                     onChange={(e) =>
                       setResendConfig((prev) => ({ ...prev, apiKey: e.target.value }))
                     }
-                    className="w-full h-10 px-3 pr-10 font-mono bg-[#F5F6F8] dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                    className="w-full h-10 px-3 pr-10 font-mono bg-[#F5F6F8] dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                     placeholder="re_xxxxxxxxxxxxxxxx"
                   />
                   <button
@@ -260,7 +260,7 @@ export default function EmailIntegrationPage() {
                     href="https://resend.com/api-keys"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0066FF] dark:text-[#58A6FF] hover:underline"
+                    className="text-[#7C3AED] dark:text-[#58A6FF] hover:underline"
                   >
                     resend.com
                   </a>
@@ -277,7 +277,7 @@ export default function EmailIntegrationPage() {
                   onChange={(e) =>
                     setResendConfig((prev) => ({ ...prev, domain: e.target.value }))
                   }
-                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                   placeholder="mail.votredomaine.com"
                 />
               </div>
@@ -295,7 +295,7 @@ export default function EmailIntegrationPage() {
                   type="text"
                   value={smtpConfig.host}
                   onChange={(e) => setSmtpConfig((prev) => ({ ...prev, host: e.target.value }))}
-                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                   placeholder="smtp.example.com"
                 />
               </div>
@@ -308,7 +308,7 @@ export default function EmailIntegrationPage() {
                   type="text"
                   value={smtpConfig.port}
                   onChange={(e) => setSmtpConfig((prev) => ({ ...prev, port: e.target.value }))}
-                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                   placeholder="587"
                 />
               </div>
@@ -321,7 +321,7 @@ export default function EmailIntegrationPage() {
                   type="text"
                   value={smtpConfig.username}
                   onChange={(e) => setSmtpConfig((prev) => ({ ...prev, username: e.target.value }))}
-                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                   placeholder="user@example.com"
                 />
               </div>
@@ -337,7 +337,7 @@ export default function EmailIntegrationPage() {
                     onChange={(e) =>
                       setSmtpConfig((prev) => ({ ...prev, password: e.target.value }))
                     }
-                    className="w-full h-10 px-3 pr-10 font-mono bg-[#F5F6F8] dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                    className="w-full h-10 px-3 pr-10 font-mono bg-[#F5F6F8] dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                     placeholder="********"
                   />
                   <button
@@ -379,7 +379,7 @@ export default function EmailIntegrationPage() {
                   onChange={(e) =>
                     setSendgridConfig((prev) => ({ ...prev, apiKey: e.target.value }))
                   }
-                  className="w-full h-10 px-3 pr-10 font-mono bg-[#F5F6F8] dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="w-full h-10 px-3 pr-10 font-mono bg-[#F5F6F8] dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                   placeholder="SG.xxxxxxxxxxxxxxxx"
                 />
                 <button
@@ -397,7 +397,7 @@ export default function EmailIntegrationPage() {
         {/* DNS Configuration */}
         <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
           <div className="flex items-center gap-3 mb-4">
-            <Shield className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+            <Shield className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               Configuration DNS (DKIM/SPF/DMARC)
             </h2>
@@ -468,7 +468,7 @@ export default function EmailIntegrationPage() {
           </div>
 
           <div className="mt-4 flex items-center gap-3">
-            <button className="px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors">
+            <button className="px-4 py-2 text-sm font-medium text-[#7C3AED] dark:text-[#58A6FF] border border-[#7C3AED] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#7C3AED]/5 dark:hover:bg-[#58A6FF]/10 transition-colors">
               Revérifier DNS
             </button>
             <a
@@ -486,7 +486,7 @@ export default function EmailIntegrationPage() {
         {/* Test Email */}
         <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
           <div className="flex items-center gap-3 mb-4">
-            <Send className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+            <Send className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               Envoyer un email de test
             </h2>
@@ -497,13 +497,13 @@ export default function EmailIntegrationPage() {
               type="email"
               value={testEmail}
               onChange={(e) => setTestEmail(e.target.value)}
-              className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+              className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               placeholder="test@example.com"
             />
             <button
               onClick={handleSendTest}
               disabled={isTesting || !testEmail}
-              className="h-10 px-6 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors inline-flex items-center gap-2"
+              className="h-10 px-6 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] disabled:opacity-50 disabled:cursor-not-allowed transition-colors inline-flex items-center gap-2"
             >
               {isTesting ? (
                 <>

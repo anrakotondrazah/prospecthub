@@ -64,8 +64,8 @@ const sourceSans = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  title: "ProspectHub - CRM B2B",
-  description: "Plateforme CRM B2B pour gerer vos prospects, contacts et opportunites commerciales",
+  title: "urcrm",
+  description: "urcrm - Our CRM is Your CRM",
 };
 
 export default async function RootLayout({
@@ -92,6 +92,9 @@ export default async function RootLayout({
       lang={defaultLocale}
       className={`${fontVariables} h-full antialiased`}
     >
+      <head>
+        <link rel="manifest" href="/site.webmanifest" />
+      </head>
       <body className="min-h-full flex flex-col transition-colors duration-200">
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>

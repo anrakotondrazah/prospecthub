@@ -118,8 +118,8 @@ export default function AttributionPage() {
                 key={model.id}
                 className={`flex items-start gap-4 p-4 rounded-[14px] border cursor-pointer transition-all ${
                   selectedModel === model.id
-                    ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10'
-                    : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/50'
+                    ? 'border-[#7C3AED] bg-[#7C3AED]/5 dark:bg-[#7C3AED]/10'
+                    : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#7C3AED]/50'
                 }`}
               >
                 <input
@@ -128,7 +128,7 @@ export default function AttributionPage() {
                   value={model.id}
                   checked={selectedModel === model.id}
                   onChange={(e) => setSelectedModel(e.target.value)}
-                  className="mt-1 w-4 h-4 text-[#0066FF] border-[#E2E4E6] dark:border-[#30363D] focus:ring-[#0066FF]"
+                  className="mt-1 w-4 h-4 text-[#7C3AED] border-[#E2E4E6] dark:border-[#30363D] focus:ring-[#7C3AED]"
                 />
                 <div>
                   <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -154,7 +154,7 @@ export default function AttributionPage() {
           <select
             value={attributionWindow}
             onChange={(e) => setAttributionWindow(e.target.value)}
-            className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+            className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
           >
             <option value="7">7 jours</option>
             <option value="30">30 jours</option>
@@ -188,7 +188,7 @@ export default function AttributionPage() {
                       {deal.amount.toLocaleString('fr-FR')} EUR
                     </td>
                     <td className="py-3 px-2 text-right">
-                      <span className="inline-flex px-2 py-0.5 text-xs rounded-full bg-[#0066FF]/10 text-[#0066FF]">
+                      <span className="inline-flex px-2 py-0.5 text-xs rounded-full bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#A78BFA]/20 dark:text-[#A78BFA]">
                         {deal.attribution[selectedModel] || 0}%
                       </span>
                     </td>

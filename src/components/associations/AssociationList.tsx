@@ -116,7 +116,7 @@ export function AssociationList({
             <div className="flex-1 min-w-0">
               <Link
                 href={getEntityPath(association.related_type, association.related_uuid, association.related_id)}
-                className="text-sm font-medium text-[#0066FF] hover:underline truncate block"
+                className="text-sm font-medium text-[#7C3AED] hover:underline truncate block"
               >
                 {association.related_name}
               </Link>

@@ -428,7 +428,7 @@ export function SettingsClient({
                 {isLoadingPreferences ? (
                   <div className="flex items-center justify-center py-8">
                     <div
-                      className="animate-spin w-6 h-6 border-2 border-[#0066FF] border-t-transparent rounded-full"
+                      className="animate-spin w-6 h-6 border-2 border-[#7C3AED] border-t-transparent rounded-full"
                       role="status"
                       aria-label="Chargement en cours"
                     />
@@ -438,7 +438,7 @@ export function SettingsClient({
                     <p className="text-sm text-[#B42318] dark:text-red-400 mb-3">{preferencesError}</p>
                     <button
                       onClick={retryLoadPreferences}
-                      className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/10 transition-colors"
+                      className="h-9 px-4 text-sm font-medium text-[#7C3AED] border border-[#7C3AED] rounded-[10px] hover:bg-[#7C3AED]/10 transition-colors"
                     >
                       Reessayer
                     </button>
@@ -522,7 +522,7 @@ export function SettingsClient({
                       type="password"
                       value={passwordForm.currentPassword}
                       onChange={(e) => setPasswordForm(prev => ({ ...prev, currentPassword: e.target.value }))}
-                      className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                      className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                       autoComplete="current-password"
                     />
                   </div>
@@ -535,7 +535,7 @@ export function SettingsClient({
                       type="password"
                       value={passwordForm.newPassword}
                       onChange={(e) => setPasswordForm(prev => ({ ...prev, newPassword: e.target.value }))}
-                      className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                      className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                       autoComplete="new-password"
                       minLength={8}
                     />
@@ -550,14 +550,14 @@ export function SettingsClient({
                       type="password"
                       value={passwordForm.confirmPassword}
                       onChange={(e) => setPasswordForm(prev => ({ ...prev, confirmPassword: e.target.value }))}
-                      className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                      className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                       autoComplete="new-password"
                     />
                   </div>
                   <button
                     onClick={handleChangePassword}
                     disabled={isChangingPassword || !passwordForm.currentPassword || !passwordForm.newPassword || !passwordForm.confirmPassword}
-                    className="h-10 px-4 text-sm font-medium text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-[10px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] hover:bg-[#6D28D9] rounded-[10px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isChangingPassword ? 'Modification...' : 'Modifier le mot de passe'}
                   </button>
@@ -626,7 +626,7 @@ export function SettingsClient({
               {isLoadingTeam ? (
                 <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-8 flex items-center justify-center">
                   <div
-                    className="animate-spin w-6 h-6 border-2 border-[#0066FF] border-t-transparent rounded-full"
+                    className="animate-spin w-6 h-6 border-2 border-[#7C3AED] border-t-transparent rounded-full"
                     role="status"
                     aria-label="Chargement en cours"
                   />
@@ -656,7 +656,7 @@ export function SettingsClient({
                             key={member.id}
                             className="flex items-center gap-3 p-3 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]"
                           >
-                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#0066FF] to-[#0052CC] flex items-center justify-center text-white text-sm font-medium">
+                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] flex items-center justify-center text-white text-sm font-medium">
                               {member.first_name?.[0] || member.last_name?.[0] || '?'}
                             </div>
                             <div className="flex-1 min-w-0">
@@ -713,8 +713,8 @@ export function SettingsClient({
                             key={team.id}
                             className="flex items-center gap-3 p-3 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]"
                           >
-                            <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
-                              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0066FF" strokeWidth="2" className="dark:stroke-[#58A6FF]">
+                            <div className="w-10 h-10 rounded-[10px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+                              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="2" className="dark:stroke-[#58A6FF]">
                                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                                 <circle cx="9" cy="7" r="4" />
                                 <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
@@ -868,7 +868,7 @@ export function SettingsClient({
               </div>
               <button
                 onClick={() => setActiveTab('account')}
-                className="text-sm text-[#0066FF] dark:text-[#58A6FF] font-medium"
+                className="text-sm text-[#7C3AED] dark:text-[#58A6FF] font-medium"
               >
                 Voir details
               </button>

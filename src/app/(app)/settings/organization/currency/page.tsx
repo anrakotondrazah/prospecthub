@@ -144,7 +144,7 @@ export default function CurrencyPage() {
                   secondaryCurrencies: prev.secondaryCurrencies.filter((c) => c !== newPrimary),
                 }))
               }}
-              className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+              className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
             >
               {CURRENCIES.map((c) => (
                 <option key={c.code} value={c.code}>
@@ -266,7 +266,7 @@ export default function CurrencyPage() {
               id="displayFormat"
               value={form.displayFormat}
               onChange={(e) => setForm((prev) => ({ ...prev, displayFormat: e.target.value }))}
-              className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+              className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
             >
               {DISPLAY_FORMATS.map((f) => (
                 <option key={f.value} value={f.value}>

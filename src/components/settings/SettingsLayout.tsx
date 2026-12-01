@@ -19,14 +19,14 @@ export function SettingsLayout({ children, sidebar }: SettingsLayoutProps) {
   return (
     <div className="min-h-screen bg-[#FAFBFC] dark:bg-[#0D1117]">
       {/* Mobile header with toggle */}
-      <div className="md:hidden sticky top-0 z-40 bg-white dark:bg-[#161B22] border-b border-[#E2E4E6] dark:border-[#30363D] px-4 py-3">
+      <div className="md:hidden sticky top-0 z-40 bg-white dark:bg-[#161B22] border-b border-[#E2E4E6] dark:border-[#30363D] px-4 py-3 rounded-b-[14px]">
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className={cn(
             'flex items-center gap-2 text-sm font-medium transition-colors',
             'text-[#0D0F14] dark:text-[#E6EDF3]',
-            'hover:text-[#0066FF] dark:hover:text-[#58A6FF]'
+            'hover:text-[#7C3AED] dark:hover:text-[#58A6FF]'
           )}
           aria-expanded={isMobileMenuOpen}
           aria-controls="settings-sidebar-mobile"
@@ -71,9 +71,10 @@ export function SettingsLayout({ children, sidebar }: SettingsLayoutProps) {
           className={cn(
             'hidden md:block w-[280px] shrink-0',
             'bg-white dark:bg-[#161B22]',
-            'border-r border-[#E2E4E6] dark:border-[#30363D]',
-            'h-[calc(100vh-64px)] sticky top-16',
-            'overflow-y-auto'
+            'border border-[#E2E4E6] dark:border-[#30363D]',
+            'rounded-[14px] m-4 mr-0',
+            'h-[calc(100vh-64px-32px)] sticky top-[calc(64px+16px)]',
+            'overflow-y-auto shadow-sm'
           )}
         >
           {sidebar}
@@ -99,8 +100,8 @@ export function SettingsLayout({ children, sidebar }: SettingsLayoutProps) {
         <main
           className={cn(
             'flex-1 min-w-0',
-            'px-4 py-6 md:px-8 md:py-8 lg:px-12',
-            'max-w-4xl'
+            'p-4 md:p-6 lg:p-8',
+            'max-w-5xl'
           )}
         >
           {children}

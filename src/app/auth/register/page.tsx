@@ -129,7 +129,7 @@ export default function RegisterPage() {
               <path d="M2 12l10 5 10-5" stroke="#fff" strokeWidth="2" />
             </svg>
           </div>
-          <span className="text-xl font-semibold text-foreground">ProspectHub</span>
+          <span className="text-xl font-semibold text-foreground">urcrm</span>
         </Link>
 
         <div className="flex-1 flex flex-col justify-center max-w-[400px] mx-auto w-full">
@@ -304,7 +304,7 @@ export default function RegisterPage() {
         <div className="absolute top-[-50%] right-[-50%] w-full h-full bg-[radial-gradient(circle,rgba(255,255,255,0.05)_0%,transparent_70%)]" />
 
         <div className="relative z-10 max-w-[400px] text-white">
-          <h3 className="text-2xl font-bold mb-8">Pourquoi ProspectHub?</h3>
+          <h3 className="text-2xl font-bold mb-8">Pourquoi urcrm?</h3>
 
           <div className="space-y-6">
             <div className="flex gap-4">

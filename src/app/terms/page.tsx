@@ -1,8 +1,8 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'Conditions Générales d\'Utilisation | ProspectHub',
-  description: 'Conditions générales d\'utilisation de la plateforme ProspectHub.',
+  title: 'Conditions Générales d\'Utilisation | urcrm',
+  description: 'Conditions générales d\'utilisation de la plateforme urcrm.',
 }
 
 export default function TermsPage() {
@@ -19,7 +19,7 @@ export default function TermsPage() {
                 <path d="M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" className="text-white dark:text-[#17191F]" />
               </svg>
             </div>
-            <span className="text-xl font-semibold text-[#0D0F14] dark:text-white">ProspectHub</span>
+            <span className="text-xl font-semibold text-[#0D0F14] dark:text-white">urcrm</span>
           </Link>
 
           <div className="flex items-center gap-3">
@@ -61,10 +61,10 @@ export default function TermsPage() {
                 1. Objet
               </h2>
               <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed mb-4">
-                Les présentes Conditions Générales d&apos;Utilisation (CGU) régissent l&apos;accès et l&apos;utilisation de la plateforme ProspectHub, un service SaaS de gestion de la prospection commerciale.
+                Les présentes Conditions Générales d&apos;Utilisation (CGU) régissent l&apos;accès et l&apos;utilisation de la plateforme urcrm, un service SaaS de gestion de la prospection commerciale.
               </p>
               <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
-                En accédant à ProspectHub, vous acceptez sans réserve les présentes CGU. Si vous n&apos;acceptez pas ces conditions, vous ne pouvez pas utiliser le service.
+                En accédant à urcrm, vous acceptez sans réserve les présentes CGU. Si vous n&apos;acceptez pas ces conditions, vous ne pouvez pas utiliser le service.
               </p>
             </div>
 
@@ -75,15 +75,15 @@ export default function TermsPage() {
               </h2>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#0066FF]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
-                    <strong className="text-[#0D0F14] dark:text-white">Service :</strong> la plateforme ProspectHub accessible en ligne.
+                    <strong className="text-[#0D0F14] dark:text-white">Service :</strong> la plateforme urcrm accessible en ligne.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#0066FF]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -91,7 +91,7 @@ export default function TermsPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#0066FF]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -163,7 +163,7 @@ export default function TermsPage() {
                 5. Propriété intellectuelle
               </h2>
               <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed mb-4">
-                ProspectHub et tous ses éléments (interface, logo, documentation, etc.) sont protégés par le droit de la propriété intellectuelle.
+                urcrm et tous ses éléments (interface, logo, documentation, etc.) sont protégés par le droit de la propriété intellectuelle.
               </p>
               <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
                 Toute reproduction, représentation, modification ou exploitation non autorisée est strictement interdite.
@@ -176,7 +176,7 @@ export default function TermsPage() {
                 6. Responsabilité
               </h2>
               <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed mb-4">
-                ProspectHub s&apos;efforce d&apos;assurer la disponibilité et la sécurité du Service, mais ne garantit pas l&apos;absence d&apos;interruption ou d&apos;erreur.
+                urcrm s&apos;efforce d&apos;assurer la disponibilité et la sécurité du Service, mais ne garantit pas l&apos;absence d&apos;interruption ou d&apos;erreur.
               </p>
               <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
                 L&apos;Utilisateur reste seul responsable de l&apos;utilisation qu&apos;il fait du Service et de la conformité de ses actions avec la législation applicable.
@@ -192,7 +192,7 @@ export default function TermsPage() {
                 Vous pouvez demander la résiliation de votre compte à tout moment en contactant notre support via la page Contact.
               </p>
               <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
-                ProspectHub se réserve le droit de suspendre ou de résilier votre accès en cas de non-respect des présentes CGU.
+                urcrm se réserve le droit de suspendre ou de résilier votre accès en cas de non-respect des présentes CGU.
               </p>
             </div>
 
@@ -202,7 +202,7 @@ export default function TermsPage() {
                 8. Modification des CGU
               </h2>
               <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
-                ProspectHub se réserve le droit de modifier les présentes CGU à tout moment. Les modifications entrent en vigueur dès leur publication. Votre utilisation continue du Service vaut acceptation des nouvelles CGU.
+                urcrm se réserve le droit de modifier les présentes CGU à tout moment. Les modifications entrent en vigueur dès leur publication. Votre utilisation continue du Service vaut acceptation des nouvelles CGU.
               </p>
             </div>
 
@@ -222,7 +222,7 @@ export default function TermsPage() {
       {/* CTA Section */}
       <section className="pb-24 px-6">
         <div className="max-w-4xl mx-auto">
-          <div className="relative overflow-hidden rounded-[20px] border border-[#E2E4E6] dark:border-[#2D3039] bg-gradient-to-br from-[#0066FF] to-[#0052CC] p-12 text-center">
+          <div className="relative overflow-hidden rounded-[20px] border border-[#E2E4E6] dark:border-[#2D3039] bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] p-12 text-center">
             <div className="absolute inset-0 bg-white/5 backdrop-blur-sm" />
             <div className="relative">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
@@ -233,7 +233,7 @@ export default function TermsPage() {
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#0066FF] bg-white rounded-[10px] hover:bg-[#F5F7F9] transition-all shadow-lg"
+                className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#7C3AED] bg-white rounded-[10px] hover:bg-[#F5F7F9] transition-all shadow-lg"
               >
                 Contactez-nous
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -269,7 +269,7 @@ export default function TermsPage() {
               <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">Légal</h4>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/terms" className="text-sm text-[#0066FF] font-medium">
+                  <Link href="/terms" className="text-sm text-[#7C3AED] font-medium">
                     CGU
                   </Link>
                 </li>
@@ -296,7 +296,7 @@ export default function TermsPage() {
               </ul>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">ProspectHub</h4>
+              <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">urcrm</h4>
               <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6]">
                 La solution de prospection commerciale B2B pour PME françaises.
               </p>
@@ -304,7 +304,7 @@ export default function TermsPage() {
           </div>
           <div className="pt-8 border-t border-[#E2E4E6] dark:border-[#2D3039]">
             <p className="text-sm text-[#9BA0A6] dark:text-[#4E525A] text-center">
-              © 2026 ProspectHub. Tous droits réservés.
+              © 2026 urcrm. Tous droits réservés.
             </p>
           </div>
         </div>

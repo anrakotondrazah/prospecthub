@@ -178,8 +178,8 @@ export function SequenceDetailClient({
           {/* Header */}
           <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
             <div className="flex items-start gap-4 mb-6">
-              <div className="w-16 h-16 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center flex-shrink-0">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0066FF" strokeWidth="1.5">
+              <div className="w-16 h-16 rounded-[14px] bg-[#7C3AED]/10 flex items-center justify-center flex-shrink-0">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="1.5">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
@@ -229,7 +229,7 @@ export function SequenceDetailClient({
                   </FillButton>
                   <button
                     onClick={() => setShowEnrollModal(true)}
-                    className="px-4 py-2.5 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/5 rounded-[10px] transition-colors"
+                    className="px-4 py-2.5 text-sm font-medium text-[#7C3AED] hover:bg-[#7C3AED]/5 rounded-[10px] transition-colors"
                   >
                     Inscrire des leads
                   </button>
@@ -284,7 +284,7 @@ export function SequenceDetailClient({
               </h2>
               <button
                 onClick={() => setShowAddStepModal(true)}
-                className="px-3 py-1.5 text-xs font-medium text-[#0066FF] hover:bg-[#0066FF]/5 rounded-[10px] transition-colors"
+                className="px-3 py-1.5 text-xs font-medium text-[#7C3AED] hover:bg-[#7C3AED]/5 rounded-[10px] transition-colors"
               >
                 + Ajouter une étape
               </button>
@@ -333,7 +333,7 @@ export function SequenceDetailClient({
                         </span>
                         <span className={`px-2 py-1 text-xs font-medium rounded ${
                           enrollment.status === 'completed' ? 'bg-[#DCFCE7] dark:bg-[#16A34A]/10 text-[#16A34A]' :
-                          enrollment.status === 'active' ? 'bg-[#E3F2FD] dark:bg-[#0066FF]/10 text-[#0066FF]' :
+                          enrollment.status === 'active' ? 'bg-[#E3F2FD] dark:bg-[#7C3AED]/10 text-[#7C3AED]' :
                           'bg-[#F5F7F9] dark:bg-[#21262D] text-[#6B7280]'
                         }`}>
                           {enrollment.status === 'completed' ? 'Terminé' :

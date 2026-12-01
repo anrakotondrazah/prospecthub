@@ -127,7 +127,7 @@ export function ActionBuilder({
             </p>
             <button
               onClick={() => handleOpenModal()}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-[10px] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#7C3AED] hover:bg-[#7C3AED]/10 rounded-[10px] transition-colors"
             >
               <Plus className="w-4 h-4" />
               Ajouter une action
@@ -150,7 +150,7 @@ export function ActionBuilder({
 
             <button
               onClick={() => handleOpenModal()}
-              className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-[10px] transition-colors"
+              className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-[#7C3AED] hover:bg-[#7C3AED]/10 rounded-[10px] transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               Ajouter une action

@@ -87,7 +87,7 @@ export default function DashboardsSettingsPage() {
                       <span className={`inline-flex px-2 py-0.5 text-xs rounded-full ${
                         dashboard.type === 'standard'
                           ? 'bg-[#E2E4E6] dark:bg-[#30363D] text-[#4E525A] dark:text-[#8B949E]'
-                          : 'bg-[#0066FF]/10 text-[#0066FF]'
+                          : 'bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#A78BFA]/20 dark:text-[#A78BFA]'
                       }`}>
                         {dashboard.type === 'standard' ? 'Standard' : 'Personnalise'}
                       </span>
@@ -128,7 +128,7 @@ export default function DashboardsSettingsPage() {
                 id="defaultDashboard"
                 value={defaultDashboard}
                 onChange={(e) => setDefaultDashboard(e.target.value)}
-                className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               >
                 {dashboards.map(d => (
                   <option key={d.id} value={d.id}>{d.name}</option>
@@ -147,7 +147,7 @@ export default function DashboardsSettingsPage() {
                 aria-checked={autoRefresh}
                 onClick={() => setAutoRefresh(!autoRefresh)}
                 className={`relative w-11 h-6 rounded-full transition-colors ${
-                  autoRefresh ? 'bg-[#0066FF]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
+                  autoRefresh ? 'bg-[#7C3AED]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
                 }`}
               >
                 <span className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform ${
@@ -165,7 +165,7 @@ export default function DashboardsSettingsPage() {
                   id="refreshInterval"
                   value={refreshInterval}
                   onChange={(e) => setRefreshInterval(e.target.value)}
-                  className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 >
                   <option value="1">1 minute</option>
                   <option value="5">5 minutes</option>
@@ -192,7 +192,7 @@ export default function DashboardsSettingsPage() {
                   aria-checked={widget.enabled}
                   onClick={() => handleWidgetToggle(widget.id)}
                   className={`relative w-11 h-6 rounded-full transition-colors ${
-                    widget.enabled ? 'bg-[#0066FF]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
+                    widget.enabled ? 'bg-[#7C3AED]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
                   }`}
                 >
                   <span className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform ${

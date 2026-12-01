@@ -1,17 +1,17 @@
-# Graph Report - PROSPECTHUB  (2026-11-29)
+# Graph Report - PROSPECTHUB  (2026-12-01)
 
 ## Corpus Check
-- 388 files · ~302,762 words
+- 439 files · ~336,695 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .css 2, .ico 2, (none) 1)
 
 ## Summary
-- 2502 nodes · 4316 edges · 185 communities (172 shown, 13 thin omitted)
+- 2759 nodes · 4956 edges · 206 communities (191 shown, 15 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `696c8c84`
+- Built from commit: `700a2972`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,7 +32,7 @@
 - next
 - MeetingsPageClient.tsx
 - Audit Back-end et API - ProspectHub CRM
-- server.ts
+- presence/route.ts
 - CompaniesPageClient.tsx
 - TicketCard.tsx
 - cn
@@ -53,8 +53,8 @@
 - SettingsClient.tsx
 - Annexe A — Paramètres opérationnels des communications, appels et automatisations
 - A.3 E-mail — connexions, envoi, suivi et planification
-- AnimatedCheckbox
-- createClient
+- ProductsPageClient.tsx
+- DocumentList.tsx
 - tasks/[id]/page.tsx
 - leads/[id]/page.tsx
 - ListDetailClient.tsx
@@ -74,7 +74,7 @@
 - sequences/[id]/route.ts
 - A.12 Automatisations (workflows) — réglages, déclencheurs, actions et garde-fous
 - A.18 Ordre de construction étendu
-- buttons/index.tsx
+- SaveButton
 - associations/route.ts
 - Executor Backend Agent
 - Executor Feature Agent
@@ -86,13 +86,13 @@
 - A.4 Appels et téléphonie intégrés
 - Audit ProspectHub - Phase 0 : Preparation
 - Executor UI Agent
-- properties/companies/page.tsx
+- buttons/index.tsx
 - 6. Mon accès et ma sécurité
 - Explorer Agent
 - Planner Agent
 - DealsPageClient.tsx
 - views/index.ts
-- sequences/route.ts
+- server.ts
 - preferences/page.tsx
 - SuccessMessage.tsx
 - 10. Parcours utilisateur principaux
@@ -118,16 +118,16 @@
 - A.5 SMS
 - A.6 WhatsApp Business
 - A.8 Calendriers, rendez-vous et disponibilités
-- app/page.tsx
+- ConditionRow.tsx
 - 12. Badges et Status
 - 2. MENU DEROULANT AVATAR (Priorite HAUTE)
-- lucide-react
-- hooks/index.ts
+- audit-logs/page.tsx
+- AutomationsPageClient.tsx
 - Verification Accessibilite - Pages Settings
 - 4. Typographie
 - regional/page.tsx
 - 14. Points d'Amelioration
-- CampaignsPageClient.tsx
+- database.ts
 - AGENTS.md
 - 5. Composants UI
 - AUDIT EXHAUSTIF - Refactoring Settings ProspectHub
@@ -156,68 +156,88 @@
 - email-sending/page.tsx
 - data-quality/page.tsx
 - automation/sequences/page.tsx
-- roles/page.tsx
+- AnimatedCheckbox
 - subscription/page.tsx
 - import/page.tsx
 - app/layout.tsx
 - general/page.tsx
 - SequenceStepBuilder.tsx
 - GlobalSearch.tsx
-- database.ts
+- automations/index.tsx
 - NotificationDropdown.tsx
 - associations/page.tsx
 - pipelines/page.tsx
-- @supabase/ssr
-- react
+- LeadsTable.tsx
+- brand/page.tsx
 - workflows/page.tsx
 - TeamPresence
-- communications/templates/page.tsx
+- SettingsHeader.tsx
 - integrations/page.tsx
-- contacts/page.tsx
-- presets/page.tsx
-- properties/deals/page.tsx
-- tasks/page.tsx
+- FillButton
+- ListDetailClient.tsx
+- ActionConfigModal.tsx
+- TriggerType
 - preview/route.ts
 - data/properties/page.tsx
 - campaigns/route.ts
 - (app)/deals/page.tsx
-- SettingsHeader.tsx
-- buttons/index.tsx
-- 2. État existant observé dans le dépôt
+- AutomationDetailClient.tsx
+- createClient
+- automations/types.ts
 - 2fa/page.tsx
 - [userId]/route.ts
 - [uuid]/route.ts
 - preferences/route.ts
-- sequences/[uuid]/page.tsx
+- conditions/route.ts
+- Analyse Detaillee par Categorie
+- Verification TypeScript - Pages Settings
+- actions/route.ts
+- QuotesPageClient.tsx
+- automations/[id]/route.ts
+- base-entreprises/page.tsx
+- Interfaces CONFORMES
+- lucide-react
+- automations/route.ts
+- forms/[id]/route.ts
+- members/page.tsx
+- ACTIONS PRIORITAIRES
+- ARIA
+- forms/route.ts
+- quotes/[uuid]/page.tsx
+- next-intl
+- logs/route.ts
+- automations/[uuid]/page.tsx
+- Contraste
+- Labels
 
 ## God Nodes (most connected - your core abstractions)
-1. `createClient()` - 171 edges
-2. `react` - 165 edges
-3. `next` - 113 edges
+1. `createClient()` - 217 edges
+2. `react` - 175 edges
+3. `next` - 137 edges
 4. `SettingsHeader()` - 105 edges
 5. `createClient()` - 98 edges
-6. `FillButton` - 86 edges
-7. `lucide-react` - 67 edges
+6. `FillButton` - 96 edges
+7. `lucide-react` - 83 edges
 8. `SaveButton` - 67 edges
-9. `Loader()` - 47 edges
+9. `Loader()` - 49 edges
 10. `AnimatedCheckbox` - 35 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `2.1 Menu du compte` --references--> `SettingsClient()`  [INFERRED]
   00_REFERENCES/analysis/14_SPEC_MENU_COMPTE_ET_PARAMETRES.md → src/app/(app)/settings/SettingsClient.tsx
-- `2.2 Paramètres actuels` --references--> `ThemeSettings()`  [INFERRED]
-  00_REFERENCES/analysis/14_SPEC_MENU_COMPTE_ET_PARAMETRES.md → src/app/(app)/settings/ThemeSettings.tsx
-- `5. Formulaires` --references--> `CreateDealModal()`  [INFERRED]
-  audit/03-front.md → src/components/modals/CreateDealModal.tsx
-- `Correction recommandee pour ligne 122:` --references--> `CustomProperty`  [INFERRED]
-  VERIFY_TYPESCRIPT.md → src/components/properties/PropertyField.tsx
 - `Composants Settings - Types verifies` --references--> `ProfileImageUploadProps`  [INFERRED]
   VERIFY_TYPESCRIPT.md → src/components/settings/ProfileImageUpload.tsx
+- `Composants Settings - Types verifies` --references--> `SettingsLayoutProps`  [INFERRED]
+  VERIFY_TYPESCRIPT.md → src/components/settings/SettingsLayout.tsx
+- `Composants Settings - Types verifies` --references--> `SettingsSearchProps`  [INFERRED]
+  VERIFY_TYPESCRIPT.md → src/components/settings/SettingsSearch.tsx
+- `2.2 Paramètres actuels` --references--> `ThemeSettings()`  [INFERRED]
+  00_REFERENCES/analysis/14_SPEC_MENU_COMPTE_ET_PARAMETRES.md → src/app/(app)/settings/ThemeSettings.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (185 total, 13 thin omitted)
+## Communities (206 total, 15 thin omitted)
 
 ### Community 0 - "AssociateRecordModal.tsx"
 Cohesion: 0.22
@@ -229,23 +249,23 @@ Nodes (11): LanguageSwitcher(), setLocale(), useLocale(), useLocaleInfo(), defau
 
 ### Community 2 - "Loader"
 Cohesion: 0.10
-Nodes (21): CampaignsLoading(), CompaniesLoading(), DashboardLoading(), DealsLoading(), InboxLoading(), LeadsLoading(), ListsLoading(), Loading() (+13 more)
+Nodes (22): AutomationsLoading(), CampaignsLoading(), CompaniesLoading(), DashboardLoading(), DealsLoading(), InboxLoading(), LeadsLoading(), ListsLoading() (+14 more)
 
 ### Community 3 - "7. Paramètres de l’espace de travail"
 Cohesion: 0.04
 Nodes (47): 7.10 Environnements d’essai, 7.11.1 Transfert de propriété, 7.11.2 Suppression d’un espace, 7.11 Actions irréversibles sur l’espace, 7.1.1 Identité de l’espace, 7.1.2 Langue et formats par défaut, 7.1.3 Unités et informations commerciales, 7.1 Présentation et paramètres par défaut (+39 more)
 
 ### Community 4 - "tokens.ts"
-Cohesion: 0.10
-Nodes (35): CampaignEditor(), CampaignEditorProps, TemplatesPageClientProps, TemplateType, TYPE_ICONS, TYPE_LABELS, CreateTemplateModal(), CreateTemplateModalProps (+27 more)
+Cohesion: 0.09
+Nodes (37): CampaignEditor(), CampaignEditorProps, TemplatesPage(), TemplatesPageClient(), TemplatesPageClientProps, TemplateType, TYPE_ICONS, TYPE_LABELS (+29 more)
 
 ### Community 5 - "createClient"
 Cohesion: 0.06
-Nodes (40): DELETE(), GET(), PATCH(), GET(), POST(), DELETE(), GET(), POST() (+32 more)
+Nodes (42): DELETE(), GET(), PATCH(), GET(), POST(), DELETE(), GET(), POST() (+34 more)
 
 ### Community 6 - "ListFiltersEditor.tsx"
-Cohesion: 0.11
-Nodes (21): BulkListActions(), BulkListActionsProps, downloadAsFile(), exportMembersToCSV(), exportMembersToJSON(), Lead, Member, createEmptyCondition() (+13 more)
+Cohesion: 0.06
+Nodes (40): List, ListsPageClient(), ListsPageClientProps, instant, ListsPage(), BulkListActions(), BulkListActionsProps, downloadAsFile() (+32 more)
 
 ### Community 7 - "Sidebar.tsx"
 Cohesion: 0.23
@@ -272,44 +292,44 @@ Cohesion: 0.06
 Nodes (31): 1.1 Landing Page (/), 1.2 Page Login (/auth/login), 1.3 Page Register (/auth/register), 1.4 Page Demo (/demo), 1.5 Dashboard (/dashboard), 1.6 Pages App Protegees, 1.7 Pages App (connecte), 1. INVENTAIRE DES ELEMENTS TESTES (+23 more)
 
 ### Community 13 - "next"
-Cohesion: 0.06
-Nodes (17): next, parseIdParam(), POST(), RouteContext, getCreditCost(), POST(), PATCH(), GET() (+9 more)
+Cohesion: 0.05
+Nodes (19): next, PATCH(), POST(), POST(), instant, LeadsPage(), metadata, metadata (+11 more)
 
 ### Community 14 - "MeetingsPageClient.tsx"
-Cohesion: 0.08
-Nodes (29): date-fns@^4.4.0, date-fns, MeetingsPageClient(), MeetingsPageClientProps, instant, MeetingsPage(), DocumentItem(), DocumentItemData (+21 more)
+Cohesion: 0.13
+Nodes (20): MeetingsPageClient(), MeetingsPageClientProps, instant, MeetingsPage(), CalendarWidget(), CalendarWidgetProps, MEETING_TYPE_ICONS, MeetingCard() (+12 more)
 
 ### Community 15 - "Audit Back-end et API - ProspectHub CRM"
 Cohesion: 0.08
 Nodes (25): 1. Tableau des Endpoints, 2. Tableau des Problemes, 3.1 Migrations SQL (11 fichiers), 3.2 Points Positifs, 3.3 Points d'Attention, 3. Analyse du Modele de Donnees, 4.1 Authentification, 4.2 Autorisation (Multi-tenant) (+17 more)
 
-### Community 16 - "server.ts"
-Cohesion: 0.07
-Nodes (19): PATCH(), POST(), POST(), GET(), POST(), PresenceStatus, VALID_STATUSES, instant (+11 more)
+### Community 16 - "presence/route.ts"
+Cohesion: 0.40
+Nodes (4): GET(), POST(), PresenceStatus, VALID_STATUSES
 
 ### Community 17 - "CompaniesPageClient.tsx"
-Cohesion: 0.06
-Nodes (45): CompaniesPageClient(), CompaniesPageClientProps, Company, CompaniesPage(), instant, Lead, LeadsPageClient(), LeadsPageClientProps (+37 more)
+Cohesion: 0.18
+Nodes (20): CompaniesPageClient(), CompaniesPageClientProps, Company, Lead, LeadsPageClient(), LeadsPageClientProps, COMPANY_FIELD_LABELS, DEFAULT_LEAD_FIELDS (+12 more)
 
 ### Community 18 - "TicketCard.tsx"
-Cohesion: 0.19
-Nodes (17): TicketsPageClient(), TicketsPageClientProps, categories, CreateTicketModal(), CreateTicketModalProps, priorities, getTimeAgo(), priorityColors (+9 more)
+Cohesion: 0.18
+Nodes (17): instant, TicketsPage(), TicketsPageClient(), TicketsPageClientProps, CreateTicketModal(), CreateTicketModalProps, getTimeAgo(), priorityColors (+9 more)
 
 ### Community 19 - "cn"
-Cohesion: 0.20
-Nodes (18): metadata, SettingsRootLayout(), SettingsLayout(), ItemBadge(), SettingsNavItem(), SettingsNavItemProps, SectionBadge(), SettingsNavSection() (+10 more)
+Cohesion: 0.17
+Nodes (21): metadata, SettingsRootLayout(), SettingsLayout(), SettingsLayoutProps, ItemBadge(), SettingsNavItem(), SettingsNavItemProps, SectionBadge() (+13 more)
 
 ### Community 20 - "security/login/page.tsx"
 Cohesion: 0.29
 Nodes (6): INACTIVITY_TIMEOUTS, InactivityTimeout, LoginMethodsPage(), LoginSettings, SESSION_TIMEOUTS, SessionTimeout
 
 ### Community 21 - "reports/page.tsx"
-Cohesion: 0.15
-Nodes (16): recharts@^3.11.1, recharts, DealRow, DEFAULT_STAGES, instant, PipelineStageRow, ReportsPage(), COLORS (+8 more)
+Cohesion: 0.06
+Nodes (54): recharts@^3.11.1, recharts, DealRow, DEFAULT_STAGES, instant, parseRange(), PipelineStageRow, ReportsPage() (+46 more)
 
 ### Community 22 - "QuoteEditor.tsx"
-Cohesion: 0.12
-Nodes (22): instant, Props, QuoteDetailPage(), QuoteDetailClient(), QuoteDetailClientProps, Product, ProductPicker(), ProductPickerProps (+14 more)
+Cohesion: 0.15
+Nodes (18): QuoteDetailClientProps, Product, ProductPicker(), ProductPickerProps, Product, Quote, QuoteEditor(), QuoteEditorProps (+10 more)
 
 ### Community 23 - "Audit Design UI - ProspectHub"
 Cohesion: 0.10
@@ -317,7 +337,7 @@ Nodes (19): 10 Problemes Prioritaires, Analyse Responsive, Audit Design UI - Pro
 
 ### Community 24 - "SequenceDetailClient.tsx"
 Cohesion: 0.11
-Nodes (20): Enrollment, SequenceDetailClient(), SequenceDetailClientProps, SequenceStep, STATUS_CONFIG, AddStepModal(), AddStepModalProps, STEP_TYPE_OPTIONS (+12 more)
+Nodes (19): instant, SequenceDetailPage(), SequencePageProps, Enrollment, SequenceDetailClient(), SequenceDetailClientProps, SequenceStep, STATUS_CONFIG (+11 more)
 
 ### Community 25 - "Audit Performance - ProspectHub CRM"
 Cohesion: 0.11
@@ -332,32 +352,32 @@ Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 28 - "Analyse Detaillee par Categorie"
-Cohesion: 0.11
-Nodes (18): 1. Architecture et Structure, 2. Gestion d'Etat (useState/useEffect), 3. Appels API et Gestion Erreurs, 4. Handlers de Boutons, 6. Typage TypeScript, 7. Code Mort et Imports Inutilises, 8. Console Logs en Production, Analyse Detaillee par Categorie (+10 more)
+Cohesion: 0.18
+Nodes (10): Annexes, Audit Front-End ProspectHub CRM, Commandes utilisees, Fichiers non analyses (API routes), Resultats ESLint/TypeScript, Resume Executif, Score de Maintenabilite: 6.5/10, Tableau des Issues (+2 more)
 
 ### Community 29 - "urcrm - Brand Guidelines"
 Cohesion: 0.08
 Nodes (23): 1. Logo, 2. Couleurs, 3. Typographie, 4. Usage correct, 5. Favicon & App Icons, 6. Animation, 7. Fichiers livres, Animation principale: Ellipse orbitale (+15 more)
 
 ### Community 30 - "Avatar.tsx"
-Cohesion: 0.10
-Nodes (19): AvatarBadgeProps, AvatarBadgeStatusProps, AvatarContext, AvatarContextValue, AvatarGroupActionProps, AvatarGroupContext, AvatarGroupContextValue, AvatarGroupProps (+11 more)
+Cohesion: 0.09
+Nodes (24): AvatarBadgeProps, AvatarBadgeStatus, AvatarBadgeStatusProps, AvatarContext, AvatarContextValue, AvatarGroupActionProps, AvatarGroupContext, AvatarGroupContextValue (+16 more)
 
 ### Community 31 - "dependencies"
 Cohesion: 0.10
-Nodes (20): dependencies, class-variance-authority@^0.7.1, clsx@^2.1.1, @dnd-kit/core@^6.3.1, @dnd-kit/sortable@^10.0.0, dompurify@^3.5.0, lucide-react@^1.80.0, next@16.4.6 (+12 more)
+Nodes (21): dependencies, class-variance-authority@^0.7.1, clsx@^2.1.1, dompurify@^3.5.0, lucide-react@^1.80.0, next@16.4.6, next-intl@^4.16.2, react@19.3.0 (+13 more)
 
 ### Community 32 - "SettingsHeader"
-Cohesion: 0.08
-Nodes (21): Agent, AgentsPage(), AttributionModel, AttributionPage(), DealPreview, AddOn, AddOnsPage(), Invoice (+13 more)
+Cohesion: 0.09
+Nodes (20): SecurityPage(), Session, Dashboard, DashboardsSettingsPage(), Widget, Goal, GoalsPage(), MetricType (+12 more)
 
 ### Community 33 - "CreatePropertyModal.tsx"
-Cohesion: 0.23
-Nodes (11): PropertyEditorProps, CustomProperty, PropertyValue, ApiPropertyValue, EntityType, UsePropertiesOptions, UsePropertiesReturn, UsePropertyValuesOptions (+3 more)
+Cohesion: 0.16
+Nodes (14): CustomProperty, PropertyValue, useCampaigns(), ApiPropertyValue, EntityType, useProperties(), UsePropertiesOptions, UsePropertiesReturn (+6 more)
 
 ### Community 34 - "SettingsClient.tsx"
-Cohesion: 0.18
-Nodes (9): 3.1 Composants reutilises (OK), ProfileData, SettingsClient(), SettingsClientProps, ProfileImageUpload(), LogoutButton, Tab, TabBar() (+1 more)
+Cohesion: 0.09
+Nodes (19): 3.1 Composants reutilises (OK), 3.2 Logique a reproduire exactement, 3.3 Quick Links sidebar, 3. ELEMENTS A CONSERVER DE L'ANCIEN CODE, react, ProfileData, ProfilePage(), getInitials() (+11 more)
 
 ### Community 35 - "Annexe A — Paramètres opérationnels des communications, appels et automatisations"
 Cohesion: 0.13
@@ -367,37 +387,37 @@ Nodes (15): A.15 Rôles et permissions propres aux fonctions de communication, A
 Cohesion: 0.14
 Nodes (14): A.3.1 Distinguer les trois usages d’e-mail, A.3.2 Ordre recommandé des méthodes de connexion, A.3.3 Envoi individuel depuis une fiche Prospect, A.3.4 Envois programmés, A.3.5 Signature e-mail personnelle, A.3.6 Synchronisation de boîte et journalisation des réponses, A.3.7 Domaine, authentification et délivrabilité, A.3.8 E-mail de séquence vs campagne marketing (+6 more)
 
-### Community 37 - "AnimatedCheckbox"
-Cohesion: 0.11
-Nodes (19): BaseEntreprisesPage(), getCreditCost(), getScoreTier(), SCORE_BADGES, SharedCompany, UnlockedLead, Product, ProductsPageClient() (+11 more)
+### Community 37 - "ProductsPageClient.tsx"
+Cohesion: 0.19
+Nodes (11): instant, ProductsPage(), Product, ProductsPageClient(), ProductsPageClientProps, UNITS_LABELS, CreatedProduct, CreateProductModal() (+3 more)
 
-### Community 38 - "createClient"
-Cohesion: 0.08
-Nodes (24): UserMenu(), UserMenuProps, CampaignWithList, useCampaigns(), UseCampaignsOptions, UploadDocumentMetadata, useDocuments(), UseDocumentsOptions (+16 more)
+### Community 38 - "DocumentList.tsx"
+Cohesion: 0.16
+Nodes (14): DocumentItem(), DocumentItemData, DocumentItemProps, FILE_TYPE_CONFIG, VISIBILITY_CONFIG, DocumentList(), DocumentListProps, FilterType (+6 more)
 
 ### Community 39 - "tasks/[id]/page.tsx"
-Cohesion: 0.22
-Nodes (9): AssociatedCompany, AssociatedDeal, AssociatedLead, instant, Task, TASK_TYPE_LABELS, TaskDetailPage(), TaskOwner (+1 more)
+Cohesion: 0.18
+Nodes (11): AssociatedCompany, AssociatedDeal, AssociatedLead, instant, Task, TASK_TYPE_LABELS, TaskDetailPage(), TaskOwner (+3 more)
 
 ### Community 40 - "leads/[id]/page.tsx"
 Cohesion: 0.07
 Nodes (42): Deal, DealCompany, DealDetailPage(), DealOwner, DealStage, instant, getScoreTier(), instant (+34 more)
 
 ### Community 41 - "ListDetailClient.tsx"
-Cohesion: 0.08
-Nodes (32): groupActivitiesByDate(), InboxPageClient(), InboxPageClientProps, InboxPage(), instant, AddLeadsModal(), AvailableLead, Lead (+24 more)
+Cohesion: 0.16
+Nodes (17): groupActivitiesByDate(), InboxPageClient(), InboxPageClientProps, InboxPage(), instant, ActivityFilters(), ActivityFiltersProps, ActivityType (+9 more)
 
 ### Community 42 - "members/page.tsx"
-Cohesion: 0.17
-Nodes (14): ApiResponse, InviteMemberModal(), InviteMemberModalProps, Member, MembersPage(), ApiResponse, CreateTeamModal(), CreateTeamModalProps (+6 more)
+Cohesion: 0.27
+Nodes (9): InviteMemberModal(), ApiResponse, CreateTeamModal(), CreateTeamModalProps, TeamsPage(), aria-modal et role manquants, Fermeture au clavier, Focus trap manquant (+1 more)
 
 ### Community 43 - "CreatePropertyModal.tsx"
-Cohesion: 0.22
-Nodes (13): ENTITY_TABS, EntityType, PropertiesSettingsPage(), fetchUserData(), CreatePropertyModal(), CreatePropertyModalProps, FIELD_TYPES, FIELD_TYPE_LABELS (+5 more)
+Cohesion: 0.20
+Nodes (14): ENTITY_TABS, EntityType, PropertiesSettingsPage(), fetchUserData(), CreatePropertyModal(), CreatePropertyModalProps, FIELD_TYPES, FIELD_TYPE_LABELS (+6 more)
 
 ### Community 44 - "navigation.ts"
 Cohesion: 0.11
-Nodes (15): accountSection, aiSection, analyticsSection, automationSection, billingSection, communicationsSection, dataManagementSection, dataSection (+7 more)
+Nodes (14): accountSection, aiSection, analyticsSection, automationSection, billingSection, communicationsSection, dataManagementSection, dataSection (+6 more)
 
 ### Community 45 - "ProspectHub - Plaquette de Marque"
 Cohesion: 0.18
@@ -451,9 +471,9 @@ Nodes (9): A.12.1 Séparer configuration du moteur et éditeur de workflow, A.12
 Cohesion: 0.22
 Nodes (9): A.18 Ordre de construction étendu, Phase 10 — E-mail individuel et préférences, Phase 11 — SMTP générique et domaine, Phase 12 — Calendrier, rappels et téléphonie, Phase 13 — Séquences et workflows opérationnels, Phase 14 — SMS et WhatsApp, Phase 15 — API, Webhooks et intégration de données, Phase 16 — LinkedIn et intégrations premium (+1 more)
 
-### Community 58 - "buttons/index.tsx"
-Cohesion: 0.06
-Nodes (33): ProfilePage(), getInitials(), loadProfile(), AIFeature, BreezePage(), RoleAccess, CreditsPage(), UsageRecord (+25 more)
+### Community 58 - "SaveButton"
+Cohesion: 0.08
+Nodes (23): Agent, AgentsPage(), AIFeature, BreezePage(), RoleAccess, CreditsPage(), UsageRecord, AttributionModel (+15 more)
 
 ### Community 59 - "associations/route.ts"
 Cohesion: 0.33
@@ -499,9 +519,9 @@ Nodes (6): Audit ProspectHub - Phase 0 : Preparation, Dossiers Crees, Environnem
 Cohesion: 0.29
 Nodes (6): A la fin, Executor UI Agent, Format Output, Perimetre AUTORISE, Perimetre INTERDIT, Regles Strictes
 
-### Community 70 - "properties/companies/page.tsx"
-Cohesion: 0.29
-Nodes (6): CompanyPropertiesPage(), GROUPS, mockProperties, Property, PropertyType, TYPE_BADGES
+### Community 70 - "buttons/index.tsx"
+Cohesion: 0.12
+Nodes (13): EXPORT_OBJECTS, ExportFormat, ExportHistory, ExportPage(), mockHistory, ObjectConfig, CompanyPropertiesPage(), GROUPS (+5 more)
 
 ### Community 71 - "6. Mon accès et ma sécurité"
 Cohesion: 0.33
@@ -516,20 +536,20 @@ Cohesion: 0.33
 Nodes (5): Format Output, Hors Scope, Mission, Planner Agent, Regles Strictes
 
 ### Community 74 - "DealsPageClient.tsx"
-Cohesion: 0.26
-Nodes (13): @dnd-kit/core, @dnd-kit/sortable, DealsPageClient(), DealsPageClientProps, Deal, DealCard(), DealCardProps, priorityConfig (+5 more)
+Cohesion: 0.25
+Nodes (13): @dnd-kit/sortable@^10.0.0, @dnd-kit/sortable, DealsPageClient(), DealsPageClientProps, Deal, DealCard(), DealCardProps, priorityConfig (+5 more)
 
 ### Community 75 - "views/index.ts"
-Cohesion: 0.29
-Nodes (7): Filter, FilterField, FilterOperator, OPERATORS, ViewFilters(), ViewFiltersProps, ViewSelector()
+Cohesion: 0.18
+Nodes (12): Filter, FilterField, FilterOperator, OPERATORS, ViewFilters(), ViewFiltersProps, SavedView, ViewSelector() (+4 more)
 
-### Community 76 - "sequences/route.ts"
-Cohesion: 0.40
-Nodes (5): ALLOWED_STATUS, ALLOWED_TRIGGER_TYPE, GET(), POST(), validateSequenceFields()
+### Community 76 - "server.ts"
+Cohesion: 0.07
+Nodes (20): POST(), parseIdParam(), POST(), RouteContext, POST(), GET(), getCreditCost(), POST() (+12 more)
 
 ### Community 77 - "preferences/page.tsx"
-Cohesion: 0.17
-Nodes (11): HomePage, homePageOptions, Language, languageOptions, PreferencesForm, PreferencesPage(), ThemeSettings(), Theme (+3 more)
+Cohesion: 0.16
+Nodes (12): 2.1 Menu du compte, 2.2 Paramètres actuels, 2.3 Conséquence sur l’ordre de travail, 2. État existant observé dans le dépôt, HomePage, homePageOptions, Language, languageOptions (+4 more)
 
 ### Community 78 - "SuccessMessage.tsx"
 Cohesion: 0.40
@@ -627,9 +647,9 @@ Nodes (4): A.6.1 Connexion, A.6.2 Modèles approuvés et fenêtre de conversatio
 Cohesion: 0.50
 Nodes (4): A.8.1 Connexion Google/Microsoft, A.8.2 Sens de synchronisation et conflits, A.8.3 Liens de réservation, A.8 Calendriers, rendez-vous et disponibilités
 
-### Community 102 - "app/page.tsx"
-Cohesion: 0.33
-Nodes (4): features, instant, plans, testimonials
+### Community 102 - "ConditionRow.tsx"
+Cohesion: 0.14
+Nodes (13): ConditionRow(), ConditionRowProps, logicOptions, operatorOptions, parseTypedValue(), evaluateCondition(), evaluateConditionGroup(), FieldType (+5 more)
 
 ### Community 103 - "12. Badges et Status"
 Cohesion: 0.40
@@ -639,17 +659,17 @@ Nodes (5): 12. Badges et Status, Badges Pricing, Score Tiers, Status Leads, Vari
 Cohesion: 0.06
 Nodes (33): 1. COLOR PICKER MODERNE (Priorite HAUTE), 2. MENU DEROULANT AVATAR (Priorite HAUTE), 3. HOVER CARD + CONTAINER TRANSFORM (Priorite MOYENNE), 4. WORKFORCE MANAGEMENT (WFM) - PLANIFIE HIER, 5. SMTP & PROGRAMMATION - PLANIFIE HIER, A implementer, A implementer, Animation (+25 more)
 
-### Community 105 - "lucide-react"
-Cohesion: 0.08
-Nodes (15): lucide-react, instant, instant, instant, availableVariables, mockSignatures, Signature, SignaturesPage() (+7 more)
+### Community 105 - "audit-logs/page.tsx"
+Cohesion: 0.25
+Nodes (7): ACTION_COLORS, ACTION_ICONS, ACTION_LABELS, ActionType, AuditLog, AuditLogsPage(), mockLogs
 
-### Community 106 - "hooks/index.ts"
-Cohesion: 0.21
-Nodes (8): SavedView, ViewSelectorProps, useProperties(), usePropertyValues(), EntityType, useViews(), UseViewsOptions, UseViewsReturn
+### Community 106 - "AutomationsPageClient.tsx"
+Cohesion: 0.19
+Nodes (15): AutomationsPageClient(), AutomationsPageClientProps, AutomationStats, TRIGGER_TYPE_LABELS, AutomationRow, AutomationsPage(), instant, AutomationCard() (+7 more)
 
 ### Community 107 - "Verification Accessibilite - Pages Settings"
-Cohesion: 0.06
-Nodes (30): 1. Modals (CRITIQUE), 2. Spinners de chargement (HAUTE), 3. Labels inputs recherche/filtres (HAUTE), 4. aria-hidden sur icones decoratives (MOYENNE), 5. Focus visible sur boutons (MOYENNE), ACTIONS PRIORITAIRES, ARIA, aria-describedby manquants sur inputs avec hint (+22 more)
+Cohesion: 0.15
+Nodes (12): Composants bien configures (OK), CONFORMITE WCAG 2.1, Elements sans focus visible, Focus, Headers de table sans scope, Ordre de tabulation, Problemes par categorie, RESUME (+4 more)
 
 ### Community 108 - "4. Typographie"
 Cohesion: 0.40
@@ -663,17 +683,17 @@ Nodes (10): Currency, currencyOptions, DateFormat, dateFormatOptions, NumberForm
 Cohesion: 0.50
 Nodes (4): 14. Points d'Amelioration, Priorite Basse, Priorite Haute, Priorite Moyenne
 
-### Community 111 - "CampaignsPageClient.tsx"
-Cohesion: 0.25
-Nodes (8): CampaignsPageClient(), CampaignsPageClientProps, CampaignStats, CampaignStatus, CampaignType, CampaignRow, CampaignsPage(), instant
+### Community 111 - "database.ts"
+Cohesion: 0.06
+Nodes (45): CampaignsPageClient(), CampaignsPageClientProps, CampaignStats, CampaignStatus, CampaignType, CampaignRow, CampaignsPage(), instant (+37 more)
 
 ### Community 113 - "5. Composants UI"
 Cohesion: 0.50
 Nodes (4): 5. Composants UI, Bordures, Ombres, Transitions
 
 ### Community 114 - "AUDIT EXHAUSTIF - Refactoring Settings ProspectHub"
-Cohesion: 0.07
-Nodes (28): 1.1 APIs UTILISEES (FONCTIONNELLES), 1.2 STRUCTURE DONNEES NOTIFICATIONS (CRITIQUE), 1.3 PATTERNS UI/UX VALIDES, 1.4 LOGIQUE METIER CRITIQUE, 1.5 TEXTES FRANÇAIS (MICRO-COPY), 1. ANALYSE DE L'ANCIEN SettingsClient.tsx (873 lignes), 2.1 PAGES A VERIFIER EN PRIORITE (utilisent APIs existantes), 2.2 QUESTIONS CRITIQUES (+20 more)
+Cohesion: 0.08
+Nodes (25): 1.1 APIs UTILISEES (FONCTIONNELLES), 1.2 STRUCTURE DONNEES NOTIFICATIONS (CRITIQUE), 1.3 PATTERNS UI/UX VALIDES, 1.4 LOGIQUE METIER CRITIQUE, 1.5 TEXTES FRANÇAIS (MICRO-COPY), 1. ANALYSE DE L'ANCIEN SettingsClient.tsx (873 lignes), 2.1 PAGES A VERIFIER EN PRIORITE (utilisent APIs existantes), 2.2 QUESTIONS CRITIQUES (+17 more)
 
 ### Community 115 - "6. Icones"
 Cohesion: 0.67
@@ -684,24 +704,24 @@ Cohesion: 0.67
 Nodes (3): 8. Accessibilite, Contraste, Focus States
 
 ### Community 118 - "campaigns/index.ts"
-Cohesion: 0.17
-Nodes (12): CampaignCard(), CampaignCardProps, CampaignData, CampaignStatus, CampaignType, STATUS_CONFIG, TYPE_CONFIG, CampaignPreview() (+4 more)
+Cohesion: 0.18
+Nodes (11): CampaignCard(), CampaignCardProps, CampaignData, CampaignStatus, CampaignType, STATUS_CONFIG, TYPE_CONFIG, CampaignPreviewProps (+3 more)
 
 ### Community 119 - "ERREURS de texte"
 Cohesion: 0.08
 Nodes (25): Actions recommandees, Caracteres a remplacer (reference), ERREURS de texte, Problemes principaux, RESUME, src/app/(app)/settings/account/notifications/page.tsx, src/app/(app)/settings/account/preferences/page.tsx, src/app/(app)/settings/account/profile/page.tsx (+17 more)
 
 ### Community 120 - "usePresence.ts"
-Cohesion: 0.14
-Nodes (18): StatusSelectorProps, TeamMember, TeamPresenceProps, StatusVariant, PresenceContext, PresenceContextValue, PresenceProvider(), PresenceProviderProps (+10 more)
+Cohesion: 0.16
+Nodes (14): PresenceContext, PresenceContextValue, PresenceProvider(), PresenceProviderProps, TEAM_PRESENCE_ROLES, AUTO_STATUS_PRIORITY, detectDeviceType(), endSession() (+6 more)
 
 ### Community 121 - "CampaignDetailClient.tsx"
-Cohesion: 0.18
-Nodes (14): CampaignDetailClient(), CampaignDetailClientProps, STATUS_CONFIG, TabId, TYPE_CONFIG, CampaignDetailPage(), CampaignRow, CampaignWithList (+6 more)
+Cohesion: 0.16
+Nodes (16): CampaignDetailClient(), CampaignDetailClientProps, STATUS_CONFIG, TabId, TYPE_CONFIG, CampaignDetailPage(), CampaignRow, CampaignWithList (+8 more)
 
 ### Community 122 - "notifications/page.tsx"
-Cohesion: 0.09
-Nodes (24): defaultSettings, fromApiFormat(), NotificationItem, notificationItems, NotificationSettings, NotificationsPage(), loadSettings(), toApiFormat() (+16 more)
+Cohesion: 0.27
+Nodes (9): defaultSettings, fromApiFormat(), NotificationItem, notificationItems, NotificationSettings, NotificationsPage(), loadSettings(), toApiFormat() (+1 more)
 
 ### Community 123 - "5.2 Apparence et confort d’utilisation"
 Cohesion: 0.33
@@ -725,7 +745,7 @@ Nodes (21): 1. NOTIFICATIONS PAGE, 2. SECURITY PAGE, 3. MEMBERS PAGE, 4. TEAMS P
 
 ### Community 128 - "SmartAvatar.tsx"
 Cohesion: 0.29
-Nodes (12): Avatar, AvatarBadge, AvatarShape, AvatarSize, AvatarVariant, SmartAvatarInner(), SmartAvatarProps, getBestAvatarUrl() (+4 more)
+Nodes (12): Avatar, AvatarShape, AvatarSize, AvatarText, AvatarVariant, SmartAvatarInner(), SmartAvatarProps, getBestAvatarUrl() (+4 more)
 
 ### Community 129 - "companies/[id]/page.tsx"
 Cohesion: 0.40
@@ -744,8 +764,8 @@ Cohesion: 0.10
 Nodes (19): Avant chaque deploy, Avant chaque merge, Commandes utiles, CONTEXTE LIMITE (OBLIGATOIRE), Design System (OBLIGATOIRE), FORMAT DES NOTES PAR ROLE, INTERDICTIONS, Liens Memoire (+11 more)
 
 ### Community 136 - "FillButton"
-Cohesion: 0.20
-Nodes (12): SequencesPageClient(), SequencesPageClientProps, SequenceStats, CreatedSequence, CreateSequenceModal(), CreateSequenceModalProps, TRIGGER_OPTIONS, SequenceCard() (+4 more)
+Cohesion: 0.17
+Nodes (15): instant, SequenceRow, SequencesPage(), SequencesPageClient(), SequencesPageClientProps, SequenceStats, CreatedSequence, CreateSequenceModal() (+7 more)
 
 ### Community 137 - "branding/page.tsx"
 Cohesion: 0.19
@@ -775,9 +795,9 @@ Nodes (9): CleanupHistory, DataQualityPage(), DuplicateGroup, EmptyField, Invali
 Cohesion: 0.22
 Nodes (7): defaultSettings, globalStats, mockSequences, Sequence, SequenceSettingsForm, SequencesSettingsPage(), SequenceStep
 
-### Community 144 - "roles/page.tsx"
-Cohesion: 0.22
-Nodes (7): mockRoles, Permission, PermissionGroup, permissionGroups, Role, roleBadgeColors, RolesPage()
+### Community 144 - "AnimatedCheckbox"
+Cohesion: 0.06
+Nodes (31): CURRENCIES, CurrencyForm, CurrencyPage(), DISPLAY_FORMATS, EXCHANGE_RATES, TrackingForm, TrackingPage(), IPEntry (+23 more)
 
 ### Community 145 - "subscription/page.tsx"
 Cohesion: 0.25
@@ -788,24 +808,24 @@ Cohesion: 0.25
 Nodes (7): AVAILABLE_PROPERTIES, ColumnMapping, ImportHistory, ImportPage(), ImportStep, mockHistory, mockPreviewData
 
 ### Community 147 - "app/layout.tsx"
-Cohesion: 0.18
-Nodes (9): nextConfig, withNextIntl, next-intl@^4.16.2, next-intl, geistMono, geistSans, metadata, RootLayout() (+1 more)
+Cohesion: 0.22
+Nodes (8): geistMono, geistSans, metadata, RootLayout(), Theme, ThemeContext, ThemeContextType, ThemeProvider()
 
 ### Community 148 - "general/page.tsx"
 Cohesion: 0.25
 Nodes (5): COMPANY_SIZES, GeneralPage(), INDUSTRIES, MONTHS, OrganizationForm
 
 ### Community 149 - "SequenceStepBuilder.tsx"
-Cohesion: 0.24
-Nodes (9): @dnd-kit/utilities@^3.2.2, @dnd-kit/utilities, formatDelay(), SequenceStep, SequenceStepBuilder(), SequenceStepBuilderProps, SortableStepItem(), SortableStepItemProps (+1 more)
+Cohesion: 0.20
+Nodes (11): @dnd-kit/core@^6.3.1, @dnd-kit/utilities@^3.2.2, @dnd-kit/core, @dnd-kit/utilities, formatDelay(), SequenceStep, SequenceStepBuilder(), SequenceStepBuilderProps (+3 more)
 
 ### Community 150 - "GlobalSearch.tsx"
-Cohesion: 0.24
-Nodes (9): AppShell(), AppShellProps, Notification, NotificationBell(), NotificationBellProps, NotificationDropdown(), GlobalSearch(), GlobalSearchProps (+1 more)
+Cohesion: 0.33
+Nodes (7): AppShell(), AppShellProps, Notification, NotificationBell(), NotificationBellProps, NotificationDropdown(), GlobalSearch()
 
-### Community 151 - "database.ts"
-Cohesion: 0.32
-Nodes (7): UseCampaignsReturn, CampaignInsert, CampaignRow, CampaignStats, CampaignUpdate, Database, Json
+### Community 151 - "automations/index.tsx"
+Cohesion: 0.24
+Nodes (14): ActionBuilder(), ActionBuilderProps, ActionCard(), ActionCardProps, getActionSummary(), ActionConfigModalProps, AutomationBuilder(), AutomationBuilderProps (+6 more)
 
 ### Community 152 - "NotificationDropdown.tsx"
 Cohesion: 0.29
@@ -819,45 +839,45 @@ Nodes (6): Association, AssociationsPage(), mockAssociations, OBJECT_COLORS, OBJ
 Cohesion: 0.33
 Nodes (6): formatCurrency(), mockPipelines, Pipeline, PipelinesPage(), PipelineStage, STAGE_COLORS
 
-### Community 155 - "@supabase/ssr"
-Cohesion: 0.38
-Nodes (5): @supabase/ssr@^0.12.7, @supabase/ssr, updateSession(), config, middleware()
+### Community 155 - "LeadsTable.tsx"
+Cohesion: 0.16
+Nodes (15): getScoreTier(), Lead, LeadDetailPanel(), LeadsTable(), LeadsTableProps, SCORE_COLORS, STATUS_COLORS, STATUS_LABELS (+7 more)
 
-### Community 156 - "react"
-Cohesion: 0.13
-Nodes (10): react, BrandSettings, BrandSettingsPage(), DEFAULT_COLORS, FONT_OPTIONS, isValidHexColor(), CommunicationsLayoutProps, TaskData (+2 more)
+### Community 156 - "brand/page.tsx"
+Cohesion: 0.40
+Nodes (5): BrandSettings, BrandSettingsPage(), DEFAULT_COLORS, FONT_OPTIONS, isValidHexColor()
 
 ### Community 157 - "workflows/page.tsx"
 Cohesion: 0.29
 Nodes (5): defaultSettings, mockWorkflows, WorkflowItem, WorkflowSettingsForm, WorkflowsSettingsPage()
 
 ### Community 158 - "TeamPresence"
-Cohesion: 0.22
-Nodes (14): MANAGER_ROLES, STATUS_VARIANTS, StatusSelector(), TeamPresence(), fetchMembers(), toStatusVariant(), AvatarBadgeStatus, AvatarGroup (+6 more)
+Cohesion: 0.23
+Nodes (13): MANAGER_ROLES, STATUS_VARIANTS, StatusSelector(), StatusSelectorProps, TeamMember, TeamPresence(), fetchMembers(), TeamPresenceProps (+5 more)
 
-### Community 159 - "communications/templates/page.tsx"
-Cohesion: 0.29
-Nodes (6): categories, Category, mockTemplates, Template, TemplatesPage(), TemplateType
+### Community 159 - "SettingsHeader.tsx"
+Cohesion: 0.12
+Nodes (11): Invoice, InvoicesPage(), categories, Category, mockTemplates, Template, TemplatesPage(), TemplateType (+3 more)
 
 ### Community 160 - "integrations/page.tsx"
 Cohesion: 0.25
 Nodes (7): CATEGORY_LABELS, Integration, IntegrationCategory, INTEGRATIONS, IntegrationsPage(), IntegrationStatus, QUICK_LINKS
 
-### Community 161 - "contacts/page.tsx"
-Cohesion: 0.29
-Nodes (6): ContactPropertiesPage(), GROUPS, mockProperties, Property, PropertyType, TYPE_BADGES
+### Community 161 - "FillButton"
+Cohesion: 0.12
+Nodes (18): ContactPropertiesPage(), GROUPS, mockProperties, Property, PropertyType, TYPE_BADGES, DealPropertiesPage(), GROUPS (+10 more)
 
-### Community 170 - "presets/page.tsx"
-Cohesion: 0.29
-Nodes (6): mockOnboardingSteps, mockPresets, OnboardingStep, Preset, PresetConfig, PresetsPage()
+### Community 170 - "ListDetailClient.tsx"
+Cohesion: 0.14
+Nodes (15): AddLeadsModal(), AvailableLead, Lead, List, ListDetailClient(), ListDetailClientProps, Member, STATUS_LABELS (+7 more)
 
-### Community 171 - "properties/deals/page.tsx"
-Cohesion: 0.29
-Nodes (6): DealPropertiesPage(), GROUPS, mockProperties, Property, PropertyType, TYPE_BADGES
+### Community 171 - "ActionConfigModal.tsx"
+Cohesion: 0.20
+Nodes (9): ActionConfigModal(), createDefaultAction(), FieldUpdate, getFieldUpdates(), ACTION_DEFINITIONS, ActionDefinition, getAvailableActions(), ActionConfig (+1 more)
 
-### Community 172 - "tasks/page.tsx"
-Cohesion: 0.43
-Nodes (5): instant, Task, TaskCard(), TasksPage(), NewTaskButton()
+### Community 172 - "TriggerType"
+Cohesion: 0.23
+Nodes (9): TriggerConfig(), TriggerConfigProps, TriggerSelectorProps, triggerTypes, TRIGGER_DEFINITIONS, TriggerDefinition, triggerRequiresConfig(), TriggerConfig (+1 more)
 
 ### Community 173 - "preview/route.ts"
 Cohesion: 0.47
@@ -875,17 +895,17 @@ Nodes (5): ALLOWED_STATUS, ALLOWED_TYPE, GET(), POST(), validateCampaignFields()
 Cohesion: 0.33
 Nodes (5): Deal, DealsPage(), DEFAULT_STAGES, instant, PipelineStage
 
-### Community 177 - "SettingsHeader.tsx"
-Cohesion: 0.12
-Nodes (13): SecurityPage(), Session, CURRENCIES, CurrencyForm, CurrencyPage(), DISPLAY_FORMATS, EXCHANGE_RATES, ProfileImageUploadProps (+5 more)
+### Community 177 - "AutomationDetailClient.tsx"
+Cohesion: 0.22
+Nodes (11): date-fns@^4.4.0, date-fns, AutomationDetailClient(), AutomationDetailClientProps, STATUS_CONFIG, TRIGGER_TYPE_LABELS, AutomationLogs(), AutomationLogsProps (+3 more)
 
-### Community 178 - "buttons/index.tsx"
-Cohesion: 0.09
-Nodes (29): 5. Formulaires, List, ListsPageClient(), ListsPageClientProps, Quote, QuotesPageClient(), QuotesPageClientProps, statusFilters (+21 more)
+### Community 178 - "createClient"
+Cohesion: 0.07
+Nodes (30): Document, FILE_TYPE_ICONS, UploadDocumentModal(), UploadDocumentModalProps, UserMenu(), UserMenuProps, AddToListModal(), AddToListModalProps (+22 more)
 
-### Community 179 - "2. État existant observé dans le dépôt"
-Cohesion: 0.50
-Nodes (4): 2.1 Menu du compte, 2.2 Paramètres actuels, 2.3 Conséquence sur l’ordre de travail, 2. État existant observé dans le dépôt
+### Community 179 - "automations/types.ts"
+Cohesion: 0.18
+Nodes (11): AutomationStats(), AutomationStatsProps, ActionInsert, ActionUpdate, AutomationInsert, AutomationLogInsert, AutomationStats, AutomationStatus (+3 more)
 
 ### Community 180 - "2fa/page.tsx"
 Cohesion: 0.33
@@ -903,27 +923,103 @@ Nodes (4): DELETE(), GET(), Props, PUT()
 Cohesion: 0.40
 Nodes (4): GET(), NotificationSettings, PATCH(), UserSettings
 
-### Community 184 - "sequences/[uuid]/page.tsx"
+### Community 184 - "conditions/route.ts"
+Cohesion: 0.29
+Nodes (8): ALLOWED_FIELD_PATHS, ALLOWED_OPERATORS, DELETE(), GET(), POST(), PUT(), validateCondition(), verifyAutomationAccess()
+
+### Community 185 - "Analyse Detaillee par Categorie"
+Cohesion: 0.22
+Nodes (9): 1. Architecture et Structure, 2. Gestion d'Etat (useState/useEffect), 3. Appels API et Gestion Erreurs, 4. Handlers de Boutons, 5. Formulaires, 6. Typage TypeScript, 7. Code Mort et Imports Inutilises, 8. Console Logs en Production (+1 more)
+
+### Community 186 - "Verification TypeScript - Pages Settings"
+Cohesion: 0.22
+Nodes (8): Team, Erreurs TypeScript, Interfaces INCORRECTES, Recommandation, Resume, SettingsClient.tsx - Verification speciale, VERDICT, Verification TypeScript - Pages Settings
+
+### Community 187 - "actions/route.ts"
+Cohesion: 0.46
+Nodes (7): ALLOWED_ACTION_TYPES, DELETE(), GET(), POST(), PUT(), validateAction(), verifyAutomationAccess()
+
+### Community 188 - "QuotesPageClient.tsx"
+Cohesion: 0.32
+Nodes (6): instant, QuotesPage(), Quote, QuotesPageClient(), QuotesPageClientProps, statusFilters
+
+### Community 189 - "automations/[id]/route.ts"
+Cohesion: 0.33
+Nodes (6): ALLOWED_STATUS, ALLOWED_TRIGGER_TYPES, DELETE(), GET(), PATCH(), validateAutomationUpdate()
+
+### Community 190 - "base-entreprises/page.tsx"
+Cohesion: 0.38
+Nodes (6): BaseEntreprisesPage(), getCreditCost(), getScoreTier(), SCORE_BADGES, SharedCompany, UnlockedLead
+
+### Community 191 - "Interfaces CONFORMES"
+Cohesion: 0.29
+Nodes (7): CustomProperty (src/components/properties/PropertyField.tsx), Interfaces CONFORMES, Members (src/app/(app)/settings/users/members/page.tsx), Organization (src/app/(app)/settings/organization/general/page.tsx), Profile (src/app/(app)/settings/account/profile/page.tsx), Roles (src/app/(app)/settings/users/roles/page.tsx), Teams (src/app/(app)/settings/users/teams/page.tsx)
+
+### Community 193 - "automations/route.ts"
+Cohesion: 0.40
+Nodes (5): ALLOWED_STATUS, ALLOWED_TRIGGER_TYPES, GET(), POST(), validateAutomationFields()
+
+### Community 194 - "forms/[id]/route.ts"
+Cohesion: 0.40
+Nodes (5): ALLOWED_STATUS, DELETE(), GET(), PUT(), validateFormFields()
+
+### Community 195 - "members/page.tsx"
+Cohesion: 0.40
+Nodes (5): ApiResponse, InviteMemberModalProps, Member, MembersPage(), SmartAvatar()
+
+### Community 196 - "ACTIONS PRIORITAIRES"
+Cohesion: 0.33
+Nodes (6): 1. Modals (CRITIQUE), 2. Spinners de chargement (HAUTE), 3. Labels inputs recherche/filtres (HAUTE), 4. aria-hidden sur icones decoratives (MOYENNE), 5. Focus visible sur boutons (MOYENNE), ACTIONS PRIORITAIRES
+
+### Community 197 - "ARIA"
+Cohesion: 0.33
+Nodes (6): ARIA, aria-describedby manquants sur inputs avec hint, aria-expanded manquants sur sections collapsibles, aria-hidden manquants sur icones decoratives, aria-label manquants sur boutons, role manquants
+
+### Community 198 - "forms/route.ts"
 Cohesion: 0.50
-Nodes (3): instant, SequenceDetailPage(), SequencePageProps
+Nodes (4): ALLOWED_STATUS, GET(), POST(), validateFormFields()
+
+### Community 199 - "quotes/[uuid]/page.tsx"
+Cohesion: 0.50
+Nodes (4): instant, Props, QuoteDetailPage(), QuoteDetailClient()
+
+### Community 200 - "next-intl"
+Cohesion: 0.50
+Nodes (3): nextConfig, withNextIntl, next-intl
+
+### Community 201 - "logs/route.ts"
+Cohesion: 0.83
+Nodes (3): DELETE(), GET(), verifyAutomationAccess()
+
+### Community 202 - "automations/[uuid]/page.tsx"
+Cohesion: 0.50
+Nodes (3): AutomationDetailPage(), AutomationPageProps, instant
+
+### Community 203 - "Contraste"
+Cohesion: 0.67
+Nodes (3): Badges et indicateurs, Contraste, Texte potentiellement insuffisant
+
+### Community 204 - "Labels"
+Cohesion: 0.67
+Nodes (3): Inputs file sans label accessible, Inputs sans label associe, Labels
 
 ## Knowledge Gaps
-- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `AssociateRecordModal.tsx`, `SettingsClient.tsx`, `triggers/page.tsx`, `SmartAvatar.tsx`, `tokens.ts`, `ListFiltersEditor.tsx`, `Sidebar.tsx`, `FillButton`, `branding/page.tsx`, `onboarding/page.tsx`, `api-keys/page.tsx`, `email-sending/page.tsx`, `MeetingsPageClient.tsx`, `automation/sequences/page.tsx`, `data-quality/page.tsx`, `CompaniesPageClient.tsx`, `subscription/page.tsx`, `import/page.tsx`, `general/page.tsx`, `security/login/page.tsx`, `QuoteEditor.tsx`, `roles/page.tsx`, `SequenceDetailClient.tsx`, `associations/page.tsx`, `package.json`, `pipelines/page.tsx`, `GlobalSearch.tsx`, `workflows/page.tsx`, `NotificationDropdown.tsx`, `dependencies`, `SettingsHeader`, `communications/templates/page.tsx`, `SettingsClient.tsx`, `contacts/page.tsx`, `integrations/page.tsx`, `AnimatedCheckbox`, `createClient`, `TeamPresence`, `leads/[id]/page.tsx`, `ListDetailClient.tsx`, `members/page.tsx`, `properties/deals/page.tsx`, `CreatePropertyModal.tsx`, `presets/page.tsx`, `data/properties/page.tsx`, `CreatePropertyModal.tsx`, `SettingsHeader.tsx`, `buttons/index.tsx`, `2fa/page.tsx`, `buttons/index.tsx`, `demo/page.tsx`, `properties/companies/page.tsx`, `DealsPageClient.tsx`, `views/index.ts`, `preferences/page.tsx`, `SuccessMessage.tsx`, `TicketCard.tsx`, `cn`, `lucide-react`, `hooks/index.ts`, `regional/page.tsx`, `SequenceStepBuilder.tsx`, `CampaignsPageClient.tsx`, `Avatar.tsx`, `campaigns/index.ts`, `usePresence.ts`, `CampaignDetailClient.tsx`, `notifications/page.tsx`?**
-  _High betweenness centrality (0.230) - this node is a cross-community bridge._
+- **Why does `react` connect `SettingsClient.tsx` to `AssociateRecordModal.tsx`, `SettingsClient.tsx`, `tokens.ts`, `ListFiltersEditor.tsx`, `Sidebar.tsx`, `onboarding/page.tsx`, `MeetingsPageClient.tsx`, `CompaniesPageClient.tsx`, `TicketCard.tsx`, `cn`, `security/login/page.tsx`, `reports/page.tsx`, `QuoteEditor.tsx`, `SequenceDetailClient.tsx`, `package.json`, `Avatar.tsx`, `dependencies`, `SettingsHeader`, `CreatePropertyModal.tsx`, `ProductsPageClient.tsx`, `DocumentList.tsx`, `tasks/[id]/page.tsx`, `leads/[id]/page.tsx`, `ListDetailClient.tsx`, `members/page.tsx`, `CreatePropertyModal.tsx`, `SaveButton`, `demo/page.tsx`, `buttons/index.tsx`, `DealsPageClient.tsx`, `views/index.ts`, `preferences/page.tsx`, `SuccessMessage.tsx`, `ConditionRow.tsx`, `audit-logs/page.tsx`, `AutomationsPageClient.tsx`, `regional/page.tsx`, `database.ts`, `campaigns/index.ts`, `usePresence.ts`, `CampaignDetailClient.tsx`, `notifications/page.tsx`, `SmartAvatar.tsx`, `triggers/page.tsx`, `FillButton`, `branding/page.tsx`, `api-keys/page.tsx`, `email-sending/page.tsx`, `data-quality/page.tsx`, `automation/sequences/page.tsx`, `AnimatedCheckbox`, `subscription/page.tsx`, `import/page.tsx`, `app/layout.tsx`, `general/page.tsx`, `SequenceStepBuilder.tsx`, `GlobalSearch.tsx`, `automations/index.tsx`, `NotificationDropdown.tsx`, `associations/page.tsx`, `pipelines/page.tsx`, `LeadsTable.tsx`, `brand/page.tsx`, `workflows/page.tsx`, `TeamPresence`, `SettingsHeader.tsx`, `integrations/page.tsx`, `FillButton`, `ListDetailClient.tsx`, `ActionConfigModal.tsx`, `data/properties/page.tsx`, `AutomationDetailClient.tsx`, `createClient`, `2fa/page.tsx`, `QuotesPageClient.tsx`, `base-entreprises/page.tsx`, `lucide-react`, `members/page.tsx`?**
+  _High betweenness centrality (0.179) - this node is a cross-community bridge._
 - **Should `Loader` be split into smaller, more focused modules?**
-  _Cohesion score 0.10099573257467995 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `next` to `AssociateRecordModal.tsx`, `companies/[id]/page.tsx`, `createClient`, `ListFiltersEditor.tsx`, `Sidebar.tsx`, `FillButton`, `onboarding/page.tsx`, `campaigns/[id]/route.ts`, `automation/sequences/page.tsx`, `server.ts`, `CompaniesPageClient.tsx`, `app/layout.tsx`, `cn`, `QuoteEditor.tsx`, `GlobalSearch.tsx`, `SequenceDetailClient.tsx`, `NotificationDropdown.tsx`, `package.json`, `@supabase/ssr`, `react`, `workflows/page.tsx`, `dependencies`, `integrations/page.tsx`, `SettingsClient.tsx`, `createClient`, `tasks/[id]/page.tsx`, `leads/[id]/page.tsx`, `ListDetailClient.tsx`, `tasks/page.tsx`, `preview/route.ts`, `data/properties/page.tsx`, `campaigns/route.ts`, `bulk/route.ts`, `dashboard/page.tsx`, `(app)/deals/page.tsx`, `buttons/index.tsx`, `SettingsHeader.tsx`, `[userId]/route.ts`, `[uuid]/route.ts`, `preferences/route.ts`, `sequences/[id]/route.ts`, `sequences/[uuid]/page.tsx`, `buttons/index.tsx`, `associations/route.ts`, `import/route.ts`, `demo/page.tsx`, `DealsPageClient.tsx`, `sequences/route.ts`, `export/route.ts`, `pdf/route.ts`, `[id]/members/route.ts`, `sessions/route.ts`, `app/page.tsx`, `CampaignsPageClient.tsx`, `CampaignDetailClient.tsx`?**
-  _High betweenness centrality (0.144) - this node is a cross-community bridge._
+  _Cohesion score 0.09615384615384616 - nodes in this community are weakly interconnected._
+- **Why does `next` connect `next` to `AssociateRecordModal.tsx`, `companies/[id]/page.tsx`, `tokens.ts`, `createClient`, `ListFiltersEditor.tsx`, `Sidebar.tsx`, `FillButton`, `onboarding/page.tsx`, `campaigns/[id]/route.ts`, `automation/sequences/page.tsx`, `presence/route.ts`, `CompaniesPageClient.tsx`, `TicketCard.tsx`, `cn`, `app/layout.tsx`, `reports/page.tsx`, `QuoteEditor.tsx`, `SequenceDetailClient.tsx`, `NotificationDropdown.tsx`, `package.json`, `LeadsTable.tsx`, `brand/page.tsx`, `workflows/page.tsx`, `dependencies`, `integrations/page.tsx`, `FillButton`, `SettingsClient.tsx`, `SettingsHeader.tsx`, `ProductsPageClient.tsx`, `tasks/[id]/page.tsx`, `leads/[id]/page.tsx`, `ListDetailClient.tsx`, `ListDetailClient.tsx`, `preview/route.ts`, `data/properties/page.tsx`, `campaigns/route.ts`, `bulk/route.ts`, `AutomationDetailClient.tsx`, `dashboard/page.tsx`, `(app)/deals/page.tsx`, `createClient`, `[userId]/route.ts`, `[uuid]/route.ts`, `sequences/[id]/route.ts`, `conditions/route.ts`, `preferences/route.ts`, `SaveButton`, `actions/route.ts`, `associations/route.ts`, `automations/[id]/route.ts`, `import/route.ts`, `QuotesPageClient.tsx`, `demo/page.tsx`, `automations/route.ts`, `forms/[id]/route.ts`, `forms/route.ts`, `quotes/[uuid]/page.tsx`, `next-intl`, `logs/route.ts`, `automations/[uuid]/page.tsx`, `DealsPageClient.tsx`, `server.ts`, `export/route.ts`, `pdf/route.ts`, `[id]/members/route.ts`, `sessions/route.ts`, `AutomationsPageClient.tsx`, `database.ts`, `CampaignDetailClient.tsx`?**
+  _High betweenness centrality (0.159) - this node is a cross-community bridge._
 - **Should `7. Paramètres de l’espace de travail` be split into smaller, more focused modules?**
   _Cohesion score 0.0425531914893617 - nodes in this community are weakly interconnected._
-- **Why does `ProspectHub — Spécification du menu Compte et des paramètres` connect `ProspectHub — Spécification du menu Compte et des paramètres` to `7. Paramètres de l’espace de travail`, `6. Mon accès et ma sécurité`, `5. Mes préférences`, `10. Parcours utilisateur principaux`, `12. Critères d’acceptation produit et technique`, `9. Recherche, micro-copie et modèles d’écran`, `11. Phases concrètes de conception et de création`, `3.2 Ordre recommandé des blocs`, `2. État existant observé dans le dépôt`?**
-  _High betweenness centrality (0.135) - this node is a cross-community bridge._
+- **Why does `2. État existant observé dans le dépôt` connect `preferences/page.tsx` to `ProspectHub — Spécification du menu Compte et des paramètres`?**
+  _High betweenness centrality (0.078) - this node is a cross-community bridge._
 - **Should `tokens.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.09797979797979799 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09131205673758866 - nodes in this community are weakly interconnected._
 - **Should `createClient` be split into smaller, more focused modules?**
-  _Cohesion score 0.06262626262626263 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05928614640048397 - nodes in this community are weakly interconnected._

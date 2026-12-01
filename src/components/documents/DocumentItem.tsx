@@ -212,8 +212,8 @@ export function DocumentItem({ document, onView, onDownload, onDelete }: Documen
                     className="w-5 h-5 rounded-full"
                   />
                 ) : (
-                  <div className="w-5 h-5 rounded-full bg-[#0066FF]/10 flex items-center justify-center">
-                    <span className="text-[10px] font-medium text-[#0066FF]">
+                  <div className="w-5 h-5 rounded-full bg-[#7C3AED]/10 flex items-center justify-center">
+                    <span className="text-[10px] font-medium text-[#7C3AED]">
                       {document.uploaded_by.first_name?.[0]}{document.uploaded_by.last_name?.[0]}
                     </span>
                   </div>

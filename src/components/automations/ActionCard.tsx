@@ -79,8 +79,8 @@ export function ActionCard({
       </div>
 
       {/* Index */}
-      <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#0066FF]/10 flex items-center justify-center">
-        <span className="text-xs font-semibold text-[#0066FF]">{index + 1}</span>
+      <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#7C3AED]/10 flex items-center justify-center">
+        <span className="text-xs font-semibold text-[#7C3AED]">{index + 1}</span>
       </div>
 
       {/* Icon */}
@@ -114,7 +114,7 @@ export function ActionCard({
         onClick={onToggle}
         className={`flex-shrink-0 w-9 h-5 rounded-full transition-colors ${
           action.is_enabled
-            ? 'bg-[#0066FF]'
+            ? 'bg-[#7C3AED]'
             : 'bg-[#E2E4E6] dark:bg-[#30363D]'
         }`}
         aria-label={action.is_enabled ? 'Desactiver' : 'Activer'}

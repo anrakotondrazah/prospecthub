@@ -155,8 +155,8 @@ export default function SubscriptionsPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
-                <Users className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+              <div className="w-10 h-10 rounded-[10px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+                <Users className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
               </div>
               <div>
                 <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Total abonnes</p>
@@ -196,7 +196,7 @@ export default function SubscriptionsPage() {
                   href="/preferences"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm text-[#0066FF] dark:text-[#58A6FF] hover:underline"
+                  className="inline-flex items-center gap-1 text-sm text-[#7C3AED] dark:text-[#58A6FF] hover:underline"
                 >
                   Voir la page publique
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -213,7 +213,7 @@ export default function SubscriptionsPage() {
           </h2>
           <button
             onClick={handleCreateNew}
-            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
+            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
           >
             <Plus className="w-4 h-4" />
             Creer type
@@ -313,7 +313,7 @@ export default function SubscriptionsPage() {
               href="/preferences"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm text-[#0066FF] dark:text-[#58A6FF] hover:underline"
+              className="inline-flex items-center gap-1 text-sm text-[#7C3AED] dark:text-[#58A6FF] hover:underline"
             >
               Ouvrir
               <ExternalLink className="w-3.5 h-3.5" />
@@ -350,7 +350,7 @@ export default function SubscriptionsPage() {
                         className="sr-only peer"
                         disabled
                       />
-                      <div className="w-9 h-5 bg-[#E2E4E6] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#0066FF] rounded-full peer dark:bg-[#30363D] peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#E2E4E6] after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-[#30363D] peer-checked:bg-[#0066FF]"></div>
+                      <div className="w-9 h-5 bg-[#E2E4E6] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#7C3AED] rounded-full peer dark:bg-[#30363D] peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#E2E4E6] after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-[#30363D] peer-checked:bg-[#7C3AED]"></div>
                     </label>
                   )}
                 </div>
@@ -386,7 +386,7 @@ export default function SubscriptionsPage() {
                   onChange={(e) =>
                     setNewType((prev) => ({ ...prev, name: e.target.value }))
                   }
-                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                   placeholder="Newsletter"
                 />
               </div>
@@ -401,7 +401,7 @@ export default function SubscriptionsPage() {
                     setNewType((prev) => ({ ...prev, description: e.target.value }))
                   }
                   rows={3}
-                  className="w-full px-3 py-2 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="w-full px-3 py-2 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                   placeholder="Description visible par les contacts"
                 />
               </div>

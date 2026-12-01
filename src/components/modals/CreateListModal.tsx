@@ -152,7 +152,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ex: Leads chauds Q4"
-              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
               disabled={isLoading}
               maxLength={255}
             />
@@ -169,7 +169,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Decrivez lobjectif de cette liste..."
               rows={3}
-              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D] resize-none"
+              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D] resize-none"
               disabled={isLoading}
             />
           </div>
@@ -186,16 +186,16 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
                 disabled={isLoading}
                 className={`p-4 rounded-[14px] border transition-all duration-200 ${
                   type === 'static'
-                    ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
+                    ? 'border-[#7C3AED] bg-[#7C3AED]/5 shadow-sm'
                     : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.12] dark:hover:border-[#30363D] hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
                 }`}
               >
                 <div className="flex items-center gap-2 mb-2">
                   <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                    type === 'static' ? 'border-[#0066FF]' : 'border-black/[0.2] dark:border-[#30363D]'
+                    type === 'static' ? 'border-[#7C3AED]' : 'border-black/[0.2] dark:border-[#30363D]'
                   }`}>
                     {type === 'static' && (
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#0066FF]" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#7C3AED]" />
                     )}
                   </div>
                   <span className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Statique</span>
@@ -211,16 +211,16 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
                 disabled={isLoading}
                 className={`p-4 rounded-[14px] border transition-all duration-200 ${
                   type === 'dynamic'
-                    ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
+                    ? 'border-[#7C3AED] bg-[#7C3AED]/5 shadow-sm'
                     : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.12] dark:hover:border-[#30363D] hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
                 }`}
               >
                 <div className="flex items-center gap-2 mb-2">
                   <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                    type === 'dynamic' ? 'border-[#0066FF]' : 'border-black/[0.2] dark:border-[#30363D]'
+                    type === 'dynamic' ? 'border-[#7C3AED]' : 'border-black/[0.2] dark:border-[#30363D]'
                   }`}>
                     {type === 'dynamic' && (
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#0066FF]" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#7C3AED]" />
                     )}
                   </div>
                   <span className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Dynamique</span>

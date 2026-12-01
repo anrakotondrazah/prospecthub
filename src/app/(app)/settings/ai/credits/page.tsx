@@ -100,7 +100,7 @@ export default function CreditsPage() {
           <div className="mt-6 text-center">
             <Link
               href="/settings/billing/add-ons"
-              className="inline-flex h-10 px-6 items-center justify-center text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
+              className="inline-flex h-10 px-6 items-center justify-center text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
             >
               Acheter des credits
             </Link>
@@ -125,7 +125,7 @@ export default function CreditsPage() {
                   </div>
                   <div className="h-2 bg-[#E2E4E6] dark:bg-[#30363D] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#0066FF] rounded-full transition-all"
+                      className="h-full bg-[#7C3AED] rounded-full transition-all"
                       style={{ width: `${percentage}%` }}
                     />
                   </div>
@@ -187,7 +187,7 @@ export default function CreditsPage() {
                 aria-checked={alertEnabled}
                 onClick={() => setAlertEnabled(!alertEnabled)}
                 className={`relative w-11 h-6 rounded-full transition-colors ${
-                  alertEnabled ? 'bg-[#0066FF]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
+                  alertEnabled ? 'bg-[#7C3AED]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
                 }`}
               >
                 <span className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform ${
@@ -205,7 +205,7 @@ export default function CreditsPage() {
                   id="alertThreshold"
                   value={alertThreshold}
                   onChange={(e) => setAlertThreshold(e.target.value)}
-                  className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 >
                   <option value="500">500 credits</option>
                   <option value="1000">1,000 credits</option>

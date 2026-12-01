@@ -93,7 +93,7 @@ export function PropertyField({
   const renderField = () => {
     const baseInputClasses = `
       w-full px-3 py-2 bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm border rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3]
-      focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10
+      focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/10
       transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed
       ${error ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/10' : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.12] dark:hover:border-[#484F58]'}
     `
@@ -112,7 +112,7 @@ export function PropertyField({
               />
               <div className={`w-5 h-5 rounded border-2 transition-all flex items-center justify-center ${
                 getCurrentValue()
-                  ? 'bg-[#0066FF] border-[#0066FF]'
+                  ? 'bg-[#7C3AED] border-[#7C3AED]'
                   : 'border-black/[0.2] dark:border-[#484F58] hover:border-black/[0.3] dark:hover:border-[#6E7681]'
               } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}>
                 {getCurrentValue() && (
@@ -149,7 +149,7 @@ export function PropertyField({
                       setIsSelectOpen(false)
                     }}
                     className={`w-full px-3 py-2 text-sm text-left hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] flex items-center justify-between ${
-                      getCurrentValue() === option.value ? 'bg-[#0066FF]/5 text-[#0066FF]' : 'text-[#0D0F14] dark:text-[#E6EDF3]'
+                      getCurrentValue() === option.value ? 'bg-[#7C3AED]/5 text-[#7C3AED]' : 'text-[#0D0F14] dark:text-[#E6EDF3]'
                     }`}
                   >
                     {option.label}
@@ -172,14 +172,14 @@ export function PropertyField({
                   return (
                     <span
                       key={val}
-                      className="inline-flex items-center gap-1 px-2 py-1 bg-[#0066FF]/10 text-[#0066FF] text-xs font-medium rounded"
+                      className="inline-flex items-center gap-1 px-2 py-1 bg-[#7C3AED]/10 text-[#7C3AED] text-xs font-medium rounded"
                     >
                       {option?.label || val}
                       {!disabled && (
                         <button
                           type="button"
                           onClick={() => toggleMultiselectOption(val)}
-                          className="hover:bg-[#0066FF]/20 rounded"
+                          className="hover:bg-[#7C3AED]/20 rounded"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -197,7 +197,7 @@ export function PropertyField({
                   key={option.value}
                   className={`flex items-center gap-2 px-2 py-1.5 rounded cursor-pointer transition-colors ${
                     selectedValues.includes(option.value)
-                      ? 'bg-[#0066FF]/10'
+                      ? 'bg-[#7C3AED]/10'
                       : 'hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117]'
                   } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
                 >
@@ -210,7 +210,7 @@ export function PropertyField({
                   />
                   <div className={`w-4 h-4 rounded border transition-all flex items-center justify-center ${
                     selectedValues.includes(option.value)
-                      ? 'bg-[#0066FF] border-[#0066FF]'
+                      ? 'bg-[#7C3AED] border-[#7C3AED]'
                       : 'border-black/[0.2] dark:border-[#484F58]'
                   }`}>
                     {selectedValues.includes(option.value) && (

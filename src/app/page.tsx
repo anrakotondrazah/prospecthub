@@ -64,7 +64,7 @@ const plans = [
 
 const testimonials = [
   {
-    quote: 'ProspectHub nous a permis de tripler notre taux de conversion en 3 mois. Interface intuitive et enrichissement automatique top.',
+    quote: 'urcrm nous a permis de tripler notre taux de conversion en 3 mois. Interface intuitive et enrichissement automatique top.',
     author: 'Marie Dupont',
     role: 'Directrice Commerciale',
     company: 'TechStartup SAS',
@@ -97,7 +97,7 @@ export default function LandingPage() {
                 <path d="M2 12l10 5 10-5" stroke="#fff" strokeWidth="2" />
               </svg>
             </div>
-            <span className="text-xl font-semibold text-foreground">ProspectHub</span>
+            <span className="text-xl font-semibold text-foreground">urcrm</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-1">
@@ -127,7 +127,7 @@ export default function LandingPage() {
             </Link>
             <Link
               href="/auth/register"
-              className="relative px-4 py-2 text-sm font-medium text-white bg-[#17191F] rounded-[10px] overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-[#0066FF] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full active:scale-95"
+              className="relative px-4 py-2 text-sm font-medium text-white bg-[#17191F] rounded-[10px] overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-[#7C3AED] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full active:scale-95"
             >
               Commencer
             </Link>
@@ -148,7 +148,7 @@ export default function LandingPage() {
           <h1 className="text-[48px] md:text-[56px] font-bold text-foreground leading-[1.1] tracking-[-0.02em] mb-6">
             Des leads à jour.
             <br />
-            <span className="text-[#0066FF]">Un CRM pour les travailler.</span>
+            <span className="text-[#7C3AED]">Un CRM pour les travailler.</span>
           </h1>
 
           <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
@@ -160,13 +160,13 @@ export default function LandingPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/auth/register"
-              className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-[#0066FF] rounded-[10px] shadow-lg shadow-[#0066FF]/20 overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-white before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-[#0066FF] active:scale-95"
+              className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-[#7C3AED] rounded-[10px] shadow-lg shadow-[#7C3AED]/20 overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-white before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-[#7C3AED] active:scale-95"
             >
               Commencer gratuitement - 10 crédits offerts
             </Link>
             <Link
               href="/demo"
-              className="relative w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-foreground bg-card/80 backdrop-blur-sm border-2 border-border rounded-[10px] overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-[#0066FF] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-white hover:border-[#0066FF] active:scale-95"
+              className="relative w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-foreground bg-card/80 backdrop-blur-sm border-2 border-border rounded-[10px] overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-[#7C3AED] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-white hover:border-[#7C3AED] active:scale-95"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="10" />
@@ -245,7 +245,7 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-[36px] font-bold text-foreground mb-4">
-              La solution ProspectHub
+              La solution urcrm
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Trois piliers pour une prospection efficace
@@ -253,11 +253,11 @@ export default function LandingPage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="relative p-8 bg-card/90 backdrop-blur-sm border border-border rounded-[20px] hover:shadow-xl hover:border-[#0066FF] transition-all">
-              <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-[#0066FF]/10 flex items-center justify-center">
-                <span className="text-sm font-bold text-[#0066FF]">1</span>
+            <div className="relative p-8 bg-card/90 backdrop-blur-sm border border-border rounded-[20px] hover:shadow-xl hover:border-[#7C3AED] transition-all">
+              <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-[#7C3AED]/10 flex items-center justify-center">
+                <span className="text-sm font-bold text-[#7C3AED]">1</span>
               </div>
-              <div className="w-14 h-14 mb-6 rounded-[14px] bg-gradient-to-br from-[#0066FF] to-[#0052CC] flex items-center justify-center">
+              <div className="w-14 h-14 mb-6 rounded-[14px] bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] flex items-center justify-center">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2">
                   <circle cx="12" cy="12" r="10" />
                   <polyline points="12 6 12 12 16 14" />
@@ -271,11 +271,11 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="relative p-8 bg-card/90 backdrop-blur-sm border border-border rounded-[20px] hover:shadow-xl hover:border-[#0066FF] transition-all">
-              <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-[#0066FF]/10 flex items-center justify-center">
-                <span className="text-sm font-bold text-[#0066FF]">2</span>
+            <div className="relative p-8 bg-card/90 backdrop-blur-sm border border-border rounded-[20px] hover:shadow-xl hover:border-[#7C3AED] transition-all">
+              <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-[#7C3AED]/10 flex items-center justify-center">
+                <span className="text-sm font-bold text-[#7C3AED]">2</span>
               </div>
-              <div className="w-14 h-14 mb-6 rounded-[14px] bg-gradient-to-br from-[#0066FF] to-[#0052CC] flex items-center justify-center">
+              <div className="w-14 h-14 mb-6 rounded-[14px] bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] flex items-center justify-center">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                   <circle cx="12" cy="12" r="3" />
@@ -289,11 +289,11 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="relative p-8 bg-card/90 backdrop-blur-sm border border-border rounded-[20px] hover:shadow-xl hover:border-[#0066FF] transition-all">
-              <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-[#0066FF]/10 flex items-center justify-center">
-                <span className="text-sm font-bold text-[#0066FF]">3</span>
+            <div className="relative p-8 bg-card/90 backdrop-blur-sm border border-border rounded-[20px] hover:shadow-xl hover:border-[#7C3AED] transition-all">
+              <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-[#7C3AED]/10 flex items-center justify-center">
+                <span className="text-sm font-bold text-[#7C3AED]">3</span>
               </div>
-              <div className="w-14 h-14 mb-6 rounded-[14px] bg-gradient-to-br from-[#0066FF] to-[#0052CC] flex items-center justify-center">
+              <div className="w-14 h-14 mb-6 rounded-[14px] bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] flex items-center justify-center">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2">
                   <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                 </svg>
@@ -323,7 +323,7 @@ export default function LandingPage() {
 
           <div className="space-y-12">
             <div className="flex flex-col md:flex-row items-center gap-8">
-              <div className="flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-[#0066FF] to-[#0052CC] flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+              <div className="flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] flex items-center justify-center text-white text-2xl font-bold shadow-lg">
                 1
               </div>
               <div className="flex-1 p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[14px]">
@@ -337,7 +337,7 @@ export default function LandingPage() {
             </div>
 
             <div className="flex flex-col md:flex-row items-center gap-8">
-              <div className="flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-[#0066FF] to-[#0052CC] flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+              <div className="flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] flex items-center justify-center text-white text-2xl font-bold shadow-lg">
                 2
               </div>
               <div className="flex-1 p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[14px]">
@@ -351,7 +351,7 @@ export default function LandingPage() {
             </div>
 
             <div className="flex flex-col md:flex-row items-center gap-8">
-              <div className="flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-[#0066FF] to-[#0052CC] flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+              <div className="flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] flex items-center justify-center text-white text-2xl font-bold shadow-lg">
                 3
               </div>
               <div className="flex-1 p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[14px]">
@@ -359,7 +359,7 @@ export default function LandingPage() {
                   Contactez
                 </h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Lancez vos sequences d'emails, suivez dans le pipeline, et convertissez. Tout se passe dans ProspectHub.
+                  Lancez vos sequences d'emails, suivez dans le pipeline, et convertissez. Tout se passe dans urcrm.
                 </p>
               </div>
             </div>
@@ -461,8 +461,8 @@ export default function LandingPage() {
                   href={plan.name === 'Business' ? '/contact' : '/auth/register'}
                   className={`relative block w-full py-3 text-center font-semibold rounded-[10px] overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full active:scale-95 ${
                     plan.highlighted
-                      ? 'bg-card text-foreground before:bg-[#0066FF] hover:text-white'
-                      : 'bg-[#17191F] text-white before:bg-[#0066FF]'
+                      ? 'bg-card text-foreground before:bg-[#7C3AED] hover:text-white'
+                      : 'bg-[#17191F] text-white before:bg-[#7C3AED]'
                   }`}
                 >
                   {plan.cta}
@@ -511,7 +511,7 @@ export default function LandingPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 px-6 bg-gradient-to-br from-[#0066FF] to-[#0052CC] relative overflow-hidden">
+      <section className="py-24 px-6 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMC41IiBvcGFjaXR5PSIwLjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiLz48L3N2Zz4=')] opacity-30" />
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <h2 className="text-[36px] md:text-[42px] font-bold text-white mb-4 leading-tight">
@@ -525,13 +525,13 @@ export default function LandingPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/auth/register"
-              className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-[#0066FF] bg-white rounded-[10px] shadow-xl overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-[#0066FF] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-white hover:shadow-2xl active:scale-95"
+              className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-[#7C3AED] bg-white rounded-[10px] shadow-xl overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-[#7C3AED] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-white hover:shadow-2xl active:scale-95"
             >
               Créer mon compte gratuit
             </Link>
             <Link
               href="/demo"
-              className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white border-2 border-white/40 rounded-[10px] backdrop-blur-sm overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-white before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-[#0066FF] hover:border-white active:scale-95"
+              className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white border-2 border-white/40 rounded-[10px] backdrop-blur-sm overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-white before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-[#7C3AED] hover:border-white active:scale-95"
             >
               Voir en 2 min
             </Link>
@@ -554,7 +554,7 @@ export default function LandingPage() {
                   <path d="M2 12l10 5 10-5" stroke="#fff" strokeWidth="2" />
                 </svg>
               </div>
-              <span className="font-semibold text-foreground">ProspectHub</span>
+              <span className="font-semibold text-foreground">urcrm</span>
             </div>
 
             <div className="flex items-center gap-6 text-sm text-muted-foreground">
@@ -564,7 +564,7 @@ export default function LandingPage() {
             </div>
 
             <p className="text-sm text-muted-foreground/70">
-              2026 ProspectHub. Tous droits réservés.
+              2026 urcrm. Tous droits réservés.
             </p>
           </div>
         </div>

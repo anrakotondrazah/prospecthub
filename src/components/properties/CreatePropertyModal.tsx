@@ -196,7 +196,7 @@ export function CreatePropertyModal({
                 value={fieldLabel}
                 onChange={(e) => setFieldLabel(e.target.value)}
                 placeholder="Ex: Secteur d'activité"
-                className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#484F58]"
+                className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#484F58]"
                 disabled={isLoading}
                 maxLength={255}
               />
@@ -227,7 +227,7 @@ export function CreatePropertyModal({
                     disabled={isLoading}
                     className={`p-3 rounded-[10px] border transition-all duration-200 text-left ${
                       fieldType === type.value
-                        ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
+                        ? 'border-[#7C3AED] bg-[#7C3AED]/5 shadow-sm'
                         : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.12] dark:hover:border-[#484F58] hover:bg-black/[0.02] dark:hover:bg-white/[0.03]'
                     }`}
                   >
@@ -277,14 +277,14 @@ export function CreatePropertyModal({
                         }
                       }}
                       placeholder="Ajouter une option..."
-                      className="flex-1 px-3 py-2 bg-white dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
+                      className="flex-1 px-3 py-2 bg-white dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/10"
                       disabled={isLoading}
                     />
                     <button
                       type="button"
                       onClick={addOption}
                       disabled={!newOptionLabel.trim() || isLoading}
-                      className="p-2 bg-[#0066FF] text-white rounded-[10px] hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="p-2 bg-[#7C3AED] text-white rounded-[10px] hover:bg-[#6D28D9] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -305,7 +305,7 @@ export function CreatePropertyModal({
                   value={defaultValue}
                   onChange={(e) => setDefaultValue(e.target.value)}
                   placeholder="Laisser vide si aucune"
-                  className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200"
+                  className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200"
                   disabled={isLoading}
                 />
               </div>

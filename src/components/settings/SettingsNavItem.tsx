@@ -27,9 +27,9 @@ export function SettingsNavItem({ item, active }: SettingsNavItemProps) {
       className={cn(
         'group flex items-center gap-2.5 px-3 py-2 rounded-[10px]',
         'text-sm transition-all duration-200',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-inset',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-inset',
         active
-          ? 'bg-[#0066FF]/10 text-[#0066FF] dark:bg-[#58A6FF]/15 dark:text-[#58A6FF]'
+          ? 'bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#58A6FF]/15 dark:text-[#58A6FF]'
           : 'text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F6F8] dark:hover:bg-[#21262D] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]'
       )}
       aria-current={active ? 'page' : undefined}
@@ -40,7 +40,7 @@ export function SettingsNavItem({ item, active }: SettingsNavItemProps) {
           className={cn(
             'w-4 h-4 shrink-0 transition-colors',
             active
-              ? 'text-[#0066FF] dark:text-[#58A6FF]'
+              ? 'text-[#7C3AED] dark:text-[#58A6FF]'
               : 'text-[#9BA0A6] dark:text-[#6E7681] group-hover:text-[#4E525A] dark:group-hover:text-[#8B949E]'
           )}
         />
@@ -73,7 +73,7 @@ export function SettingsNavItem({ item, active }: SettingsNavItemProps) {
             className={cn(
               'w-3 h-3',
               active
-                ? 'text-[#0066FF]/60 dark:text-[#58A6FF]/60'
+                ? 'text-[#7C3AED]/60 dark:text-[#58A6FF]/60'
                 : 'text-[#9BA0A6] dark:text-[#6E7681]'
             )}
             aria-label="Donnees sensibles"

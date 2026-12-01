@@ -213,7 +213,7 @@ export function ColorPicker({ value, onChange, label, className = '' }: ColorPic
   const [isOpen, setIsOpen] = useState(false)
   const [activeTab, setActiveTab] = useState<'swatches' | 'precise'>('swatches')
   const [searchQuery, setSearchQuery] = useState('')
-  const [hsl, setHsl] = useState(() => hexToHsl(value || '#0066FF'))
+  const [hsl, setHsl] = useState(() => hexToHsl(value || '#7C3AED'))
   const containerRef = useRef<HTMLDivElement>(null)
 
   // Sync HSL when value changes externally
@@ -277,7 +277,7 @@ export function ColorPicker({ value, onChange, label, className = '' }: ColorPic
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-3 w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors"
+        className="flex items-center gap-3 w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] hover:border-[#7C3AED] dark:hover:border-[#58A6FF] transition-colors"
       >
         <div
           className="w-6 h-6 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] shadow-sm"
@@ -299,7 +299,7 @@ export function ColorPicker({ value, onChange, label, className = '' }: ColorPic
               onClick={() => setActiveTab('swatches')}
               className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium transition-colors ${
                 activeTab === 'swatches'
-                  ? 'text-[#0066FF] dark:text-[#58A6FF] border-b-2 border-[#0066FF] dark:border-[#58A6FF] -mb-px'
+                  ? 'text-[#7C3AED] dark:text-[#58A6FF] border-b-2 border-[#7C3AED] dark:border-[#58A6FF] -mb-px'
                   : 'text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]'
               }`}
             >
@@ -311,7 +311,7 @@ export function ColorPicker({ value, onChange, label, className = '' }: ColorPic
               onClick={() => setActiveTab('precise')}
               className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium transition-colors ${
                 activeTab === 'precise'
-                  ? 'text-[#0066FF] dark:text-[#58A6FF] border-b-2 border-[#0066FF] dark:border-[#58A6FF] -mb-px'
+                  ? 'text-[#7C3AED] dark:text-[#58A6FF] border-b-2 border-[#7C3AED] dark:border-[#58A6FF] -mb-px'
                   : 'text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]'
               }`}
             >
@@ -332,7 +332,7 @@ export function ColorPicker({ value, onChange, label, className = '' }: ColorPic
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Rechercher une couleur..."
-                    className="w-full h-9 pl-9 pr-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F7F9] dark:bg-[#0D1117] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                    className="w-full h-9 pl-9 pr-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F7F9] dark:bg-[#0D1117] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                   />
                 </div>
 
@@ -376,7 +376,7 @@ export function ColorPicker({ value, onChange, label, className = '' }: ColorPic
                             onClick={() => handleColorSelect(color)}
                             className={`w-7 h-7 rounded-[10px] border transition-transform hover:scale-110 hover:z-10 ${
                               (value || currentHex).toUpperCase() === color.toUpperCase()
-                                ? 'border-[#0066FF] dark:border-[#58A6FF] ring-2 ring-[#0066FF]/30 dark:ring-[#58A6FF]/30'
+                                ? 'border-[#7C3AED] dark:border-[#58A6FF] ring-2 ring-[#7C3AED]/30 dark:ring-[#58A6FF]/30'
                                 : 'border-transparent hover:border-[#E2E4E6] dark:hover:border-[#30363D]'
                             }`}
                             style={{ backgroundColor: color }}
@@ -463,7 +463,7 @@ export function ColorPicker({ value, onChange, label, className = '' }: ColorPic
                     value={(value || currentHex).replace('#', '')}
                     onChange={(e) => handleHexInput('#' + e.target.value)}
                     maxLength={6}
-                    className="flex-1 h-8 px-2 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F7F9] dark:bg-[#0D1117] text-sm text-[#0D0F14] dark:text-[#E6EDF3] font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                    className="flex-1 h-8 px-2 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F7F9] dark:bg-[#0D1117] text-sm text-[#0D0F14] dark:text-[#E6EDF3] font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                   />
                 </div>
               </div>

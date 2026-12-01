@@ -109,7 +109,7 @@ function VerifyEmailContent() {
                 <path d="M2 12l10 5 10-5" stroke="#fff" strokeWidth="2" />
               </svg>
             </div>
-            <span className="text-xl font-semibold text-[#0D0F14]">ProspectHub</span>
+            <span className="text-xl font-semibold text-[#0D0F14]">urcrm</span>
           </div>
 
           {/* Email Icon */}

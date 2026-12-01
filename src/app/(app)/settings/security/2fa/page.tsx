@@ -109,8 +109,8 @@ export default function TwoFactorAuthPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
-                <Shield className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+              <div className="w-10 h-10 rounded-[10px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+                <Shield className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
               </div>
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                 Politique 2FA
@@ -146,8 +146,8 @@ export default function TwoFactorAuthPage() {
                 key={option.value}
                 className={`flex items-center justify-between p-4 rounded-[14px] border-2 cursor-pointer transition-all ${
                   settings.policy === option.value
-                    ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#58A6FF]/10'
-                    : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/30'
+                    ? 'border-[#7C3AED] bg-[#7C3AED]/5 dark:bg-[#58A6FF]/10'
+                    : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#7C3AED]/30'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -162,12 +162,12 @@ export default function TwoFactorAuthPage() {
                   <div
                     className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
                       settings.policy === option.value
-                        ? 'border-[#0066FF] dark:border-[#58A6FF]'
+                        ? 'border-[#7C3AED] dark:border-[#58A6FF]'
                         : 'border-[#9BA0A6] dark:border-[#6E7681]'
                     }`}
                   >
                     {settings.policy === option.value && (
-                      <div className="w-2 h-2 rounded-full bg-[#0066FF] dark:bg-[#58A6FF]" />
+                      <div className="w-2 h-2 rounded-full bg-[#7C3AED] dark:bg-[#58A6FF]" />
                     )}
                   </div>
                   <div>
@@ -322,7 +322,7 @@ export default function TwoFactorAuthPage() {
                         {user.lastLogin}
                       </td>
                       <td className="px-4 py-3 text-right">
-                        <button className="text-sm text-[#0066FF] dark:text-[#58A6FF] hover:underline">
+                        <button className="text-sm text-[#7C3AED] dark:text-[#58A6FF] hover:underline">
                           Rappeler
                         </button>
                       </td>

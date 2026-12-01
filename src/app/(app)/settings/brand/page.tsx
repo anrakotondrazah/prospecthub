@@ -13,7 +13,7 @@ interface BrandSettings {
 }
 
 const DEFAULT_COLORS = {
-  primary: '#0066FF',
+  primary: '#7C3AED',
   secondary: '#17191F',
   accent: '#16A34A',
 }
@@ -331,7 +331,7 @@ export default function BrandSettingsPage() {
     return (
       <div className="flex items-center justify-center h-[60vh]">
         <div
-          className="animate-spin w-8 h-8 border-2 border-[#0066FF] border-t-transparent rounded-full"
+          className="animate-spin w-8 h-8 border-2 border-[#7C3AED] border-t-transparent rounded-full"
           role="status"
           aria-label="Chargement en cours"
         />
@@ -352,7 +352,7 @@ export default function BrandSettingsPage() {
         <p className="text-sm text-[#B42318] dark:text-[#F87171]">{loadError}</p>
         <button
           onClick={loadBrandSettings}
-          className="px-4 py-2 rounded-[10px] bg-[#0066FF] text-white text-sm font-medium hover:bg-[#0052CC] transition-colors"
+          className="px-4 py-2 rounded-[10px] bg-[#7C3AED] text-white text-sm font-medium hover:bg-[#6D28D9] transition-colors"
         >
           Réessayer
         </button>
@@ -437,7 +437,7 @@ export default function BrandSettingsPage() {
                   <button
                     onClick={() => logoInputRef.current?.click()}
                     disabled={isUploadingLogo}
-                    className="px-4 py-2 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/5 transition-colors disabled:opacity-50"
+                    className="px-4 py-2 text-sm font-medium text-[#7C3AED] border border-[#7C3AED] rounded-[10px] hover:bg-[#7C3AED]/5 transition-colors disabled:opacity-50"
                   >
                     {isUploadingLogo ? 'Telechargement...' : 'Changer le logo'}
                   </button>
@@ -464,7 +464,7 @@ export default function BrandSettingsPage() {
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">Couleurs</h2>
               <button
                 onClick={resetToDefaults}
-                className="text-xs text-[#4E525A] dark:text-[#8B949E] hover:text-[#0066FF] transition-colors"
+                className="text-xs text-[#4E525A] dark:text-[#8B949E] hover:text-[#7C3AED] transition-colors"
               >
                 Reinitialiser
               </button>
@@ -567,7 +567,7 @@ export default function BrandSettingsPage() {
             <button
               onClick={handleSaveColors}
               disabled={isSaving}
-              className="px-6 py-2.5 text-sm font-medium text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-[10px] transition-colors disabled:opacity-50"
+              className="px-6 py-2.5 text-sm font-medium text-white bg-[#7C3AED] hover:bg-[#6D28D9] rounded-[10px] transition-colors disabled:opacity-50"
             >
               {isSaving ? 'Enregistrement...' : 'Enregistrer les modifications'}
             </button>

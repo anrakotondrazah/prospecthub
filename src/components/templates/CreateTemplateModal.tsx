@@ -238,7 +238,7 @@ export function CreateTemplateModal({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ex: Premier contact prospect"
-                  className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200"
+                  className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200"
                   disabled={isLoading}
                   maxLength={255}
                 />
@@ -256,7 +256,7 @@ export function CreateTemplateModal({
                       disabled={isLoading}
                       className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-[10px] border transition-all duration-200 ${
                         type === t.value
-                          ? 'border-[#0066FF] bg-[#0066FF]/5 text-[#0066FF]'
+                          ? 'border-[#7C3AED] bg-[#7C3AED]/5 text-[#7C3AED] dark:border-[#A78BFA] dark:bg-[#A78BFA]/10 dark:text-[#A78BFA]'
                           : 'border-black/[0.08] dark:border-[#30363D] text-[#4E525A] dark:text-[#8B949E] hover:border-black/[0.12] dark:hover:border-[#30363D] hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
                       }`}
                     >
@@ -278,7 +278,7 @@ export function CreateTemplateModal({
                   id="template-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200"
+                  className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200"
                   disabled={isLoading}
                 >
                   <option value="">Aucune catégorie</option>
@@ -295,7 +295,7 @@ export function CreateTemplateModal({
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   placeholder="Ex: Prospection, Suivi, Relance..."
-                  className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200"
+                  className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200"
                   disabled={isLoading}
                   maxLength={100}
                 />

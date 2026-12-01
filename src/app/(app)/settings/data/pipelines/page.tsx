@@ -24,7 +24,7 @@ interface Pipeline {
 
 const STAGE_COLORS = [
   'bg-[#9BA0A6]',
-  'bg-[#0066FF]',
+  'bg-[#7C3AED]',
   'bg-[#58A6FF]',
   'bg-[#8B5CF6]',
   'bg-[#147A3A]',
@@ -41,7 +41,7 @@ const mockPipelines: Pipeline[] = [
     totalValue: 185000,
     stages: [
       { id: 's1', name: 'Qualification', color: 'bg-[#9BA0A6]', dealsCount: 12 },
-      { id: 's2', name: 'Découverte', color: 'bg-[#0066FF]', dealsCount: 8 },
+      { id: 's2', name: 'Découverte', color: 'bg-[#7C3AED]', dealsCount: 8 },
       { id: 's3', name: 'Proposition', color: 'bg-[#58A6FF]', dealsCount: 10 },
       { id: 's4', name: 'Négociation', color: 'bg-[#8B5CF6]', dealsCount: 7 },
       { id: 's5', name: 'Gagné', color: 'bg-[#147A3A]', dealsCount: 5 },
@@ -56,7 +56,7 @@ const mockPipelines: Pipeline[] = [
     totalValue: 65000,
     stages: [
       { id: 's1', name: 'Premier contact', color: 'bg-[#9BA0A6]', dealsCount: 5 },
-      { id: 's2', name: 'Discussion', color: 'bg-[#0066FF]', dealsCount: 4 },
+      { id: 's2', name: 'Discussion', color: 'bg-[#7C3AED]', dealsCount: 4 },
       { id: 's3', name: 'Accord', color: 'bg-[#58A6FF]', dealsCount: 3 },
       { id: 's4', name: 'Signature', color: 'bg-[#147A3A]', dealsCount: 3 },
     ],
@@ -70,7 +70,7 @@ const mockPipelines: Pipeline[] = [
     totalValue: 92000,
     stages: [
       { id: 's1', name: 'A recontacter', color: 'bg-[#9BA0A6]', dealsCount: 10 },
-      { id: 's2', name: 'En discussion', color: 'bg-[#0066FF]', dealsCount: 8 },
+      { id: 's2', name: 'En discussion', color: 'bg-[#7C3AED]', dealsCount: 8 },
       { id: 's3', name: 'Renouvelé', color: 'bg-[#147A3A]', dealsCount: 7 },
       { id: 's4', name: 'Perdu', color: 'bg-[#B42318]', dealsCount: 3 },
     ],
@@ -126,7 +126,7 @@ export default function PipelinesPage() {
                       {pipeline.name}
                     </h3>
                     {pipeline.isDefault && (
-                      <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-[#0066FF]/10 text-[#0066FF]">
+                      <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-[#7C3AED]/10 text-[#7C3AED]">
                         Par défaut
                       </span>
                     )}
@@ -169,7 +169,7 @@ export default function PipelinesPage() {
                 </div>
                 <div className="w-px h-6 bg-[#E2E4E6] dark:bg-[#30363D]" />
                 <div>
-                  <span className="text-2xl font-semibold text-[#0066FF]">
+                  <span className="text-2xl font-semibold text-[#7C3AED]">
                     {formatCurrency(pipeline.totalValue)}
                   </span>
                   <span className="text-sm text-[#4E525A] dark:text-[#8B949E] ml-1">total</span>
@@ -210,7 +210,7 @@ export default function PipelinesPage() {
 
               {/* Footer */}
               <div className="mt-4 pt-4 border-t border-[#E2E4E6] dark:border-[#30363D]">
-                <button className="text-sm font-medium text-[#0066FF] hover:underline flex items-center gap-1">
+                <button className="text-sm font-medium text-[#7C3AED] hover:underline flex items-center gap-1">
                   Modifier les étapes
                   <ChevronRight className="w-4 h-4" />
                 </button>

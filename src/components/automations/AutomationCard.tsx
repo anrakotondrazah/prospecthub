@@ -70,8 +70,8 @@ export function AutomationCard({
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           {/* Icon */}
-          <div className="flex-shrink-0 w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
-            <Zap className="w-5 h-5 text-[#0066FF]" />
+          <div className="flex-shrink-0 w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 flex items-center justify-center">
+            <Zap className="w-5 h-5 text-[#7C3AED]" />
           </div>
 
           {/* Title & Description */}
@@ -107,7 +107,7 @@ export function AutomationCard({
       <div className="mt-4 grid grid-cols-3 gap-2">
         <div className="text-center p-2 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117]">
           <div className="flex items-center justify-center gap-1.5 mb-1">
-            <Zap className="w-3.5 h-3.5 text-[#0066FF]" />
+            <Zap className="w-3.5 h-3.5 text-[#7C3AED]" />
           </div>
           <p className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
             {automation.stats.triggered}
@@ -154,7 +154,7 @@ export function AutomationCard({
       <div className="mt-4 pt-3 border-t border-black/[0.04] dark:border-[#30363D] flex items-center justify-between">
         <button
           onClick={() => onViewDetails?.(automation)}
-          className="text-xs font-medium text-[#0066FF] hover:text-[#0052CC] transition-colors"
+          className="text-xs font-medium text-[#7C3AED] hover:text-[#6D28D9] transition-colors"
           aria-label="Voir les details de l'automatisation"
         >
           Voir les details

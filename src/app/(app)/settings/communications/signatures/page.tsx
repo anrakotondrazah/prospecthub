@@ -227,7 +227,7 @@ export default function SignaturesPage() {
         <div className="flex justify-end">
           <button
             onClick={handleCreateNew}
-            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
+            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
           >
             <Plus className="w-4 h-4" />
             Creer signature
@@ -248,7 +248,7 @@ export default function SignaturesPage() {
             </p>
             <button
               onClick={handleCreateNew}
-              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
+              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
             >
               <Plus className="w-4 h-4" />
               Creer signature
@@ -268,7 +268,7 @@ export default function SignaturesPage() {
                         {signature.name}
                       </h3>
                       {signature.isDefault && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0066FF]/10 text-[#0066FF] dark:bg-[#58A6FF]/10 dark:text-[#58A6FF] text-xs font-medium">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#58A6FF]/10 dark:text-[#58A6FF] text-xs font-medium">
                           <Star className="w-3 h-3" />
                           Par defaut
                         </span>
@@ -288,7 +288,7 @@ export default function SignaturesPage() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => handleEdit(signature)}
-                    className="flex-1 h-9 px-3 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
+                    className="flex-1 h-9 px-3 text-sm font-medium text-[#7C3AED] dark:text-[#58A6FF] border border-[#7C3AED] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#7C3AED]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
                   >
                     Modifier
                   </button>
@@ -351,7 +351,7 @@ export default function SignaturesPage() {
                   onChange={(e) =>
                     setNewSignature((prev) => ({ ...prev, name: e.target.value }))
                   }
-                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                   placeholder="Ma signature"
                 />
               </div>
@@ -367,7 +367,7 @@ export default function SignaturesPage() {
                   onChange={(e) =>
                     setNewSignature((prev) => ({ ...prev, assignedTo: e.target.value }))
                   }
-                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                   placeholder="Nom de l'utilisateur"
                 />
               </div>
@@ -397,7 +397,7 @@ export default function SignaturesPage() {
                   ) : (
                     <button
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex items-center gap-2 px-4 py-2 border border-dashed border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#4E525A] dark:text-[#8B949E] hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors"
+                      className="flex items-center gap-2 px-4 py-2 border border-dashed border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#4E525A] dark:text-[#8B949E] hover:border-[#7C3AED] dark:hover:border-[#58A6FF] transition-colors"
                     >
                       <Upload className="w-4 h-4" />
                       Uploader un logo
@@ -439,7 +439,7 @@ export default function SignaturesPage() {
                     setNewSignature((prev) => ({ ...prev, content: e.target.value }))
                   }
                   rows={6}
-                  className="w-full px-3 py-2 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent font-mono"
+                  className="w-full px-3 py-2 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent font-mono"
                   placeholder="{{nom}}&#10;{{fonction}}&#10;Tel: {{tel}}"
                 />
               </div>

@@ -21,7 +21,7 @@ const SIZE_MAP = {
 }
 
 const COLOR_MAP = {
-  primary: '#0066FF',
+  primary: '#7C3AED',
   brand: '#7C3AED',
   success: '#147A3A',
   error: '#B42318',

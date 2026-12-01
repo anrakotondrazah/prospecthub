@@ -76,8 +76,8 @@ export function AutomationBuilder({
         <div className="max-w-4xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
-                <Zap className="w-5 h-5 text-[#0066FF]" />
+              <div className="w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 flex items-center justify-center">
+                <Zap className="w-5 h-5 text-[#7C3AED]" />
               </div>
               <div>
                 <input
@@ -106,7 +106,7 @@ export function AutomationBuilder({
                 onChange={(e) =>
                   onUpdateAutomation({ status: e.target.value as AutomationData['status'] })
                 }
-                className="px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                className="px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
               >
                 {STATUS_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -164,7 +164,7 @@ export function AutomationBuilder({
         {/* Section 1: Trigger */}
         <section className="bg-white dark:bg-[#161B22] rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6">
           <div className="flex items-center gap-2 mb-6">
-            <div className="w-6 h-6 rounded-full bg-[#0066FF] flex items-center justify-center">
+            <div className="w-6 h-6 rounded-full bg-[#7C3AED] flex items-center justify-center">
               <span className="text-xs font-bold text-white">1</span>
             </div>
             <h2 className="text-base font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -191,7 +191,7 @@ export function AutomationBuilder({
         {/* Section 2: Conditions */}
         <section className="bg-white dark:bg-[#161B22] rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6">
           <div className="flex items-center gap-2 mb-6">
-            <div className="w-6 h-6 rounded-full bg-[#0066FF] flex items-center justify-center">
+            <div className="w-6 h-6 rounded-full bg-[#7C3AED] flex items-center justify-center">
               <span className="text-xs font-bold text-white">2</span>
             </div>
             <h2 className="text-base font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -209,7 +209,7 @@ export function AutomationBuilder({
         {/* Section 3: Actions */}
         <section className="bg-white dark:bg-[#161B22] rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6">
           <div className="flex items-center gap-2 mb-6">
-            <div className="w-6 h-6 rounded-full bg-[#0066FF] flex items-center justify-center">
+            <div className="w-6 h-6 rounded-full bg-[#7C3AED] flex items-center justify-center">
               <span className="text-xs font-bold text-white">3</span>
             </div>
             <h2 className="text-base font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">

@@ -132,7 +132,7 @@ export default function AuditLogsPage() {
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-[10px] text-sm font-medium transition-colors ${
               isExporting
                 ? 'bg-[#E2E4E6] dark:bg-[#21262D] text-[#9BA0A6] cursor-not-allowed'
-                : 'bg-[#0066FF] text-white hover:bg-[#0052CC]'
+                : 'bg-[#7C3AED] text-white hover:bg-[#6D28D9]'
             }`}
           >
             {isExporting ? (
@@ -170,7 +170,7 @@ export default function AuditLogsPage() {
               <select
                 value={filterUser}
                 onChange={(e) => setFilterUser(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
               >
                 <option value="">Tous les utilisateurs</option>
                 {uniqueUsers.map(user => (
@@ -188,7 +188,7 @@ export default function AuditLogsPage() {
               <select
                 value={filterAction}
                 onChange={(e) => setFilterAction(e.target.value as ActionType | '')}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
               >
                 <option value="">Toutes les actions</option>
                 <option value="CREATE">Creation</option>
@@ -210,7 +210,7 @@ export default function AuditLogsPage() {
                 type="date"
                 value={filterDateStart}
                 onChange={(e) => setFilterDateStart(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
               />
             </div>
 
@@ -224,7 +224,7 @@ export default function AuditLogsPage() {
                 type="date"
                 value={filterDateEnd}
                 onChange={(e) => setFilterDateEnd(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
               />
             </div>
           </div>
@@ -238,7 +238,7 @@ export default function AuditLogsPage() {
                 setFilterDateStart('')
                 setFilterDateEnd('')
               }}
-              className="mt-4 text-sm text-[#0066FF] hover:underline"
+              className="mt-4 text-sm text-[#7C3AED] hover:underline"
             >
               Reinitialiser les filtres
             </button>
@@ -300,7 +300,7 @@ export default function AuditLogsPage() {
                           {log.objectId && (
                             <button
                               onClick={() => handleViewEntity(log)}
-                              className="p-1.5 rounded-[10px] hover:bg-[#F5F6F8] dark:hover:bg-[#30363D] text-[#9BA0A6] hover:text-[#0066FF] transition-colors"
+                              className="p-1.5 rounded-[10px] hover:bg-[#F5F6F8] dark:hover:bg-[#30363D] text-[#9BA0A6] hover:text-[#7C3AED] transition-colors"
                               title="Voir l'entite"
                             >
                               <Eye className="w-4 h-4" />
@@ -308,7 +308,7 @@ export default function AuditLogsPage() {
                           )}
                           <button
                             onClick={() => handleViewUserHistory(log.user)}
-                            className="p-1.5 rounded-[10px] hover:bg-[#F5F6F8] dark:hover:bg-[#30363D] text-[#9BA0A6] hover:text-[#0066FF] transition-colors"
+                            className="p-1.5 rounded-[10px] hover:bg-[#F5F6F8] dark:hover:bg-[#30363D] text-[#9BA0A6] hover:text-[#7C3AED] transition-colors"
                             title="Historique utilisateur"
                           >
                             <History className="w-4 h-4" />

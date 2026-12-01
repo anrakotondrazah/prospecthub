@@ -147,7 +147,7 @@ export function TokenPicker({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Rechercher un token..."
-            className="w-full pl-9 pr-3 py-2 bg-[#F5F7F9] dark:bg-[#161B22] border-none rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20"
+            className="w-full pl-9 pr-3 py-2 bg-[#F5F7F9] dark:bg-[#161B22] border-none rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
           />
         </div>
       </div>
@@ -158,7 +158,7 @@ export function TokenPicker({
           onClick={() => setActiveCategory('all')}
           className={`px-3 py-1.5 rounded-[10px] text-xs font-medium whitespace-nowrap transition-colors ${
             activeCategory === 'all'
-              ? 'bg-[#0066FF] text-white'
+              ? 'bg-[#7C3AED] text-white'
               : 'bg-[#F5F7F9] dark:bg-[#21262D] text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.06] dark:hover:bg-[#30363D]'
           }`}
         >
@@ -170,7 +170,7 @@ export function TokenPicker({
             onClick={() => setActiveCategory(category)}
             className={`px-3 py-1.5 rounded-[10px] text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 ${
               activeCategory === category
-                ? 'bg-[#0066FF] text-white'
+                ? 'bg-[#7C3AED] text-white'
                 : 'bg-[#F5F7F9] dark:bg-[#21262D] text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.06] dark:hover:bg-[#30363D]'
             }`}
           >
@@ -208,7 +208,7 @@ export function TokenPicker({
                       {token.description}
                     </p>
                   </div>
-                  <span className="text-[10px] text-[#0066FF] dark:text-[#58A6FF] bg-[#0066FF]/5 dark:bg-[#58A6FF]/15 px-2 py-1 rounded ml-2 font-medium whitespace-nowrap">
+                  <span className="text-[10px] text-[#7C3AED] dark:text-[#58A6FF] bg-[#7C3AED]/5 dark:bg-[#58A6FF]/15 px-2 py-1 rounded ml-2 font-medium whitespace-nowrap">
                     [{token.label}]
                   </span>
                 </div>

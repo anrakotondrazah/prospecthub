@@ -109,7 +109,7 @@ export function ViewSelector({
               className={`
                 w-full flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-sm transition-all
                 ${!currentViewId
-                  ? 'bg-[#0066FF]/10 text-[#0066FF]'
+                  ? 'bg-[#7C3AED]/10 text-[#7C3AED]'
                   : 'text-[#0D0F14] hover:bg-black/[0.04]'
                 }
               `}
@@ -141,7 +141,7 @@ export function ViewSelector({
                   className={`
                     w-full flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-sm transition-all group
                     ${currentViewId === view.id
-                      ? 'bg-[#0066FF]/10 text-[#0066FF]'
+                      ? 'bg-[#7C3AED]/10 text-[#7C3AED]'
                       : 'text-[#0D0F14] hover:bg-black/[0.04]'
                     }
                   `}
@@ -181,7 +181,7 @@ export function ViewSelector({
                   className={`
                     w-full flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-sm transition-all
                     ${currentViewId === view.id
-                      ? 'bg-[#0066FF]/10 text-[#0066FF]'
+                      ? 'bg-[#7C3AED]/10 text-[#7C3AED]'
                       : 'text-[#0D0F14] hover:bg-black/[0.04]'
                     }
                   `}
@@ -201,7 +201,7 @@ export function ViewSelector({
                 onCreateView()
                 setIsOpen(false)
               }}
-              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-sm text-[#0066FF] hover:bg-[#0066FF]/5 transition-all"
+              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-sm text-[#7C3AED] hover:bg-[#7C3AED]/5 transition-all"
             >
               <Plus className="w-4 h-4" />
               <span className="font-medium">Créer une vue</span>

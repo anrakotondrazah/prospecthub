@@ -34,7 +34,7 @@ const TABS = [
 ]
 
 const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
-  new: { bg: 'bg-[#0066FF]/10 dark:bg-[#58A6FF]/20', text: 'text-[#0066FF] dark:text-[#58A6FF]' },
+  new: { bg: 'bg-[#7C3AED]/10 dark:bg-[#58A6FF]/20', text: 'text-[#7C3AED] dark:text-[#58A6FF]' },
   contacted: { bg: 'bg-[#E65100]/10 dark:bg-[#E65100]/20', text: 'text-[#E65100] dark:text-[#FB923C]' },
   qualified: { bg: 'bg-[#147A3A]/10 dark:bg-[#16A34A]/20', text: 'text-[#147A3A] dark:text-[#4ADE80]' },
   unqualified: { bg: 'bg-[#4E525A]/10 dark:bg-[#8B949E]/20', text: 'text-[#4E525A] dark:text-[#8B949E]' },
@@ -110,7 +110,7 @@ function LeadDetailPanel({ lead, onClose }: { lead: Lead; onClose: () => void })
         <div className="p-6">
           {/* Profile */}
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-16 h-16 rounded-full bg-[#0066FF] dark:bg-[#58A6FF] flex items-center justify-center text-white text-xl font-semibold">
+            <div className="w-16 h-16 rounded-full bg-[#7C3AED] dark:bg-[#58A6FF] flex items-center justify-center text-white text-xl font-semibold">
               {initials}
             </div>
             <div>
@@ -279,7 +279,7 @@ function LeadDetailPanel({ lead, onClose }: { lead: Lead; onClose: () => void })
           <div className="mt-6 pt-6 border-t border-border">
             <Link
               href={`/leads/${lead.id}`}
-              className="flex items-center justify-center gap-2 w-full py-3 text-sm font-medium text-white bg-[#0066FF] dark:bg-[#58A6FF] dark:text-[#0D1117] rounded-[10px] hover:bg-[#0052CC] dark:hover:bg-[#79C0FF] transition-colors"
+              className="flex items-center justify-center gap-2 w-full py-3 text-sm font-medium text-white bg-[#7C3AED] dark:bg-[#58A6FF] dark:text-[#0D1117] rounded-[10px] hover:bg-[#6D28D9] dark:hover:bg-[#79C0FF] transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />

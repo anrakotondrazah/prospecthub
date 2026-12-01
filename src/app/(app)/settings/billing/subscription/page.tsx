@@ -112,7 +112,7 @@ export default function SubscriptionPage() {
         />
         <div className="flex items-center justify-center min-h-[400px]">
           <div
-            className="animate-spin w-8 h-8 border-2 border-[#0066FF] border-t-transparent rounded-full"
+            className="animate-spin w-8 h-8 border-2 border-[#7C3AED] border-t-transparent rounded-full"
             role="status"
             aria-label="Chargement en cours"
           />
@@ -131,14 +131,14 @@ export default function SubscriptionPage() {
 
       <div className="space-y-6">
         {/* Plan actif */}
-        <div className="rounded-[14px] border-2 border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10 p-6">
+        <div className="rounded-[14px] border-2 border-[#7C3AED] bg-[#7C3AED]/5 dark:bg-[#7C3AED]/10 p-6">
           <div className="flex items-start justify-between">
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                   Plan {currentPlan.name}
                 </h2>
-                <span className="inline-flex px-2 py-0.5 text-xs font-medium bg-[#0066FF] text-white rounded-full">
+                <span className="inline-flex px-2 py-0.5 text-xs font-medium bg-[#7C3AED] text-white rounded-full">
                   Actif
                 </span>
               </div>
@@ -155,7 +155,7 @@ export default function SubscriptionPage() {
             <div className="flex gap-2">
               <button
                 onClick={() => {}}
-                className="h-9 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
+                className="h-9 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
               >
                 Changer de plan
               </button>
@@ -212,7 +212,7 @@ export default function SubscriptionPage() {
                 key={plan.id}
                 className={`p-4 rounded-[14px] border ${
                   plan.current
-                    ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10'
+                    ? 'border-[#7C3AED] bg-[#7C3AED]/5 dark:bg-[#7C3AED]/10'
                     : 'border-[#E2E4E6] dark:border-[#30363D]'
                 }`}
               >
@@ -221,7 +221,7 @@ export default function SubscriptionPage() {
                     {plan.name}
                   </h3>
                   {plan.current && (
-                    <span className="inline-flex px-1.5 py-0.5 text-[10px] font-medium bg-[#0066FF] text-white rounded">
+                    <span className="inline-flex px-1.5 py-0.5 text-[10px] font-medium bg-[#7C3AED] text-white rounded">
                       Actuel
                     </span>
                   )}
@@ -235,13 +235,13 @@ export default function SubscriptionPage() {
                 <ul className="space-y-1">
                   {plan.features.map((feature, index) => (
                     <li key={index} className="text-xs text-[#4E525A] dark:text-[#8B949E] flex items-center gap-1.5">
-                      <span className="w-1 h-1 rounded-full bg-[#0066FF]" />
+                      <span className="w-1 h-1 rounded-full bg-[#7C3AED]" />
                       {feature}
                     </li>
                   ))}
                 </ul>
                 {!plan.current && (
-                  <button className="mt-4 w-full h-8 text-xs font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/10 transition-colors">
+                  <button className="mt-4 w-full h-8 text-xs font-medium text-[#7C3AED] border border-[#7C3AED] rounded-[10px] hover:bg-[#7C3AED]/10 transition-colors">
                     {plan.price < currentPlan.price ? 'Passer a ce plan' : 'Mettre a niveau'}
                   </button>
                 )}

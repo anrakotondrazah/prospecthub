@@ -86,13 +86,13 @@ export function SequenceCard({
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           {/* Icon */}
-          <div className="flex-shrink-0 w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
+          <div className="flex-shrink-0 w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 flex items-center justify-center">
             <svg
               width="20"
               height="20"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#0066FF"
+              stroke="#7C3AED"
               strokeWidth="1.5"
             >
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -178,7 +178,7 @@ export function SequenceCard({
       <div className="mt-4 pt-3 border-t border-black/[0.04] dark:border-[#30363D] flex items-center justify-between">
         <button
           onClick={() => onViewDetails?.(sequence)}
-          className="text-xs font-medium text-[#0066FF] hover:text-[#0052CC] transition-colors"
+          className="text-xs font-medium text-[#7C3AED] hover:text-[#6D28D9] transition-colors"
         >
           Voir les details
         </button>

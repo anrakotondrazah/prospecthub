@@ -116,7 +116,7 @@ export default function TrackingPage() {
                 validateGA(e.target.value)
               }}
               disabled={!form.googleAnalyticsEnabled}
-              className="w-full max-w-md h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full max-w-md h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               placeholder="G-XXXXXXXX"
             />
             {gaError && (
@@ -164,7 +164,7 @@ export default function TrackingPage() {
               value={form.facebookPixel}
               onChange={(e) => setForm((prev) => ({ ...prev, facebookPixel: e.target.value }))}
               disabled={!form.facebookPixelEnabled}
-              className="w-full max-w-md h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full max-w-md h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               placeholder="123456789012345"
             />
           </div>
@@ -209,7 +209,7 @@ export default function TrackingPage() {
               value={form.linkedinInsight}
               onChange={(e) => setForm((prev) => ({ ...prev, linkedinInsight: e.target.value }))}
               disabled={!form.linkedinInsightEnabled}
-              className="w-full max-w-md h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full max-w-md h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               placeholder="123456"
             />
           </div>
@@ -252,7 +252,7 @@ export default function TrackingPage() {
               onChange={(e) => setForm((prev) => ({ ...prev, customHeadCode: e.target.value }))}
               disabled={!form.customHeadCodeEnabled}
               rows={6}
-              className="w-full px-3 py-2 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full px-3 py-2 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors resize-none disabled:opacity-50 disabled:cursor-not-allowed"
               placeholder="<script>&#10;  // Votre code ici&#10;</script>"
             />
             <p className="mt-1 text-sm text-[#9BA0A6] dark:text-[#8B949E]">

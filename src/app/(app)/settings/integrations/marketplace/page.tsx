@@ -298,7 +298,7 @@ export default function MarketplacePage() {
               {popularApps.map((app) => (
                 <div
                   key={app.id}
-                  className="bg-white dark:bg-[#161B22] rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] p-5 hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors cursor-pointer"
+                  className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5 hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors cursor-pointer"
                 >
                   <div className="flex items-start gap-4">
                     <div className="shrink-0">{app.logo}</div>

@@ -167,7 +167,7 @@ export function UserMenu({ user, organizationName }: UserMenuProps) {
         <div
           role="menu"
           aria-orientation="vertical"
-          className="absolute bottom-full left-0 right-0 mb-2 py-1 bg-white dark:bg-[#161B22] rounded-[10px] border border-black/[0.08] dark:border-[#30363D] shadow-lg z-50"
+          className="absolute bottom-full left-0 right-0 mb-2 py-1 bg-white dark:bg-[#161B22] rounded-[14px] border border-black/[0.08] dark:border-[#30363D] shadow-lg z-50"
         >
           {/* User info header */}
           <div className="px-4 py-3 border-b border-black/[0.06] dark:border-[#30363D]">

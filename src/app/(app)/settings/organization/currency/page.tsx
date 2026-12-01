@@ -168,7 +168,7 @@ export default function CurrencyPage() {
             {CURRENCIES.filter((c) => c.code !== form.primaryCurrency).map((currency) => (
               <div
                 key={currency.code}
-                className="flex items-center gap-3 p-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F6F8] dark:bg-[#0D1117]"
+                className="flex items-center gap-3 p-3 rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F6F8] dark:bg-[#0D1117]"
               >
                 <AnimatedCheckbox
                   id={`currency-${currency.code}`}

@@ -334,7 +334,7 @@ export default function BrandingPage() {
             Aperçu en temps réel
           </h2>
 
-          <div className="p-6 rounded-[10px] bg-[#F5F6F8] dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D]">
+          <div className="p-6 rounded-[14px] bg-[#F5F6F8] dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D]">
             <div className="flex items-center gap-4 mb-4">
               {form.logoUrl ? (
                 <img src={form.logoUrl} alt="Logo preview" className="h-10 object-contain" />

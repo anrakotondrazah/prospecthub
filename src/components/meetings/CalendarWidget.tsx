@@ -141,7 +141,7 @@ export function CalendarWidget({
                 key={index}
                 onClick={() => handleDateClick(day)}
                 className={`
-                  relative aspect-square p-1 rounded-[14px] text-sm transition-all duration-200
+                  relative aspect-square p-1 rounded-[10px] text-sm transition-all duration-200
                   ${!isCurrentMonth ? 'text-[#9BA0A6] dark:text-[#4E525A]' : 'text-[#0D0F14] dark:text-[#E6EDF3]'}
                   ${isSelected ? 'bg-[#0066FF] text-white' : ''}
                   ${isTodayDate && !isSelected ? 'bg-[#0066FF]/10 text-[#0066FF] font-semibold' : ''}

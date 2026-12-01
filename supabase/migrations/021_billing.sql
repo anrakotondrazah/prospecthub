@@ -248,6 +248,7 @@ BEGIN
     RAISE EXCEPTION 'Access denied to organization %', org_id;
   END IF;
 
+  -- Get active/trialing subscription, most recent first (excludes canceled)
   SELECT jsonb_build_object(
     'subscription', row_to_json(s.*),
     'plan', row_to_json(p.*),
@@ -260,6 +261,8 @@ BEGIN
   FROM subscriptions s
   JOIN subscription_plans p ON s.plan_id = p.id
   WHERE s.organization_id = org_id
+    AND s.status NOT IN ('canceled')
+  ORDER BY s.created_at DESC
   LIMIT 1;
 
   RETURN COALESCE(result, '{}'::jsonb);
@@ -282,9 +285,12 @@ BEGIN
     RAISE EXCEPTION 'Access denied to organization %', org_id;
   END IF;
 
-  -- Get current period start from subscription
+  -- Get current period start from active subscription (excludes canceled)
   SELECT current_period_start INTO period_start_ts
-  FROM subscriptions WHERE organization_id = org_id;
+  FROM subscriptions
+  WHERE organization_id = org_id AND status NOT IN ('canceled')
+  ORDER BY created_at DESC
+  LIMIT 1;
 
   IF period_start_ts IS NULL THEN
     period_start_ts := date_trunc('month', NOW());

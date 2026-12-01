@@ -72,12 +72,23 @@ export async function GET() {
     const planData = subscription?.plan as Record<string, unknown> | null
 
     // Try limits JSONB first, fallback to individual columns
+    // Check if limits is a non-empty object (empty {} is truthy but useless)
     const limitsJson = planData?.limits as Record<string, number> | null
-    const limits = limitsJson || {
+    const hasValidLimits = limitsJson && Object.keys(limitsJson).length > 0
+
+    const defaultLimits = {
       users: (planData?.max_users as number) || 1,
       contacts: (planData?.max_leads as number) || 100,
       emails_per_month: (planData?.max_emails_month as number) || 50,
       storage_gb: 0.5
+    }
+
+    // Use JSONB limits if present and non-empty, else fallback per field
+    const limits = {
+      users: hasValidLimits && limitsJson.users !== undefined ? limitsJson.users : defaultLimits.users,
+      contacts: hasValidLimits && limitsJson.contacts !== undefined ? limitsJson.contacts : defaultLimits.contacts,
+      emails_per_month: hasValidLimits && limitsJson.emails_per_month !== undefined ? limitsJson.emails_per_month : defaultLimits.emails_per_month,
+      storage_gb: hasValidLimits && limitsJson.storage_gb !== undefined ? limitsJson.storage_gb : defaultLimits.storage_gb
     }
 
     // Helper to convert -1 (unlimited) to a large displayable number for JSON

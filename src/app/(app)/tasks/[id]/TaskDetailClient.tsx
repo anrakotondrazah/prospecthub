@@ -151,7 +151,7 @@ export function TaskDetailClient({ task, organizationId, userId }: TaskDetailCli
 
   if (!isEditing) {
     return (
-      <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[10px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
+      <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
             Actions rapides
@@ -226,7 +226,7 @@ export function TaskDetailClient({ task, organizationId, userId }: TaskDetailCli
 
   // Edit form
   return (
-    <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[10px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
+    <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
       <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-6">
         Modifier la tache
       </h2>

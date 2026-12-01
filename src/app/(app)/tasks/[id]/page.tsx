@@ -145,7 +145,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
       <div className="flex items-center gap-3 mb-6">
         <Link
           href="/tasks"
-          className="w-9 h-9 rounded-[14px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] flex items-center justify-center transition-all duration-200 active:scale-95"
+          className="w-9 h-9 rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] flex items-center justify-center transition-all duration-200 active:scale-95"
           aria-label="Retour aux taches"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

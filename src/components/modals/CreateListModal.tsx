@@ -107,7 +107,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
 
       {/* Modal */}
       <div
-        className={`relative bg-white/95 dark:bg-[#0D1117]/95 backdrop-blur-xl rounded-[10px] shadow-lg w-full ${
+        className={`relative bg-white/95 dark:bg-[#0D1117]/95 backdrop-blur-xl rounded-[14px] shadow-lg w-full ${
           type === 'dynamic' ? 'max-w-2xl max-h-[90vh] overflow-hidden flex flex-col' : 'max-w-md'
         }`}
         onClick={(e) => e.stopPropagation()}

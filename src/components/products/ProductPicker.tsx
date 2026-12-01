@@ -83,7 +83,7 @@ export function ProductPicker({
 
       {/* Modal */}
       <div
-        className="relative bg-white/95 backdrop-blur-xl rounded-[10px] shadow-lg max-w-2xl w-full max-h-[80vh] flex flex-col"
+        className="relative bg-white/95 backdrop-blur-xl rounded-[14px] shadow-lg max-w-2xl w-full max-h-[80vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

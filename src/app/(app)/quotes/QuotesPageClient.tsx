@@ -212,16 +212,16 @@ export function QuotesPageClient({
             placeholder="Rechercher un devis..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-xl text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] transition-colors"
           />
         </div>
 
-        <div className="flex gap-1 bg-[#F5F7F9] dark:bg-[#21262D] p-1 rounded-xl">
+        <div className="flex gap-1 bg-[#F5F7F9] dark:bg-[#21262D] p-1 rounded-[14px]">
           {statusFilters.map((filter) => (
             <button
               key={filter.value}
               onClick={() => setStatusFilter(filter.value)}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+              className={`px-4 py-2 rounded-[14px] text-sm font-medium transition-all duration-200 ${
                 statusFilter === filter.value
                   ? 'bg-foreground text-background'
                   : 'text-muted-foreground hover:bg-muted/80'

@@ -76,7 +76,7 @@ export function TicketCard({ ticket }: TicketCardProps) {
 
   return (
     <div
-      className="block p-4 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl hover:border-black/[0.12] dark:hover:border-[#30363D] transition-all duration-200 hover:shadow-sm cursor-pointer"
+      className="block p-4 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] hover:border-black/[0.12] dark:hover:border-[#30363D] transition-all duration-200 hover:shadow-sm cursor-pointer"
     >
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex-1 min-w-0">

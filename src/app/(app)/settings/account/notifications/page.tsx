@@ -187,7 +187,7 @@ export default function NotificationsPage() {
         <p className="text-sm text-[#B42318] dark:text-red-400 mb-3">{error}</p>
         <button
           onClick={() => window.location.reload()}
-          className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-lg hover:bg-[#0066FF]/10 transition-colors"
+          className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/10 transition-colors"
         >
           Réessayer
         </button>
@@ -238,7 +238,7 @@ export default function NotificationsPage() {
             >
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center text-[#0066FF] dark:text-[#58A6FF]">
+                  <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center text-[#0066FF] dark:text-[#58A6FF]">
                     {item.icon}
                   </div>
                   <div>
@@ -263,7 +263,7 @@ export default function NotificationsPage() {
         {/* Info card for browser notifications */}
         <div className="bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-4 lg:p-6 transition-colors duration-200">
           <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center text-[#0066FF] dark:text-[#58A6FF] shrink-0">
+            <div className="w-8 h-8 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center text-[#0066FF] dark:text-[#58A6FF] shrink-0">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="10" />
                 <path d="M12 16v-4" />

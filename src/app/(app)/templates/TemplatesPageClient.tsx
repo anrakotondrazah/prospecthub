@@ -192,15 +192,15 @@ export function TemplatesPageClient({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Rechercher un template..."
-            className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200"
+            className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-white/[0.08] rounded-[14px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200"
           />
         </div>
 
         {/* Type filter */}
-        <div className="flex items-center gap-2 p-1 bg-[#F5F7F9] dark:bg-[#21262D] rounded-xl">
+        <div className="flex items-center gap-2 p-1 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[14px]">
           <button
             onClick={() => setFilterType('all')}
-            className={`px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 ${
+            className={`px-4 py-2 rounded-[14px] text-sm font-medium whitespace-nowrap transition-all duration-200 ${
               filterType === 'all'
                 ? 'bg-foreground text-background'
                 : 'bg-muted text-muted-foreground hover:bg-muted/80'
@@ -212,7 +212,7 @@ export function TemplatesPageClient({
             <button
               key={type}
               onClick={() => setFilterType(type)}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-[14px] text-sm font-medium whitespace-nowrap transition-all duration-200 ${
                 filterType === type
                   ? 'bg-foreground text-background'
                   : 'bg-muted text-muted-foreground hover:bg-muted/80'
@@ -230,7 +230,7 @@ export function TemplatesPageClient({
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="appearance-none pl-9 pr-8 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 cursor-pointer"
+              className="appearance-none pl-9 pr-8 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-white/[0.08] rounded-[14px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 cursor-pointer"
             >
               <option value="all">Toutes categories</option>
               {templateCategories.map((cat) => (
@@ -277,13 +277,13 @@ export function TemplatesPageClient({
           {filteredTemplates.map((template) => (
             <div
               key={template.id}
-              className="bg-white dark:bg-[#161B22] rounded-xl border border-black/[0.08] dark:border-white/[0.08] p-5 hover:shadow-md hover:border-black/[0.12] dark:hover:border-white/[0.12] transition-all duration-200 group"
+              className="bg-white dark:bg-[#161B22] rounded-[14px] border border-black/[0.08] dark:border-white/[0.08] p-5 hover:shadow-md hover:border-black/[0.12] dark:hover:border-white/[0.12] transition-all duration-200 group"
             >
               {/* Header */}
               <div className="flex items-start justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                    className={`w-8 h-8 rounded-[10px] flex items-center justify-center ${
                       template.type === 'email'
                         ? 'bg-[#0066FF]/10 text-[#0066FF]'
                         : template.type === 'sms'
@@ -308,13 +308,13 @@ export function TemplatesPageClient({
                       e.stopPropagation()
                       setActiveDropdown(activeDropdown === template.id ? null : template.id)
                     }}
-                    className="w-7 h-7 rounded-lg hover:bg-black/[0.04] dark:hover:bg-white/[0.04] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="w-7 h-7 rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     <MoreVertical className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />
                   </button>
 
                   {activeDropdown === template.id && (
-                    <div className="absolute right-0 top-full mt-1 w-40 bg-white dark:bg-[#161B22] rounded-lg shadow-lg border border-black/[0.08] dark:border-white/[0.08] py-1 z-10">
+                    <div className="absolute right-0 top-full mt-1 w-40 bg-white dark:bg-[#161B22] rounded-[10px] shadow-lg border border-black/[0.08] dark:border-white/[0.08] py-1 z-10">
                       <button
                         onClick={() => {
                           setEditingTemplate(template)

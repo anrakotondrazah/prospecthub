@@ -352,7 +352,7 @@ export default function BrandSettingsPage() {
         <p className="text-sm text-[#B42318] dark:text-[#F87171]">{loadError}</p>
         <button
           onClick={loadBrandSettings}
-          className="px-4 py-2 rounded-lg bg-[#0066FF] text-white text-sm font-medium hover:bg-[#0052CC] transition-colors"
+          className="px-4 py-2 rounded-[10px] bg-[#0066FF] text-white text-sm font-medium hover:bg-[#0052CC] transition-colors"
         >
           Réessayer
         </button>
@@ -381,7 +381,7 @@ export default function BrandSettingsPage() {
 
       {/* Message */}
       {message && (
-        <div className={`mb-6 p-4 rounded-xl flex items-center gap-3 ${
+        <div className={`mb-6 p-4 rounded-[14px] flex items-center gap-3 ${
           message.type === 'success'
             ? 'bg-[#E8F5E9] dark:bg-[#147A3A]/20 text-[#147A3A] dark:text-[#4ADE80]'
             : 'bg-[#FDE8E5] dark:bg-[#B42318]/20 text-[#B42318] dark:text-[#F87171]'
@@ -413,10 +413,10 @@ export default function BrandSettingsPage() {
                   <img
                     src={brandSettings.logo_url}
                     alt="Logo"
-                    className="w-24 h-24 rounded-xl object-contain border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F7F9] dark:bg-[#0D1117]"
+                    className="w-24 h-24 rounded-[14px] object-contain border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F7F9] dark:bg-[#0D1117]"
                   />
                 ) : (
-                  <div className="w-24 h-24 rounded-xl border-2 border-dashed border-[#E2E4E6] dark:border-[#30363D] flex items-center justify-center bg-[#F5F7F9] dark:bg-[#0D1117]">
+                  <div className="w-24 h-24 rounded-[14px] border-2 border-dashed border-[#E2E4E6] dark:border-[#30363D] flex items-center justify-center bg-[#F5F7F9] dark:bg-[#0D1117]">
                     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9BA0A6" strokeWidth="1.5">
                       <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
                       <circle cx="8.5" cy="8.5" r="1.5" />
@@ -437,7 +437,7 @@ export default function BrandSettingsPage() {
                   <button
                     onClick={() => logoInputRef.current?.click()}
                     disabled={isUploadingLogo}
-                    className="px-4 py-2 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-xl hover:bg-[#0066FF]/5 transition-colors disabled:opacity-50"
+                    className="px-4 py-2 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-[14px] hover:bg-[#0066FF]/5 transition-colors disabled:opacity-50"
                   >
                     {isUploadingLogo ? 'Telechargement...' : 'Changer le logo'}
                   </button>
@@ -445,7 +445,7 @@ export default function BrandSettingsPage() {
                     <button
                       onClick={handleRemoveLogo}
                       disabled={isUploadingLogo}
-                      className="px-4 py-2 text-sm font-medium text-[#B42318] hover:bg-[#FDE8E5] rounded-xl transition-colors disabled:opacity-50"
+                      className="px-4 py-2 text-sm font-medium text-[#B42318] hover:bg-[#FDE8E5] rounded-[14px] transition-colors disabled:opacity-50"
                     >
                       Supprimer
                     </button>
@@ -480,7 +480,7 @@ export default function BrandSettingsPage() {
                     type="color"
                     value={brandSettings.primary_color}
                     onChange={(e) => setBrandSettings(prev => ({ ...prev, primary_color: e.target.value }))}
-                    className="w-10 h-10 rounded-lg border border-[#E2E4E6] dark:border-[#30363D] cursor-pointer"
+                    className="w-10 h-10 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] cursor-pointer"
                     aria-label="Couleur principale"
                   />
                   <input
@@ -488,7 +488,7 @@ export default function BrandSettingsPage() {
                     type="text"
                     value={brandSettings.primary_color}
                     onChange={(e) => setBrandSettings(prev => ({ ...prev, primary_color: e.target.value }))}
-                    className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-lg text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] uppercase"
+                    className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] uppercase"
                     maxLength={7}
                   />
                 </div>
@@ -503,7 +503,7 @@ export default function BrandSettingsPage() {
                     type="color"
                     value={brandSettings.secondary_color}
                     onChange={(e) => setBrandSettings(prev => ({ ...prev, secondary_color: e.target.value }))}
-                    className="w-10 h-10 rounded-lg border border-[#E2E4E6] dark:border-[#30363D] cursor-pointer"
+                    className="w-10 h-10 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] cursor-pointer"
                     aria-label="Couleur secondaire"
                   />
                   <input
@@ -511,7 +511,7 @@ export default function BrandSettingsPage() {
                     type="text"
                     value={brandSettings.secondary_color}
                     onChange={(e) => setBrandSettings(prev => ({ ...prev, secondary_color: e.target.value }))}
-                    className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-lg text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] uppercase"
+                    className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] uppercase"
                     maxLength={7}
                   />
                 </div>
@@ -526,7 +526,7 @@ export default function BrandSettingsPage() {
                     type="color"
                     value={brandSettings.accent_color}
                     onChange={(e) => setBrandSettings(prev => ({ ...prev, accent_color: e.target.value }))}
-                    className="w-10 h-10 rounded-lg border border-[#E2E4E6] dark:border-[#30363D] cursor-pointer"
+                    className="w-10 h-10 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] cursor-pointer"
                     aria-label="Couleur d'accent"
                   />
                   <input
@@ -534,7 +534,7 @@ export default function BrandSettingsPage() {
                     type="text"
                     value={brandSettings.accent_color}
                     onChange={(e) => setBrandSettings(prev => ({ ...prev, accent_color: e.target.value }))}
-                    className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-lg text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] uppercase"
+                    className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] uppercase"
                     maxLength={7}
                   />
                 </div>
@@ -553,7 +553,7 @@ export default function BrandSettingsPage() {
                 id="font-family-select"
                 value={brandSettings.font_family}
                 onChange={(e) => setBrandSettings(prev => ({ ...prev, font_family: e.target.value }))}
-                className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-lg text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3]"
+                className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3]"
               >
                 {FONT_OPTIONS.map(font => (
                   <option key={font.value} value={font.value}>{font.label}</option>
@@ -567,7 +567,7 @@ export default function BrandSettingsPage() {
             <button
               onClick={handleSaveColors}
               disabled={isSaving}
-              className="px-6 py-2.5 text-sm font-medium text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-xl transition-colors disabled:opacity-50"
+              className="px-6 py-2.5 text-sm font-medium text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-[14px] transition-colors disabled:opacity-50"
             >
               {isSaving ? 'Enregistrement...' : 'Enregistrer les modifications'}
             </button>
@@ -579,7 +579,7 @@ export default function BrandSettingsPage() {
           <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">Aperçu</h2>
             <div
-              className="p-4 rounded-xl border border-[#E2E4E6] dark:border-[#30363D]"
+              className="p-4 rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D]"
               style={{ fontFamily: brandSettings.font_family }}
             >
               <div className="flex items-center gap-3 mb-4">
@@ -597,13 +597,13 @@ export default function BrandSettingsPage() {
               </div>
               <div className="space-y-2">
                 <button
-                  className="w-full px-4 py-2 text-sm font-medium text-white rounded-lg transition-colors"
+                  className="w-full px-4 py-2 text-sm font-medium text-white rounded-[10px] transition-colors"
                   style={{ backgroundColor: brandSettings.primary_color }}
                 >
                   Bouton principal
                 </button>
                 <button
-                  className="w-full px-4 py-2 text-sm font-medium text-white rounded-lg transition-colors"
+                  className="w-full px-4 py-2 text-sm font-medium text-white rounded-[10px] transition-colors"
                   style={{ backgroundColor: brandSettings.secondary_color }}
                 >
                   Bouton secondaire
@@ -625,7 +625,7 @@ export default function BrandSettingsPage() {
               Generez automatiquement le ton de vos communications
             </p>
             <button
-              className="w-full px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-xl cursor-not-allowed"
+              className="w-full px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] cursor-not-allowed"
               disabled
               title="Bientot disponible"
             >

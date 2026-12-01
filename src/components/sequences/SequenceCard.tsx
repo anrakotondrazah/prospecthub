@@ -81,12 +81,12 @@ export function SequenceCard({
     : 0
 
   return (
-    <div className="group p-4 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl hover:bg-white dark:hover:bg-[#161B22] hover:shadow-md hover:border-black/[0.12] dark:hover:border-[#30363D] transition-all duration-200">
+    <div className="group p-4 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] hover:bg-white dark:hover:bg-[#161B22] hover:shadow-md hover:border-black/[0.12] dark:hover:border-[#30363D] transition-all duration-200">
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           {/* Icon */}
-          <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-[#0066FF]/10 flex items-center justify-center">
+          <div className="flex-shrink-0 w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
             <svg
               width="20"
               height="20"
@@ -121,25 +121,25 @@ export function SequenceCard({
 
       {/* Stats Row */}
       <div className="mt-4 grid grid-cols-4 gap-2">
-        <div className="text-center p-2 rounded-lg bg-[#F5F7F9] dark:bg-[#0D1117]">
+        <div className="text-center p-2 rounded-[10px] bg-[#F5F7F9] dark:bg-[#0D1117]">
           <p className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
             {sequence.steps_count || 0}
           </p>
           <p className="text-[10px] text-[#9BA0A6] dark:text-[#8B949E] uppercase">Étapes</p>
         </div>
-        <div className="text-center p-2 rounded-lg bg-[#F5F7F9] dark:bg-[#0D1117]">
+        <div className="text-center p-2 rounded-[10px] bg-[#F5F7F9] dark:bg-[#0D1117]">
           <p className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
             {sequence.enrollments_count || 0}
           </p>
           <p className="text-[10px] text-[#9BA0A6] dark:text-[#8B949E] uppercase">Inscrits</p>
         </div>
-        <div className="text-center p-2 rounded-lg bg-[#F5F7F9] dark:bg-[#0D1117]">
+        <div className="text-center p-2 rounded-[10px] bg-[#F5F7F9] dark:bg-[#0D1117]">
           <p className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
             {openRate}%
           </p>
           <p className="text-[10px] text-[#9BA0A6] dark:text-[#8B949E] uppercase">Ouverture</p>
         </div>
-        <div className="text-center p-2 rounded-lg bg-[#F5F7F9] dark:bg-[#0D1117]">
+        <div className="text-center p-2 rounded-[10px] bg-[#F5F7F9] dark:bg-[#0D1117]">
           <p className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
             {replyRate}%
           </p>
@@ -188,7 +188,7 @@ export function SequenceCard({
             <>
               <button
                 onClick={() => onToggleStatus?.(sequence)}
-                className="p-1.5 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
+                className="p-1.5 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
                 title={sequence.status === 'active' ? 'Mettre en pause' : 'Activer'}
               >
                 {sequence.status === 'active' ? (
@@ -205,7 +205,7 @@ export function SequenceCard({
               {onEdit && (
                 <button
                   onClick={() => onEdit(sequence)}
-                  className="p-1.5 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
+                  className="p-1.5 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
                   title="Modifier"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]">
@@ -218,7 +218,7 @@ export function SequenceCard({
           )}
           <button
             onClick={() => onDelete?.(sequence)}
-            className="p-1.5 rounded-lg hover:bg-[#FDE8E5] transition-colors"
+            className="p-1.5 rounded-[10px] hover:bg-[#FDE8E5] transition-colors"
             title="Supprimer"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2">

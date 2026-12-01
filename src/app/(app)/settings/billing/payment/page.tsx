@@ -48,7 +48,7 @@ export default function PaymentPage() {
             </h2>
             <button
               onClick={() => setShowEditCard(true)}
-              className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-lg hover:bg-[#0066FF]/10 transition-colors"
+              className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/10 transition-colors"
             >
               Modifier la carte
             </button>
@@ -215,7 +215,7 @@ export default function PaymentPage() {
             </p>
             <button
               onClick={() => setShowEditCard(false)}
-              className="w-full h-10 text-sm font-medium text-white bg-[#0066FF] rounded-lg hover:bg-[#0052CC] transition-colors"
+              className="w-full h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
             >
               Fermer
             </button>

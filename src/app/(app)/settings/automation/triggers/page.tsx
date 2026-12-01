@@ -215,11 +215,11 @@ export default function TriggersSettingsPage() {
               return (
                 <div
                   key={trigger.id}
-                  className="rounded-xl border border-[#E2E4E6] dark:border-[#30363D] p-4 hover:border-[#0066FF]/50 transition-colors"
+                  className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-4 hover:border-[#0066FF]/50 transition-colors"
                 >
                   <div className="flex items-start gap-3">
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center ${trigger.color}`}
+                      className={`w-10 h-10 rounded-[14px] flex items-center justify-center ${trigger.color}`}
                     >
                       <Icon className="w-5 h-5" />
                     </div>

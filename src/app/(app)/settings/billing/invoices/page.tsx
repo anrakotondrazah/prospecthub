@@ -109,7 +109,7 @@ export default function InvoicesPage() {
             <button
               disabled
               title="Fonctionnalite a venir"
-              className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-lg cursor-not-allowed"
+              className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-not-allowed"
             >
               Exporter tout
             </button>

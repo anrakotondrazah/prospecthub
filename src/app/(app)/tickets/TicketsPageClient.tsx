@@ -63,7 +63,7 @@ export function TicketsPageClient({
             </span>
           </FillButton>
         </div>
-        <div className="bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-12">
+        <div className="bg-card/80 backdrop-blur-sm border border-border rounded-[14px] p-12">
           <div className="text-center">
             <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-red-100 dark:bg-red-500/10 flex items-center justify-center">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-red-600 dark:text-red-400">
@@ -114,9 +114,9 @@ export function TicketsPageClient({
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-        <div className="bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-4">
+        <div className="bg-card/80 backdrop-blur-sm border border-border rounded-[14px] p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[14px] bg-muted flex items-center justify-center">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground">
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
@@ -129,9 +129,9 @@ export function TicketsPageClient({
           </div>
         </div>
 
-        <div className="bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-4">
+        <div className="bg-card/80 backdrop-blur-sm border border-border rounded-[14px] p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-500/10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[14px] bg-blue-100 dark:bg-blue-500/10 flex items-center justify-center">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-blue-600 dark:text-blue-400">
                 <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" />
               </svg>
@@ -143,9 +143,9 @@ export function TicketsPageClient({
           </div>
         </div>
 
-        <div className="bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-4">
+        <div className="bg-card/80 backdrop-blur-sm border border-border rounded-[14px] p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-500/10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[14px] bg-green-100 dark:bg-green-500/10 flex items-center justify-center">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-green-600 dark:text-green-400">
                 <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
                 <polyline points="22 4 12 14.01 9 11.01" />
@@ -170,7 +170,7 @@ export function TicketsPageClient({
           <button
             key={tab.value}
             onClick={() => setFilterStatus(tab.value)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-[14px] text-sm font-medium whitespace-nowrap transition-all duration-200 ${
               filterStatus === tab.value
                 ? 'bg-foreground text-background'
                 : 'bg-muted text-muted-foreground hover:bg-muted/80'
@@ -189,7 +189,7 @@ export function TicketsPageClient({
       </div>
 
       {/* Tickets List */}
-      <div className="bg-card/80 backdrop-blur-sm border border-border rounded-2xl overflow-hidden">
+      <div className="bg-card/80 backdrop-blur-sm border border-border rounded-[14px] overflow-hidden">
         {filteredTickets.length === 0 ? (
           <div className="text-center py-16 px-6">
             <div className="w-20 h-20 mx-auto mb-5 rounded-[14px] bg-muted flex items-center justify-center">

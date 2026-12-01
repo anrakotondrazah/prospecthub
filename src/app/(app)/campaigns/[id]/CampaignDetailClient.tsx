@@ -305,7 +305,7 @@ export function CampaignDetailClient({
                   />
                   <button
                     onClick={handleNameSave}
-                    className="p-1.5 rounded-lg hover:bg-[#E8F5E9] dark:hover:bg-[#147A3A]/10 transition-colors"
+                    className="p-1.5 rounded-[10px] hover:bg-[#E8F5E9] dark:hover:bg-[#147A3A]/10 transition-colors"
                     aria-label="Enregistrer"
                   >
                     <Check className="w-5 h-5 text-[#147A3A]" />
@@ -315,7 +315,7 @@ export function CampaignDetailClient({
                       setName(campaign.name)
                       setIsEditingName(false)
                     }}
-                    className="p-1.5 rounded-lg hover:bg-[#FDE8E5] dark:hover:bg-[#B42318]/10 transition-colors"
+                    className="p-1.5 rounded-[10px] hover:bg-[#FDE8E5] dark:hover:bg-[#B42318]/10 transition-colors"
                     aria-label="Annuler"
                   >
                     <X className="w-5 h-5 text-[#B42318]" />
@@ -329,7 +329,7 @@ export function CampaignDetailClient({
                   {canEdit && (
                     <button
                       onClick={() => setIsEditingName(true)}
-                      className="p-1.5 rounded-lg hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
+                      className="p-1.5 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
                       aria-label="Modifier le nom"
                     >
                       <Pencil className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />

@@ -197,7 +197,7 @@ export function TeamPresence({
     const displayStatus = currentUserStatus || currentMember?.status || 'online'
 
     return (
-      <div className="flex items-center gap-3 p-2 rounded-xl bg-[#F5F7F9] dark:bg-[#0D1117]">
+      <div className="flex items-center gap-3 p-2 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117]">
         <Avatar size="md" variant="default">
           {currentMember?.avatar_url ? (
             <AvatarImage src={currentMember.avatar_url} alt="Vous" />
@@ -265,7 +265,7 @@ export function TeamPresence({
       {members.slice(0, max).map((member) => (
         <div
           key={member.id}
-          className="flex items-center gap-3 p-2 rounded-xl hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
+          className="flex items-center gap-3 p-2 rounded-[14px] hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
         >
           <Avatar size="md" variant="default">
             {member.avatar_url ? (
@@ -316,7 +316,7 @@ export function StatusSelector({ currentStatus, onStatusChange }: StatusSelector
   ]
 
   return (
-    <div className="p-2 bg-white dark:bg-[#161B22] rounded-xl border border-[#E2E4E6] dark:border-[#30363D] shadow-lg">
+    <div className="p-2 bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-lg">
       <p className="text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] px-2 pb-2">
         Changer le statut
       </p>
@@ -325,7 +325,7 @@ export function StatusSelector({ currentStatus, onStatusChange }: StatusSelector
           <button
             key={status.value}
             onClick={() => onStatusChange(status.value)}
-            className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-colors ${
+            className={`w-full flex items-center gap-3 px-3 py-2 rounded-[10px] text-left transition-colors ${
               currentStatus === status.value
                 ? 'bg-[#0066FF]/5 text-[#0066FF]'
                 : 'hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3]'

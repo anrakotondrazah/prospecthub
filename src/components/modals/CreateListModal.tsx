@@ -107,7 +107,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
 
       {/* Modal */}
       <div
-        className={`relative bg-white/95 dark:bg-[#0D1117]/95 backdrop-blur-xl rounded-2xl shadow-lg w-full ${
+        className={`relative bg-white/95 dark:bg-[#0D1117]/95 backdrop-blur-xl rounded-[14px] shadow-lg w-full ${
           type === 'dynamic' ? 'max-w-2xl max-h-[90vh] overflow-hidden flex flex-col' : 'max-w-md'
         }`}
         onClick={(e) => e.stopPropagation()}
@@ -117,7 +117,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
           <h2 className="text-xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">Créer une liste</h2>
           <button
             onClick={handleClose}
-            className="w-8 h-8 rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.05] flex items-center justify-center transition-all duration-200 active:scale-95"
+            className="w-8 h-8 rounded-[14px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] flex items-center justify-center transition-all duration-200 active:scale-95"
             aria-label="Fermer"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]">
@@ -131,7 +131,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
         <form onSubmit={handleSubmit} className={`p-6 space-y-5 ${type === 'dynamic' ? 'flex-1 overflow-y-auto' : ''}`}>
           {/* Error Message */}
           {error && (
-            <div className="p-4 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-xl flex items-start gap-3 shadow-sm">
+            <div className="p-4 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[14px] flex items-start gap-3 shadow-sm">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#B42318] dark:text-[#F87171]">
                 <circle cx="12" cy="12" r="10" />
                 <line x1="12" y1="8" x2="12" y2="12" />
@@ -152,7 +152,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ex: Leads chauds Q4"
-              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
               disabled={isLoading}
               maxLength={255}
             />
@@ -169,7 +169,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Decrivez lobjectif de cette liste..."
               rows={3}
-              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D] resize-none"
+              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D] resize-none"
               disabled={isLoading}
             />
           </div>
@@ -184,7 +184,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
                 type="button"
                 onClick={() => setType('static')}
                 disabled={isLoading}
-                className={`p-4 rounded-xl border transition-all duration-200 ${
+                className={`p-4 rounded-[14px] border transition-all duration-200 ${
                   type === 'static'
                     ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
                     : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.12] dark:hover:border-[#30363D] hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
@@ -209,7 +209,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
                 type="button"
                 onClick={() => setType('dynamic')}
                 disabled={isLoading}
-                className={`p-4 rounded-xl border transition-all duration-200 ${
+                className={`p-4 rounded-[14px] border transition-all duration-200 ${
                   type === 'dynamic'
                     ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
                     : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.12] dark:hover:border-[#30363D] hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
@@ -255,7 +255,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
               type="button"
               onClick={handleClose}
               disabled={isLoading}
-              className="flex-1 px-4 py-2.5 bg-transparent border border-black/[0.08] dark:border-[#30363D] text-[#4E525A] dark:text-[#8B949E] rounded-xl font-medium hover:bg-black/[0.03] dark:hover:bg-white/[0.03] transition-all duration-200 disabled:opacity-50 active:scale-[0.98]"
+              className="flex-1 px-4 py-2.5 bg-transparent border border-black/[0.08] dark:border-[#30363D] text-[#4E525A] dark:text-[#8B949E] rounded-[14px] font-medium hover:bg-black/[0.03] dark:hover:bg-white/[0.03] transition-all duration-200 disabled:opacity-50 active:scale-[0.98]"
             >
               Annuler
             </button>

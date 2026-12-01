@@ -181,7 +181,7 @@ export default function IntegrationsPage() {
             href={link.href}
             className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-4 hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors group"
           >
-            <div className="w-10 h-10 rounded-xl bg-[#F5F7F9] dark:bg-[#0D1117] flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] mb-3 group-hover:bg-[#0066FF]/10 group-hover:text-[#0066FF] dark:group-hover:bg-[#58A6FF]/10 dark:group-hover:text-[#58A6FF] transition-colors">
+            <div className="w-10 h-10 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117] flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] mb-3 group-hover:bg-[#0066FF]/10 group-hover:text-[#0066FF] dark:group-hover:bg-[#58A6FF]/10 dark:group-hover:text-[#58A6FF] transition-colors">
               {link.icon}
             </div>
             <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-0.5">
@@ -196,7 +196,7 @@ export default function IntegrationsPage() {
       <div className="flex flex-wrap gap-2 mb-6">
         <button
           onClick={() => setSelectedCategory(null)}
-          className={`px-4 py-2 text-sm font-medium rounded-xl transition-all ${
+          className={`px-4 py-2 text-sm font-medium rounded-[14px] transition-all ${
             selectedCategory === null
               ? 'bg-[#0066FF] text-white'
               : 'bg-[#F5F7F9] dark:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E8EAED] dark:hover:bg-[#161B22]'
@@ -208,7 +208,7 @@ export default function IntegrationsPage() {
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
-            className={`px-4 py-2 text-sm font-medium rounded-xl transition-all ${
+            className={`px-4 py-2 text-sm font-medium rounded-[14px] transition-all ${
               selectedCategory === cat
                 ? 'bg-[#0066FF] text-white'
                 : 'bg-[#F5F7F9] dark:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E8EAED] dark:hover:bg-[#161B22]'
@@ -233,7 +233,7 @@ export default function IntegrationsPage() {
             <>
               <div className="flex items-start gap-4">
                 <div
-                  className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+                  className={`w-12 h-12 rounded-[14px] flex items-center justify-center ${
                     integration.status === 'connected'
                       ? 'bg-green-100 dark:bg-green-900/20 text-green-600 dark:text-green-400'
                       : 'bg-[#F5F7F9] dark:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E]'
@@ -284,7 +284,7 @@ export default function IntegrationsPage() {
           className="block bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6 hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors group"
         >
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#0D1117] dark:bg-[#F5F7F9] flex items-center justify-center">
+            <div className="w-12 h-12 rounded-[14px] bg-[#0D1117] dark:bg-[#F5F7F9] flex items-center justify-center">
               <Key className="w-6 h-6 text-white dark:text-[#0D1117]" />
             </div>
             <div className="flex-1">

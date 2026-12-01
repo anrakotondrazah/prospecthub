@@ -92,7 +92,7 @@ export default function DomainsPage() {
               type="button"
               disabled
               title="Plan Enterprise requis"
-              className="inline-flex items-center gap-2 h-10 px-4 rounded-lg text-sm font-medium bg-[#F5F6F8] dark:bg-[#0D1117] text-[#9BA0A6] cursor-not-allowed"
+              className="inline-flex items-center gap-2 h-10 px-4 rounded-[10px] text-sm font-medium bg-[#F5F6F8] dark:bg-[#0D1117] text-[#9BA0A6] cursor-not-allowed"
             >
               <Plus className="w-4 h-4" />
               Ajouter domaine

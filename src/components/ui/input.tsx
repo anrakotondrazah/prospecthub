@@ -13,7 +13,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       <input
         type={type}
         className={cn(
-          'flex h-11 w-full rounded-xl border border-black/[0.08] bg-white/80 backdrop-blur-sm px-3 text-sm text-[#0D0F14] transition-all duration-200 shadow-sm',
+          'flex h-11 w-full rounded-[14px] border border-black/[0.08] bg-white/80 backdrop-blur-sm px-3 text-sm text-[#0D0F14] transition-all duration-200 shadow-sm',
           'placeholder:text-[#9BA0A6]',
           'hover:border-black/[0.12] hover:bg-white/90 hover:shadow',
           'focus:border-[#0066FF] focus:outline-none focus:ring-[3px] focus:ring-[#0066FF]/10 focus:bg-white focus:shadow-md',

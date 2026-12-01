@@ -81,7 +81,7 @@ export function ViewSelector({
         onClick={() => setIsOpen(!isOpen)}
         disabled={isLoading}
         className={`
-          flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200
+          flex items-center gap-2 px-3 py-2 rounded-[14px] text-sm font-medium transition-all duration-200
           ${isOpen
             ? 'bg-[#17191F] text-white'
             : 'bg-white/80 backdrop-blur-sm border border-black/[0.08] text-[#0D0F14] hover:border-black/[0.12] hover:bg-white'
@@ -98,7 +98,7 @@ export function ViewSelector({
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute top-full left-0 mt-2 w-72 bg-white/95 backdrop-blur-xl rounded-xl shadow-lg border border-black/[0.08] z-50 overflow-hidden">
+        <div className="absolute top-full left-0 mt-2 w-72 bg-white/95 backdrop-blur-xl rounded-[14px] shadow-lg border border-black/[0.08] z-50 overflow-hidden">
           {/* Default View */}
           <div className="p-2">
             <button
@@ -107,7 +107,7 @@ export function ViewSelector({
                 setIsOpen(false)
               }}
               className={`
-                w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all
+                w-full flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-sm transition-all
                 ${!currentViewId
                   ? 'bg-[#0066FF]/10 text-[#0066FF]'
                   : 'text-[#0D0F14] hover:bg-black/[0.04]'
@@ -139,7 +139,7 @@ export function ViewSelector({
                   key={view.id}
                   onClick={() => handleViewSelect(view)}
                   className={`
-                    w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all group
+                    w-full flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-sm transition-all group
                     ${currentViewId === view.id
                       ? 'bg-[#0066FF]/10 text-[#0066FF]'
                       : 'text-[#0D0F14] hover:bg-black/[0.04]'
@@ -179,7 +179,7 @@ export function ViewSelector({
                   key={view.id}
                   onClick={() => handleViewSelect(view)}
                   className={`
-                    w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all
+                    w-full flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-sm transition-all
                     ${currentViewId === view.id
                       ? 'bg-[#0066FF]/10 text-[#0066FF]'
                       : 'text-[#0D0F14] hover:bg-black/[0.04]'
@@ -201,7 +201,7 @@ export function ViewSelector({
                 onCreateView()
                 setIsOpen(false)
               }}
-              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#0066FF] hover:bg-[#0066FF]/5 transition-all"
+              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-sm text-[#0066FF] hover:bg-[#0066FF]/5 transition-all"
             >
               <Plus className="w-4 h-4" />
               <span className="font-medium">Créer une vue</span>

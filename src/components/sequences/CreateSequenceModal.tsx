@@ -142,13 +142,13 @@ export function CreateSequenceModal({
       <div
         role="dialog"
         aria-modal="true"
-        className="relative w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto bg-white dark:bg-[#161B22] rounded-2xl shadow-xl border border-black/[0.08] dark:border-[#30363D]"
+        className="relative w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto bg-white dark:bg-[#161B22] rounded-[14px] shadow-xl border border-black/[0.08] dark:border-[#30363D]"
       >
         {/* Header */}
         <div className="p-6 border-b border-black/[0.06] dark:border-[#30363D]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0066FF" strokeWidth="1.5">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
@@ -165,7 +165,7 @@ export function CreateSequenceModal({
             </div>
             <button
               onClick={handleClose}
-              className="p-2 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
+              className="p-2 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]">
                 <line x1="18" y1="6" x2="6" y2="18" />
@@ -180,7 +180,7 @@ export function CreateSequenceModal({
           <div className="p-6 space-y-5">
             {/* Error */}
             {error && (
-              <div className="p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#FECACA] dark:border-[#B42318]/30 rounded-xl">
+              <div className="p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#FECACA] dark:border-[#B42318]/30 rounded-[14px]">
                 <p className="text-sm text-[#B42318]">{error}</p>
               </div>
             )}
@@ -195,7 +195,7 @@ export function CreateSequenceModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ex: Relance prospects froids"
-                className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-xl text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[14px] text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
                 autoFocus
               />
             </div>
@@ -210,7 +210,7 @@ export function CreateSequenceModal({
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Decrivez l'objectif de cette sequence..."
                 rows={3}
-                className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-xl text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all resize-none"
+                className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[14px] text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all resize-none"
               />
             </div>
 
@@ -223,7 +223,7 @@ export function CreateSequenceModal({
                 {TRIGGER_OPTIONS.map((option) => (
                   <label
                     key={option.value}
-                    className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-all ${
+                    className={`flex items-start gap-3 p-4 rounded-[14px] border cursor-pointer transition-all ${
                       triggerType === option.value
                         ? 'border-[#0066FF] bg-[#0066FF]/5'
                         : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.16] dark:hover:border-[#484F58]'
@@ -237,7 +237,7 @@ export function CreateSequenceModal({
                       onChange={(e) => setTriggerType(e.target.value as typeof triggerType)}
                       className="sr-only"
                     />
-                    <div className={`flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
+                    <div className={`flex-shrink-0 w-10 h-10 rounded-[10px] flex items-center justify-center transition-colors ${
                       triggerType === option.value
                         ? 'bg-[#0066FF]/10 text-[#0066FF]'
                         : 'bg-[#F5F7F9] dark:bg-[#21262D] text-[#9BA0A6]'

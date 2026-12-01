@@ -105,7 +105,7 @@ export function NotificationBell({ userId, organizationId }: NotificationBellPro
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`relative w-9 h-9 rounded-xl bg-black/[0.03] dark:bg-white/[0.05] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] flex items-center justify-center transition-all duration-200 ${
+        className={`relative w-9 h-9 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.05] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] flex items-center justify-center transition-all duration-200 ${
           shouldPulse ? 'animate-pulse' : ''
         }`}
         aria-label={`Notifications ${unreadCount > 0 ? `(${unreadCount} non lues)` : ''}`}

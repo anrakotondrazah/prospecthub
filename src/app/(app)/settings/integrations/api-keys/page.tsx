@@ -289,7 +289,7 @@ export default function ApiKeysPage() {
             </div>
             <button
               onClick={() => setShowNewKeyModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0066FF] rounded-xl hover:bg-[#0052CC] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0066FF] rounded-[14px] hover:bg-[#0052CC] transition-colors"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
               Generer une cle
@@ -373,7 +373,7 @@ export default function ApiKeysPage() {
                       <td className="py-3 px-4 text-right">
                         <button
                           onClick={() => handleRevokeKey(key.id)}
-                          className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                          className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-[10px] transition-colors"
                           aria-label="Revoquer la cle API"
                         >
                           <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -405,7 +405,7 @@ export default function ApiKeysPage() {
             </div>
             <button
               onClick={() => setShowNewWebhookModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-xl hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-[14px] hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
               Ajouter un webhook
@@ -494,7 +494,7 @@ export default function ApiKeysPage() {
                       <td className="py-3 px-4 text-right">
                         <button
                           onClick={() => handleDeleteWebhook(webhook.id)}
-                          className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                          className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-[10px] transition-colors"
                           aria-label="Supprimer le webhook"
                         >
                           <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -519,7 +519,7 @@ export default function ApiKeysPage() {
         {/* Documentation Link */}
         <div className="bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] p-6">
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-lg bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
               <ExternalLink className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
             </div>
             <div>
@@ -659,7 +659,7 @@ function ApiKeyModal({
               </h3>
             </div>
 
-            <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg p-3 mb-4" role="alert">
+            <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-[10px] p-3 mb-4" role="alert">
               <div className="flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5" aria-hidden="true" />
                 <p className="text-xs text-amber-700 dark:text-amber-300">
@@ -679,14 +679,14 @@ function ApiKeyModal({
                 onClick={() => {
                   navigator.clipboard.writeText(generatedKey)
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 h-10 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-xl hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 h-10 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-[14px] hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
               >
                 <Copy className="w-4 h-4" aria-hidden="true" />
                 Copier
               </button>
               <button
                 onClick={onClose}
-                className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-xl hover:bg-[#0052CC] transition-colors"
+                className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[14px] hover:bg-[#0052CC] transition-colors"
               >
                 Terminer
               </button>
@@ -699,7 +699,7 @@ function ApiKeyModal({
             </h3>
 
             {errorMessage && (
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3 mb-4" role="alert">
+              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-[10px] p-3 mb-4" role="alert">
                 <div className="flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400" aria-hidden="true" />
                   <p className="text-sm text-red-700 dark:text-red-300">{errorMessage}</p>
@@ -768,14 +768,14 @@ function ApiKeyModal({
             <div className="flex gap-3 mt-6">
               <button
                 onClick={onClose}
-                className="flex-1 h-10 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-xl hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
+                className="flex-1 h-10 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
               >
                 Annuler
               </button>
               <button
                 onClick={onGenerate}
                 disabled={!newKeyName}
-                className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-xl hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[14px] hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 Generer
               </button>
@@ -874,7 +874,7 @@ function WebhookModal({
             <legend className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
               Events a ecouter
             </legend>
-            <div className="max-h-48 overflow-y-auto border border-[#E2E4E6] dark:border-[#30363D] rounded-lg p-3 space-y-2">
+            <div className="max-h-48 overflow-y-auto border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] p-3 space-y-2">
               {availableEvents.map((event) => (
                 <label key={event.value} className="flex items-center gap-3 cursor-pointer">
                   <input
@@ -898,14 +898,14 @@ function WebhookModal({
         <div className="flex gap-3 mt-6">
           <button
             onClick={onClose}
-            className="flex-1 h-10 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-xl hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
+            className="flex-1 h-10 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
           >
             Annuler
           </button>
           <button
             onClick={onAdd}
             disabled={!newWebhookUrl || newWebhookEvents.length === 0}
-            className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-xl hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[14px] hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             Ajouter
           </button>

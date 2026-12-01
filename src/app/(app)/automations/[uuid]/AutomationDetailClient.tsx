@@ -189,7 +189,7 @@ export function AutomationDetailClient({
           {/* Header */}
           <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
             <div className="flex items-start gap-4 mb-6">
-              <div className="w-16 h-16 rounded-xl bg-[#0066FF]/10 flex items-center justify-center flex-shrink-0">
+              <div className="w-16 h-16 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center flex-shrink-0">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0066FF" strokeWidth="1.5">
                   <path d="M12 20V10" />
                   <path d="M18 20V4" />
@@ -249,7 +249,7 @@ export function AutomationDetailClient({
                 <button
                   onClick={handleToggleStatus}
                   disabled={isUpdating}
-                  className={`px-4 py-2.5 text-sm font-medium rounded-xl transition-colors flex items-center gap-2 ${
+                  className={`px-4 py-2.5 text-sm font-medium rounded-[14px] transition-colors flex items-center gap-2 ${
                     automation.status === 'active'
                       ? 'text-[#E65100] hover:bg-[#FFF3E0]'
                       : 'text-[#16A34A] hover:bg-[#DCFCE7]'
@@ -276,7 +276,7 @@ export function AutomationDetailClient({
 
               <button
                 onClick={handleDelete}
-                className="ml-auto p-2.5 text-[#B42318] hover:bg-[#FDE8E5] rounded-xl transition-colors"
+                className="ml-auto p-2.5 text-[#B42318] hover:bg-[#FDE8E5] rounded-[14px] transition-colors"
                 title="Supprimer"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

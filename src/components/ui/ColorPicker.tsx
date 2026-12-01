@@ -350,7 +350,7 @@ export function ColorPicker({ value, onChange, label, className = '' }: ColorPic
                             handleColorSelect(color.value)
                             setSearchQuery('')
                           }}
-                          className="flex items-center gap-2 w-full px-2 py-1.5 rounded-lg hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
+                          className="flex items-center gap-2 w-full px-2 py-1.5 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] transition-colors"
                         >
                           <div
                             className="w-5 h-5 rounded border border-[#E2E4E6] dark:border-[#30363D]"

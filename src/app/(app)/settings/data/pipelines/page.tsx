@@ -137,20 +137,20 @@ export default function PipelinesPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <button
-                    className="p-2 rounded-lg text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors"
+                    className="p-2 rounded-[10px] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors"
                     title="Paramètres"
                   >
                     <Settings className="w-4 h-4" />
                   </button>
                   <button
-                    className="p-2 rounded-lg text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors"
+                    className="p-2 rounded-[10px] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors"
                     title="Dupliquer"
                   >
                     <Copy className="w-4 h-4" />
                   </button>
                   {!pipeline.isDefault && (
                     <button
-                      className="p-2 rounded-lg text-[#4E525A] dark:text-[#8B949E] hover:bg-red-100 dark:hover:bg-red-900/30 hover:text-red-600 transition-colors"
+                      className="p-2 rounded-[10px] text-[#4E525A] dark:text-[#8B949E] hover:bg-red-100 dark:hover:bg-red-900/30 hover:text-red-600 transition-colors"
                       title="Supprimer"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -189,7 +189,7 @@ export default function PipelinesPage() {
                   {pipeline.stages.map((stage, index) => (
                     <div
                       key={stage.id}
-                      className="flex-shrink-0 w-[140px] rounded-lg border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F7F9] dark:bg-[#0D1117] p-3"
+                      className="flex-shrink-0 w-[140px] rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F7F9] dark:bg-[#0D1117] p-3"
                     >
                       <div className="flex items-center gap-2 mb-2">
                         <div className={`w-2 h-2 rounded-full ${stage.color}`} />

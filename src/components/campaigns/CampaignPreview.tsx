@@ -70,7 +70,7 @@ export function CampaignPreview({
         </div>
 
         {/* View Mode Tabs */}
-        <div className="flex items-center gap-1 p-1 bg-white dark:bg-[#161B22] rounded-lg border border-[#E2E4E6] dark:border-[#30363D]">
+        <div className="flex items-center gap-1 p-1 bg-white dark:bg-[#161B22] rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D]">
           <button
             onClick={() => setViewMode('desktop')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
@@ -105,7 +105,7 @@ export function CampaignPreview({
         <div className="flex justify-center">
           {/* Email Client Frame */}
           <div
-            className="bg-white dark:bg-[#161B22] rounded-lg shadow-lg overflow-hidden transition-all duration-300"
+            className="bg-white dark:bg-[#161B22] rounded-[10px] shadow-lg overflow-hidden transition-all duration-300"
             style={{ width: iframeWidth, maxWidth: '100%' }}
           >
             {/* Email Client Header */}

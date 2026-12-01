@@ -276,10 +276,10 @@ export function FormsPageClient({
 
       {/* Stats Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl p-5">
+        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Total</span>
-            <div className="w-8 h-8 rounded-lg bg-[#E3F2FD] dark:bg-[#1565C0]/10 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-[10px] bg-[#E3F2FD] dark:bg-[#1565C0]/10 flex items-center justify-center">
               <FileText className="w-4 h-4 text-[#1565C0]" />
             </div>
           </div>
@@ -288,10 +288,10 @@ export function FormsPageClient({
           </span>
         </div>
 
-        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl p-5">
+        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Brouillons</span>
-            <div className="w-8 h-8 rounded-lg bg-[#F5F7F9] dark:bg-[#21262D] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-[10px] bg-[#F5F7F9] dark:bg-[#21262D] flex items-center justify-center">
               <FileEdit className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />
             </div>
           </div>
@@ -300,10 +300,10 @@ export function FormsPageClient({
           </span>
         </div>
 
-        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl p-5">
+        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Publies</span>
-            <div className="w-8 h-8 rounded-lg bg-[#DCFCE7] dark:bg-[#16A34A]/10 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-[10px] bg-[#DCFCE7] dark:bg-[#16A34A]/10 flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
             </div>
           </div>
@@ -312,10 +312,10 @@ export function FormsPageClient({
           </span>
         </div>
 
-        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl p-5">
+        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Archives</span>
-            <div className="w-8 h-8 rounded-lg bg-[#F5F7F9] dark:bg-[#21262D] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-[10px] bg-[#F5F7F9] dark:bg-[#21262D] flex items-center justify-center">
               <Archive className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />
             </div>
           </div>
@@ -422,7 +422,7 @@ export function FormsPageClient({
               </h2>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="w-8 h-8 rounded-lg hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] flex items-center justify-center transition-colors"
                 aria-label="Fermer"
               >
                 <X className="w-5 h-5 text-[#4E525A]" />

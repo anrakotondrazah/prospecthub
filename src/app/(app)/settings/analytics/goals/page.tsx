@@ -81,7 +81,7 @@ export default function GoalsPage() {
             </h2>
             <button
               onClick={() => setShowCreateModal(true)}
-              className="h-9 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-lg hover:bg-[#0052CC] transition-colors"
+              className="h-9 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
             >
               Creer un objectif
             </button>
@@ -219,7 +219,7 @@ export default function GoalsPage() {
             </p>
             <button
               onClick={() => setShowCreateModal(false)}
-              className="w-full h-10 text-sm font-medium text-white bg-[#0066FF] rounded-lg hover:bg-[#0052CC] transition-colors"
+              className="w-full h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
             >
               Fermer
             </button>

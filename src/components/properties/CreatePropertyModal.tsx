@@ -147,7 +147,7 @@ export function CreatePropertyModal({
 
       {/* Modal */}
       <div
-        className="relative bg-white/95 dark:bg-[#161B22]/95 backdrop-blur-xl rounded-2xl shadow-lg max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col"
+        className="relative bg-white/95 dark:bg-[#161B22]/95 backdrop-blur-xl rounded-[14px] shadow-lg max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -160,7 +160,7 @@ export function CreatePropertyModal({
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.05] flex items-center justify-center transition-all duration-200 active:scale-95"
+            className="w-8 h-8 rounded-[14px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] flex items-center justify-center transition-all duration-200 active:scale-95"
             aria-label="Fermer"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]">
@@ -175,7 +175,7 @@ export function CreatePropertyModal({
           <div className="p-6 space-y-5">
             {/* Error Message */}
             {error && (
-              <div className="p-4 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 dark:border-[#B42318]/30 rounded-xl flex items-start gap-3 shadow-sm">
+              <div className="p-4 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 dark:border-[#B42318]/30 rounded-[14px] flex items-start gap-3 shadow-sm">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#B42318] dark:text-[#F87171]">
                   <circle cx="12" cy="12" r="10" />
                   <line x1="12" y1="8" x2="12" y2="12" />
@@ -196,7 +196,7 @@ export function CreatePropertyModal({
                 value={fieldLabel}
                 onChange={(e) => setFieldLabel(e.target.value)}
                 placeholder="Ex: Secteur d'activité"
-                className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#484F58]"
+                className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#484F58]"
                 disabled={isLoading}
                 maxLength={255}
               />
@@ -225,7 +225,7 @@ export function CreatePropertyModal({
                       }
                     }}
                     disabled={isLoading}
-                    className={`p-3 rounded-xl border transition-all duration-200 text-left ${
+                    className={`p-3 rounded-[14px] border transition-all duration-200 text-left ${
                       fieldType === type.value
                         ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
                         : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.12] dark:hover:border-[#484F58] hover:bg-black/[0.02] dark:hover:bg-white/[0.03]'
@@ -249,7 +249,7 @@ export function CreatePropertyModal({
                   {options.map((option, index) => (
                     <div
                       key={option.value}
-                      className="flex items-center gap-2 px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-lg"
+                      className="flex items-center gap-2 px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px]"
                     >
                       <GripVertical className="w-4 h-4 text-[#9BA0A6] dark:text-[#8B949E]" />
                       <span className="flex-1 text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{option.label}</span>
@@ -277,14 +277,14 @@ export function CreatePropertyModal({
                         }
                       }}
                       placeholder="Ajouter une option..."
-                      className="flex-1 px-3 py-2 bg-white dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-lg text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
+                      className="flex-1 px-3 py-2 bg-white dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/10"
                       disabled={isLoading}
                     />
                     <button
                       type="button"
                       onClick={addOption}
                       disabled={!newOptionLabel.trim() || isLoading}
-                      className="p-2 bg-[#0066FF] text-white rounded-lg hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="p-2 bg-[#0066FF] text-white rounded-[10px] hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -305,7 +305,7 @@ export function CreatePropertyModal({
                   value={defaultValue}
                   onChange={(e) => setDefaultValue(e.target.value)}
                   placeholder="Laisser vide si aucune"
-                  className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-xl text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200"
+                  className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200"
                   disabled={isLoading}
                 />
               </div>
@@ -331,7 +331,7 @@ export function CreatePropertyModal({
               type="button"
               onClick={onClose}
               disabled={isLoading}
-              className="flex-1 px-4 py-2.5 bg-transparent border border-black/[0.08] dark:border-[#30363D] text-[#4E525A] dark:text-[#8B949E] rounded-xl font-medium hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-all duration-200 disabled:opacity-50 active:scale-[0.98]"
+              className="flex-1 px-4 py-2.5 bg-transparent border border-black/[0.08] dark:border-[#30363D] text-[#4E525A] dark:text-[#8B949E] rounded-[14px] font-medium hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-all duration-200 disabled:opacity-50 active:scale-[0.98]"
             >
               Annuler
             </button>

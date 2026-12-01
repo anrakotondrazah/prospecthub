@@ -30,7 +30,7 @@ export function LanguageSwitcher() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-2 text-sm rounded-lg hover:bg-white/10 transition-colors"
+        className="flex items-center gap-2 px-3 py-2 text-sm rounded-[10px] hover:bg-white/10 transition-colors"
         aria-label="Changer de langue"
       >
         <Globe className="w-4 h-4" />
@@ -40,7 +40,7 @@ export function LanguageSwitcher() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 py-2 bg-white dark:bg-gray-800 rounded-xl shadow-lg ring-1 ring-black/5 dark:ring-white/10 z-50">
+        <div className="absolute right-0 mt-2 w-48 py-2 bg-white dark:bg-gray-800 rounded-[14px] shadow-lg ring-1 ring-black/5 dark:ring-white/10 z-50">
           {locales.map((loc) => (
             <button
               key={loc}

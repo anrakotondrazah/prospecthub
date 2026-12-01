@@ -33,7 +33,7 @@ export function QuoteSummary({
   }
 
   return (
-    <div className="bg-[#F5F7F9] rounded-xl p-5">
+    <div className="bg-[#F5F7F9] rounded-[14px] p-5">
       <h3 className="text-sm font-semibold text-[#0D0F14] mb-4">Recapitulatif</h3>
 
       <div className="space-y-3">
@@ -54,12 +54,12 @@ export function QuoteSummary({
                 onChange={(e) => onDiscountValueChange?.(parseFloat(e.target.value) || 0)}
                 min="0"
                 step="0.01"
-                className="w-20 px-2 py-1.5 bg-white border border-[#E2E4E6] rounded-lg text-sm text-right focus:outline-none focus:border-[#17191F] transition-colors"
+                className="w-20 px-2 py-1.5 bg-white border border-[#E2E4E6] rounded-[10px] text-sm text-right focus:outline-none focus:border-[#17191F] transition-colors"
               />
               <select
                 value={discountType}
                 onChange={(e) => onDiscountTypeChange?.(e.target.value as 'percentage' | 'fixed')}
-                className="w-16 px-2 py-1.5 bg-white border border-[#E2E4E6] rounded-lg text-sm focus:outline-none focus:border-[#17191F] transition-colors"
+                className="w-16 px-2 py-1.5 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors"
               >
                 <option value="percentage">%</option>
                 <option value="fixed">{currency}</option>

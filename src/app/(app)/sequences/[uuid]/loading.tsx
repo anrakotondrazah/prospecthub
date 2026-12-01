@@ -12,7 +12,7 @@ export default function SequenceDetailLoading() {
           {/* Header card */}
           <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
             <div className="flex items-start gap-4 mb-6">
-              <div className="w-16 h-16 rounded-xl bg-[#F5F7F9] dark:bg-[#0D1117]" />
+              <div className="w-16 h-16 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117]" />
               <div className="flex-1">
                 <div className="h-7 w-64 bg-[#E2E4E6] dark:bg-[#21262D] rounded mb-2" />
                 <div className="h-4 w-48 bg-[#E2E4E6] dark:bg-[#21262D] rounded" />

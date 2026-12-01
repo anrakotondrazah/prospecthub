@@ -227,7 +227,7 @@ export default function SignaturesPage() {
         <div className="flex justify-end">
           <button
             onClick={handleCreateNew}
-            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-xl hover:bg-[#0052CC] transition-colors"
+            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[14px] hover:bg-[#0052CC] transition-colors"
           >
             <Plus className="w-4 h-4" />
             Creer signature
@@ -248,7 +248,7 @@ export default function SignaturesPage() {
             </p>
             <button
               onClick={handleCreateNew}
-              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-xl hover:bg-[#0052CC] transition-colors"
+              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[14px] hover:bg-[#0052CC] transition-colors"
             >
               <Plus className="w-4 h-4" />
               Creer signature

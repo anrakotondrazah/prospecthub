@@ -170,7 +170,7 @@ export default function SecurityPage() {
         <p className="text-sm text-[#B42318] dark:text-red-400 mb-3">{error}</p>
         <button
           onClick={() => window.location.reload()}
-          className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-lg hover:bg-[#0066FF]/10 transition-colors"
+          className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/10 transition-colors"
         >
           Réessayer
         </button>
@@ -195,7 +195,7 @@ export default function SecurityPage() {
 
           {passwordMessage && (
             <div
-              className={`mb-4 p-3 rounded-lg text-sm ${
+              className={`mb-4 p-3 rounded-[10px] text-sm ${
                 passwordMessage.type === 'success'
                   ? 'bg-[#E8F5E9] text-[#147A3A] dark:bg-[#147A3A]/20 dark:text-[#4ADE80]'
                   : 'bg-red-50 text-[#B42318] dark:bg-red-900/20 dark:text-red-400'
@@ -285,7 +285,7 @@ export default function SecurityPage() {
             Renforcez la sécurité de votre compte avec la vérification en deux étapes.
           </p>
 
-          <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-xl">
+          <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
             <div className="flex items-center gap-3">
               <div
                 className={`w-10 h-10 rounded-full flex items-center justify-center ${
@@ -321,7 +321,7 @@ export default function SecurityPage() {
               </span>
             ) : (
               <button
-                className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-lg cursor-not-allowed"
+                className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-not-allowed"
                 disabled
                 title="Bientot disponible"
               >
@@ -356,7 +356,7 @@ export default function SecurityPage() {
               <button
                 onClick={handleLogoutAllSessions}
                 disabled={isLoggingOutAll}
-                className="h-9 px-4 text-sm font-medium text-[#B42318] border border-[#B42318] rounded-lg hover:bg-[#B42318]/10 transition-colors disabled:opacity-50"
+                className="h-9 px-4 text-sm font-medium text-[#B42318] border border-[#B42318] rounded-[10px] hover:bg-[#B42318]/10 transition-colors disabled:opacity-50"
               >
                 {isLoggingOutAll ? 'Déconnexion...' : 'Déconnecter toutes'}
               </button>
@@ -367,11 +367,11 @@ export default function SecurityPage() {
             {sessions.map((session) => (
               <div
                 key={session.id}
-                className="flex items-center justify-between p-3 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-xl"
+                className="flex items-center justify-between p-3 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]"
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                    className={`w-8 h-8 rounded-[10px] flex items-center justify-center ${
                       session.isCurrent
                         ? 'bg-[#E8F5E9] dark:bg-[#147A3A]/20'
                         : 'bg-[#F5F7F9] dark:bg-[#21262D]'
@@ -406,7 +406,7 @@ export default function SecurityPage() {
                   </span>
                 ) : (
                   <button
-                    className="h-8 px-3 text-xs font-medium text-[#B42318] hover:bg-[#B42318]/10 rounded-lg transition-colors"
+                    className="h-8 px-3 text-xs font-medium text-[#B42318] hover:bg-[#B42318]/10 rounded-[10px] transition-colors"
                     onClick={() => {
                       // TODO: Implement single session logout
                     }}

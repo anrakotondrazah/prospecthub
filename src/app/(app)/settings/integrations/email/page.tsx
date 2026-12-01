@@ -143,14 +143,14 @@ export default function EmailIntegrationPage() {
             {/* Resend */}
             <button
               onClick={() => setProvider('resend')}
-              className={`p-4 rounded-xl border-2 text-left transition-all ${
+              className={`p-4 rounded-[14px] border-2 text-left transition-all ${
                 provider === 'resend'
                   ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10'
                   : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/50'
               }`}
             >
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-lg bg-black flex items-center justify-center">
+                <div className="w-10 h-10 rounded-[10px] bg-black flex items-center justify-center">
                   <span className="text-white font-bold text-sm">R</span>
                 </div>
                 <div>
@@ -168,14 +168,14 @@ export default function EmailIntegrationPage() {
             {/* SMTP */}
             <button
               onClick={() => setProvider('smtp')}
-              className={`p-4 rounded-xl border-2 text-left transition-all ${
+              className={`p-4 rounded-[14px] border-2 text-left transition-all ${
                 provider === 'smtp'
                   ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10'
                   : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/50'
               }`}
             >
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-lg bg-[#F5F7F9] dark:bg-[#0D1117] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-[10px] bg-[#F5F7F9] dark:bg-[#0D1117] flex items-center justify-center">
                   <Server className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
                 </div>
                 <div>
@@ -192,14 +192,14 @@ export default function EmailIntegrationPage() {
             {/* SendGrid */}
             <button
               onClick={() => setProvider('sendgrid')}
-              className={`p-4 rounded-xl border-2 text-left transition-all ${
+              className={`p-4 rounded-[14px] border-2 text-left transition-all ${
                 provider === 'sendgrid'
                   ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10'
                   : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/50'
               }`}
             >
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-lg bg-[#1A82E2] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-[10px] bg-[#1A82E2] flex items-center justify-center">
                   <span className="text-white font-bold text-sm">SG</span>
                 </div>
                 <div>
@@ -409,7 +409,7 @@ export default function EmailIntegrationPage() {
 
           {/* Warning: domain must be configured first */}
           {provider === 'resend' && !resendConfig.domain && (
-            <div className="mb-4 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg">
+            <div className="mb-4 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-[10px]">
               <p className="text-sm text-amber-700 dark:text-amber-400">
                 Configurez d&apos;abord votre domaine dans la section Resend ci-dessus.
               </p>
@@ -468,7 +468,7 @@ export default function EmailIntegrationPage() {
           </div>
 
           <div className="mt-4 flex items-center gap-3">
-            <button className="px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-xl hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors">
+            <button className="px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-[14px] hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors">
               Revérifier DNS
             </button>
             <a
@@ -503,7 +503,7 @@ export default function EmailIntegrationPage() {
             <button
               onClick={handleSendTest}
               disabled={isTesting || !testEmail}
-              className="h-10 px-6 text-sm font-medium text-white bg-[#0066FF] rounded-xl hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors inline-flex items-center gap-2"
+              className="h-10 px-6 text-sm font-medium text-white bg-[#0066FF] rounded-[14px] hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors inline-flex items-center gap-2"
             >
               {isTesting ? (
                 <>
@@ -521,7 +521,7 @@ export default function EmailIntegrationPage() {
 
           {testResult && (
             <div
-              className={`mt-3 p-3 rounded-lg text-sm ${
+              className={`mt-3 p-3 rounded-[10px] text-sm ${
                 testResult.success
                   ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
                   : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'

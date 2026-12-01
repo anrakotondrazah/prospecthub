@@ -215,7 +215,7 @@ export default function BrandingPage() {
               </label>
               <div
                 onClick={() => logoInputRef.current?.click()}
-                className="relative w-full h-32 rounded-lg border-2 border-dashed border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F6F8] dark:bg-[#0D1117] flex items-center justify-center cursor-pointer hover:border-[#0066FF] transition-colors"
+                className="relative w-full h-32 rounded-[10px] border-2 border-dashed border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F6F8] dark:bg-[#0D1117] flex items-center justify-center cursor-pointer hover:border-[#0066FF] transition-colors"
               >
                 {form.logoUrl ? (
                   <img
@@ -251,7 +251,7 @@ export default function BrandingPage() {
               </label>
               <div
                 onClick={() => faviconInputRef.current?.click()}
-                className="relative w-32 h-32 rounded-lg border-2 border-dashed border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F6F8] dark:bg-[#0D1117] flex items-center justify-center cursor-pointer hover:border-[#0066FF] transition-colors"
+                className="relative w-32 h-32 rounded-[10px] border-2 border-dashed border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F6F8] dark:bg-[#0D1117] flex items-center justify-center cursor-pointer hover:border-[#0066FF] transition-colors"
               >
                 {form.faviconUrl ? (
                   <img
@@ -334,7 +334,7 @@ export default function BrandingPage() {
             Aperçu en temps réel
           </h2>
 
-          <div className="p-6 rounded-lg bg-[#F5F6F8] dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D]">
+          <div className="p-6 rounded-[10px] bg-[#F5F6F8] dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D]">
             <div className="flex items-center gap-4 mb-4">
               {form.logoUrl ? (
                 <img src={form.logoUrl} alt="Logo preview" className="h-10 object-contain" />

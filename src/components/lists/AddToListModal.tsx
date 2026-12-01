@@ -224,7 +224,7 @@ export function AddToListModal({
                 <button
                   key={list.id}
                   onClick={() => setSelectedListId(list.id)}
-                  className={`w-full flex items-center justify-between p-4 rounded-[12px] border-2 transition-all ${
+                  className={`w-full flex items-center justify-between p-4 rounded-[14px] border-2 transition-all ${
                     selectedListId === list.id
                       ? 'border-[#17191F] bg-[#F5F7F9]'
                       : 'border-[#E2E4E6] hover:border-[#C5C9CE]'

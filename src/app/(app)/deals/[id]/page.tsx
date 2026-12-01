@@ -106,7 +106,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
       <div className="flex items-center gap-3 mb-6">
         <Link
           href="/deals"
-          className="w-9 h-9 rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.05] flex items-center justify-center transition-all duration-200 active:scale-95"
+          className="w-9 h-9 rounded-[14px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] flex items-center justify-center transition-all duration-200 active:scale-95"
           aria-label="Retour aux affaires"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -138,7 +138,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
         {/* Main Info */}
         <div className="lg:col-span-2 space-y-6">
           {/* Value Card */}
-          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-2xl border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
+          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
             <h2 className="text-sm font-medium text-[#9BA0A6] dark:text-[#8B949E] mb-2">Montant</h2>
             <p className="text-3xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               {deal.value.toLocaleString('fr-FR')} {deal.currency}
@@ -147,7 +147,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
 
           {/* Notes */}
           {deal.notes && (
-            <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-2xl border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
+            <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
               <h2 className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-3">Notes</h2>
               <p className="text-sm text-[#4E525A] dark:text-[#8B949E] whitespace-pre-wrap">
                 {deal.notes}
@@ -156,7 +156,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
           )}
 
           {/* Coming Soon: Activities, Tasks, etc. */}
-          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-2xl border border-black/[0.08] dark:border-[#30363D] p-12 shadow-sm">
+          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-12 shadow-sm">
             <div className="text-center">
               <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-[#F5F7F9] dark:bg-white/[0.05] flex items-center justify-center">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -174,7 +174,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
         {/* Sidebar */}
         <div className="space-y-6">
           {/* Details Card */}
-          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-2xl border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm space-y-4">
+          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm space-y-4">
             <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
               Détails
             </h2>
@@ -256,7 +256,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
           </div>
 
           {/* Actions */}
-          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-2xl border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
+          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
             <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
               Actions
             </h2>

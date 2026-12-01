@@ -107,7 +107,7 @@ export default function PrivacyPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
                 <Cookie className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
               </div>
               <div>
@@ -140,7 +140,7 @@ export default function PrivacyPage() {
                 value={settings.cookieBannerText}
                 onChange={(e) => setSettings((prev) => ({ ...prev, cookieBannerText: e.target.value }))}
                 rows={3}
-                className="w-full px-3 py-2 rounded-lg border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors resize-none"
+                className="w-full px-3 py-2 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors resize-none"
               />
             </div>
           )}
@@ -149,7 +149,7 @@ export default function PrivacyPage() {
         {/* Politique de confidentialite */}
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
               <FileText className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
             </div>
             <div>
@@ -168,14 +168,14 @@ export default function PrivacyPage() {
               value={settings.privacyPolicyUrl}
               onChange={(e) => setSettings((prev) => ({ ...prev, privacyPolicyUrl: e.target.value }))}
               placeholder="https://exemple.com/confidentialite"
-              className="flex-1 h-10 px-3 rounded-lg border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+              className="flex-1 h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
             />
             {settings.privacyPolicyUrl && (
               <a
                 href={settings.privacyPolicyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-10 h-10 text-[#0066FF] dark:text-[#58A6FF] hover:bg-[#0066FF]/10 rounded-lg transition-colors"
+                className="inline-flex items-center justify-center w-10 h-10 text-[#0066FF] dark:text-[#58A6FF] hover:bg-[#0066FF]/10 rounded-[10px] transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
               </a>
@@ -191,9 +191,9 @@ export default function PrivacyPage() {
 
           <div className="space-y-4">
             {/* Droit a l'oubli */}
-            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-xl">
+            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
+                <div className="w-10 h-10 rounded-[10px] bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
                   <UserX className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
                 </div>
                 <div>
@@ -214,9 +214,9 @@ export default function PrivacyPage() {
             </div>
 
             {/* Export donnees */}
-            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-xl">
+            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
+                <div className="w-10 h-10 rounded-[10px] bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
                   <Download className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
                 </div>
                 <div>
@@ -241,7 +241,7 @@ export default function PrivacyPage() {
         {/* Retention des donnees */}
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
               <Clock className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
             </div>
             <div>
@@ -257,7 +257,7 @@ export default function PrivacyPage() {
           <select
             value={settings.dataRetention}
             onChange={(e) => setSettings((prev) => ({ ...prev, dataRetention: e.target.value as RetentionPeriod }))}
-            className="w-full max-w-xs h-10 px-3 rounded-lg border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+            className="w-full max-w-xs h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
           >
             {RETENTION_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -267,7 +267,7 @@ export default function PrivacyPage() {
           </select>
 
           {settings.dataRetention === 'unlimited' && (
-            <div className="mt-3 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg">
+            <div className="mt-3 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-[10px]">
               <div className="flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
                 <p className="text-sm text-amber-700 dark:text-amber-300">
@@ -281,7 +281,7 @@ export default function PrivacyPage() {
         {/* Contact DPO */}
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
               <Mail className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
             </div>
             <div>
@@ -299,7 +299,7 @@ export default function PrivacyPage() {
             value={settings.dpoEmail}
             onChange={(e) => setSettings((prev) => ({ ...prev, dpoEmail: e.target.value }))}
             placeholder="dpo@exemple.com"
-            className="w-full max-w-md h-10 px-3 rounded-lg border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+            className="w-full max-w-md h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
           />
         </div>
 
@@ -307,7 +307,7 @@ export default function PrivacyPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
                 <Shield className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
               </div>
               <div>
@@ -321,7 +321,7 @@ export default function PrivacyPage() {
             </div>
             <a
               href="/settings/security/privacy/registry"
-              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] hover:bg-[#0066FF]/10 rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] hover:bg-[#0066FF]/10 rounded-[10px] transition-colors"
             >
               <FileText className="w-4 h-4" />
               Voir le registre

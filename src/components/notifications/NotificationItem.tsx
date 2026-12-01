@@ -77,7 +77,7 @@ export function NotificationItem({
       tabIndex={0}
     >
       {/* Icon */}
-      <div className={`flex-shrink-0 w-9 h-9 rounded-xl ${colors.bg} flex items-center justify-center`}>
+      <div className={`flex-shrink-0 w-9 h-9 rounded-[14px] ${colors.bg} flex items-center justify-center`}>
         <svg
           width="18"
           height="18"

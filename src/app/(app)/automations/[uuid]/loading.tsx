@@ -12,15 +12,15 @@ export default function AutomationDetailLoading() {
           {/* Header card */}
           <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
             <div className="flex items-start gap-4 mb-6">
-              <div className="w-16 h-16 rounded-xl bg-[#F5F7F9] dark:bg-[#0D1117]" />
+              <div className="w-16 h-16 rounded-[14px] bg-[#F5F7F9] dark:bg-[#0D1117]" />
               <div className="flex-1">
                 <div className="h-7 w-64 bg-[#E2E4E6] dark:bg-[#21262D] rounded mb-2" />
                 <div className="h-4 w-48 bg-[#E2E4E6] dark:bg-[#21262D] rounded" />
               </div>
             </div>
             <div className="flex gap-2 mb-6">
-              <div className="h-10 w-28 bg-[#E2E4E6] dark:bg-[#21262D] rounded-xl" />
-              <div className="h-10 w-28 bg-[#E2E4E6] dark:bg-[#21262D] rounded-xl" />
+              <div className="h-10 w-28 bg-[#E2E4E6] dark:bg-[#21262D] rounded-[14px]" />
+              <div className="h-10 w-28 bg-[#E2E4E6] dark:bg-[#21262D] rounded-[14px]" />
             </div>
             <div className="grid grid-cols-3 gap-3">
               {[...Array(3)].map((_, i) => (
@@ -34,7 +34,7 @@ export default function AutomationDetailLoading() {
             <div className="h-5 w-32 bg-[#E2E4E6] dark:bg-[#21262D] rounded mb-4" />
             <div className="space-y-3">
               {[...Array(2)].map((_, i) => (
-                <div key={i} className="h-14 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-lg" />
+                <div key={i} className="h-14 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px]" />
               ))}
             </div>
           </div>
@@ -75,7 +75,7 @@ export default function AutomationDetailLoading() {
             <div className="h-5 w-24 bg-[#E2E4E6] dark:bg-[#21262D] rounded mb-4" />
             <div className="space-y-2">
               {[...Array(4)].map((_, i) => (
-                <div key={i} className="h-12 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-lg" />
+                <div key={i} className="h-12 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px]" />
               ))}
             </div>
           </div>

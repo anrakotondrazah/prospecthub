@@ -167,7 +167,7 @@ export default function PropertiesOverviewPage() {
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-start gap-4">
-                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${card.color}`}>
+                  <div className={`w-10 h-10 rounded-[10px] flex items-center justify-center ${card.color}`}>
                     {card.icon}
                   </div>
                   <div>

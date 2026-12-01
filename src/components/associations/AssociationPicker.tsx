@@ -179,7 +179,7 @@ export function AssociationPicker({
           onFocus={() => setIsOpen(true)}
           onBlur={() => setTimeout(() => setIsOpen(false), 200)}
           placeholder={placeholder}
-          className="w-full pl-10 pr-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-xl text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF]"
+          className="w-full pl-10 pr-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[14px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF]"
         />
         {isLoading && (
           <div className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -210,7 +210,7 @@ export function AssociationPicker({
 
       {/* Results dropdown */}
       {isOpen && results.length > 0 && (
-        <div className="absolute z-50 mt-1 w-full bg-white dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-xl shadow-lg max-h-64 overflow-y-auto">
+        <div className="absolute z-50 mt-1 w-full bg-white dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[14px] shadow-lg max-h-64 overflow-y-auto">
           {results.map((result) => (
             <button
               key={`${result.type}-${result.id}`}
@@ -239,7 +239,7 @@ export function AssociationPicker({
 
       {/* No results */}
       {isOpen && query.length >= 2 && !isLoading && results.length === 0 && (
-        <div className="absolute z-50 mt-1 w-full bg-white dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-xl shadow-lg p-4">
+        <div className="absolute z-50 mt-1 w-full bg-white dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[14px] shadow-lg p-4">
           <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E] text-center">
             Aucun résultat pour "{query}"
           </p>

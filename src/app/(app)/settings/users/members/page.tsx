@@ -120,7 +120,7 @@ export default function MembersPage() {
           <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">{error}</p>
           <button
             onClick={fetchMembers}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#0066FF] rounded-lg hover:bg-[#0052CC] transition-colors"
+            className="px-4 py-2 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
           >
             Réessayer
           </button>
@@ -244,14 +244,14 @@ export default function MembersPage() {
                 <div className="relative">
                   <button
                     onClick={() => setOpenMenuId(openMenuId === member.id ? null : member.id)}
-                    className="p-1.5 rounded-lg hover:bg-[#E2E4E6] dark:hover:bg-[#30363D] transition-colors"
+                    className="p-1.5 rounded-[10px] hover:bg-[#E2E4E6] dark:hover:bg-[#30363D] transition-colors"
                     aria-label="Actions"
                   >
                     <MoreHorizontal className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" aria-hidden="true" />
                   </button>
 
                   {openMenuId === member.id && (
-                    <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-lg shadow-lg z-10 py-1">
+                    <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] shadow-lg z-10 py-1">
                       <button className="w-full px-3 py-2 text-left text-sm text-[#0D0F14] dark:text-[#E6EDF3] hover:bg-[#F8F9FA] dark:hover:bg-[#21262D] flex items-center gap-2">
                         <Shield className="w-4 h-4" aria-hidden="true" />
                         Modifier rôle
@@ -405,7 +405,7 @@ function InviteMemberModal({ onClose, onSuccess }: InviteMemberModalProps) {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-sm text-[#B42318] dark:text-red-400">
+            <div className="p-3 rounded-[10px] bg-red-50 dark:bg-red-900/20 text-sm text-[#B42318] dark:text-red-400">
               {error}
             </div>
           )}

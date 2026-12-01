@@ -60,7 +60,7 @@ export function FormCard({ form, onEdit, onDuplicate, onArchive }: FormCardProps
       />
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-3 flex-1 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-[#E3F2FD] dark:bg-[#1565C0]/10 flex items-center justify-center text-[#1565C0] flex-shrink-0">
+          <div className="w-10 h-10 rounded-[14px] bg-[#E3F2FD] dark:bg-[#1565C0]/10 flex items-center justify-center text-[#1565C0] flex-shrink-0">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
               <polyline points="14 2 14 8 20 8" />
@@ -109,7 +109,7 @@ export function FormCard({ form, onEdit, onDuplicate, onArchive }: FormCardProps
               e.stopPropagation()
               onDuplicate()
             }}
-            className="p-2 rounded-lg hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
+            className="p-2 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
             aria-label="Dupliquer"
           >
             <Copy className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />
@@ -119,7 +119,7 @@ export function FormCard({ form, onEdit, onDuplicate, onArchive }: FormCardProps
               e.stopPropagation()
               onArchive()
             }}
-            className="p-2 rounded-lg hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
+            className="p-2 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
             aria-label="Archiver"
           >
             <Archive className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />

@@ -97,13 +97,13 @@ export function CreateAutomationModal({
       <div
         role="dialog"
         aria-modal="true"
-        className="relative w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto bg-white dark:bg-[#161B22] rounded-2xl shadow-xl border border-black/[0.08] dark:border-[#30363D]"
+        className="relative w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto bg-white dark:bg-[#161B22] rounded-[14px] shadow-xl border border-black/[0.08] dark:border-[#30363D]"
       >
         {/* Header */}
         <div className="p-6 border-b border-black/[0.06] dark:border-[#30363D]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
                 <Zap className="w-5 h-5 text-[#0066FF]" />
               </div>
               <div>
@@ -117,7 +117,7 @@ export function CreateAutomationModal({
             </div>
             <button
               onClick={handleClose}
-              className="p-2 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
+              className="p-2 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
               aria-label="Fermer"
             >
               <X className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
@@ -130,7 +130,7 @@ export function CreateAutomationModal({
           <div className="p-6 space-y-6">
             {/* Error */}
             {error && (
-              <div className="p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#FECACA] dark:border-[#B42318]/30 rounded-xl">
+              <div className="p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#FECACA] dark:border-[#B42318]/30 rounded-[14px]">
                 <p className="text-sm text-[#B42318]">{error}</p>
               </div>
             )}

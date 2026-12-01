@@ -79,7 +79,7 @@ export function CalendarWidget({
   const weekDays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
 
   return (
-    <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-2xl overflow-hidden">
+    <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] overflow-hidden">
       {/* Header */}
       <div className="p-4 border-b border-black/[0.06] dark:border-[#30363D]">
         <div className="flex items-center justify-between">
@@ -89,7 +89,7 @@ export function CalendarWidget({
           <div className="flex items-center gap-1">
             <button
               onClick={handlePrevMonth}
-              className="p-2 rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
+              className="p-2 rounded-[14px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]">
                 <polyline points="15,18 9,12 15,6" />
@@ -97,13 +97,13 @@ export function CalendarWidget({
             </button>
             <button
               onClick={() => setCurrentMonth(new Date())}
-              className="px-3 py-1.5 text-xs font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-lg transition-colors"
+              className="px-3 py-1.5 text-xs font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-[10px] transition-colors"
             >
               Aujourd'hui
             </button>
             <button
               onClick={handleNextMonth}
-              className="p-2 rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
+              className="p-2 rounded-[14px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]">
                 <polyline points="9,18 15,12 9,6" />
@@ -141,7 +141,7 @@ export function CalendarWidget({
                 key={index}
                 onClick={() => handleDateClick(day)}
                 className={`
-                  relative aspect-square p-1 rounded-xl text-sm transition-all duration-200
+                  relative aspect-square p-1 rounded-[14px] text-sm transition-all duration-200
                   ${!isCurrentMonth ? 'text-[#9BA0A6] dark:text-[#4E525A]' : 'text-[#0D0F14] dark:text-[#E6EDF3]'}
                   ${isSelected ? 'bg-[#0066FF] text-white' : ''}
                   ${isTodayDate && !isSelected ? 'bg-[#0066FF]/10 text-[#0066FF] font-semibold' : ''}
@@ -179,7 +179,7 @@ export function CalendarWidget({
             {onAddMeeting && (
               <button
                 onClick={() => onAddMeeting(selectedDate)}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-lg transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-[10px] transition-colors"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <line x1="12" y1="5" x2="12" y2="19" />

@@ -132,7 +132,7 @@ export function CampaignStatsCard({
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs text-muted-foreground">{item.label}</span>
                 <div
-                  className={`w-7 h-7 rounded-lg ${item.bgColor} flex items-center justify-center`}
+                  className={`w-7 h-7 rounded-[10px] ${item.bgColor} flex items-center justify-center`}
                   style={{ color: item.iconColor }}
                 >
                   {item.icon}

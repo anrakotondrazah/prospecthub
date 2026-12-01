@@ -114,7 +114,7 @@ export default function DemoPage() {
           </nav>
 
           <div className="absolute bottom-4 left-4 right-4">
-            <div className="p-4 bg-[#F5F7F9] rounded-[12px]">
+            <div className="p-4 bg-[#F5F7F9] rounded-[14px]">
               <p className="text-sm font-medium text-[#0D0F14] mb-2">Passer en production ?</p>
               <p className="text-xs text-[#4E525A] mb-3">Creez votre compte pour sauvegarder vos données.</p>
               <Link

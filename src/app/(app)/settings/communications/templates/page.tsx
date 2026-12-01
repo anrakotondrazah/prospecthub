@@ -190,7 +190,7 @@ export default function TemplatesPage() {
           <button
             disabled
             title="Fonctionnalite a venir"
-            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-xl opacity-50 cursor-not-allowed"
+            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[14px] opacity-50 cursor-not-allowed"
           >
             <Plus className="w-4 h-4" />
             Creer template
@@ -249,7 +249,7 @@ export default function TemplatesPage() {
                     </button>
 
                     {openMenuId === template.id && (
-                      <div className="absolute right-0 top-full mt-1 w-40 bg-white dark:bg-[#161B22] rounded-xl border border-[#E2E4E6] dark:border-[#30363D] shadow-lg z-10">
+                      <div className="absolute right-0 top-full mt-1 w-40 bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-lg z-10">
                         <button
                           onClick={() => {
                             setPreviewTemplate(template)

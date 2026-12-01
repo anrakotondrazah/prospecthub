@@ -17,7 +17,7 @@ export default function CalendarIntegrationPage() {
         <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-white border border-[#E2E4E6] dark:border-[#30363D] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-[14px] bg-white border border-[#E2E4E6] dark:border-[#30363D] flex items-center justify-center">
                 <svg className="w-7 h-7" viewBox="0 0 24 24">
                   <path
                     fill="#4285F4"
@@ -53,7 +53,7 @@ export default function CalendarIntegrationPage() {
 
             <button
               disabled
-              className="px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-xl cursor-not-allowed"
+              className="px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] cursor-not-allowed"
             >
               Connecter
             </button>
@@ -64,7 +64,7 @@ export default function CalendarIntegrationPage() {
         <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#0078D4] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-[14px] bg-[#0078D4] flex items-center justify-center">
                 <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M21.5 2.5h-8c-.3 0-.5.2-.5.5v8c0 .3.2.5.5.5h8c.3 0 .5-.2.5-.5V3c0-.3-.2-.5-.5-.5zm-9.5 10h8c.3 0 .5.2.5.5v8c0 .3-.2.5-.5.5h-8c-.3 0-.5-.2-.5-.5v-8c0-.3.2-.5.5-.5zm-10-10h8c.3 0 .5.2.5.5v8c0 .3-.2.5-.5.5h-8c-.3 0-.5-.2-.5-.5V3c0-.3.2-.5.5-.5zm0 10h8c.3 0 .5.2.5.5v8c0 .3-.2.5-.5.5h-8c-.3 0-.5-.2-.5-.5v-8c0-.3.2-.5.5-.5z" />
                 </svg>
@@ -85,7 +85,7 @@ export default function CalendarIntegrationPage() {
 
             <button
               disabled
-              className="px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-xl cursor-not-allowed"
+              className="px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] cursor-not-allowed"
             >
               Connecter
             </button>

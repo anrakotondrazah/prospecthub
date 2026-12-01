@@ -127,13 +127,13 @@ export function ActionConfigModal({
       <div
         role="dialog"
         aria-modal="true"
-        className="relative w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto bg-white dark:bg-[#161B22] rounded-2xl shadow-xl border border-black/[0.08] dark:border-[#30363D]"
+        className="relative w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto bg-white dark:bg-[#161B22] rounded-[14px] shadow-xl border border-black/[0.08] dark:border-[#30363D]"
       >
         {/* Header */}
         <div className="p-6 border-b border-black/[0.06] dark:border-[#30363D]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
                 <definition.icon className="w-5 h-5 text-[#0066FF]" />
               </div>
               <div>
@@ -147,7 +147,7 @@ export function ActionConfigModal({
             </div>
             <button
               onClick={onClose}
-              className="p-2 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
+              className="p-2 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
               aria-label="Fermer"
             >
               <X className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
@@ -159,7 +159,7 @@ export function ActionConfigModal({
           <div className="p-6 space-y-5">
             {/* Error */}
             {error && (
-              <div className="p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#FECACA] dark:border-[#B42318]/30 rounded-xl">
+              <div className="p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#FECACA] dark:border-[#B42318]/30 rounded-[14px]">
                 <p className="text-sm text-[#B42318]">{error}</p>
               </div>
             )}
@@ -178,7 +178,7 @@ export function ActionConfigModal({
                     return (
                       <label
                         key={def.type}
-                        className={`flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer transition-all ${
+                        className={`flex items-center gap-2.5 p-3 rounded-[14px] border cursor-pointer transition-all ${
                           isSelected
                             ? 'border-[#0066FF] bg-[#0066FF]/5'
                             : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.16] dark:hover:border-[#484F58]'
@@ -495,7 +495,7 @@ export function ActionConfigModal({
                           updates.splice(index, 1)
                           handleConfigChange('field_updates', updates)
                         }}
-                        className="p-2 rounded-lg hover:bg-[#FDE8E5] transition-colors"
+                        className="p-2 rounded-[10px] hover:bg-[#FDE8E5] transition-colors"
                         aria-label="Supprimer ce champ"
                       >
                         <Trash2 className="w-4 h-4 text-[#B42318]" />

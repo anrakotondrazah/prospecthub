@@ -217,7 +217,7 @@ export function ProductsPageClient({
           <div className="flex gap-2 p-1">
             <button
               onClick={() => setSelectedCategory(null)}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+              className={`px-4 py-2 rounded-[14px] text-sm font-medium transition-all duration-200 ${
                 !selectedCategory
                   ? 'bg-foreground text-background'
                   : 'bg-muted text-muted-foreground hover:bg-muted/80'
@@ -229,7 +229,7 @@ export function ProductsPageClient({
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+                className={`px-4 py-2 rounded-[14px] text-sm font-medium transition-all duration-200 ${
                   selectedCategory === cat
                     ? 'bg-foreground text-background'
                     : 'bg-muted text-muted-foreground hover:bg-muted/80'
@@ -334,7 +334,7 @@ export function ProductsPageClient({
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => toggleProductStatus(product.id, product.is_active)}
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
+                    className={`w-8 h-8 rounded-[10px] flex items-center justify-center transition-colors ${
                       product.is_active
                         ? 'hover:bg-[#FDE8E5] dark:hover:bg-[#B42318]/10 text-[#9BA0A6] dark:text-[#6E7681] hover:text-[#B42318]'
                         : 'hover:bg-[#E8F5E9] dark:hover:bg-[#147A3A]/10 text-[#9BA0A6] dark:text-[#6E7681] hover:text-[#147A3A]'

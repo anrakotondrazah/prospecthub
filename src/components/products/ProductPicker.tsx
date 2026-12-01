@@ -83,7 +83,7 @@ export function ProductPicker({
 
       {/* Modal */}
       <div
-        className="relative bg-white/95 backdrop-blur-xl rounded-2xl shadow-lg max-w-2xl w-full max-h-[80vh] flex flex-col"
+        className="relative bg-white/95 backdrop-blur-xl rounded-[14px] shadow-lg max-w-2xl w-full max-h-[80vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -91,7 +91,7 @@ export function ProductPicker({
           <h2 className="text-xl font-semibold text-[#0D0F14]">Ajouter un produit</h2>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-xl hover:bg-black/[0.04] flex items-center justify-center transition-all duration-200 active:scale-95"
+            className="w-8 h-8 rounded-[14px] hover:bg-black/[0.04] flex items-center justify-center transition-all duration-200 active:scale-95"
             aria-label="Fermer"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4E525A" strokeWidth="2">
@@ -121,7 +121,7 @@ export function ProductPicker({
               placeholder="Rechercher un produit..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-[#F5F7F9] border border-transparent rounded-xl text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[14px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors"
             />
           </div>
 
@@ -129,7 +129,7 @@ export function ProductPicker({
             <div className="flex gap-2 flex-wrap">
               <button
                 onClick={() => setSelectedCategory(null)}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                className={`px-3 py-1.5 rounded-[10px] text-sm font-medium transition-colors ${
                   !selectedCategory
                     ? 'bg-[#17191F] text-white'
                     : 'bg-[#F5F7F9] text-[#4E525A] hover:bg-[#E2E4E6]'
@@ -141,7 +141,7 @@ export function ProductPicker({
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                  className={`px-3 py-1.5 rounded-[10px] text-sm font-medium transition-colors ${
                     selectedCategory === cat
                       ? 'bg-[#17191F] text-white'
                       : 'bg-[#F5F7F9] text-[#4E525A] hover:bg-[#E2E4E6]'
@@ -158,7 +158,7 @@ export function ProductPicker({
         <div className="flex-1 overflow-y-auto p-4">
           {filteredProducts.length === 0 ? (
             <div className="text-center py-12">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-xl bg-[#F5F7F9] flex items-center justify-center">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-[14px] bg-[#F5F7F9] flex items-center justify-center">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9BA0A6" strokeWidth="1.5">
                   <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
                 </svg>
@@ -175,7 +175,7 @@ export function ProductPicker({
                 <button
                   key={product.id}
                   onClick={() => onSelect(product)}
-                  className="w-full text-left p-4 bg-white border border-[#E2E4E6] rounded-xl hover:border-[#17191F]/30 hover:shadow-sm transition-all group"
+                  className="w-full text-left p-4 bg-white border border-[#E2E4E6] rounded-[14px] hover:border-[#17191F]/30 hover:shadow-sm transition-all group"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1 min-w-0">
@@ -213,7 +213,7 @@ export function ProductPicker({
         <div className="p-4 border-t border-black/[0.06]">
           <button
             onClick={onAddEmpty}
-            className="w-full px-4 py-2.5 border border-dashed border-[#E2E4E6] text-[#4E525A] rounded-xl font-medium hover:bg-[#F5F7F9] hover:border-[#17191F]/30 transition-colors flex items-center justify-center gap-2"
+            className="w-full px-4 py-2.5 border border-dashed border-[#E2E4E6] text-[#4E525A] rounded-[14px] font-medium hover:bg-[#F5F7F9] hover:border-[#17191F]/30 transition-colors flex items-center justify-center gap-2"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="12" y1="5" x2="12" y2="19" />

@@ -84,7 +84,7 @@ export function ActionCard({
       </div>
 
       {/* Icon */}
-      <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-[#F5F7F9] dark:bg-[#21262D] flex items-center justify-center">
+      <div className="flex-shrink-0 w-9 h-9 rounded-[14px] bg-[#F5F7F9] dark:bg-[#21262D] flex items-center justify-center">
         <Icon className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />
       </div>
 
@@ -136,7 +136,7 @@ export function ActionCard({
         {onMoveUp && (
           <button
             onClick={onMoveUp}
-            className="p-1.5 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
+            className="p-1.5 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
             aria-label="Deplacer vers le haut"
           >
             <ChevronUp className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />
@@ -145,7 +145,7 @@ export function ActionCard({
         {onMoveDown && (
           <button
             onClick={onMoveDown}
-            className="p-1.5 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
+            className="p-1.5 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
             aria-label="Deplacer vers le bas"
           >
             <ChevronDown className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />
@@ -153,14 +153,14 @@ export function ActionCard({
         )}
         <button
           onClick={onEdit}
-          className="p-1.5 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
+          className="p-1.5 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
           aria-label="Modifier l'action"
         >
           <Pencil className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />
         </button>
         <button
           onClick={onRemove}
-          className="p-1.5 rounded-lg hover:bg-[#FDE8E5] transition-colors"
+          className="p-1.5 rounded-[10px] hover:bg-[#FDE8E5] transition-colors"
           aria-label="Supprimer l'action"
         >
           <Trash2 className="w-4 h-4 text-[#B42318]" />

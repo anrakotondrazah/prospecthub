@@ -125,7 +125,7 @@ export default function AddOnsPage() {
                   className="p-4 rounded-[10px] border border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#0066FF]/10"
                 >
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#0066FF]/10 flex items-center justify-center text-[#0066FF]">
+                    <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 flex items-center justify-center text-[#0066FF]">
                       {getTypeIcon(addOn.type)}
                     </div>
                     <div className="flex-1">
@@ -156,7 +156,7 @@ export default function AddOnsPage() {
                         </div>
                         <button
                           onClick={() => handleModify(addOn)}
-                          className="h-8 px-3 text-xs font-medium text-[#0066FF] border border-[#0066FF] rounded-lg hover:bg-[#0066FF]/10 transition-colors"
+                          className="h-8 px-3 text-xs font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/10 transition-colors"
                         >
                           Modifier
                         </button>
@@ -181,7 +181,7 @@ export default function AddOnsPage() {
                 className="p-4 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D]"
               >
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#E2E4E6] dark:bg-[#30363D] flex items-center justify-center text-[#4E525A] dark:text-[#8B949E]">
+                  <div className="w-10 h-10 rounded-[10px] bg-[#E2E4E6] dark:bg-[#30363D] flex items-center justify-center text-[#4E525A] dark:text-[#8B949E]">
                     {getTypeIcon(addOn.type)}
                   </div>
                   <div className="flex-1">
@@ -202,7 +202,7 @@ export default function AddOnsPage() {
                       </div>
                       <button
                         onClick={() => handlePurchase(addOn)}
-                        className="h-8 px-3 text-xs font-medium text-white bg-[#0066FF] rounded-lg hover:bg-[#0052CC] transition-colors"
+                        className="h-8 px-3 text-xs font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
                       >
                         Ajouter
                       </button>
@@ -245,13 +245,13 @@ export default function AddOnsPage() {
             <div className="flex gap-3">
               <button
                 onClick={() => setShowModifyModal(false)}
-                className="flex-1 h-10 text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] border border-[#E2E4E6] dark:border-[#30363D] rounded-lg hover:bg-[#FAFAFA] dark:hover:bg-[#0D1117] transition-colors"
+                className="flex-1 h-10 text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] hover:bg-[#FAFAFA] dark:hover:bg-[#0D1117] transition-colors"
               >
                 Annuler
               </button>
               <button
                 onClick={() => setShowModifyModal(false)}
-                className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-lg hover:bg-[#0052CC] transition-colors"
+                className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
               >
                 Confirmer
               </button>

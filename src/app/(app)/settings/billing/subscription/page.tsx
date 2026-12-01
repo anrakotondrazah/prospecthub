@@ -155,13 +155,13 @@ export default function SubscriptionPage() {
             <div className="flex gap-2">
               <button
                 onClick={() => {}}
-                className="h-9 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-lg hover:bg-[#0052CC] transition-colors"
+                className="h-9 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
               >
                 Changer de plan
               </button>
               <button
                 onClick={() => setShowCancelModal(true)}
-                className="h-9 px-4 text-sm font-medium text-[#B42318] border border-[#B42318] rounded-lg hover:bg-[#B42318]/10 transition-colors"
+                className="h-9 px-4 text-sm font-medium text-[#B42318] border border-[#B42318] rounded-[10px] hover:bg-[#B42318]/10 transition-colors"
               >
                 Annuler
               </button>
@@ -241,7 +241,7 @@ export default function SubscriptionPage() {
                   ))}
                 </ul>
                 {!plan.current && (
-                  <button className="mt-4 w-full h-8 text-xs font-medium text-[#0066FF] border border-[#0066FF] rounded-lg hover:bg-[#0066FF]/10 transition-colors">
+                  <button className="mt-4 w-full h-8 text-xs font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/10 transition-colors">
                     {plan.price < currentPlan.price ? 'Passer a ce plan' : 'Mettre a niveau'}
                   </button>
                 )}
@@ -269,13 +269,13 @@ export default function SubscriptionPage() {
             <div className="flex gap-3">
               <button
                 onClick={() => setShowCancelModal(false)}
-                className="flex-1 h-10 text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] border border-[#E2E4E6] dark:border-[#30363D] rounded-lg hover:bg-[#FAFAFA] dark:hover:bg-[#0D1117] transition-colors"
+                className="flex-1 h-10 text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] hover:bg-[#FAFAFA] dark:hover:bg-[#0D1117] transition-colors"
               >
                 Garder mon abonnement
               </button>
               <button
                 onClick={() => setShowCancelModal(false)}
-                className="flex-1 h-10 text-sm font-medium text-white bg-[#B42318] rounded-lg hover:bg-[#991B1B] transition-colors"
+                className="flex-1 h-10 text-sm font-medium text-white bg-[#B42318] rounded-[10px] hover:bg-[#991B1B] transition-colors"
               >
                 Annuler
               </button>

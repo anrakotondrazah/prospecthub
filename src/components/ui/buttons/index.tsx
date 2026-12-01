@@ -81,7 +81,7 @@ export const DownloadButton = forwardRef<HTMLButtonElement, {
         <path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z" />
       </svg>
       <div className="w-[18px] h-[5px] border-b-2 border-l-2 border-r-2 border-[#58A6FF] transition-all duration-[250ms] ease-out group-hover:border-white relative z-[2]" />
-      <span className="absolute left-full ml-3 opacity-0 bg-foreground dark:bg-[#161B22] text-background dark:text-white py-1.5 px-3 rounded-lg text-sm font-medium flex items-center justify-center transition-all duration-[250ms] ease-out pointer-events-none tracking-wide group-hover:opacity-100 shadow-lg whitespace-nowrap z-[10]">
+      <span className="absolute left-full ml-3 opacity-0 bg-foreground dark:bg-[#161B22] text-background dark:text-white py-1.5 px-3 rounded-[10px] text-sm font-medium flex items-center justify-center transition-all duration-[250ms] ease-out pointer-events-none tracking-wide group-hover:opacity-100 shadow-lg whitespace-nowrap z-[10]">
         {tooltip}
       </span>
     </button>
@@ -111,7 +111,7 @@ export const UploadButton = forwardRef<HTMLButtonElement, {
       >
         <path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z" />
       </svg>
-      <span className="absolute left-full ml-3 opacity-0 bg-foreground dark:bg-[#161B22] text-background dark:text-white py-1.5 px-3 rounded-lg text-sm font-medium flex items-center justify-center transition-all duration-[250ms] ease-out pointer-events-none tracking-wide group-hover:opacity-100 shadow-lg whitespace-nowrap z-[10]">
+      <span className="absolute left-full ml-3 opacity-0 bg-foreground dark:bg-[#161B22] text-background dark:text-white py-1.5 px-3 rounded-[10px] text-sm font-medium flex items-center justify-center transition-all duration-[250ms] ease-out pointer-events-none tracking-wide group-hover:opacity-100 shadow-lg whitespace-nowrap z-[10]">
         {tooltip}
       </span>
     </button>

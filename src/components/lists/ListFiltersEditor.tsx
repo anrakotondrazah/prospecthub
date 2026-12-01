@@ -289,7 +289,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
             </div>
           )}
 
-          <div className="border border-[#E2E4E6] rounded-[12px] p-4 bg-white">
+          <div className="border border-[#E2E4E6] rounded-[14px] p-4 bg-white">
             <div className="space-y-3">
               {group.conditions.map((condition, conditionIndex) => {
                 const fieldType = getFieldType(condition.field)

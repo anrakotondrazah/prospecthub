@@ -109,7 +109,7 @@ export default function TwoFactorAuthPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
                 <Shield className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
               </div>
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -144,7 +144,7 @@ export default function TwoFactorAuthPage() {
             ].map((option) => (
               <label
                 key={option.value}
-                className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                className={`flex items-center justify-between p-4 rounded-[14px] border-2 cursor-pointer transition-all ${
                   settings.policy === option.value
                     ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#58A6FF]/10'
                     : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/30'
@@ -192,9 +192,9 @@ export default function TwoFactorAuthPage() {
 
           <div className="space-y-4">
             {/* TOTP */}
-            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-xl">
+            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
+                <div className="w-10 h-10 rounded-[10px] bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
                   <Smartphone className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
                 </div>
                 <div>
@@ -215,9 +215,9 @@ export default function TwoFactorAuthPage() {
             </div>
 
             {/* SMS */}
-            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-xl opacity-60">
+            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] opacity-60">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
+                <div className="w-10 h-10 rounded-[10px] bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
                   <MessageSquare className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
                 </div>
                 <div>
@@ -235,9 +235,9 @@ export default function TwoFactorAuthPage() {
             </div>
 
             {/* Email backup */}
-            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-xl">
+            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
+                <div className="w-10 h-10 rounded-[10px] bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
                   <Mail className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
                 </div>
                 <div>
@@ -263,7 +263,7 @@ export default function TwoFactorAuthPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/20 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[14px] bg-amber-100 dark:bg-amber-900/20 flex items-center justify-center">
                 <Users className="w-5 h-5 text-amber-600 dark:text-amber-400" />
               </div>
               <div>
@@ -278,7 +278,7 @@ export default function TwoFactorAuthPage() {
             <button
               onClick={handleSendReminders}
               disabled={isSendingReminders || usersWithout2FA.length === 0}
-              className="inline-flex items-center gap-2 h-9 px-4 text-sm font-medium text-white bg-amber-500 hover:bg-amber-600 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-2 h-9 px-4 text-sm font-medium text-white bg-amber-500 hover:bg-amber-600 rounded-[10px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Bell className="w-4 h-4" />
               {isSendingReminders ? 'Envoi...' : 'Envoyer rappel à tous'}
@@ -286,7 +286,7 @@ export default function TwoFactorAuthPage() {
           </div>
 
           {usersWithout2FA.length > 0 ? (
-            <div className="border border-[#E2E4E6] dark:border-[#30363D] rounded-lg overflow-hidden">
+            <div className="border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] overflow-hidden">
               <table className="w-full">
                 <thead>
                   <tr className="bg-[#F5F7F9] dark:bg-[#0D1117]">

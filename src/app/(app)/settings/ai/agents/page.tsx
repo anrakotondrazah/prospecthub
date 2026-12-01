@@ -89,7 +89,7 @@ export default function AgentsPage() {
             </h2>
             <button
               disabled
-              className="h-9 px-4 text-sm font-medium text-[#4E525A] bg-[#E2E4E6] dark:bg-[#30363D] rounded-lg cursor-not-allowed flex items-center gap-2"
+              className="h-9 px-4 text-sm font-medium text-[#4E525A] bg-[#E2E4E6] dark:bg-[#30363D] rounded-[10px] cursor-not-allowed flex items-center gap-2"
             >
               Creer un agent
               <span className="inline-flex px-1.5 py-0.5 text-[10px] font-medium bg-[#0066FF]/10 text-[#0066FF] rounded">
@@ -130,14 +130,14 @@ export default function AgentsPage() {
                   <button
                     disabled
                     title="Fonctionnalite a venir"
-                    className="h-8 px-3 text-xs font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-lg cursor-not-allowed"
+                    className="h-8 px-3 text-xs font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-not-allowed"
                   >
                     Configurer
                   </button>
                   <button
                     disabled
                     title="Fonctionnalite a venir"
-                    className="h-8 px-3 text-xs font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-lg cursor-not-allowed"
+                    className="h-8 px-3 text-xs font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-not-allowed"
                   >
                     {agent.status === 'active' ? 'Desactiver' : 'Activer'}
                   </button>

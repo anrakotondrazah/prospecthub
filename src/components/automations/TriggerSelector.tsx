@@ -53,7 +53,7 @@ export function TriggerSelector({ value, onChange, disabled }: TriggerSelectorPr
                 className="sr-only"
               />
               <div
-                className={`flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                className={`flex-shrink-0 w-10 h-10 rounded-[14px] flex items-center justify-center transition-colors ${
                   isSelected
                     ? 'bg-[#0066FF]/10 text-[#0066FF]'
                     : 'bg-[#F5F7F9] dark:bg-[#21262D] text-[#9BA0A6]'

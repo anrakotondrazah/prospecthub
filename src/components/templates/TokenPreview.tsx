@@ -39,7 +39,7 @@ export function TokenPreview({ subject, body, showToggle = true }: TokenPreviewP
   const previewBody = generatePreview(body)
 
   return (
-    <div className="border border-black/[0.08] rounded-xl overflow-hidden">
+    <div className="border border-black/[0.08] rounded-[14px] overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 bg-[#FAFBFC] border-b border-black/[0.06]">
         <div className="flex items-center gap-2">
@@ -82,7 +82,7 @@ export function TokenPreview({ subject, body, showToggle = true }: TokenPreviewP
         <div className="p-4">
           {/* Invalid tokens warning */}
           {invalidTokens.length > 0 && (
-            <div className="mb-4 p-3 bg-[#FDE8E5] rounded-lg">
+            <div className="mb-4 p-3 bg-[#FDE8E5] rounded-[10px]">
               <p className="text-sm text-[#B42318] font-medium mb-1">Tokens non reconnus:</p>
               <div className="flex flex-wrap gap-1.5">
                 {invalidTokens.map((token) => (
@@ -98,7 +98,7 @@ export function TokenPreview({ subject, body, showToggle = true }: TokenPreviewP
           )}
 
           {/* Email preview mock */}
-          <div className="bg-white border border-black/[0.08] rounded-lg overflow-hidden">
+          <div className="bg-white border border-black/[0.08] rounded-[10px] overflow-hidden">
             {/* Email header */}
             {previewSubject && (
               <div className="px-4 py-3 border-b border-black/[0.06] bg-[#FAFBFC]">

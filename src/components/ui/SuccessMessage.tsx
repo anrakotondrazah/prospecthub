@@ -115,7 +115,7 @@ export function SuccessMessage({
           : '-translate-y-2 opacity-0'
       }`}
     >
-      <div className="flex items-start gap-3 px-4 py-3 rounded-xl bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] shadow-lg backdrop-blur-sm">
+      <div className="flex items-start gap-3 px-4 py-3 rounded-[14px] bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] shadow-lg backdrop-blur-sm">
         <div className="flex-shrink-0 mt-0.5">
           {config.icon}
         </div>

@@ -120,7 +120,7 @@ function SortableStepItem({ step, onEdit, onDelete }: SortableStepItemProps) {
     >
       <div
         className={`
-          relative flex items-start gap-3 p-4 rounded-xl
+          relative flex items-start gap-3 p-4 rounded-[14px]
           bg-white dark:bg-[#161B22]
           border border-[#E2E4E6] dark:border-[#30363D]
           hover:border-[#0066FF]/30 dark:hover:border-[#0066FF]/30
@@ -223,7 +223,7 @@ function SortableStepItem({ step, onEdit, onDelete }: SortableStepItemProps) {
           <button
             onClick={() => onEdit(step)}
             className="
-              p-2 rounded-lg
+              p-2 rounded-[10px]
               bg-white/60 dark:bg-[#0D1117]/60
               backdrop-blur-xl
               border border-[#E2E4E6]/50 dark:border-[#30363D]/50
@@ -244,7 +244,7 @@ function SortableStepItem({ step, onEdit, onDelete }: SortableStepItemProps) {
           <button
             onClick={() => onDelete(step.id)}
             className="
-              p-2 rounded-lg
+              p-2 rounded-[10px]
               bg-white/60 dark:bg-[#0D1117]/60
               backdrop-blur-xl
               border border-[#E2E4E6]/50 dark:border-[#30363D]/50
@@ -367,7 +367,7 @@ export function SequenceStepBuilder({
         <button
           onClick={onAddStep}
           className="
-            inline-flex items-center gap-2 px-4 py-2 rounded-lg
+            inline-flex items-center gap-2 px-4 py-2 rounded-[10px]
             bg-[#0066FF]
             text-white text-sm font-medium
             hover:bg-[#0052CC]
@@ -399,7 +399,7 @@ export function SequenceStepBuilder({
         <button
           onClick={onAddStep}
           className="
-            inline-flex items-center gap-2 px-3 py-1.5 rounded-lg
+            inline-flex items-center gap-2 px-3 py-1.5 rounded-[10px]
             bg-white/60 dark:bg-[#0D1117]/60
             backdrop-blur-xl
             border border-[#E2E4E6]/50 dark:border-[#30363D]/50

@@ -253,7 +253,7 @@ export default async function DashboardPage() {
         <div className="bg-card rounded-[14px] border border-border p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-muted-foreground">Total leads</span>
-            <div className="w-8 h-8 rounded-lg bg-[#E3F2FD] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-[10px] bg-[#E3F2FD] flex items-center justify-center">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1565C0" strokeWidth="2">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
@@ -283,7 +283,7 @@ export default async function DashboardPage() {
         <div className="bg-card rounded-[14px] border border-border p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-muted-foreground">Leads chauds</span>
-            <div className="w-8 h-8 rounded-lg bg-[#FFF3E0] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-[10px] bg-[#FFF3E0] flex items-center justify-center">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E65100" strokeWidth="2">
                 <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
               </svg>
@@ -296,7 +296,7 @@ export default async function DashboardPage() {
         <div className="bg-card rounded-[14px] border border-border p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-muted-foreground">Affaires actives</span>
-            <div className="w-8 h-8 rounded-lg bg-[#E8F5E9] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-[10px] bg-[#E8F5E9] flex items-center justify-center">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#147A3A" strokeWidth="2">
                 <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
               </svg>
@@ -311,7 +311,7 @@ export default async function DashboardPage() {
         <div className="bg-card rounded-[14px] border border-border p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-muted-foreground">Tâches</span>
-            <div className="w-8 h-8 rounded-lg bg-[#F3E8FF] flex items-center justify-center relative">
+            <div className="w-8 h-8 rounded-[10px] bg-[#F3E8FF] flex items-center justify-center relative">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="2">
                 <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
                 <path d="M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2" />
@@ -469,9 +469,9 @@ export default async function DashboardPage() {
               {pipelineStats.map((stage) => (
                 <div key={stage.stage} className="flex items-center gap-4">
                   <div className="w-24 text-sm text-muted-foreground truncate">{stage.stage}</div>
-                  <div className="flex-1 h-8 bg-muted rounded-lg overflow-hidden">
+                  <div className="flex-1 h-8 bg-muted rounded-[10px] overflow-hidden">
                     <div
-                      className="h-full rounded-lg flex items-center px-3 transition-all"
+                      className="h-full rounded-[10px] flex items-center px-3 transition-all"
                       style={{
                         width: `${Math.max((stage.value / totalPipelineValue) * 100, 15)}%`,
                         backgroundColor: stage.color,
@@ -513,8 +513,8 @@ export default async function DashboardPage() {
                 const isToday = task.dueDate === "Aujourd'hui"
 
                 return (
-                  <div key={task.id} className="flex items-start gap-3 p-3 rounded-lg hover:bg-muted/80 transition-colors group">
-                    <div className={`w-8 h-8 rounded-lg ${priorityBadge.bg} flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform`}>
+                  <div key={task.id} className="flex items-start gap-3 p-3 rounded-[10px] hover:bg-muted/80 transition-colors group">
+                    <div className={`w-8 h-8 rounded-[10px] ${priorityBadge.bg} flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform`}>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={priorityBadge.text.replace('text-', '#')} strokeWidth="2" className={priorityBadge.text}>
                         <path d={taskIcons[task.type] || taskIcons.task} />
                       </svg>
@@ -573,7 +573,7 @@ export default async function DashboardPage() {
                   <Link
                     key={lead.id}
                     href={`/leads/${lead.id}`}
-                    className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted/80 transition-colors"
+                    className="flex items-center gap-3 p-3 rounded-[10px] hover:bg-muted/80 transition-colors"
                   >
                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#17191F] to-[#2a2d35] flex items-center justify-center text-white text-sm font-medium shadow-sm">
                       {lead.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}

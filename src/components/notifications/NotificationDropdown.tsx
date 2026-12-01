@@ -62,7 +62,7 @@ export function NotificationDropdown({
   return (
     <div
       ref={dropdownRef}
-      className="absolute right-0 top-12 w-[380px] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-5rem)] bg-white/95 dark:bg-[#0D1117]/95 backdrop-blur-xl border border-black/[0.08] dark:border-[#30363D] rounded-2xl shadow-xl overflow-hidden z-50 flex flex-col"
+      className="absolute right-0 top-12 w-[380px] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-5rem)] bg-white/95 dark:bg-[#0D1117]/95 backdrop-blur-xl border border-black/[0.08] dark:border-[#30363D] rounded-[14px] shadow-xl overflow-hidden z-50 flex flex-col"
       role="dialog"
       aria-label="Notifications"
     >

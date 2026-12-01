@@ -69,10 +69,10 @@ export function AutomationLogs({ logs }: AutomationLogsProps) {
         return (
           <div
             key={log.id}
-            className="flex items-start gap-3 p-3 rounded-lg bg-[#F5F7F9] dark:bg-[#0D1117] hover:bg-[#E5E7EB] dark:hover:bg-[#161B22] transition-colors"
+            className="flex items-start gap-3 p-3 rounded-[10px] bg-[#F5F7F9] dark:bg-[#0D1117] hover:bg-[#E5E7EB] dark:hover:bg-[#161B22] transition-colors"
           >
             {/* Status Icon */}
-            <div className={`flex-shrink-0 w-8 h-8 rounded-lg ${config.bg} flex items-center justify-center`}>
+            <div className={`flex-shrink-0 w-8 h-8 rounded-[10px] ${config.bg} flex items-center justify-center`}>
               <StatusIcon className={`w-4 h-4 ${config.color} ${status === 'running' ? 'animate-spin' : ''}`} />
             </div>
 

@@ -75,7 +75,7 @@ export function ListMemberActions({
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-[12px] border border-[#E2E4E6] shadow-lg z-20 py-1.5">
+        <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-[14px] border border-[#E2E4E6] shadow-lg z-20 py-1.5">
           <Link
             href={`/leads/${member.leads.id}`}
             className="flex items-center gap-2.5 px-3 py-2 text-sm text-[#0D0F14] hover:bg-[#F5F7F9] transition-colors"

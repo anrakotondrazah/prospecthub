@@ -178,7 +178,7 @@ export function ConditionRow({
       {/* Remove Button */}
       <button
         onClick={onRemove}
-        className="flex-shrink-0 p-2 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-[#FDE8E5] transition-all"
+        className="flex-shrink-0 p-2 rounded-[10px] opacity-0 group-hover:opacity-100 hover:bg-[#FDE8E5] transition-all"
         aria-label="Supprimer la condition"
       >
         <Trash2 className="w-4 h-4 text-[#B42318]" />

@@ -141,7 +141,7 @@ export function CampaignEditor({
                   openTokenPicker('subject', subjectRef.current)
                 }
               }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
               aria-label="Inserer un token dans l&apos;objet"
             >
               <Braces className="w-4 h-4 text-[#9BA0A6]" />
@@ -179,7 +179,7 @@ export function CampaignEditor({
                   openTokenPicker('body', bodyRef.current)
                 }
               }}
-              className="absolute right-3 top-3 p-1.5 rounded-lg hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
+              className="absolute right-3 top-3 p-1.5 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
               aria-label="Inserer un token dans le contenu"
             >
               <Braces className="w-4 h-4 text-[#9BA0A6]" />

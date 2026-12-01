@@ -100,7 +100,7 @@ export default function CreditsPage() {
           <div className="mt-6 text-center">
             <Link
               href="/settings/billing/add-ons"
-              className="inline-flex h-10 px-6 items-center justify-center text-sm font-medium text-white bg-[#0066FF] rounded-lg hover:bg-[#0052CC] transition-colors"
+              className="inline-flex h-10 px-6 items-center justify-center text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
             >
               Acheter des credits
             </Link>

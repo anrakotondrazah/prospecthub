@@ -1,70 +1,33 @@
--- Migration 021: Billing & Subscriptions
--- Tables pour la gestion des abonnements, factures et paiements
+-- Migration 021: Billing Extensions
+-- Extends existing subscriptions/subscription_plans with billing features
+-- Uses existing tables from migration 001: organizations, subscriptions, subscription_plans
 
 -- =====================================================
--- TABLE: plans (plans d'abonnement disponibles)
+-- EXTEND: subscription_plans (add missing columns)
 -- =====================================================
-CREATE TABLE IF NOT EXISTS plans (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  code TEXT NOT NULL UNIQUE, -- 'free', 'starter', 'professional', 'enterprise'
-  name TEXT NOT NULL,
-  price_monthly DECIMAL(10,2) NOT NULL DEFAULT 0,
-  price_yearly DECIMAL(10,2) NOT NULL DEFAULT 0,
-  stripe_price_id_monthly TEXT,
-  stripe_price_id_yearly TEXT,
-  limits JSONB NOT NULL DEFAULT '{
-    "users": 5,
-    "contacts": 1000,
-    "emails_per_month": 500,
-    "storage_gb": 1,
-    "sequences": 3,
-    "automations": 5,
-    "forms": 10
-  }'::jsonb,
-  features JSONB NOT NULL DEFAULT '[]'::jsonb,
-  is_active BOOLEAN NOT NULL DEFAULT true,
-  display_order INTEGER NOT NULL DEFAULT 0,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
+ALTER TABLE subscription_plans
+  ADD COLUMN IF NOT EXISTS stripe_price_id_monthly TEXT,
+  ADD COLUMN IF NOT EXISTS stripe_price_id_yearly TEXT,
+  ADD COLUMN IF NOT EXISTS limits JSONB DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS features JSONB DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS display_order INTEGER DEFAULT 0;
 
--- Insert default plans
-INSERT INTO plans (code, name, price_monthly, price_yearly, limits, features, display_order) VALUES
-('free', 'Free', 0, 0,
-  '{"users": 1, "contacts": 100, "emails_per_month": 50, "storage_gb": 0.5, "sequences": 1, "automations": 2, "forms": 3}'::jsonb,
-  '["CRM de base", "1 utilisateur", "100 contacts", "Support email"]'::jsonb, 0),
-('starter', 'Starter', 29, 290,
-  '{"users": 5, "contacts": 5000, "emails_per_month": 1000, "storage_gb": 2, "sequences": 5, "automations": 10, "forms": 20}'::jsonb,
-  '["5 utilisateurs", "5,000 contacts", "1,000 emails/mois", "2 Go stockage", "Sequences email", "Automations"]'::jsonb, 1),
-('professional', 'Professional', 79, 790,
-  '{"users": 15, "contacts": 25000, "emails_per_month": 10000, "storage_gb": 10, "sequences": 20, "automations": 50, "forms": 100}'::jsonb,
-  '["15 utilisateurs", "25,000 contacts", "10,000 emails/mois", "10 Go stockage", "API access", "Support prioritaire"]'::jsonb, 2),
-('enterprise', 'Enterprise', 199, 1990,
-  '{"users": -1, "contacts": 100000, "emails_per_month": 50000, "storage_gb": 50, "sequences": -1, "automations": -1, "forms": -1}'::jsonb,
-  '["Utilisateurs illimites", "100,000 contacts", "50,000 emails/mois", "50 Go stockage", "SSO/SAML", "Account manager"]'::jsonb, 3)
-ON CONFLICT (code) DO NOTHING;
+-- Update existing plans with limits JSONB
+UPDATE subscription_plans SET limits = jsonb_build_object(
+  'users', max_users,
+  'contacts', max_leads,
+  'emails_per_month', max_emails_month,
+  'storage_gb', 1,
+  'sequences', CASE WHEN has_sequences THEN 10 ELSE 0 END,
+  'automations', CASE WHEN has_automation THEN 10 ELSE 0 END,
+  'forms', 10
+) WHERE limits = '{}'::jsonb OR limits IS NULL;
 
 -- =====================================================
--- TABLE: subscriptions (abonnements des organisations)
+-- EXTEND: subscriptions (add missing columns)
 -- =====================================================
-CREATE TABLE IF NOT EXISTS subscriptions (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  organization_id INT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
-  plan_id UUID NOT NULL REFERENCES plans(id),
-  status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'past_due', 'canceled', 'trialing', 'paused')),
-  billing_cycle TEXT NOT NULL DEFAULT 'monthly' CHECK (billing_cycle IN ('monthly', 'yearly')),
-  current_period_start TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  current_period_end TIMESTAMPTZ NOT NULL DEFAULT NOW() + INTERVAL '1 month',
-  cancel_at_period_end BOOLEAN NOT NULL DEFAULT false,
-  canceled_at TIMESTAMPTZ,
-  trial_end TIMESTAMPTZ,
-  stripe_subscription_id TEXT UNIQUE,
-  stripe_customer_id TEXT,
-  metadata JSONB DEFAULT '{}'::jsonb,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  UNIQUE(organization_id)
-);
+ALTER TABLE subscriptions
+  ADD COLUMN IF NOT EXISTS cancel_at_period_end BOOLEAN DEFAULT false;
 
 -- =====================================================
 -- TABLE: invoices (factures)
@@ -72,7 +35,7 @@ CREATE TABLE IF NOT EXISTS subscriptions (
 CREATE TABLE IF NOT EXISTS invoices (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   organization_id INT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
-  subscription_id UUID REFERENCES subscriptions(id) ON DELETE SET NULL,
+  subscription_id INT REFERENCES subscriptions(id) ON DELETE SET NULL,
   invoice_number TEXT NOT NULL UNIQUE,
   status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'pending', 'paid', 'failed', 'void', 'refunded')),
   amount_subtotal DECIMAL(10,2) NOT NULL DEFAULT 0,
@@ -115,6 +78,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS trigger_generate_invoice_number ON invoices;
 CREATE TRIGGER trigger_generate_invoice_number
   BEFORE INSERT ON invoices
   FOR EACH ROW
@@ -167,11 +131,11 @@ CREATE UNIQUE INDEX IF NOT EXISTS unique_default_billing_address
   ON billing_addresses(organization_id) WHERE is_default = true;
 
 -- =====================================================
--- TABLE: add_ons (extensions achetees)
+-- TABLE: subscription_add_ons (extensions achetees)
 -- =====================================================
 CREATE TABLE IF NOT EXISTS subscription_add_ons (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  subscription_id UUID NOT NULL REFERENCES subscriptions(id) ON DELETE CASCADE,
+  subscription_id INT NOT NULL REFERENCES subscriptions(id) ON DELETE CASCADE,
   type TEXT NOT NULL CHECK (type IN ('users', 'contacts', 'emails', 'storage', 'ai_credits')),
   quantity INTEGER NOT NULL DEFAULT 1,
   unit_price DECIMAL(10,2) NOT NULL,
@@ -201,32 +165,11 @@ CREATE INDEX IF NOT EXISTS idx_usage_records_org_metric ON usage_records(organiz
 -- RLS POLICIES
 -- =====================================================
 
-ALTER TABLE plans ENABLE ROW LEVEL SECURITY;
-ALTER TABLE subscriptions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE invoices ENABLE ROW LEVEL SECURITY;
 ALTER TABLE payment_methods ENABLE ROW LEVEL SECURITY;
 ALTER TABLE billing_addresses ENABLE ROW LEVEL SECURITY;
 ALTER TABLE subscription_add_ons ENABLE ROW LEVEL SECURITY;
 ALTER TABLE usage_records ENABLE ROW LEVEL SECURITY;
-
--- Plans: readable by all authenticated users
-CREATE POLICY "Plans are viewable by authenticated users" ON plans
-  FOR SELECT USING (auth.role() = 'authenticated');
-
--- Subscriptions: org members only
-CREATE POLICY "Subscriptions viewable by org members" ON subscriptions
-  FOR SELECT USING (
-    organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
-  );
-
-CREATE POLICY "Subscriptions manageable by org admins" ON subscriptions
-  FOR ALL USING (
-    organization_id IN (
-      SELECT p.organization_id FROM profiles p
-      JOIN roles r ON p.role_id = r.id
-      WHERE p.id = auth.uid() AND r.code IN ('admin', 'superadmin')
-    )
-  );
 
 -- Invoices: org members can view, only system/webhooks can create
 CREATE POLICY "Invoices viewable by org members" ON invoices
@@ -234,7 +177,6 @@ CREATE POLICY "Invoices viewable by org members" ON invoices
     organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
   );
 
--- Invoices are created by Stripe webhooks (service role), not users
 CREATE POLICY "Invoices created by service role only" ON invoices
   FOR INSERT WITH CHECK (auth.role() = 'service_role');
 
@@ -291,11 +233,12 @@ CREATE POLICY "Usage records created by service role only" ON usage_records
 -- =====================================================
 
 -- Get current subscription with plan details (with auth check)
+-- Uses existing subscription_plans table
 CREATE OR REPLACE FUNCTION get_current_subscription(org_id INT)
 RETURNS JSONB AS $$
 DECLARE
   result JSONB;
-  user_org_id UUID;
+  user_org_id INT;
 BEGIN
   -- Auth check: verify caller belongs to the requested org
   SELECT organization_id INTO user_org_id
@@ -315,7 +258,7 @@ BEGIN
     ), '[]'::jsonb)
   ) INTO result
   FROM subscriptions s
-  JOIN plans p ON s.plan_id = p.id
+  JOIN subscription_plans p ON s.plan_id = p.id
   WHERE s.organization_id = org_id
   LIMIT 1;
 
@@ -329,7 +272,7 @@ RETURNS JSONB AS $$
 DECLARE
   period_start_ts TIMESTAMPTZ;
   result JSONB;
-  user_org_id UUID;
+  user_org_id INT;
 BEGIN
   -- Auth check: verify caller belongs to the requested org
   SELECT organization_id INTO user_org_id
@@ -364,13 +307,13 @@ $$ LANGUAGE plpgsql SECURITY DEFINER;
 -- UPDATED_AT TRIGGERS
 -- =====================================================
 
-CREATE TRIGGER update_plans_updated_at
-  BEFORE UPDATE ON plans
-  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
-
-CREATE TRIGGER update_subscriptions_updated_at
-  BEFORE UPDATE ON subscriptions
-  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+CREATE OR REPLACE FUNCTION update_updated_at_column()
+RETURNS TRIGGER AS $$
+BEGIN
+  NEW.updated_at = NOW();
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
 
 CREATE TRIGGER update_invoices_updated_at
   BEFORE UPDATE ON invoices

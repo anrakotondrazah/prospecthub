@@ -23,11 +23,12 @@ export async function GET() {
     const orgId = profile.organization_id
 
     // Get subscription with plan (handle errors)
+    // Uses existing subscription_plans table from migration 001
     const { data: subscription, error: subscriptionError } = await supabase
       .from('subscriptions')
       .select(`
         *,
-        plan:plans(*)
+        plan:subscription_plans(*)
       `)
       .eq('organization_id', orgId)
       .maybeSingle()
@@ -65,11 +66,17 @@ export async function GET() {
     const storageUsedGb = 0
 
     // Build response with fallback to Free plan
+    // subscription_plans uses max_users/max_leads/max_emails_month columns
+    // or limits JSONB if populated by migration 021
     const plan = subscription?.plan || { name: 'Free', price_monthly: 0 }
-    const limits = subscription?.plan?.limits || {
-      users: 1,
-      contacts: 100,
-      emails_per_month: 50,
+    const planData = subscription?.plan as Record<string, unknown> | null
+
+    // Try limits JSONB first, fallback to individual columns
+    const limitsJson = planData?.limits as Record<string, number> | null
+    const limits = limitsJson || {
+      users: (planData?.max_users as number) || 1,
+      contacts: (planData?.max_leads as number) || 100,
+      emails_per_month: (planData?.max_emails_month as number) || 50,
       storage_gb: 0.5
     }
 

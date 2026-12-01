@@ -77,11 +77,35 @@ export async function PUT(request: Request) {
       return NextResponse.json({ success: false, error: 'Acces refuse' }, { status: 403 })
     }
 
-    const body = await request.json()
-    const { company, address, addressLine2, city, postalCode, state, country, vatNumber } = body
+    // Validate JSON body
+    let body: Record<string, unknown>
+    try {
+      body = await request.json()
+    } catch {
+      return NextResponse.json({ success: false, error: 'JSON invalide' }, { status: 400 })
+    }
 
-    if (!address || !city || !postalCode || !country) {
-      return NextResponse.json({ success: false, error: 'Champs obligatoires manquants' }, { status: 400 })
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return NextResponse.json({ success: false, error: 'Corps de requete invalide' }, { status: 400 })
+    }
+
+    const { company, address, addressLine2, city, postalCode, state, country, vatNumber } = body as {
+      company?: string
+      address?: string
+      addressLine2?: string
+      city?: string
+      postalCode?: string
+      state?: string
+      country?: string
+      vatNumber?: string
+    }
+
+    // Validate required string fields
+    if (typeof address !== 'string' || !address.trim() ||
+        typeof city !== 'string' || !city.trim() ||
+        typeof postalCode !== 'string' || !postalCode.trim() ||
+        typeof country !== 'string' || !country.trim()) {
+      return NextResponse.json({ success: false, error: 'Champs obligatoires manquants ou invalides' }, { status: 400 })
     }
 
     const addressData = {

@@ -79,8 +79,9 @@ export async function DELETE(request: Request) {
     const { data: leads, count, error: selectError } = await countQuery
 
     if (selectError) {
+      console.error('Delete import select error:', selectError)
       return NextResponse.json(
-        { success: false, message: selectError.message },
+        { success: false, message: 'Erreur lors de la recherche des leads' },
         { status: 500 }
       )
     }
@@ -124,8 +125,9 @@ export async function DELETE(request: Request) {
     const { error: deleteError } = await deleteQuery
 
     if (deleteError) {
+      console.error('Delete import delete error:', deleteError)
       return NextResponse.json(
-        { success: false, message: deleteError.message },
+        { success: false, message: 'Erreur lors de la suppression des leads' },
         { status: 500 }
       )
     }

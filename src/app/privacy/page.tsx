@@ -75,7 +75,7 @@ export default function PrivacyPage() {
               </p>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -83,7 +83,7 @@ export default function PrivacyPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -91,7 +91,7 @@ export default function PrivacyPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -99,7 +99,7 @@ export default function PrivacyPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -119,31 +119,31 @@ export default function PrivacyPage() {
               </p>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">Fournir et améliorer le service urcrm</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">Gérer votre compte et vos abonnements</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">Vous contacter pour le support technique</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">Assurer la sécurité et prévenir la fraude</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">Respecter nos obligations légales</span>
@@ -161,7 +161,7 @@ export default function PrivacyPage() {
               </p>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -169,7 +169,7 @@ export default function PrivacyPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -177,7 +177,7 @@ export default function PrivacyPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -197,19 +197,19 @@ export default function PrivacyPage() {
               </p>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">Notre équipe technique (support, développement)</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">Nos sous-traitants (hébergement Vercel/Supabase, paiement Stripe)</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">Les autorités légales sur demande judiciaire</span>
@@ -227,7 +227,7 @@ export default function PrivacyPage() {
               </h2>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -235,7 +235,7 @@ export default function PrivacyPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -243,7 +243,7 @@ export default function PrivacyPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -263,7 +263,7 @@ export default function PrivacyPage() {
               </p>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -271,7 +271,7 @@ export default function PrivacyPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -279,7 +279,7 @@ export default function PrivacyPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -287,7 +287,7 @@ export default function PrivacyPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -295,7 +295,7 @@ export default function PrivacyPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
@@ -320,32 +320,32 @@ export default function PrivacyPage() {
               </p>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">Chiffrement TLS 1.3 en transit</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">Chiffrement AES-256 au repos</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">Authentification sécurisée (Supabase Auth)</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">Hébergement en France (datacenters ISO 27001)</span>
                 </li>
               </ul>
               <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed mt-4">
-                En savoir plus : <Link href="/securite" className="text-[#7C3AED] hover:underline">Page Sécurité</Link>
+                En savoir plus : <Link href="/securite" className="text-[#7C3AED] dark:text-[#A78BFA] hover:underline">Page Sécurité</Link>
               </p>
             </div>
 
@@ -378,7 +378,7 @@ export default function PrivacyPage() {
                 11. Réclamation
               </h2>
               <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
-                En cas de désaccord concernant le traitement de vos données, vous pouvez déposer une réclamation auprès de la CNIL (Commission Nationale de l&apos;Informatique et des Libertés) : <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" className="text-[#7C3AED] hover:underline">www.cnil.fr</a>
+                En cas de désaccord concernant le traitement de vos données, vous pouvez déposer une réclamation auprès de la CNIL (Commission Nationale de l&apos;Informatique et des Libertés) : <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" className="text-[#7C3AED] dark:text-[#A78BFA] hover:underline">www.cnil.fr</a>
               </p>
             </div>
           </div>
@@ -399,7 +399,7 @@ export default function PrivacyPage() {
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#7C3AED] bg-white rounded-[10px] hover:bg-[#F5F7F9] transition-all shadow-lg"
+                className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#7C3AED] dark:text-[#A78BFA] bg-white dark:bg-[#161B22] rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-all shadow-lg"
               >
                 Contacter le DPO
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

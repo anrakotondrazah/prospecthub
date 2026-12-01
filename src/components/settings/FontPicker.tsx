@@ -177,7 +177,7 @@ export function FontPicker() {
                   <span
                     className={`text-sm font-medium ${
                       fontFamily === font.value
-                        ? 'text-[#7C3AED] dark:text-[#58A6FF]'
+                        ? 'text-[#7C3AED] dark:text-[#A78BFA]'
                         : 'text-[#0D0F14] dark:text-[#E6EDF3]'
                     }`}
                   >
@@ -191,7 +191,7 @@ export function FontPicker() {
                   </span>
                 </div>
                 {fontFamily === font.value && (
-                  <Check className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
+                  <Check className="w-5 h-5 text-[#7C3AED] dark:text-[#A78BFA]" />
                 )}
               </button>
             ))}
@@ -213,7 +213,7 @@ export function FontPicker() {
             <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#147A3A]/10 text-[#147A3A] dark:bg-[#147A3A]/20">
               Qualifie
             </span>
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#58A6FF]/20 dark:text-[#58A6FF]">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#A78BFA]/20 dark:text-[#A78BFA]">
               En cours
             </span>
           </div>

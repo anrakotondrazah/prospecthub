@@ -74,6 +74,12 @@ const logoContainerSizes = {
   lg: 'w-10 h-10',
 }
 
+const logoIconSizes: Record<'sm' | 'md' | 'lg', 'sm' | 'md' | 'lg'> = {
+  sm: 'sm',
+  md: 'sm',
+  lg: 'md',
+}
+
 export function LogoWithText({
   size = 'md',
   animated = false,
@@ -83,7 +89,7 @@ export function LogoWithText({
   return (
     <div className={cn('flex items-center gap-3', className)}>
       <div className={cn(logoContainerSizes[size], 'bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center flex-shrink-0 shadow-lg shadow-[#7C3AED]/20 group-hover:shadow-xl group-hover:shadow-[#7C3AED]/30 transition-all duration-300')}>
-        <Logo size="sm" color="white" animated={animated} />
+        <Logo size={logoIconSizes[size]} color="white" animated={animated} />
       </div>
       <div className="flex flex-col">
         <LogoText />

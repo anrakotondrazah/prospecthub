@@ -159,7 +159,7 @@ export function TaskDetailClient({ task, organizationId, userId }: TaskDetailCli
         </div>
 
         {error && (
-          <div className="mb-4 p-3 bg-[#FDE8E5] rounded-[10px] text-sm text-[#B42318]">
+          <div className="mb-4 p-3 bg-[#FDE8E5] rounded-[14px] text-sm text-[#B42318]">
             {error}
           </div>
         )}
@@ -232,7 +232,7 @@ export function TaskDetailClient({ task, organizationId, userId }: TaskDetailCli
       </h2>
 
       {error && (
-        <div className="mb-4 p-3 bg-[#FDE8E5] rounded-[10px] text-sm text-[#B42318]">
+        <div className="mb-4 p-3 bg-[#FDE8E5] rounded-[14px] text-sm text-[#B42318]">
           {error}
         </div>
       )}

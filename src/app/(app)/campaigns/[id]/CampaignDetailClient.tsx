@@ -436,7 +436,7 @@ export function CampaignDetailClient({
 
         {/* Error / Success messages */}
         {error && (
-          <div className="mt-4 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[10px] flex items-center gap-2">
+          <div className="mt-4 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[14px] flex items-center gap-2">
             <XCircle className="w-4 h-4 text-[#B42318]" />
             <p className="text-sm text-[#B42318]">{error}</p>
           </div>

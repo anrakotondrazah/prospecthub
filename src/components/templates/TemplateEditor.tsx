@@ -198,7 +198,7 @@ Cordialement,
           {validation.errors.map((error, i) => (
             <div
               key={`error-${i}`}
-              className="flex items-start gap-2 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 rounded-[10px]"
+              className="flex items-start gap-2 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 rounded-[14px]"
             >
               <AlertCircle className="w-4 h-4 text-[#B42318] dark:text-[#F87171] mt-0.5 flex-shrink-0" />
               <span className="text-sm text-[#B42318] dark:text-[#F87171]">{error}</span>

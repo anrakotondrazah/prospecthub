@@ -266,7 +266,7 @@ export function FormsPageClient({
 
       {/* Duplicate Error */}
       {duplicateError && (
-        <div className="mb-4 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[10px] flex items-center justify-between">
+        <div className="mb-4 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[14px] flex items-center justify-between">
           <p className="text-sm text-[#B42318]">{duplicateError}</p>
           <button onClick={() => setDuplicateError(null)} className="text-[#B42318] hover:text-[#B42318]/70">
             <X className="w-4 h-4" />

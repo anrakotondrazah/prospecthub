@@ -82,7 +82,7 @@ export function TokenPreview({ subject, body, showToggle = true }: TokenPreviewP
         <div className="p-4">
           {/* Invalid tokens warning */}
           {invalidTokens.length > 0 && (
-            <div className="mb-4 p-3 bg-[#FDE8E5] rounded-[10px]">
+            <div className="mb-4 p-3 bg-[#FDE8E5] rounded-[14px]">
               <p className="text-sm text-[#B42318] font-medium mb-1">Tokens non reconnus:</p>
               <div className="flex flex-wrap gap-1.5">
                 {invalidTokens.map((token) => (

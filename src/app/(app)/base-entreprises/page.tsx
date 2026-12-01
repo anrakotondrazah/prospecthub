@@ -226,7 +226,7 @@ export default function BaseEntreprisesPage() {
       </div>
 
       {error && (
-        <div className="bg-[#FDE8E5] text-[#B42318] p-4 rounded-[10px] mb-4">
+        <div className="bg-[#FDE8E5] text-[#B42318] p-4 rounded-[14px] mb-4">
           {error}
         </div>
       )}

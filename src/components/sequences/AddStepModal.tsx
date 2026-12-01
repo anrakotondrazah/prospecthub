@@ -197,7 +197,7 @@ export function AddStepModal({
           <div className="p-6 space-y-5">
             {/* Error */}
             {error && (
-              <div className="p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#FECACA] dark:border-[#B42318]/30 rounded-[10px]">
+              <div className="p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#FECACA] dark:border-[#B42318]/30 rounded-[14px]">
                 <p className="text-sm text-[#B42318]">{error}</p>
               </div>
             )}

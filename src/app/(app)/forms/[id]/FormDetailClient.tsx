@@ -232,7 +232,7 @@ export function FormDetailClient({
 
       {/* Error Message */}
       {error && (
-        <div className="mb-4 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[10px]">
+        <div className="mb-4 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[14px]">
           <p className="text-sm text-[#B42318]">{error}</p>
         </div>
       )}

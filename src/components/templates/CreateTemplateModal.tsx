@@ -207,7 +207,7 @@ export function CreateTemplateModal({
           <div className="p-6 space-y-5">
             {/* Error Message */}
             {error && (
-              <div className="p-4 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[10px] flex items-start gap-3 shadow-sm">
+              <div className="p-4 bg-[#FDE8E5] dark:bg-[#B42318]/10 border border-[#B42318]/20 rounded-[14px] flex items-start gap-3 shadow-sm">
                 <svg
                   width="20"
                   height="20"

@@ -152,7 +152,7 @@ export function PropertyEditor({
 
       {/* Error */}
       {error && (
-        <div className="mx-4 mt-4 p-3 bg-[#FDE8E5] border border-[#B42318]/20 rounded-[10px] flex items-center gap-2">
+        <div className="mx-4 mt-4 p-3 bg-[#FDE8E5] border border-[#B42318]/20 rounded-[14px] flex items-center gap-2">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2">
             <circle cx="12" cy="12" r="10" />
             <line x1="12" y1="8" x2="12" y2="12" />

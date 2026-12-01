@@ -191,7 +191,7 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
 
       {/* Deal Info */}
       {meeting.associated_deal && (
-        <div className="mt-3 p-2 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px] flex items-center justify-between">
+        <div className="mt-3 p-2 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] flex items-center justify-between">
           <span className="text-xs text-[#4E525A] dark:text-[#8B949E]">
             {meeting.associated_deal.name}
           </span>

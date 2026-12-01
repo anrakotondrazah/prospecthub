@@ -193,13 +193,13 @@ export default async function LeadDetailPage({ params }: LeadPageProps) {
             <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] uppercase tracking-wider mb-4">
               Score & Qualification
             </h2>
-            <div className="text-center mb-4">
+            <div className="flex flex-col items-center mb-4">
               <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#F5F7F9] dark:bg-[#21262D] mb-3">
                 <span className="text-2xl font-bold text-[#0D0F14] dark:text-[#E6EDF3]">{lead.score ?? '-'}</span>
               </div>
-              <p className={`inline-flex px-3 py-1 text-sm font-medium rounded ${scoreStyle.bg} ${scoreStyle.text}`}>
+              <span className={`inline-flex px-3 py-1 text-sm font-medium rounded-full ${scoreStyle.bg} ${scoreStyle.text}`}>
                 {scoreStyle.label}
-              </p>
+              </span>
             </div>
             <div className="w-full h-2 bg-[#E2E4E6] dark:bg-[#30363D] rounded-full overflow-hidden">
               <div

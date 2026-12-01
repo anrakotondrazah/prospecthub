@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
+import { Logo } from '@/components/ui/Logo'
 
 const DEMO_LEADS = [
   { id: 1, first_name: 'Marie', last_name: 'Dupont', email: 'marie.dupont@techcorp.fr', company: 'TechCorp SAS', status: 'qualified', score: 9, is_hot: true, source: 'LinkedIn' },
@@ -77,16 +78,12 @@ export default function DemoPage() {
         {/* Sidebar */}
         <aside className="w-[260px] bg-white border-r border-[#E2E4E6] min-h-[calc(100vh-36px)] hidden lg:block relative">
           <div className="p-5 border-b border-[#EFF1F3]">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-[#17191F] rounded-[10px] flex items-center justify-center">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z" fill="#fff" />
-                  <path d="M2 17l10 5 10-5" stroke="#fff" strokeWidth="2" />
-                  <path d="M2 12l10 5 10-5" stroke="#fff" strokeWidth="2" />
-                </svg>
+            <Link href="/" className="flex items-center gap-3 group">
+              <div className="w-9 h-9 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center shadow-md shadow-[#7C3AED]/20 group-hover:shadow-lg group-hover:shadow-[#7C3AED]/30 transition-all duration-300">
+                <Logo size="sm" color="white" animated />
               </div>
-              <span className="text-lg font-semibold text-[#0D0F14]">ProspectHub</span>
-              <span className="ml-auto text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-[#E3F2FD] text-[#1565C0]">
+              <span className="text-lg font-semibold bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] bg-clip-text text-transparent">urcrm</span>
+              <span className="ml-auto text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-[#7C3AED]/10 text-[#7C3AED]">
                 Démo
               </span>
             </Link>

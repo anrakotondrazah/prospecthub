@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>urcrm logo</title><g transform="translate(-17.66 -17.66) scale(1.138)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>urcrm</title><g transform="translate(-32.51 -32.51) scale(1.254)">
   
-  <!-- Version optimisee pour petites tailles (favicon, 16-32px) -->
-  <!-- Traits plus epais, espacement plus large -->
+  <!-- Version optimisee favicon - centree avec marges, traits epais -->
 
-  <!-- Grand cercle -->
-  <circle cx="100" cy="128" r="80" fill="none" stroke="#7C3AED" stroke-width="36"/>
+  <!-- Grand cercle - centre optique -->
+  <circle cx="102" cy="128" r="72" fill="none" stroke="#7C3AED" stroke-width="32"/>
 
-  <!-- Petit cercle -->
-  <circle cx="188" cy="128" r="48" fill="none" stroke="#7C3AED" stroke-width="32"/>
+  <!-- Petit cercle - centre optique -->
+  <circle cx="182" cy="128" r="44" fill="none" stroke="#7C3AED" stroke-width="28"/>
 </g></svg>

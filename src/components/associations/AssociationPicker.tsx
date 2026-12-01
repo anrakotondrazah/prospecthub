@@ -210,7 +210,7 @@ export function AssociationPicker({
 
       {/* Results dropdown */}
       {isOpen && results.length > 0 && (
-        <div className="absolute z-50 mt-1 w-full bg-white dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] shadow-lg max-h-64 overflow-y-auto">
+        <div className="absolute z-50 mt-1 w-full bg-white dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[14px] shadow-lg max-h-64 overflow-y-auto">
           {results.map((result) => (
             <button
               key={`${result.type}-${result.id}`}

@@ -157,7 +157,7 @@ export function EnrollmentRow({
         {/* Expand Button */}
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="flex-shrink-0 w-6 h-6 rounded-full hover:bg-black/[0.06] dark:hover:bg-white/[0.06] flex items-center justify-center transition-colors"
+          className="flex-shrink-0 w-6 h-6 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] flex items-center justify-center transition-colors"
           aria-label={isExpanded ? 'Reduire' : 'Etendre'}
         >
           <svg

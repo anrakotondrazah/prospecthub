@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { OnboardingStep } from '@/components/onboarding/OnboardingStep'
 import { ProgressBar } from '@/components/onboarding/ProgressBar'
+import { Logo } from '@/components/ui/Logo'
 
 const INDUSTRIES = [
   { id: 'tech', label: 'Technologie / SaaS', icon: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5' },
@@ -505,14 +506,10 @@ export default function OnboardingPage() {
     <div className="min-h-screen bg-[#F5F7F9] flex flex-col">
       {/* Logo */}
       <div className="flex items-center justify-center gap-3 pt-8 pb-4">
-        <div className="w-10 h-10 bg-[#17191F] rounded-[10px] flex items-center justify-center">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L2 7l10 5 10-5-10-5z" fill="#fff" />
-            <path d="M2 17l10 5 10-5" stroke="#fff" strokeWidth="2" />
-            <path d="M2 12l10 5 10-5" stroke="#fff" strokeWidth="2" />
-          </svg>
+        <div className="w-10 h-10 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center shadow-lg shadow-[#7C3AED]/20">
+          <Logo size="sm" color="white" animated />
         </div>
-        <span className="text-xl font-semibold text-[#0D0F14]">urcrm</span>
+        <span className="text-xl font-semibold bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] bg-clip-text text-transparent">urcrm</span>
       </div>
 
       {/* Progress Bar */}

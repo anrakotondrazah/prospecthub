@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
+import { Logo } from '@/components/ui/Logo'
 
 interface PasswordStrength {
   hasLength: boolean
@@ -121,15 +122,11 @@ export default function RegisterPage() {
       {/* Left Side - Form */}
       <div className="flex-1 flex flex-col p-8 max-w-[560px] overflow-y-auto bg-card">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 mb-10">
-          <div className="w-10 h-10 bg-[#17191F] rounded-[10px] flex items-center justify-center">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2L2 7l10 5 10-5-10-5z" fill="#fff" />
-              <path d="M2 17l10 5 10-5" stroke="#fff" strokeWidth="2" />
-              <path d="M2 12l10 5 10-5" stroke="#fff" strokeWidth="2" />
-            </svg>
+        <Link href="/" className="flex items-center gap-3 mb-10 group">
+          <div className="w-10 h-10 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center shadow-lg shadow-[#7C3AED]/20 group-hover:shadow-xl group-hover:shadow-[#7C3AED]/30 transition-all duration-300">
+            <Logo size="sm" color="white" animated />
           </div>
-          <span className="text-xl font-semibold text-foreground">urcrm</span>
+          <span className="text-xl font-semibold bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] bg-clip-text text-transparent">urcrm</span>
         </Link>
 
         <div className="flex-1 flex flex-col justify-center max-w-[400px] mx-auto w-full">

@@ -1,7 +1,8 @@
 import Link from 'next/link'
+import { Logo } from '@/components/ui/Logo'
 
 export const metadata = {
-  title: 'Sécurité et Confidentialité | ProspectHub',
+  title: 'Sécurité et Confidentialité | urcrm',
   description: 'Comment nous protégeons vos données et celles de vos prospects. Hébergement France, chiffrement, conformité RGPD.',
 }
 
@@ -111,15 +112,11 @@ export default function SecurityPage() {
       {/* Navigation */}
       <nav className="sticky top-0 z-50 h-[72px] border-b border-[#E2E4E6] dark:border-[#2D3039] bg-white/98 dark:bg-[#0D0F14]/98 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#17191F] dark:bg-white rounded-[10px] flex items-center justify-center">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2L2 7l10 5 10-5-10-5z" fill="currentColor" className="text-white dark:text-[#17191F]" />
-                <path d="M2 17l10 5 10-5" stroke="currentColor" strokeWidth="2" className="text-white dark:text-[#17191F]" />
-                <path d="M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" className="text-white dark:text-[#17191F]" />
-              </svg>
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center shadow-lg shadow-[#7C3AED]/20 group-hover:shadow-xl group-hover:shadow-[#7C3AED]/30 transition-all duration-300">
+              <Logo size="sm" color="white" animated />
             </div>
-            <span className="text-xl font-semibold text-[#0D0F14] dark:text-white">ProspectHub</span>
+            <span className="text-xl font-semibold bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] bg-clip-text text-transparent">urcrm</span>
           </Link>
 
           <div className="flex items-center gap-3">
@@ -322,7 +319,7 @@ export default function SecurityPage() {
           </div>
           <div className="pt-8 border-t border-[#E2E4E6] dark:border-[#2D3039]">
             <p className="text-sm text-[#9BA0A6] dark:text-[#4E525A] text-center">
-              © 2026 ProspectHub. Tous droits réservés.
+              © 2026 urcrm. Tous droits réservés.
             </p>
           </div>
         </div>

@@ -22,7 +22,7 @@ export async function GET() {
 
     const role = profile.role as { code: string } | { code: string }[] | null
     const roleCode = Array.isArray(role) ? role[0]?.code : role?.code
-    if (!roleCode || !['admin', 'superadmin'].includes(roleCode)) {
+    if (!roleCode || !['admin', 'super_admin'].includes(roleCode)) {
       return NextResponse.json({ success: false, error: 'Acces refuse' }, { status: 403 })
     }
 

@@ -31,6 +31,9 @@ export async function GET() {
         plan:subscription_plans(*)
       `)
       .eq('organization_id', orgId)
+      .neq('status', 'canceled')
+      .order('created_at', { ascending: false })
+      .limit(1)
       .maybeSingle()
 
     if (subscriptionError) {

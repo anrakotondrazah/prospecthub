@@ -13,11 +13,12 @@ ALTER TABLE subscription_plans
   ADD COLUMN IF NOT EXISTS display_order INTEGER DEFAULT 0;
 
 -- Update existing plans with limits JSONB
+-- Convert 0 to -1 for unlimited (Enterprise plan uses 0 as unlimited)
 UPDATE subscription_plans SET limits = jsonb_build_object(
-  'users', max_users,
-  'contacts', max_leads,
-  'emails_per_month', max_emails_month,
-  'storage_gb', 1,
+  'users', CASE WHEN max_users = 0 THEN -1 ELSE max_users END,
+  'contacts', CASE WHEN max_leads = 0 THEN -1 ELSE max_leads END,
+  'emails_per_month', CASE WHEN max_emails_month = 0 THEN -1 ELSE max_emails_month END,
+  'storage_gb', CASE WHEN max_storage_gb = 0 THEN -1 ELSE COALESCE(max_storage_gb, 1) END,
   'sequences', CASE WHEN has_sequences THEN 10 ELSE 0 END,
   'automations', CASE WHEN has_automation THEN 10 ELSE 0 END,
   'forms', 10
@@ -186,7 +187,7 @@ CREATE POLICY "Payment methods manageable by org admins" ON payment_methods
     organization_id IN (
       SELECT p.organization_id FROM profiles p
       JOIN roles r ON p.role_id = r.id
-      WHERE p.id = auth.uid() AND r.code IN ('admin', 'superadmin')
+      WHERE p.id = auth.uid() AND r.code IN ('admin', 'super_admin')
     )
   );
 
@@ -196,7 +197,7 @@ CREATE POLICY "Billing addresses manageable by org admins" ON billing_addresses
     organization_id IN (
       SELECT p.organization_id FROM profiles p
       JOIN roles r ON p.role_id = r.id
-      WHERE p.id = auth.uid() AND r.code IN ('admin', 'superadmin')
+      WHERE p.id = auth.uid() AND r.code IN ('admin', 'super_admin')
     )
   );
 
@@ -215,7 +216,7 @@ CREATE POLICY "Add-ons manageable by org admins" ON subscription_add_ons
       SELECT s.id FROM subscriptions s
       JOIN profiles p ON s.organization_id = p.organization_id
       JOIN roles r ON p.role_id = r.id
-      WHERE p.id = auth.uid() AND r.code IN ('admin', 'superadmin')
+      WHERE p.id = auth.uid() AND r.code IN ('admin', 'super_admin')
     )
   );
 
@@ -336,3 +337,29 @@ CREATE TRIGGER update_billing_addresses_updated_at
 CREATE TRIGGER update_subscription_add_ons_updated_at
   BEFORE UPDATE ON subscription_add_ons
   FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+-- =====================================================
+-- SECURITY: Protect organization_id from user modification
+-- Prevents authorization bypass (CWE-863)
+-- =====================================================
+
+CREATE OR REPLACE FUNCTION protect_profile_organization()
+RETURNS TRIGGER AS $$
+BEGIN
+  -- Only service_role can change organization_id or role_id
+  IF auth.role() != 'service_role' THEN
+    IF NEW.organization_id IS DISTINCT FROM OLD.organization_id THEN
+      RAISE EXCEPTION 'Cannot modify organization_id';
+    END IF;
+    IF NEW.role_id IS DISTINCT FROM OLD.role_id THEN
+      RAISE EXCEPTION 'Cannot modify role_id';
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS protect_profile_organization_trigger ON profiles;
+CREATE TRIGGER protect_profile_organization_trigger
+  BEFORE UPDATE ON profiles
+  FOR EACH ROW EXECUTE FUNCTION protect_profile_organization();

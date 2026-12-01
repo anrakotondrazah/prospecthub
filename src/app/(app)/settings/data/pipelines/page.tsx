@@ -189,7 +189,7 @@ export default function PipelinesPage() {
                   {pipeline.stages.map((stage, index) => (
                     <div
                       key={stage.id}
-                      className="flex-shrink-0 w-[140px] rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F7F9] dark:bg-[#0D1117] p-3"
+                      className="flex-shrink-0 w-[140px] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F7F9] dark:bg-[#0D1117] p-3"
                     >
                       <div className="flex items-center gap-2 mb-2">
                         <div className={`w-2 h-2 rounded-full ${stage.color}`} />

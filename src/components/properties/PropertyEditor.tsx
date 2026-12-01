@@ -186,7 +186,7 @@ export function PropertyEditor({
               .map((property, index) => (
                 <div
                   key={property.id}
-                  className="flex items-center gap-3 p-3 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px] group"
+                  className="flex items-center gap-3 p-3 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] group"
                 >
                   {/* Drag Handle */}
                   <button

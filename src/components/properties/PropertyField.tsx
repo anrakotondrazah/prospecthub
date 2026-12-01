@@ -139,7 +139,7 @@ export function PropertyField({
               <ChevronDown className={`w-4 h-4 text-[#9BA0A6] dark:text-[#8B949E] transition-transform ${isSelectOpen ? 'rotate-180' : ''}`} />
             </button>
             {isSelectOpen && (
-              <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-[#161B22] rounded-[10px] border border-black/[0.08] dark:border-[#30363D] shadow-lg z-10 max-h-48 overflow-y-auto">
+              <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-[#161B22] rounded-[14px] border border-black/[0.08] dark:border-[#30363D] shadow-lg z-10 max-h-48 overflow-y-auto">
                 {property.options?.map((option) => (
                   <button
                     key={option.value}

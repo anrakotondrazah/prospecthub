@@ -190,7 +190,7 @@ export default function TemplatesPage() {
           <button
             disabled
             title="Fonctionnalite a venir"
-            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[14px] opacity-50 cursor-not-allowed"
+            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] opacity-50 cursor-not-allowed"
           >
             <Plus className="w-4 h-4" />
             Creer template

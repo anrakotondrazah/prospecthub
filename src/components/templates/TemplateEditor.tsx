@@ -207,7 +207,7 @@ Cordialement,
           {validation.warnings.map((warning, i) => (
             <div
               key={`warning-${i}`}
-              className="flex items-start gap-2 p-3 bg-[#FEF3C7] dark:bg-[#92400E]/10 rounded-[10px]"
+              className="flex items-start gap-2 p-3 bg-[#FEF3C7] dark:bg-[#92400E]/10 rounded-[14px]"
             >
               <AlertCircle className="w-4 h-4 text-[#92400E] dark:text-[#F59E0B] mt-0.5 flex-shrink-0" />
               <span className="text-sm text-[#92400E] dark:text-[#F59E0B]">{warning}</span>
@@ -218,7 +218,7 @@ Cordialement,
 
       {/* Success indicator */}
       {validation.isValid && validation.usedTokens.length > 0 && (
-        <div className="flex items-center gap-2 p-3 bg-[#ECFDF5] dark:bg-[#059669]/10 rounded-[10px]">
+        <div className="flex items-center gap-2 p-3 bg-[#ECFDF5] dark:bg-[#059669]/10 rounded-[14px]">
           <CheckCircle className="w-4 h-4 text-[#059669]" />
           <span className="text-sm text-[#059669]">
             Template valide avec {validation.usedTokens.length} token{validation.usedTokens.length > 1 ? 's' : ''} de personnalisation

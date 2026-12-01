@@ -81,7 +81,7 @@ export function ViewSelector({
         onClick={() => setIsOpen(!isOpen)}
         disabled={isLoading}
         className={`
-          flex items-center gap-2 px-3 py-2 rounded-[14px] text-sm font-medium transition-all duration-200
+          flex items-center gap-2 px-3 py-2 rounded-[10px] text-sm font-medium transition-all duration-200
           ${isOpen
             ? 'bg-[#17191F] text-white'
             : 'bg-white/80 backdrop-blur-sm border border-black/[0.08] text-[#0D0F14] hover:border-black/[0.12] hover:bg-white'

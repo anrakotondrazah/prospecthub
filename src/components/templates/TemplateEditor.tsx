@@ -144,7 +144,7 @@ export function TemplateEditor({
           onClick={() => handleSelectionChange('subject')}
           placeholder="Ex: Bonjour [Prénom], découvrez notre solution"
           disabled={disabled}
-          className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[14px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 disabled:bg-[#F5F7F9] dark:disabled:bg-[#21262D] disabled:cursor-not-allowed"
+          className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 disabled:bg-[#F5F7F9] dark:disabled:bg-[#21262D] disabled:cursor-not-allowed"
         />
       </div>
 
@@ -182,7 +182,7 @@ Cordialement,
 [Votre société]`}
           rows={12}
           disabled={disabled}
-          className="w-full px-4 py-3 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[14px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 resize-y min-h-[200px] disabled:bg-[#F5F7F9] dark:disabled:bg-[#21262D] disabled:cursor-not-allowed font-mono"
+          className="w-full px-4 py-3 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 resize-y min-h-[200px] disabled:bg-[#F5F7F9] dark:disabled:bg-[#21262D] disabled:cursor-not-allowed font-mono"
         />
         <div className="flex items-center justify-between mt-2 text-xs text-[#9BA0A6] dark:text-[#8B949E]">
           <span>

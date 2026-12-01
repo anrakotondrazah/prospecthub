@@ -218,7 +218,7 @@ export function AssociateRecordModal({
         <div className="flex gap-2 p-6 border-t border-black/[0.08] dark:border-[#30363D]">
           <button
             onClick={handleClose}
-            className="flex-1 px-4 py-2.5 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-[#30363D] text-[#0D0F14] dark:text-[#E6EDF3] rounded-[14px] text-sm font-medium hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
+            className="flex-1 px-4 py-2.5 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-[#30363D] text-[#0D0F14] dark:text-[#E6EDF3] rounded-[10px] text-sm font-medium hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
           >
             Annuler
           </button>

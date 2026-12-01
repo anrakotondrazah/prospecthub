@@ -217,7 +217,7 @@ export function ProductsPageClient({
           <div className="flex gap-2 p-1">
             <button
               onClick={() => setSelectedCategory(null)}
-              className={`px-4 py-2 rounded-[14px] text-sm font-medium transition-all duration-200 ${
+              className={`px-4 py-2 rounded-[10px] text-sm font-medium transition-all duration-200 ${
                 !selectedCategory
                   ? 'bg-foreground text-background'
                   : 'bg-muted text-muted-foreground hover:bg-muted/80'
@@ -229,7 +229,7 @@ export function ProductsPageClient({
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-[14px] text-sm font-medium transition-all duration-200 ${
+                className={`px-4 py-2 rounded-[10px] text-sm font-medium transition-all duration-200 ${
                   selectedCategory === cat
                     ? 'bg-foreground text-background'
                     : 'bg-muted text-muted-foreground hover:bg-muted/80'

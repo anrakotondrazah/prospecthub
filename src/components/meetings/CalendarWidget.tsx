@@ -79,7 +79,7 @@ export function CalendarWidget({
   const weekDays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
 
   return (
-    <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] overflow-hidden">
+    <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] overflow-hidden">
       {/* Header */}
       <div className="p-4 border-b border-black/[0.06] dark:border-[#30363D]">
         <div className="flex items-center justify-between">
@@ -89,7 +89,7 @@ export function CalendarWidget({
           <div className="flex items-center gap-1">
             <button
               onClick={handlePrevMonth}
-              className="p-2 rounded-[14px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
+              className="p-2 rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]">
                 <polyline points="15,18 9,12 15,6" />
@@ -103,7 +103,7 @@ export function CalendarWidget({
             </button>
             <button
               onClick={handleNextMonth}
-              className="p-2 rounded-[14px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
+              className="p-2 rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]">
                 <polyline points="9,18 15,12 9,6" />

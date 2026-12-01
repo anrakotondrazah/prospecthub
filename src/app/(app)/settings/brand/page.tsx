@@ -437,7 +437,7 @@ export default function BrandSettingsPage() {
                   <button
                     onClick={() => logoInputRef.current?.click()}
                     disabled={isUploadingLogo}
-                    className="px-4 py-2 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-[14px] hover:bg-[#0066FF]/5 transition-colors disabled:opacity-50"
+                    className="px-4 py-2 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/5 transition-colors disabled:opacity-50"
                   >
                     {isUploadingLogo ? 'Telechargement...' : 'Changer le logo'}
                   </button>
@@ -445,7 +445,7 @@ export default function BrandSettingsPage() {
                     <button
                       onClick={handleRemoveLogo}
                       disabled={isUploadingLogo}
-                      className="px-4 py-2 text-sm font-medium text-[#B42318] hover:bg-[#FDE8E5] rounded-[14px] transition-colors disabled:opacity-50"
+                      className="px-4 py-2 text-sm font-medium text-[#B42318] hover:bg-[#FDE8E5] rounded-[10px] transition-colors disabled:opacity-50"
                     >
                       Supprimer
                     </button>
@@ -567,7 +567,7 @@ export default function BrandSettingsPage() {
             <button
               onClick={handleSaveColors}
               disabled={isSaving}
-              className="px-6 py-2.5 text-sm font-medium text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-[14px] transition-colors disabled:opacity-50"
+              className="px-6 py-2.5 text-sm font-medium text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-[10px] transition-colors disabled:opacity-50"
             >
               {isSaving ? 'Enregistrement...' : 'Enregistrer les modifications'}
             </button>

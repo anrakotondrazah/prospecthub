@@ -229,7 +229,7 @@ export function SequenceDetailClient({
                   </FillButton>
                   <button
                     onClick={() => setShowEnrollModal(true)}
-                    className="px-4 py-2.5 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/5 rounded-[14px] transition-colors"
+                    className="px-4 py-2.5 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/5 rounded-[10px] transition-colors"
                   >
                     Inscrire des leads
                   </button>
@@ -237,7 +237,7 @@ export function SequenceDetailClient({
               )}
               <button
                 onClick={handleDelete}
-                className="ml-auto p-2.5 text-[#B42318] hover:bg-[#FDE8E5] rounded-[14px] transition-colors"
+                className="ml-auto p-2.5 text-[#B42318] hover:bg-[#FDE8E5] rounded-[10px] transition-colors"
                 title="Supprimer"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

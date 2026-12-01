@@ -106,10 +106,10 @@ export default function TwoFactorAuthPage() {
 
       <div className="space-y-6">
         {/* Politique 2FA */}
-        <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
+        <div className="rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
                 <Shield className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
               </div>
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -144,7 +144,7 @@ export default function TwoFactorAuthPage() {
             ].map((option) => (
               <label
                 key={option.value}
-                className={`flex items-center justify-between p-4 rounded-[14px] border-2 cursor-pointer transition-all ${
+                className={`flex items-center justify-between p-4 rounded-[10px] border-2 cursor-pointer transition-all ${
                   settings.policy === option.value
                     ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#58A6FF]/10'
                     : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/30'
@@ -185,14 +185,14 @@ export default function TwoFactorAuthPage() {
         </div>
 
         {/* Methodes 2FA disponibles */}
-        <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
+        <div className="rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
             Méthodes disponibles
           </h2>
 
           <div className="space-y-4">
             {/* TOTP */}
-            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
+            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px]">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-[10px] bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
                   <Smartphone className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
@@ -215,7 +215,7 @@ export default function TwoFactorAuthPage() {
             </div>
 
             {/* SMS */}
-            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] opacity-60">
+            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px] opacity-60">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-[10px] bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
                   <MessageSquare className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
@@ -235,7 +235,7 @@ export default function TwoFactorAuthPage() {
             </div>
 
             {/* Email backup */}
-            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
+            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px]">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-[10px] bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
                   <Mail className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
@@ -260,10 +260,10 @@ export default function TwoFactorAuthPage() {
         </div>
 
         {/* Utilisateurs sans 2FA */}
-        <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
+        <div className="rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[14px] bg-amber-100 dark:bg-amber-900/20 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[10px] bg-amber-100 dark:bg-amber-900/20 flex items-center justify-center">
                 <Users className="w-5 h-5 text-amber-600 dark:text-amber-400" />
               </div>
               <div>

@@ -197,10 +197,10 @@ export function TemplatesPageClient({
         </div>
 
         {/* Type filter */}
-        <div className="flex items-center gap-2 p-1 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[14px]">
+        <div className="flex items-center gap-2 p-1 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[10px]">
           <button
             onClick={() => setFilterType('all')}
-            className={`px-4 py-2 rounded-[14px] text-sm font-medium whitespace-nowrap transition-all duration-200 ${
+            className={`px-4 py-2 rounded-[10px] text-sm font-medium whitespace-nowrap transition-all duration-200 ${
               filterType === 'all'
                 ? 'bg-foreground text-background'
                 : 'bg-muted text-muted-foreground hover:bg-muted/80'
@@ -212,7 +212,7 @@ export function TemplatesPageClient({
             <button
               key={type}
               onClick={() => setFilterType(type)}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-[14px] text-sm font-medium whitespace-nowrap transition-all duration-200 ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-[10px] text-sm font-medium whitespace-nowrap transition-all duration-200 ${
                 filterType === type
                   ? 'bg-foreground text-background'
                   : 'bg-muted text-muted-foreground hover:bg-muted/80'
@@ -230,7 +230,7 @@ export function TemplatesPageClient({
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="appearance-none pl-9 pr-8 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-white/[0.08] rounded-[14px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 cursor-pointer"
+              className="appearance-none pl-9 pr-8 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-white/[0.08] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 cursor-pointer"
             >
               <option value="all">Toutes categories</option>
               {templateCategories.map((cat) => (
@@ -247,7 +247,7 @@ export function TemplatesPageClient({
       {/* Templates Grid */}
       {filteredTemplates.length === 0 ? (
         <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-12 text-center">
-          <div className="w-20 h-20 mx-auto mb-5 rounded-[14px] bg-[#F5F7F9] dark:bg-[#21262D] flex items-center justify-center">
+          <div className="w-20 h-20 mx-auto mb-5 rounded-[10px] bg-[#F5F7F9] dark:bg-[#21262D] flex items-center justify-center">
             <FileText className="w-12 h-12 text-[#9BA0A6] dark:text-[#8B949E]" strokeWidth={1.5} />
           </div>
           {templates.length === 0 ? (

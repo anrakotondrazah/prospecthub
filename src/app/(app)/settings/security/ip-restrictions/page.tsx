@@ -118,7 +118,7 @@ export default function IPRestrictionsPage() {
 
       <div className="space-y-6">
         {/* Badge Enterprise */}
-        <div className="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-[14px] p-4">
+        <div className="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-[10px] p-4">
           <div className="flex items-center gap-3">
             <span className="px-2 py-1 text-xs font-semibold bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400 rounded-md">
               Enterprise
@@ -130,10 +130,10 @@ export default function IPRestrictionsPage() {
         </div>
 
         {/* Activer restrictions */}
-        <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
+        <div className="rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
                 <Shield className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
               </div>
               <div>
@@ -187,10 +187,10 @@ export default function IPRestrictionsPage() {
         </div>
 
         {/* IP Actuelle */}
-        <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
+        <div className="rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[14px] bg-[#E8F5E9] dark:bg-[#147A3A]/20 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-[10px] bg-[#E8F5E9] dark:bg-[#147A3A]/20 flex items-center justify-center">
                 <MapPin className="w-5 h-5 text-[#147A3A] dark:text-[#4ADE80]" />
               </div>
               <div>
@@ -214,9 +214,9 @@ export default function IPRestrictionsPage() {
         </div>
 
         {/* Ajouter IP */}
-        <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
+        <div className="rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
               <Wifi className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
             </div>
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -258,7 +258,7 @@ export default function IPRestrictionsPage() {
         </div>
 
         {/* Liste des IPs */}
-        <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
+        <div className="rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
             IPs / Plages autorisees ({settings.allowedIPs.length})
           </h2>

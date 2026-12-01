@@ -242,7 +242,7 @@ export default function OnboardingPage() {
                     <button
                       key={item.id}
                       onClick={() => toggleIndustry(item.id)}
-                      className={`flex items-center gap-3 p-3 rounded-[14px] border-2 transition-all text-left ${
+                      className={`flex items-center gap-3 p-3 rounded-[10px] border-2 transition-all text-left ${
                         selectedIndustries.includes(item.id)
                           ? 'border-[#17191F] bg-[#F5F7F9]'
                           : 'border-[#E2E4E6] hover:border-[#C9CCD0]'

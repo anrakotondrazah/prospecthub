@@ -82,7 +82,7 @@ export default function DemoPage() {
               <div className="w-9 h-9 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center shadow-md shadow-[#7C3AED]/20 group-hover:shadow-lg group-hover:shadow-[#7C3AED]/30 transition-all duration-300">
                 <Logo size="sm" color="white" animated />
               </div>
-              <LogoText />
+              <LogoText forceDark />
               <span className="ml-auto text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-[#7C3AED]/10 text-[#7C3AED]">
                 Démo
               </span>

@@ -54,11 +54,16 @@ export function Logo({ size = 'md', animated = false, color = 'primary', classNa
   )
 }
 
-export function LogoText({ className }: { className?: string }) {
+interface LogoTextProps {
+  className?: string
+  forceDark?: boolean
+}
+
+export function LogoText({ className, forceDark = false }: LogoTextProps) {
   return (
     <span className={cn('text-lg font-semibold tracking-tight', className)}>
       <span className="text-[#7C3AED]">ur</span>
-      <span className="text-foreground dark:text-white">crm</span>
+      <span className={forceDark ? 'text-[#0D0F14]' : 'text-foreground dark:text-white'}>crm</span>
     </span>
   )
 }

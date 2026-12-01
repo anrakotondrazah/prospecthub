@@ -106,7 +106,7 @@ function VerifyEmailContent() {
             <div className="w-12 h-12 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[14px] flex items-center justify-center shadow-lg shadow-[#7C3AED]/20">
               <Logo size="md" color="white" animated />
             </div>
-            <LogoText className="text-2xl" />
+            <LogoText className="text-2xl" forceDark />
             <span className="text-xs text-[#6B7280]">Our CRM is Your CRM.</span>
           </div>
 

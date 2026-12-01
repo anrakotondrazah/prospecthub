@@ -36,8 +36,8 @@ export function ThemeSettings() {
             onClick={() => setTheme(option.value)}
             className={`flex flex-col items-center gap-2 p-4 rounded-[10px] border-2 transition-all duration-200 ${
               theme === option.value
-                ? 'border-[#0066FF] bg-[#0066FF]/5 dark:bg-[#58A6FF]/10'
-                : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/30 dark:hover:border-[#58A6FF]/30'
+                ? 'border-[#7C3AED] bg-[#7C3AED]/5 dark:bg-[#58A6FF]/10'
+                : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#7C3AED]/30 dark:hover:border-[#58A6FF]/30'
             }`}
             aria-label={`Basculer en mode ${option.label}`}
             aria-pressed={theme === option.value}
@@ -51,14 +51,14 @@ export function ThemeSettings() {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className={theme === option.value ? 'text-[#0066FF] dark:text-[#58A6FF]' : 'text-[#4E525A] dark:text-[#8B949E]'}
+              className={theme === option.value ? 'text-[#7C3AED] dark:text-[#58A6FF]' : 'text-[#4E525A] dark:text-[#8B949E]'}
               aria-hidden="true"
             >
               <path d={option.icon} />
             </svg>
             <span
               className={`text-sm font-medium ${
-                theme === option.value ? 'text-[#0066FF] dark:text-[#58A6FF]' : 'text-[#0D0F14] dark:text-[#E6EDF3]'
+                theme === option.value ? 'text-[#7C3AED] dark:text-[#58A6FF]' : 'text-[#0D0F14] dark:text-[#E6EDF3]'
               }`}
             >
               {option.label}

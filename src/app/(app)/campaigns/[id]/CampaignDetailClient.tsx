@@ -293,7 +293,7 @@ export function CampaignDetailClient({
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="text-2xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3] bg-transparent border-b-2 border-[#0066FF] focus:outline-none"
+                    className="text-2xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3] bg-transparent border-b-2 border-[#7C3AED] focus:outline-none"
                     autoFocus
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') handleNameSave()
@@ -522,8 +522,8 @@ export function CampaignDetailClient({
               {selectedList ? (
                 <div className="p-6 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D]">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-full bg-[#0066FF]/10 flex items-center justify-center">
-                      <Users className="w-7 h-7 text-[#0066FF]" />
+                    <div className="w-14 h-14 rounded-full bg-[#7C3AED]/10 flex items-center justify-center">
+                      <Users className="w-7 h-7 text-[#7C3AED]" />
                     </div>
                     <div className="flex-1">
                       <h4 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -575,7 +575,7 @@ export function CampaignDetailClient({
                   value={scheduledAt ? scheduledAt.slice(0, 16) : ''}
                   onChange={(e) => setScheduledAt(e.target.value ? new Date(e.target.value).toISOString() : '')}
                   disabled={!canEdit}
-                  className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] disabled:opacity-50 disabled:cursor-not-allowed"
                 />
                 <p className="mt-1.5 text-xs text-[#4E525A] dark:text-[#8B949E]">
                   Laissez vide pour envoyer manuellement
@@ -649,7 +649,7 @@ export function CampaignDetailClient({
                       <div className="text-xs text-[#4E525A] dark:text-[#8B949E]">Ouverts</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-[#0066FF]">
+                      <div className="text-2xl font-bold text-[#7C3AED]">
                         {campaign.stats.clicked}
                       </div>
                       <div className="text-xs text-[#4E525A] dark:text-[#8B949E]">Clics</div>

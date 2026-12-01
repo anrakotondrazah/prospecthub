@@ -38,7 +38,7 @@ export function SettingsNavSection({
           'w-full flex items-center gap-2.5 px-4 py-2.5',
           'text-left transition-colors duration-200',
           'hover:bg-[#F5F6F8] dark:hover:bg-[#21262D]',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-inset',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-inset',
           expanded && 'bg-[#F5F6F8]/50 dark:bg-[#21262D]/50'
         )}
         aria-expanded={expanded}

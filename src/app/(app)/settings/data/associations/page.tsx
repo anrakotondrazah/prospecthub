@@ -207,7 +207,7 @@ export default function AssociationsPage() {
                         type="text"
                         value={assoc.label}
                         onChange={(e) => handleLabelChange(assoc.id, 'label', e.target.value)}
-                        className="w-full h-9 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+                        className="w-full h-9 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
                       />
                     </div>
 
@@ -220,7 +220,7 @@ export default function AssociationsPage() {
                         type="text"
                         value={assoc.reverseLabel}
                         onChange={(e) => handleLabelChange(assoc.id, 'reverseLabel', e.target.value)}
-                        className="w-full h-9 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+                        className="w-full h-9 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
                       />
                     </div>
 
@@ -238,7 +238,7 @@ export default function AssociationsPage() {
                         value={assoc.limit ?? ''}
                         onChange={(e) => handleLimitChange(assoc.id, e.target.value)}
                         placeholder="Illimite"
-                        className="w-full h-9 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+                        className="w-full h-9 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
                       />
                     </div>
                   </div>
@@ -255,7 +255,7 @@ export default function AssociationsPage() {
 
         {/* Info box */}
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F7F9] dark:bg-[#0D1117] p-4 flex items-start gap-3">
-          <Info className="w-5 h-5 text-[#0066FF] shrink-0 mt-0.5" />
+          <Info className="w-5 h-5 text-[#7C3AED] shrink-0 mt-0.5" />
           <div>
             <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
               Les associations definissent comment vos objets CRM peuvent etre lies entre eux.

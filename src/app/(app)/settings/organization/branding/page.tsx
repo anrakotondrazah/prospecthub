@@ -36,7 +36,7 @@ export default function BrandingPage() {
   const [form, setForm] = useState<BrandingForm>({
     logoUrl: null,
     faviconUrl: null,
-    primaryColor: '#0066FF',
+    primaryColor: '#7C3AED',
     secondaryColor: '#6366F1',
     font: 'inter',
   })
@@ -51,7 +51,7 @@ export default function BrandingPage() {
           if (data.success && data.branding) {
             setForm((prev) => ({
               ...prev,
-              primaryColor: data.branding.primary_color || '#0066FF',
+              primaryColor: data.branding.primary_color || '#7C3AED',
               secondaryColor: data.branding.secondary_color || '#6366F1',
               font: data.branding.font || 'inter',
               logoUrl: data.branding.logo_url || null,
@@ -160,7 +160,7 @@ export default function BrandingPage() {
         />
         <div className="flex items-center justify-center min-h-[400px]">
           <div
-            className="animate-spin w-8 h-8 border-2 border-[#0066FF] border-t-transparent rounded-full"
+            className="animate-spin w-8 h-8 border-2 border-[#7C3AED] border-t-transparent rounded-full"
             role="status"
             aria-label="Chargement en cours"
           />
@@ -215,7 +215,7 @@ export default function BrandingPage() {
               </label>
               <div
                 onClick={() => logoInputRef.current?.click()}
-                className="relative w-full h-32 rounded-[10px] border-2 border-dashed border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F6F8] dark:bg-[#0D1117] flex items-center justify-center cursor-pointer hover:border-[#0066FF] transition-colors"
+                className="relative w-full h-32 rounded-[10px] border-2 border-dashed border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F6F8] dark:bg-[#0D1117] flex items-center justify-center cursor-pointer hover:border-[#7C3AED] transition-colors"
               >
                 {form.logoUrl ? (
                   <img
@@ -251,7 +251,7 @@ export default function BrandingPage() {
               </label>
               <div
                 onClick={() => faviconInputRef.current?.click()}
-                className="relative w-32 h-32 rounded-[10px] border-2 border-dashed border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F6F8] dark:bg-[#0D1117] flex items-center justify-center cursor-pointer hover:border-[#0066FF] transition-colors"
+                className="relative w-32 h-32 rounded-[10px] border-2 border-dashed border-[#E2E4E6] dark:border-[#30363D] bg-[#F5F6F8] dark:bg-[#0D1117] flex items-center justify-center cursor-pointer hover:border-[#7C3AED] transition-colors"
               >
                 {form.faviconUrl ? (
                   <img
@@ -317,7 +317,7 @@ export default function BrandingPage() {
               id="font"
               value={form.font}
               onChange={(e) => setForm((prev) => ({ ...prev, font: e.target.value }))}
-              className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+              className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
             >
               {FONTS.map((f) => (
                 <option key={f.value} value={f.value}>

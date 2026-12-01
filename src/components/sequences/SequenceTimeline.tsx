@@ -27,8 +27,8 @@ const STEP_TYPE_CONFIG = {
         <polyline points="22,6 12,13 2,6" />
       </svg>
     ),
-    color: 'bg-[#0066FF]',
-    lightColor: 'bg-[#0066FF]/10',
+    color: 'bg-[#7C3AED]',
+    lightColor: 'bg-[#7C3AED]/10',
   },
   task: {
     label: 'Tâche',

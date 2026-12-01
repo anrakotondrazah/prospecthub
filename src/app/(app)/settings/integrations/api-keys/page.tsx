@@ -240,7 +240,7 @@ export default function ApiKeysPage() {
         />
         <div className="flex items-center justify-center min-h-[400px]">
           <div
-            className="animate-spin w-8 h-8 border-2 border-[#0066FF] border-t-transparent rounded-full"
+            className="animate-spin w-8 h-8 border-2 border-[#7C3AED] border-t-transparent rounded-full"
             role="status"
             aria-label="Chargement en cours"
           />
@@ -283,14 +283,14 @@ export default function ApiKeysPage() {
         <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <Key className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+              <Key className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                 Cles API
               </h2>
             </div>
             <button
               onClick={() => setShowNewKeyModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
               Generer une cle
@@ -341,7 +341,7 @@ export default function ApiKeysPage() {
                           {key.fullKey && (
                             <button
                               onClick={() => handleCopyKey(key.fullKey!, key.id)}
-                              className="p-1 text-[#4E525A] dark:text-[#8B949E] hover:text-[#0066FF] dark:hover:text-[#58A6FF] transition-colors"
+                              className="p-1 text-[#4E525A] dark:text-[#8B949E] hover:text-[#7C3AED] dark:hover:text-[#58A6FF] transition-colors"
                               aria-label={copiedKeyId === key.id ? 'Copie reussie' : 'Copier la cle'}
                             >
                               {copiedKeyId === key.id ? (
@@ -399,14 +399,14 @@ export default function ApiKeysPage() {
         <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <Webhook className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+              <Webhook className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                 Webhooks
               </h2>
             </div>
             <button
               onClick={() => setShowNewWebhookModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#7C3AED] dark:text-[#58A6FF] border border-[#7C3AED] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#7C3AED]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
               Ajouter un webhook
@@ -520,8 +520,8 @@ export default function ApiKeysPage() {
         {/* Documentation Link */}
         <div className="bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] p-6">
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
-              <ExternalLink className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+            <div className="w-10 h-10 rounded-[10px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+              <ExternalLink className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
             </div>
             <div>
               <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-1">
@@ -535,7 +535,7 @@ export default function ApiKeysPage() {
                 href="https://docs.prospecthub.com/api"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#7C3AED] dark:text-[#58A6FF] hover:underline"
               >
                 Acceder a la documentation
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -680,14 +680,14 @@ function ApiKeyModal({
                 onClick={() => {
                   navigator.clipboard.writeText(generatedKey)
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 h-10 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 h-10 text-sm font-medium text-[#7C3AED] dark:text-[#58A6FF] border border-[#7C3AED] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#7C3AED]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
               >
                 <Copy className="w-4 h-4" aria-hidden="true" />
                 Copier
               </button>
               <button
                 onClick={onClose}
-                className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
+                className="flex-1 h-10 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
               >
                 Terminer
               </button>
@@ -718,7 +718,7 @@ function ApiKeyModal({
                   type="text"
                   value={newKeyName}
                   onChange={(e) => setNewKeyName(e.target.value)}
-                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                   placeholder="Ex: Production, Development"
                 />
               </div>
@@ -772,7 +772,7 @@ function ApiKeyModal({
               <button
                 onClick={onGenerate}
                 disabled={!newKeyName}
-                className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="flex-1 h-10 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 Generer
               </button>
@@ -862,7 +862,7 @@ function WebhookModal({
               type="url"
               value={newWebhookUrl}
               onChange={(e) => setNewWebhookUrl(e.target.value)}
-              className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+              className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               placeholder="https://your-app.com/webhooks"
             />
           </div>
@@ -900,7 +900,7 @@ function WebhookModal({
           <button
             onClick={onAdd}
             disabled={!newWebhookUrl || newWebhookEvents.length === 0}
-            className="flex-1 h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="flex-1 h-10 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             Ajouter
           </button>

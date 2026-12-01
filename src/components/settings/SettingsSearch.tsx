@@ -74,7 +74,7 @@ export function SettingsSearch({
           'placeholder:text-[#9BA0A6] dark:placeholder:text-[#6E7681]',
           'bg-[#F5F6F8] dark:bg-[#21262D]',
           'border border-transparent',
-          'focus:outline-none focus:border-[#0066FF] dark:focus:border-[#58A6FF]',
+          'focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#58A6FF]',
           'focus:bg-white dark:focus:bg-[#161B22]',
           'transition-all duration-200'
         )}

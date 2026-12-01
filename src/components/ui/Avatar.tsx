@@ -52,7 +52,7 @@ const SHAPE_CONFIG: Record<AvatarShape, Record<AvatarSize, string>> = {
 
 const VARIANT_CONFIG: Record<AvatarVariant, { bg: string; text: string }> = {
   default: { bg: 'bg-[#17191F] dark:bg-[#58A6FF]', text: 'text-white' },
-  primary: { bg: 'bg-[#0066FF]', text: 'text-white' },
+  primary: { bg: 'bg-[#7C3AED]', text: 'text-white' },
   secondary: { bg: 'bg-[#F5F7F9] dark:bg-[#21262D]', text: 'text-[#4E525A] dark:text-[#8B949E]' },
   success: { bg: 'bg-[#16A34A]', text: 'text-white' },
   warning: { bg: 'bg-[#E65100]', text: 'text-white' },
@@ -70,7 +70,7 @@ const STATUS_CONFIG: Record<StatusVariant, { color: string; animation?: string; 
   'offline': { color: 'bg-[#9BA0A6] dark:bg-[#484F58]', icon: undefined, label: 'Offline' },
   'do-not-disturb': { color: 'bg-[#B42318]', icon: undefined, label: 'Do not disturb' },
   'recording': { color: 'bg-[#B42318]', animation: 'animate-blink', icon: 'blink', label: 'Recording' },
-  'typing': { color: 'bg-[#0066FF]', animation: 'animate-typing', icon: 'dots', label: 'Typing' },
+  'typing': { color: 'bg-[#7C3AED]', animation: 'animate-typing', icon: 'dots', label: 'Typing' },
   'in-call': { color: 'bg-[#16A34A]', animation: 'animate-pulse-subtle', icon: 'phone', label: 'In call' },
 }
 
@@ -326,7 +326,7 @@ interface AvatarRingProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const RING_COLORS: Record<string, string> = {
-  primary: 'stroke-[#0066FF]',
+  primary: 'stroke-[#7C3AED]',
   success: 'stroke-[#16A34A]',
   warning: 'stroke-[#E65100]',
   error: 'stroke-[#B42318]',

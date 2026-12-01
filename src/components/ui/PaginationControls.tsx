@@ -122,7 +122,7 @@ export function PaginationControls({
                 className={cn(
                   'w-9 h-9 rounded-[10px] text-sm font-medium transition-all duration-200',
                   isCurrentPage
-                    ? 'bg-[#0066FF] text-white shadow-sm'
+                    ? 'bg-[#7C3AED] text-white shadow-sm'
                     : 'text-[#4E525A] dark:text-[#A8B1BD] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] border border-transparent hover:border-black/[0.08] dark:hover:border-white/[0.08]'
                 )}
               >

@@ -92,7 +92,7 @@ export default function AgentsPage() {
               className="h-9 px-4 text-sm font-medium text-[#4E525A] bg-[#E2E4E6] dark:bg-[#30363D] rounded-[10px] cursor-not-allowed flex items-center gap-2"
             >
               Creer un agent
-              <span className="inline-flex px-1.5 py-0.5 text-[10px] font-medium bg-[#0066FF]/10 text-[#0066FF] rounded">
+              <span className="inline-flex px-1.5 py-0.5 text-[10px] font-medium bg-[#7C3AED]/10 text-[#7C3AED] rounded">
                 Bientot
               </span>
             </button>
@@ -174,7 +174,7 @@ export default function AgentsPage() {
                 id="tone"
                 value={tone}
                 onChange={(e) => setTone(e.target.value)}
-                className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               >
                 <option value="formal">Formel</option>
                 <option value="casual">Decontracte</option>
@@ -190,7 +190,7 @@ export default function AgentsPage() {
                 id="language"
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
-                className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               >
                 <option value="fr">Francais</option>
                 <option value="en">Anglais</option>
@@ -210,7 +210,7 @@ export default function AgentsPage() {
                 aria-checked={humanEscalation}
                 onClick={() => setHumanEscalation(!humanEscalation)}
                 className={`relative w-11 h-6 rounded-full transition-colors ${
-                  humanEscalation ? 'bg-[#0066FF]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
+                  humanEscalation ? 'bg-[#7C3AED]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
                 }`}
               >
                 <span className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform ${

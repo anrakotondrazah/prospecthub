@@ -196,12 +196,12 @@ export function FormDetailClient({
                   }
                 }}
                 autoFocus
-                className="text-xl lg:text-[23.5px] font-semibold text-[#0D0F14] dark:text-[#E6EDF3] bg-transparent border-b-2 border-[#0066FF] focus:outline-none flex-1"
+                className="text-xl lg:text-[23.5px] font-semibold text-[#0D0F14] dark:text-[#E6EDF3] bg-transparent border-b-2 border-[#7C3AED] focus:outline-none flex-1"
               />
             ) : (
               <h1
                 onClick={() => setIsNameEditing(true)}
-                className="text-xl lg:text-[23.5px] font-semibold text-[#0D0F14] dark:text-[#E6EDF3] cursor-pointer hover:text-[#0066FF] truncate"
+                className="text-xl lg:text-[23.5px] font-semibold text-[#0D0F14] dark:text-[#E6EDF3] cursor-pointer hover:text-[#7C3AED] truncate"
               >
                 {form.name}
               </h1>
@@ -250,7 +250,7 @@ export function FormDetailClient({
               onClick={() => setActiveTab(id as TabType)}
               className={`flex items-center gap-2 px-1 py-3 text-sm font-medium border-b-2 transition-colors ${
                 activeTab === id
-                  ? 'border-[#0066FF] text-[#0066FF]'
+                  ? 'border-[#7C3AED] text-[#7C3AED]'
                   : 'border-transparent text-[#4E525A] dark:text-[#8B949E] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]'
               }`}
             >
@@ -274,7 +274,7 @@ export function FormDetailClient({
                   </h2>
                   <button
                     onClick={handleAddField}
-                    className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-[10px] transition-colors"
+                    className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-[#7C3AED] hover:bg-[#7C3AED]/10 rounded-[10px] transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                     Ajouter un champ
@@ -291,7 +291,7 @@ export function FormDetailClient({
                     </p>
                     <button
                       onClick={handleAddField}
-                      className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-[10px] transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#7C3AED] hover:bg-[#7C3AED]/10 rounded-[10px] transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                       Ajouter votre premier champ
@@ -378,12 +378,12 @@ export function FormDetailClient({
                             placeholder={field.placeholder}
                             required={field.required}
                             rows={3}
-                            className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF] resize-none"
+                            className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] resize-none"
                           />
                         ) : field.type === 'select' ? (
                           <select
                             required={field.required}
-                            className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF]"
+                            className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
                           >
                             <option value="">Selectionner...</option>
                             {field.options?.map((opt: string, i: number) => (
@@ -397,14 +397,14 @@ export function FormDetailClient({
                             type={field.type}
                             placeholder={field.placeholder}
                             required={field.required}
-                            className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF]"
+                            className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
                           />
                         )}
                       </div>
                     ))}
                     <button
                       type="submit"
-                      className="w-full px-4 py-2.5 rounded-[10px] bg-[#0066FF] text-white font-medium hover:bg-[#0052CC] transition-colors"
+                      className="w-full px-4 py-2.5 rounded-[10px] bg-[#7C3AED] text-white font-medium hover:bg-[#6D28D9] transition-colors"
                     >
                       {form.settings.submitButtonText || 'Envoyer'}
                     </button>
@@ -451,7 +451,7 @@ export function FormDetailClient({
                     }))
                   }
                   placeholder="Envoyer"
-                  className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF]"
+                  className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
                 />
               </div>
 
@@ -469,7 +469,7 @@ export function FormDetailClient({
                   }
                   placeholder="Merci pour votre soumission !"
                   rows={3}
-                  className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF] resize-none"
+                  className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] resize-none"
                 />
               </div>
 
@@ -487,7 +487,7 @@ export function FormDetailClient({
                     }))
                   }
                   placeholder="https://example.com/merci"
-                  className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF]"
+                  className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
                 />
               </div>
             </div>

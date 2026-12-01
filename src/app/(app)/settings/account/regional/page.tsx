@@ -202,7 +202,7 @@ export default function RegionalPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div
-          className="animate-spin w-8 h-8 border-2 border-[#0066FF] border-t-transparent rounded-full"
+          className="animate-spin w-8 h-8 border-2 border-[#7C3AED] border-t-transparent rounded-full"
           role="status"
           aria-label="Chargement en cours"
         />
@@ -216,7 +216,7 @@ export default function RegionalPage() {
         <p className="text-sm text-[#B42318] dark:text-red-400 mb-3">{error}</p>
         <button
           onClick={() => window.location.reload()}
-          className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/10 transition-colors"
+          className="h-9 px-4 text-sm font-medium text-[#7C3AED] border border-[#7C3AED] rounded-[10px] hover:bg-[#7C3AED]/10 transition-colors"
         >
           Réessayer
         </button>
@@ -294,7 +294,7 @@ export default function RegionalPage() {
                 id="timezone"
                 value={form.timezone}
                 onChange={(e) => setForm((prev) => ({ ...prev, timezone: e.target.value as Timezone }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors cursor-pointer"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors cursor-pointer"
               >
                 {timezoneOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -315,7 +315,7 @@ export default function RegionalPage() {
                 id="dateFormat"
                 value={form.dateFormat}
                 onChange={(e) => setForm((prev) => ({ ...prev, dateFormat: e.target.value as DateFormat }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors cursor-pointer"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors cursor-pointer"
               >
                 {dateFormatOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -336,7 +336,7 @@ export default function RegionalPage() {
                 id="numberFormat"
                 value={form.numberFormat}
                 onChange={(e) => setForm((prev) => ({ ...prev, numberFormat: e.target.value as NumberFormat }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors cursor-pointer"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors cursor-pointer"
               >
                 {numberFormatOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -357,7 +357,7 @@ export default function RegionalPage() {
                 id="currency"
                 value={form.currency}
                 onChange={(e) => setForm((prev) => ({ ...prev, currency: e.target.value as Currency }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors cursor-pointer"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors cursor-pointer"
               >
                 {currencyOptions.map((option) => (
                   <option key={option.value} value={option.value}>

@@ -48,7 +48,7 @@ export default function PaymentPage() {
             </h2>
             <button
               onClick={() => setShowEditCard(true)}
-              className="h-9 px-4 text-sm font-medium text-[#0066FF] border border-[#0066FF] rounded-[10px] hover:bg-[#0066FF]/10 transition-colors"
+              className="h-9 px-4 text-sm font-medium text-[#7C3AED] border border-[#7C3AED] rounded-[10px] hover:bg-[#7C3AED]/10 transition-colors"
             >
               Modifier la carte
             </button>
@@ -93,7 +93,7 @@ export default function PaymentPage() {
                 type="text"
                 value={billingAddress.company}
                 onChange={(e) => setBillingAddress(prev => ({ ...prev, company: e.target.value }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               />
             </div>
 
@@ -106,7 +106,7 @@ export default function PaymentPage() {
                 type="text"
                 value={billingAddress.address}
                 onChange={(e) => setBillingAddress(prev => ({ ...prev, address: e.target.value }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               />
             </div>
 
@@ -119,7 +119,7 @@ export default function PaymentPage() {
                 type="text"
                 value={billingAddress.city}
                 onChange={(e) => setBillingAddress(prev => ({ ...prev, city: e.target.value }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               />
             </div>
 
@@ -132,7 +132,7 @@ export default function PaymentPage() {
                 type="text"
                 value={billingAddress.postalCode}
                 onChange={(e) => setBillingAddress(prev => ({ ...prev, postalCode: e.target.value }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               />
             </div>
 
@@ -144,7 +144,7 @@ export default function PaymentPage() {
                 id="country"
                 value={billingAddress.country}
                 onChange={(e) => setBillingAddress(prev => ({ ...prev, country: e.target.value }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               >
                 <option value="France">France</option>
                 <option value="Belgique">Belgique</option>
@@ -163,7 +163,7 @@ export default function PaymentPage() {
                 type="text"
                 value={billingAddress.vatNumber}
                 onChange={(e) => setBillingAddress(prev => ({ ...prev, vatNumber: e.target.value }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 placeholder="FR12345678901"
               />
             </div>
@@ -187,7 +187,7 @@ export default function PaymentPage() {
               aria-checked={autoPayment}
               onClick={() => setAutoPayment(!autoPayment)}
               className={`relative w-11 h-6 rounded-full transition-colors ${
-                autoPayment ? 'bg-[#0066FF]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
+                autoPayment ? 'bg-[#7C3AED]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
               }`}
             >
               <span className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform ${
@@ -215,7 +215,7 @@ export default function PaymentPage() {
             </p>
             <button
               onClick={() => setShowEditCard(false)}
-              className="w-full h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
+              className="w-full h-10 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
             >
               Fermer
             </button>

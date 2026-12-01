@@ -64,7 +64,7 @@ export default function TeamsPage() {
         />
         <div className="flex items-center justify-center py-12">
           <div
-            className="animate-spin w-6 h-6 border-2 border-[#0066FF] border-t-transparent rounded-full"
+            className="animate-spin w-6 h-6 border-2 border-[#7C3AED] border-t-transparent rounded-full"
             role="status"
             aria-label="Chargement en cours"
           />
@@ -87,7 +87,7 @@ export default function TeamsPage() {
           <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">{error}</p>
           <button
             onClick={fetchTeams}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
+            className="px-4 py-2 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
           >
             Réessayer
           </button>
@@ -107,7 +107,7 @@ export default function TeamsPage() {
       <div className="space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium bg-[#0066FF]/10 text-[#0066FF] dark:bg-[#58A6FF]/10 dark:text-[#58A6FF]">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#58A6FF]/10 dark:text-[#58A6FF]">
             {teams.length} équipe{teams.length !== 1 ? 's' : ''}
           </span>
           <FillButton onClick={() => setShowCreateModal(true)}>
@@ -127,8 +127,8 @@ export default function TeamsPage() {
                   key={team.id}
                   className="flex items-center gap-3 p-4 hover:bg-[#F8F9FA] dark:hover:bg-[#21262D]/50 transition-colors"
                 >
-                  <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
-                    <Users className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" aria-hidden="true" />
+                  <div className="w-10 h-10 rounded-[10px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+                    <Users className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" aria-hidden="true" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] truncate">
@@ -295,7 +295,7 @@ function CreateTeamModal({ onClose, onSuccess }: CreateTeamModalProps) {
               onChange={(e) => setName(e.target.value)}
               required
               disabled={isSubmitting}
-              className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               placeholder="Equipe commerciale Paris"
             />
           </div>
@@ -313,7 +313,7 @@ function CreateTeamModal({ onClose, onSuccess }: CreateTeamModalProps) {
               onChange={(e) => setDescription(e.target.value)}
               disabled={isSubmitting}
               rows={3}
-              className="w-full px-3 py-2 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full px-3 py-2 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors resize-none disabled:opacity-50 disabled:cursor-not-allowed"
               placeholder="Description de l'équipe..."
             />
           </div>
@@ -331,7 +331,7 @@ function CreateTeamModal({ onClose, onSuccess }: CreateTeamModalProps) {
                 value={region}
                 onChange={(e) => setRegion(e.target.value)}
                 disabled={isSubmitting}
-                className="w-full h-10 pl-3 pr-8 appearance-none border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full h-10 pl-3 pr-8 appearance-none border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <option value="">Toutes régions</option>
                 <option value="ile-de-france">Ile-de-France</option>
@@ -361,7 +361,7 @@ function CreateTeamModal({ onClose, onSuccess }: CreateTeamModalProps) {
             <button
               type="submit"
               disabled={isSubmitting || !name}
-              className="h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? 'Création en cours...' : 'Créer l\'équipe'}
             </button>

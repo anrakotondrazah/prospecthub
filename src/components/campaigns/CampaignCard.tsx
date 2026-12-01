@@ -240,7 +240,7 @@ export function CampaignCard({
             e.stopPropagation()
             onClick?.(campaign)
           }}
-          className="text-xs font-medium text-[#0066FF] hover:text-[#0052CC] transition-colors"
+          className="text-xs font-medium text-[#7C3AED] hover:text-[#6D28D9] transition-colors"
         >
           Voir les details
         </button>

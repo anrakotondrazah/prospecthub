@@ -202,7 +202,7 @@ export function ProfileImageUpload({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={isUploading}
-            className="px-3 py-1.5 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/5 rounded-[10px] transition-colors disabled:opacity-50"
+            className="px-3 py-1.5 text-sm font-medium text-[#7C3AED] hover:bg-[#7C3AED]/5 rounded-[10px] transition-colors disabled:opacity-50"
           >
             {isUploading ? 'Telechargement...' : 'Changer la photo'}
           </button>

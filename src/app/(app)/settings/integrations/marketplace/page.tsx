@@ -207,7 +207,7 @@ export default function MarketplacePage() {
         )
       case 'available':
         return (
-          <span className="px-2 py-1 text-xs font-medium bg-[#0066FF]/10 text-[#0066FF] dark:bg-[#58A6FF]/10 dark:text-[#58A6FF] rounded-full">
+          <span className="px-2 py-1 text-xs font-medium bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#58A6FF]/10 dark:text-[#58A6FF] rounded-full">
             Disponible
           </span>
         )
@@ -231,7 +231,7 @@ export default function MarketplacePage() {
         )
       case 'available':
         return (
-          <button className="px-4 py-2 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors">
+          <button className="px-4 py-2 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors">
             Connecter
           </button>
         )
@@ -265,7 +265,7 @@ export default function MarketplacePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-10 pl-10 pr-4 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent placeholder:text-[#9BA0A6] dark:placeholder:text-[#6E7681]"
+              className="w-full h-10 pl-10 pr-4 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent placeholder:text-[#9BA0A6] dark:placeholder:text-[#6E7681]"
               placeholder="Rechercher une application..."
             />
           </div>
@@ -278,7 +278,7 @@ export default function MarketplacePage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 text-sm font-medium rounded-[10px] transition-all ${
                   selectedCategory === cat
-                    ? 'bg-[#0066FF] text-white'
+                    ? 'bg-[#7C3AED] text-white'
                     : 'bg-[#F5F7F9] dark:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E8EAED] dark:hover:bg-[#161B22]'
                 }`}
               >
@@ -298,7 +298,7 @@ export default function MarketplacePage() {
               {popularApps.map((app) => (
                 <div
                   key={app.id}
-                  className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5 hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors cursor-pointer"
+                  className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5 hover:border-[#7C3AED] dark:hover:border-[#58A6FF] transition-colors cursor-pointer"
                 >
                   <div className="flex items-start gap-4">
                     <div className="shrink-0">{app.logo}</div>
@@ -337,7 +337,7 @@ export default function MarketplacePage() {
                   key={app.id}
                   className={`bg-white dark:bg-[#161B22] rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] p-5 transition-colors ${
                     app.status !== 'coming_soon'
-                      ? 'hover:border-[#0066FF] dark:hover:border-[#58A6FF] cursor-pointer'
+                      ? 'hover:border-[#7C3AED] dark:hover:border-[#58A6FF] cursor-pointer'
                       : 'opacity-80'
                   }`}
                 >
@@ -375,8 +375,8 @@ export default function MarketplacePage() {
         {/* Request Integration */}
         <div className="bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px] p-6">
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
-              <Store className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+            <div className="w-10 h-10 rounded-[10px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+              <Store className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
             </div>
             <div>
               <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-1">
@@ -387,7 +387,7 @@ export default function MarketplacePage() {
               </p>
               <a
                 href="mailto:integrations@prospecthub.com?subject=Demande d'integration"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#7C3AED] dark:text-[#58A6FF] hover:underline"
               >
                 Demander une integration
                 <ExternalLink className="w-3.5 h-3.5" />

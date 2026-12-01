@@ -120,7 +120,7 @@ export default function PropertiesOverviewPage() {
         />
         <div className="flex items-center justify-center min-h-[400px]">
           <div
-            className="animate-spin w-8 h-8 border-2 border-[#0066FF] border-t-transparent rounded-full"
+            className="animate-spin w-8 h-8 border-2 border-[#7C3AED] border-t-transparent rounded-full"
             role="status"
             aria-label="Chargement en cours"
           />
@@ -146,7 +146,7 @@ export default function PropertiesOverviewPage() {
           </div>
           <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-4">
             <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-1">Proprietes custom</p>
-            <p className="text-2xl font-semibold text-[#0066FF]">{totalCustom}</p>
+            <p className="text-2xl font-semibold text-[#7C3AED]">{totalCustom}</p>
           </div>
           <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-4">
             <div className="flex items-center gap-2 text-sm text-[#4E525A] dark:text-[#8B949E] mb-1">
@@ -163,7 +163,7 @@ export default function PropertiesOverviewPage() {
             <Link
               key={card.id}
               href={card.href}
-              className="group rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6 hover:border-[#0066FF] dark:hover:border-[#58A6FF] transition-colors"
+              className="group rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6 hover:border-[#7C3AED] dark:hover:border-[#58A6FF] transition-colors"
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-start gap-4">
@@ -181,13 +181,13 @@ export default function PropertiesOverviewPage() {
                       <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
                         <span className="font-semibold">{card.count}</span> proprietes
                       </span>
-                      <span className="text-sm text-[#0066FF]">
+                      <span className="text-sm text-[#7C3AED]">
                         <span className="font-semibold">{card.customCount}</span> custom
                       </span>
                     </div>
                   </div>
                 </div>
-                <ChevronRight className="w-5 h-5 text-[#9BA0A6] dark:text-[#6E7681] group-hover:text-[#0066FF] dark:group-hover:text-[#58A6FF] transition-colors" />
+                <ChevronRight className="w-5 h-5 text-[#9BA0A6] dark:text-[#6E7681] group-hover:text-[#7C3AED] dark:group-hover:text-[#58A6FF] transition-colors" />
               </div>
             </Link>
           ))}

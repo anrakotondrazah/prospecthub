@@ -85,8 +85,8 @@ export default function LoginMethodsPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
-                <LogIn className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+              <div className="w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+                <LogIn className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
               </div>
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                 Méthodes d&apos;authentification
@@ -179,8 +179,8 @@ export default function LoginMethodsPage() {
         {/* Timeout de session */}
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
-              <Clock className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+            <div className="w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+              <Clock className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
             </div>
             <div>
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -204,7 +204,7 @@ export default function LoginMethodsPage() {
                 id="sessionTimeout"
                 value={settings.sessionTimeout}
                 onChange={(e) => setSettings((prev) => ({ ...prev, sessionTimeout: e.target.value as SessionTimeout }))}
-                className="w-full max-w-xs h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+                className="w-full max-w-xs h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
               >
                 {SESSION_TIMEOUTS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -252,7 +252,7 @@ export default function LoginMethodsPage() {
                 id="inactivityTimeout"
                 value={settings.inactivityTimeout}
                 onChange={(e) => setSettings((prev) => ({ ...prev, inactivityTimeout: e.target.value as InactivityTimeout }))}
-                className="w-full max-w-xs h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+                className="w-full max-w-xs h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
               >
                 {INACTIVITY_TIMEOUTS.map((opt) => (
                   <option key={opt.value} value={opt.value}>

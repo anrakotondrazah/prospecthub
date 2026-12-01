@@ -89,7 +89,7 @@ export function SettingsSidebar() {
   return (
     <div className="flex flex-col h-full">
       {/* Search */}
-      <div className="p-4 border-b border-[#E2E4E6] dark:border-[#30363D]">
+      <div className="p-4">
         <SettingsSearch value={searchQuery} onChange={setSearchQuery} />
       </div>
 

@@ -18,8 +18,8 @@ const STATUS_CONFIG: Record<LogStatus, { icon: typeof CheckCircle; color: string
   },
   running: {
     icon: Loader2,
-    color: 'text-[#0066FF]',
-    bg: 'bg-[#E3F2FD] dark:bg-[#0066FF]/10',
+    color: 'text-[#7C3AED]',
+    bg: 'bg-[#E3F2FD] dark:bg-[#7C3AED]/10',
     label: 'En cours',
   },
   completed: {

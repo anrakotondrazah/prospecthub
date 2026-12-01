@@ -61,7 +61,7 @@ export default function LoginPage() {
                 <path d="M2 12l10 5 10-5" stroke="#fff" strokeWidth="2"/>
               </svg>
             </div>
-            <span className="text-xl font-semibold text-foreground">ProspectHub</span>
+            <span className="text-xl font-semibold text-foreground">urcrm</span>
           </div>
 
           <h1 className="text-[23.5px] font-semibold text-foreground text-center mb-2">

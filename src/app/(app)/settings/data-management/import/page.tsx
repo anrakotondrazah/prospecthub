@@ -136,7 +136,7 @@ export default function ImportPage() {
                   <div className="flex items-center gap-2">
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
                       isCompleted ? 'bg-[#22c55e] text-white' :
-                      isActive ? 'bg-[#0066FF] text-white' :
+                      isActive ? 'bg-[#7C3AED] text-white' :
                       'bg-[#F5F6F8] dark:bg-[#21262D] text-[#9BA0A6]'
                     }`}>
                       {isCompleted ? <Check className="w-5 h-5" /> : <Icon className="w-5 h-5" />}
@@ -168,7 +168,7 @@ export default function ImportPage() {
                 <select
                   value={importType}
                   onChange={(e) => setImportType(e.target.value as typeof importType)}
-                  className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
+                  className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
                 >
                   <option value="contacts">Contacts</option>
                   <option value="companies">Entreprises</option>
@@ -182,7 +182,7 @@ export default function ImportPage() {
                 onDrop={handleDrop}
                 className={`border-2 border-dashed rounded-[10px] p-8 text-center transition-colors ${
                   isDragging
-                    ? 'border-[#0066FF] bg-[#0066FF]/5'
+                    ? 'border-[#7C3AED] bg-[#7C3AED]/5'
                     : uploadedFile
                       ? 'border-[#22c55e] bg-[#22c55e]/5'
                       : 'border-[#E2E4E6] dark:border-[#30363D]'
@@ -224,7 +224,7 @@ export default function ImportPage() {
                       <button
                         type="button"
                         onClick={() => document.getElementById('file-upload')?.click()}
-                        className="inline-flex items-center gap-2 px-4 py-2 bg-[#0066FF] text-white text-sm font-medium rounded-[10px] hover:bg-[#0052CC] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:ring-offset-2"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-[#7C3AED] text-white text-sm font-medium rounded-[10px] hover:bg-[#6D28D9] transition-colors focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-offset-2"
                       >
                         <Upload className="w-4 h-4" aria-hidden="true" />
                         Parcourir
@@ -289,7 +289,7 @@ export default function ImportPage() {
                       <select
                         value={mapping.targetProperty}
                         onChange={(e) => handleMappingChange(index, e.target.value)}
-                        className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
+                        className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
                       >
                         <option value="">-- Selectionner --</option>
                         {AVAILABLE_PROPERTIES[importType].map((prop) => (
@@ -401,7 +401,7 @@ export default function ImportPage() {
                 {isImporting ? (
                   <>
                     <div
-                      className="w-16 h-16 mx-auto mb-4 rounded-full border-4 border-[#0066FF] border-t-transparent animate-spin"
+                      className="w-16 h-16 mx-auto mb-4 rounded-full border-4 border-[#7C3AED] border-t-transparent animate-spin"
                       role="status"
                       aria-label="Import en cours"
                     />

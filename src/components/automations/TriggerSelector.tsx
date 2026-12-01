@@ -35,11 +35,11 @@ export function TriggerSelector({ value, onChange, disabled }: TriggerSelectorPr
           return (
             <label
               key={triggerType}
-              className={`relative flex items-start gap-3 p-4 rounded-[14px] border cursor-pointer transition-all focus-within:ring-2 focus-within:ring-[#0066FF] ${
+              className={`relative flex items-start gap-3 p-4 rounded-[14px] border cursor-pointer transition-all focus-within:ring-2 focus-within:ring-[#7C3AED] ${
                 disabled ? 'opacity-50 cursor-not-allowed' : ''
               } ${
                 isSelected
-                  ? 'border-[#0066FF] bg-[#0066FF]/5'
+                  ? 'border-[#7C3AED] bg-[#7C3AED]/5'
                   : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.16] dark:hover:border-[#484F58]'
               }`}
             >
@@ -55,7 +55,7 @@ export function TriggerSelector({ value, onChange, disabled }: TriggerSelectorPr
               <div
                 className={`flex-shrink-0 w-10 h-10 rounded-[14px] flex items-center justify-center transition-colors ${
                   isSelected
-                    ? 'bg-[#0066FF]/10 text-[#0066FF]'
+                    ? 'bg-[#7C3AED]/10 text-[#7C3AED]'
                     : 'bg-[#F5F7F9] dark:bg-[#21262D] text-[#9BA0A6]'
                 }`}
               >
@@ -64,7 +64,7 @@ export function TriggerSelector({ value, onChange, disabled }: TriggerSelectorPr
               <div className="flex-1 min-w-0">
                 <p
                   className={`text-sm font-medium ${
-                    isSelected ? 'text-[#0066FF]' : 'text-[#0D0F14] dark:text-[#E6EDF3]'
+                    isSelected ? 'text-[#7C3AED]' : 'text-[#0D0F14] dark:text-[#E6EDF3]'
                   }`}
                 >
                   {definition.label}
@@ -75,7 +75,7 @@ export function TriggerSelector({ value, onChange, disabled }: TriggerSelectorPr
               </div>
               {isSelected && (
                 <div className="flex-shrink-0">
-                  <Check className="w-5 h-5 text-[#0066FF]" />
+                  <Check className="w-5 h-5 text-[#7C3AED]" />
                 </div>
               )}
             </label>

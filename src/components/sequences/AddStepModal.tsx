@@ -165,8 +165,8 @@ export function AddStepModal({
         <div className="p-6 border-b border-black/[0.06] dark:border-[#30363D]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 flex items-center justify-center">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0066FF" strokeWidth="1.5">
+              <div className="w-10 h-10 rounded-[10px] bg-[#7C3AED]/10 flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="1.5">
                   <line x1="12" y1="5" x2="12" y2="19" />
                   <line x1="5" y1="12" x2="19" y2="12" />
                 </svg>
@@ -213,7 +213,7 @@ export function AddStepModal({
                     key={option.value}
                     className={`flex flex-col items-center gap-2 p-3 rounded-[14px] border cursor-pointer transition-all ${
                       stepType === option.value
-                        ? 'border-[#0066FF] bg-[#0066FF]/5'
+                        ? 'border-[#7C3AED] bg-[#7C3AED]/5'
                         : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.16] dark:hover:border-[#484F58]'
                     }`}
                   >
@@ -227,14 +227,14 @@ export function AddStepModal({
                     />
                     <div className={`w-10 h-10 rounded-[10px] flex items-center justify-center transition-colors ${
                       stepType === option.value
-                        ? 'bg-[#0066FF]/10 text-[#0066FF]'
+                        ? 'bg-[#7C3AED]/10 text-[#7C3AED]'
                         : 'bg-[#F5F7F9] dark:bg-[#21262D] text-[#9BA0A6]'
                     }`}>
                       {option.icon}
                     </div>
                     <p className={`text-xs font-medium text-center ${
                       stepType === option.value
-                        ? 'text-[#0066FF]'
+                        ? 'text-[#7C3AED]'
                         : 'text-[#0D0F14] dark:text-[#E6EDF3]'
                     }`}>
                       {option.label}
@@ -258,7 +258,7 @@ export function AddStepModal({
                     max="365"
                     value={delayDays}
                     onChange={(e) => setDelayDays(parseInt(e.target.value, 10) || 0)}
-                    className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                    className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                   />
                 </div>
                 <div>
@@ -269,7 +269,7 @@ export function AddStepModal({
                     max="23"
                     value={delayHours}
                     onChange={(e) => setDelayHours(parseInt(e.target.value, 10) || 0)}
-                    className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                    className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                   />
                 </div>
               </div>
@@ -287,7 +287,7 @@ export function AddStepModal({
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="Ex: Suivi de notre dernière conversation"
-                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                   />
                 </div>
                 <div>
@@ -299,7 +299,7 @@ export function AddStepModal({
                     onChange={(e) => setBody(e.target.value)}
                     placeholder="Rédigez le contenu de votre email..."
                     rows={5}
-                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all resize-none"
+                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all resize-none"
                   />
                 </div>
               </>
@@ -317,7 +317,7 @@ export function AddStepModal({
                     value={taskTitle}
                     onChange={(e) => setTaskTitle(e.target.value)}
                     placeholder="Ex: Appeler le prospect"
-                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                   />
                 </div>
                 <div>
@@ -329,7 +329,7 @@ export function AddStepModal({
                     onChange={(e) => setTaskDescription(e.target.value)}
                     placeholder="Détails de la tâche..."
                     rows={3}
-                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all resize-none"
+                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all resize-none"
                   />
                 </div>
               </>

@@ -119,8 +119,8 @@ export default function DataQualityPage() {
         <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-4 lg:p-6">
           <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#0066FF]/10 flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-[#0066FF]" />
+              <div className="w-10 h-10 rounded-full bg-[#7C3AED]/10 flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-[#7C3AED]" />
               </div>
               <div>
                 <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -157,7 +157,7 @@ export default function DataQualityPage() {
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-[10px] text-sm font-medium transition-colors ${
                   isCleaning
                     ? 'bg-[#E2E4E6] dark:bg-[#21262D] text-[#9BA0A6] cursor-not-allowed'
-                    : 'bg-[#0066FF] text-white hover:bg-[#0052CC]'
+                    : 'bg-[#7C3AED] text-white hover:bg-[#6D28D9]'
                 }`}
               >
                 {isCleaning ? (
@@ -290,7 +290,7 @@ export default function DataQualityPage() {
                   </span>
                   <button
                     onClick={() => handleMergeDuplicates(group.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-sm font-medium bg-[#0066FF] text-white hover:bg-[#0052CC] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-sm font-medium bg-[#7C3AED] text-white hover:bg-[#6D28D9] transition-colors"
                   >
                     <Merge className="w-4 h-4" />
                     Fusionner

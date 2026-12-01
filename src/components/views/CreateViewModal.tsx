@@ -171,7 +171,7 @@ export function CreateViewModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ex: Leads qualifiés Q4"
-                className="w-full px-4 py-2.5 bg-white/80 backdrop-blur-sm border border-black/[0.08] rounded-[10px] text-sm focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12]"
+                className="w-full px-4 py-2.5 bg-white/80 backdrop-blur-sm border border-black/[0.08] rounded-[10px] text-sm focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12]"
                 disabled={isLoading}
                 maxLength={255}
               />
@@ -189,12 +189,12 @@ export function CreateViewModal({
                   disabled={isLoading}
                   className={`p-4 rounded-[14px] border transition-all duration-200 ${
                     !isShared
-                      ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
+                      ? 'border-[#7C3AED] bg-[#7C3AED]/5 shadow-sm'
                       : 'border-black/[0.08] hover:border-black/[0.12] hover:bg-black/[0.02]'
                   }`}
                 >
                   <div className="flex items-center gap-2 mb-2">
-                    <Lock className={`w-5 h-5 ${!isShared ? 'text-[#0066FF]' : 'text-[#9BA0A6]'}`} />
+                    <Lock className={`w-5 h-5 ${!isShared ? 'text-[#7C3AED]' : 'text-[#9BA0A6]'}`} />
                     <span className="font-medium text-[#0D0F14]">Privee</span>
                   </div>
                   <p className="text-xs text-[#4E525A] text-left">
@@ -208,12 +208,12 @@ export function CreateViewModal({
                   disabled={isLoading}
                   className={`p-4 rounded-[14px] border transition-all duration-200 ${
                     isShared
-                      ? 'border-[#0066FF] bg-[#0066FF]/5 shadow-sm'
+                      ? 'border-[#7C3AED] bg-[#7C3AED]/5 shadow-sm'
                       : 'border-black/[0.08] hover:border-black/[0.12] hover:bg-black/[0.02]'
                   }`}
                 >
                   <div className="flex items-center gap-2 mb-2">
-                    <Users className={`w-5 h-5 ${isShared ? 'text-[#0066FF]' : 'text-[#9BA0A6]'}`} />
+                    <Users className={`w-5 h-5 ${isShared ? 'text-[#7C3AED]' : 'text-[#9BA0A6]'}`} />
                     <span className="font-medium text-[#0D0F14]">Partagee</span>
                   </div>
                   <p className="text-xs text-[#4E525A] text-left">
@@ -247,7 +247,7 @@ export function CreateViewModal({
                     key={col.key}
                     className={`flex items-center gap-2 px-3 py-2 rounded-[10px] cursor-pointer transition-all ${
                       selectedColumns.includes(col.key)
-                        ? 'bg-[#0066FF]/10 border border-[#0066FF]/30'
+                        ? 'bg-[#7C3AED]/10 border border-[#7C3AED]/30'
                         : 'bg-[#F5F7F9] border border-transparent hover:bg-[#E8EAED]'
                     }`}
                   >
@@ -260,7 +260,7 @@ export function CreateViewModal({
                     />
                     <div className={`w-4 h-4 rounded border transition-all flex items-center justify-center ${
                       selectedColumns.includes(col.key)
-                        ? 'bg-[#0066FF] border-[#0066FF]'
+                        ? 'bg-[#7C3AED] border-[#7C3AED]'
                         : 'border-black/[0.2]'
                     }`}>
                       {selectedColumns.includes(col.key) && (

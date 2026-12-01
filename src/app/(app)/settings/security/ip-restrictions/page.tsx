@@ -133,8 +133,8 @@ export default function IPRestrictionsPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
-                <Shield className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+              <div className="w-10 h-10 rounded-[10px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+                <Shield className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
               </div>
               <div>
                 <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -216,8 +216,8 @@ export default function IPRestrictionsPage() {
         {/* Ajouter IP */}
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
-              <Wifi className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+            <div className="w-10 h-10 rounded-[10px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+              <Wifi className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
             </div>
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               Ajouter une IP ou plage CIDR
@@ -231,7 +231,7 @@ export default function IPRestrictionsPage() {
                 value={newIP.ip}
                 onChange={(e) => setNewIP((prev) => ({ ...prev, ip: e.target.value }))}
                 placeholder="192.168.1.0/24 ou 10.0.0.1"
-                className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+                className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
               />
             </div>
             <div className="flex-1">
@@ -240,13 +240,13 @@ export default function IPRestrictionsPage() {
                 value={newIP.description}
                 onChange={(e) => setNewIP((prev) => ({ ...prev, description: e.target.value }))}
                 placeholder="Description (ex: Bureau Paris)"
-                className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+                className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
               />
             </div>
             <button
               onClick={handleAddIP}
               disabled={!newIP.ip}
-              className="h-10 px-4 text-sm font-medium text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-[10px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+              className="h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] hover:bg-[#6D28D9] rounded-[10px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
             >
               <Plus className="w-4 h-4 inline-block mr-1" />
               Ajouter IP

@@ -129,8 +129,8 @@ export function PropertyEditor({
       {/* Header */}
       <div className="flex items-center justify-between p-4 lg:p-6 border-b border-[#E2E4E6] dark:border-[#30363D]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
-            <Settings className="w-5 h-5 text-[#0066FF]" />
+          <div className="w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 flex items-center justify-center">
+            <Settings className="w-5 h-5 text-[#7C3AED]" />
           </div>
           <div>
             <h3 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -143,7 +143,7 @@ export function PropertyEditor({
         </div>
         <button
           onClick={onCreateProperty}
-          className="flex items-center gap-2 px-4 py-2 bg-[#0066FF] text-white rounded-[10px] font-medium hover:bg-[#0052CC] transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-[#7C3AED] text-white rounded-[10px] font-medium hover:bg-[#6D28D9] transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span className="hidden sm:inline">Ajouter</span>
@@ -174,7 +174,7 @@ export function PropertyEditor({
             </p>
             <button
               onClick={onCreateProperty}
-              className="text-sm text-[#0066FF] font-medium hover:underline"
+              className="text-sm text-[#7C3AED] font-medium hover:underline"
             >
               Créer votre première propriete
             </button>
@@ -211,12 +211,12 @@ export function PropertyEditor({
                               setEditLabel('')
                             }
                           }}
-                          className="flex-1 px-2 py-1 border border-[#0066FF] rounded text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20"
+                          className="flex-1 px-2 py-1 border border-[#7C3AED] rounded text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
                           autoFocus
                         />
                         <button
                           onClick={() => handleSaveEdit(property)}
-                          className="px-2 py-1 text-xs bg-[#0066FF] text-white rounded hover:bg-[#0052CC]"
+                          className="px-2 py-1 text-xs bg-[#7C3AED] text-white rounded hover:bg-[#6D28D9]"
                         >
                           OK
                         </button>

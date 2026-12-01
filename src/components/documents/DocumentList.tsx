@@ -145,7 +145,7 @@ export function DocumentList({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Rechercher des documents..."
-            className="w-full pl-10 pr-4 py-2 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200"
+            className="w-full pl-10 pr-4 py-2 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200"
           />
         </div>
 
@@ -157,7 +157,7 @@ export function DocumentList({
               onClick={() => setFilterType(option.value)}
               className={`px-3 py-1.5 rounded-[10px] text-xs font-medium transition-all duration-200 ${
                 filterType === option.value
-                  ? 'bg-[#0066FF] text-white'
+                  ? 'bg-[#7C3AED] text-white'
                   : 'text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.04] dark:hover:bg-white/[0.04]'
               }`}
             >
@@ -171,7 +171,7 @@ export function DocumentList({
           <select
             value={sortField}
             onChange={(e) => setSortField(e.target.value as SortField)}
-            className="px-3 py-2 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-xs text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF]"
+            className="px-3 py-2 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-xs text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED]"
           >
             {sortOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -234,7 +234,7 @@ export function DocumentList({
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="mt-2 text-sm text-[#0066FF] hover:underline"
+              className="mt-2 text-sm text-[#7C3AED] hover:underline"
             >
               Effacer la recherche
             </button>

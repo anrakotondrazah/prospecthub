@@ -97,7 +97,7 @@ export default function MembersPage() {
         />
         <div className="flex items-center justify-center py-12">
           <div
-            className="animate-spin w-6 h-6 border-2 border-[#0066FF] border-t-transparent rounded-full"
+            className="animate-spin w-6 h-6 border-2 border-[#7C3AED] border-t-transparent rounded-full"
             role="status"
             aria-label="Chargement en cours"
           />
@@ -120,7 +120,7 @@ export default function MembersPage() {
           <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">{error}</p>
           <button
             onClick={fetchMembers}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
+            className="px-4 py-2 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
           >
             Réessayer
           </button>
@@ -141,7 +141,7 @@ export default function MembersPage() {
         {/* Header with count and actions */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium bg-[#0066FF]/10 text-[#0066FF] dark:bg-[#58A6FF]/10 dark:text-[#58A6FF]">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#58A6FF]/10 dark:text-[#58A6FF]">
               {filteredMembers.length} membres
             </span>
           </div>
@@ -167,7 +167,7 @@ export default function MembersPage() {
               placeholder="Rechercher par nom..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-10 pl-10 pr-4 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+              className="w-full h-10 pl-10 pr-4 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
             />
           </div>
 
@@ -176,7 +176,7 @@ export default function MembersPage() {
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="h-10 pl-3 pr-8 appearance-none border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] cursor-pointer"
+              className="h-10 pl-3 pr-8 appearance-none border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] cursor-pointer"
             >
               <option value="all">Tous les rôles</option>
               {uniqueRoles.map((role) => (
@@ -193,7 +193,7 @@ export default function MembersPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-10 pl-3 pr-8 appearance-none border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] cursor-pointer"
+              className="h-10 pl-3 pr-8 appearance-none border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] cursor-pointer"
             >
               <option value="all">Tous les statuts</option>
               <option value="active">Actif</option>
@@ -211,7 +211,7 @@ export default function MembersPage() {
                 key={member.id}
                 className="flex items-center gap-3 p-4 hover:bg-[#F8F9FA] dark:hover:bg-[#21262D]/50 transition-colors"
               >
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#0066FF] to-[#0052CC] flex items-center justify-center text-white text-sm font-medium">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] flex items-center justify-center text-white text-sm font-medium">
                   {member.avatar_url ? (
                     <SmartAvatar
                       firstName={member.first_name}
@@ -424,7 +424,7 @@ function InviteMemberModal({ onClose, onSuccess }: InviteMemberModalProps) {
               onChange={(e) => setEmail(e.target.value)}
               required
               disabled={isSubmitting}
-              className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               placeholder="email@exemple.com"
             />
           </div>
@@ -442,7 +442,7 @@ function InviteMemberModal({ onClose, onSuccess }: InviteMemberModalProps) {
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
                 disabled={isSubmitting}
-                className="w-full h-10 pl-3 pr-8 appearance-none border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full h-10 pl-3 pr-8 appearance-none border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <option value="viewer">Viewer</option>
                 <option value="sales">Sales</option>
@@ -465,7 +465,7 @@ function InviteMemberModal({ onClose, onSuccess }: InviteMemberModalProps) {
             <button
               type="submit"
               disabled={isSubmitting || !email}
-              className="h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? 'Envoi en cours...' : 'Envoyer invitation'}
             </button>

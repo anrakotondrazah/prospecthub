@@ -81,7 +81,7 @@ export default function GoalsPage() {
             </h2>
             <button
               onClick={() => setShowCreateModal(true)}
-              className="h-9 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
+              className="h-9 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
             >
               Creer un objectif
             </button>
@@ -175,7 +175,7 @@ export default function GoalsPage() {
                 aria-checked={alertEnabled}
                 onClick={() => setAlertEnabled(!alertEnabled)}
                 className={`relative w-11 h-6 rounded-full transition-colors ${
-                  alertEnabled ? 'bg-[#0066FF]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
+                  alertEnabled ? 'bg-[#7C3AED]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
                 }`}
               >
                 <span className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform ${
@@ -193,7 +193,7 @@ export default function GoalsPage() {
                   id="alertThreshold"
                   value={alertThreshold}
                   onChange={(e) => setAlertThreshold(e.target.value)}
-                  className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 >
                   <option value="50">50% de l'objectif atteint</option>
                   <option value="75">75% de l'objectif atteint</option>
@@ -219,7 +219,7 @@ export default function GoalsPage() {
             </p>
             <button
               onClick={() => setShowCreateModal(false)}
-              className="w-full h-10 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] hover:bg-[#0052CC] transition-colors"
+              className="w-full h-10 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
             >
               Fermer
             </button>

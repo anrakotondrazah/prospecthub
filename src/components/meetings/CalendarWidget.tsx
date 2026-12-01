@@ -97,7 +97,7 @@ export function CalendarWidget({
             </button>
             <button
               onClick={() => setCurrentMonth(new Date())}
-              className="px-3 py-1.5 text-xs font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-[10px] transition-colors"
+              className="px-3 py-1.5 text-xs font-medium text-[#7C3AED] hover:bg-[#7C3AED]/10 rounded-[10px] transition-colors"
             >
               Aujourd'hui
             </button>
@@ -143,8 +143,8 @@ export function CalendarWidget({
                 className={`
                   relative aspect-square p-1 rounded-[10px] text-sm transition-all duration-200
                   ${!isCurrentMonth ? 'text-[#9BA0A6] dark:text-[#4E525A]' : 'text-[#0D0F14] dark:text-[#E6EDF3]'}
-                  ${isSelected ? 'bg-[#0066FF] text-white' : ''}
-                  ${isTodayDate && !isSelected ? 'bg-[#0066FF]/10 text-[#0066FF] font-semibold' : ''}
+                  ${isSelected ? 'bg-[#7C3AED] text-white' : ''}
+                  ${isTodayDate && !isSelected ? 'bg-[#7C3AED]/10 text-[#7C3AED] font-semibold' : ''}
                   ${!isSelected && isCurrentMonth ? 'hover:bg-black/[0.04] dark:hover:bg-white/[0.04]' : ''}
                 `}
               >
@@ -179,7 +179,7 @@ export function CalendarWidget({
             {onAddMeeting && (
               <button
                 onClick={() => onAddMeeting(selectedDate)}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0066FF] hover:bg-[#0066FF]/10 rounded-[10px] transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#7C3AED] hover:bg-[#7C3AED]/10 rounded-[10px] transition-colors"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <line x1="12" y1="5" x2="12" y2="19" />

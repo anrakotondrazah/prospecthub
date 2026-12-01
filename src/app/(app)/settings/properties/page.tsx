@@ -194,14 +194,14 @@ export default function PropertiesSettingsPage() {
               }
             `}
           >
-            <span className={activeTab === tab.type ? 'text-[#0066FF]' : ''}>
+            <span className={activeTab === tab.type ? 'text-[#7C3AED]' : ''}>
               {tab.icon}
             </span>
             {tab.label}
             <span className={`
               px-1.5 py-0.5 text-xs rounded
               ${activeTab === tab.type
-                ? 'bg-[#0066FF]/10 text-[#0066FF]'
+                ? 'bg-[#7C3AED]/10 text-[#7C3AED]'
                 : 'bg-[#E8EAED] dark:bg-[#30363D] text-[#9BA0A6] dark:text-[#8B949E]'
               }
             `}>

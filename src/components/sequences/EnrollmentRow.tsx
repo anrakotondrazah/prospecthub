@@ -33,8 +33,8 @@ const STATUS_CONFIG: Record<string, { label: string; bg: string; text: string; d
   active: {
     label: 'Actif',
     bg: 'bg-[#E3F2FD]',
-    text: 'text-[#0066FF]',
-    darkBg: 'dark:bg-[#0066FF]/10',
+    text: 'text-[#7C3AED]',
+    darkBg: 'dark:bg-[#7C3AED]/10',
   },
   paused: {
     label: 'En pause',
@@ -174,8 +174,8 @@ export function EnrollmentRow({
         </button>
 
         {/* Avatar */}
-        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-[#0066FF]/20 to-[#0066FF]/5 dark:from-[#0066FF]/30 dark:to-[#0066FF]/10 flex items-center justify-center border border-[#0066FF]/20">
-          <span className="text-sm font-semibold text-[#0066FF]">
+        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-[#7C3AED]/20 to-[#7C3AED]/5 dark:from-[#7C3AED]/30 dark:to-[#7C3AED]/10 flex items-center justify-center border border-[#7C3AED]/20">
+          <span className="text-sm font-semibold text-[#7C3AED]">
             {lead.first_name?.[0] || lead.last_name?.[0] || '?'}
           </span>
         </div>
@@ -195,7 +195,7 @@ export function EnrollmentRow({
           <div className="flex items-center gap-2 w-full">
             <div className="flex-1 h-1.5 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#0066FF] to-[#0052CC] rounded-full transition-all duration-300"
+                className="h-full bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] rounded-full transition-all duration-300"
                 style={{ width: `${Math.min(progress, 100)}%` }}
               />
             </div>

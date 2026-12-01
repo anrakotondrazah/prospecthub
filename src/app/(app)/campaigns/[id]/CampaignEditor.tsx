@@ -131,7 +131,7 @@ export function CampaignEditor({
             onFocus={() => setActiveField('subject')}
             placeholder="Ex: Bonjour {prenom}, decouvrez notre offre..."
             disabled={disabled}
-            className="w-full px-4 py-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF] disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-4 py-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] disabled:opacity-50 disabled:cursor-not-allowed"
           />
           {!disabled && (
             <button
@@ -169,7 +169,7 @@ export function CampaignEditor({
             placeholder="Redigez votre message ici... Utilisez { pour inserer des tokens de personnalisation."
             rows={12}
             disabled={disabled}
-            className="w-full px-4 py-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF] resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-4 py-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] resize-none disabled:opacity-50 disabled:cursor-not-allowed"
           />
           {!disabled && (
             <button

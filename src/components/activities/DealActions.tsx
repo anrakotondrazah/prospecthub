@@ -25,7 +25,7 @@ export function DealActions({ dealId }: DealActionsProps) {
       <div className="space-y-2">
         <button
           onClick={() => setNoteModalOpen(true)}
-          className="w-full px-4 py-2.5 bg-[#0066FF] text-white rounded-[10px] text-sm font-medium hover:bg-[#0052CC] transition-all duration-200 flex items-center justify-center gap-2"
+          className="w-full px-4 py-2.5 bg-[#7C3AED] text-white rounded-[10px] text-sm font-medium hover:bg-[#6D28D9] transition-all duration-200 flex items-center justify-center gap-2"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M14.5 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7.5L14.5 2z" />

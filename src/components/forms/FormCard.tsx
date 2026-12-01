@@ -52,7 +52,7 @@ export function FormCard({ form, onEdit, onDuplicate, onArchive }: FormCardProps
   const lastSubmission = null
 
   return (
-    <div className="relative bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-5 hover:shadow-md transition-shadow group focus-within:ring-2 focus-within:ring-[#0066FF] focus-within:ring-offset-2">
+    <div className="relative bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-5 hover:shadow-md transition-shadow group focus-within:ring-2 focus-within:ring-[#7C3AED] focus-within:ring-offset-2">
       <button
         onClick={onEdit}
         className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-0 focus:outline-none"

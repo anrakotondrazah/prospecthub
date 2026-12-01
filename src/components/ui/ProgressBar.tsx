@@ -24,7 +24,7 @@ const progressFillVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-[#0066FF]',
+        default: 'bg-[#7C3AED]',
         success: 'bg-[#147A3A]',
         error: 'bg-[#B42318]',
       },

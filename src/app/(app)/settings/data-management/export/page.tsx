@@ -148,7 +148,7 @@ export default function ExportPage() {
                 key={obj.key}
                 className={`flex items-center gap-3 p-4 border rounded-[10px] cursor-pointer transition-colors ${
                   selectedObjects.includes(obj.key)
-                    ? 'border-[#0066FF] bg-[#0066FF]/5'
+                    ? 'border-[#7C3AED] bg-[#7C3AED]/5'
                     : 'border-[#E2E4E6] dark:border-[#30363D] hover:bg-[#F5F6F8] dark:hover:bg-[#21262D]'
                 }`}
               >
@@ -187,7 +187,7 @@ export default function ExportPage() {
                       </h3>
                       <button
                         onClick={() => toggleAllProperties(objectKey)}
-                        className="text-xs text-[#0066FF] hover:underline"
+                        className="text-xs text-[#7C3AED] hover:underline"
                       >
                         {allSelected ? 'Tout deselectionner' : 'Tout selectionner'}
                       </button>
@@ -198,7 +198,7 @@ export default function ExportPage() {
                           key={prop}
                           className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs cursor-pointer transition-colors ${
                             selectedProps.includes(prop)
-                              ? 'bg-[#0066FF] text-white'
+                              ? 'bg-[#7C3AED] text-white'
                               : 'bg-[#F5F6F8] dark:bg-[#21262D] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E2E4E6] dark:hover:bg-[#30363D]'
                           }`}
                         >
@@ -235,7 +235,7 @@ export default function ExportPage() {
               <select
                 value={format}
                 onChange={(e) => setFormat(e.target.value as ExportFormat)}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
               >
                 <option value="csv">CSV</option>
                 <option value="excel">Excel (.xlsx)</option>
@@ -253,7 +253,7 @@ export default function ExportPage() {
                 type="date"
                 value={dateRange.start}
                 onChange={(e) => setDateRange(prev => ({ ...prev, start: e.target.value }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
               />
             </div>
 
@@ -267,7 +267,7 @@ export default function ExportPage() {
                 type="date"
                 value={dateRange.end}
                 onChange={(e) => setDateRange(prev => ({ ...prev, end: e.target.value }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
               />
             </div>
 
@@ -280,7 +280,7 @@ export default function ExportPage() {
               <select
                 value={owner}
                 onChange={(e) => setOwner(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
               >
                 <option value="">Tous</option>
                 <option value="me">Mes donnees</option>
@@ -307,7 +307,7 @@ export default function ExportPage() {
               className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-[10px] text-sm font-medium transition-colors ${
                 selectedObjects.length === 0 || isExporting
                   ? 'bg-[#E2E4E6] dark:bg-[#21262D] text-[#9BA0A6] cursor-not-allowed'
-                  : 'bg-[#0066FF] text-white hover:bg-[#0052CC]'
+                  : 'bg-[#7C3AED] text-white hover:bg-[#6D28D9]'
               }`}
             >
               {isExporting ? (

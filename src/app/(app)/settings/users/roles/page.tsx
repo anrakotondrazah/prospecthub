@@ -150,7 +150,7 @@ const mockRoles: Role[] = [
 // Role badge colors
 const roleBadgeColors: Record<string, string> = {
   Admin: 'bg-[#B42318] dark:bg-[#F87171]',
-  Manager: 'bg-[#0066FF] dark:bg-[#58A6FF] dark:bg-blue-600',
+  Manager: 'bg-[#7C3AED] dark:bg-[#58A6FF] dark:bg-blue-600',
   Sales: 'bg-[#147A3A] dark:bg-[#4ADE80] dark:bg-green-600',
   Marketing: 'bg-[#8B5CF6] dark:bg-[#A78BFA] dark:bg-purple-600',
   Support: 'bg-[#F97316] dark:bg-[#FB923C] dark:bg-orange-600',
@@ -217,7 +217,7 @@ export default function RolesPage() {
             <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] uppercase tracking-wide">
               Roles
             </h2>
-            <button className="inline-flex items-center gap-1 text-sm text-[#0066FF] dark:text-[#58A6FF] hover:underline">
+            <button className="inline-flex items-center gap-1 text-sm text-[#7C3AED] dark:text-[#58A6FF] hover:underline">
               <Plus className="w-4 h-4" />
               Créer role
             </button>
@@ -230,8 +230,8 @@ export default function RolesPage() {
                 onClick={() => setSelectedRole(role)}
                 className={`w-full text-left rounded-[14px] border p-4 transition-all ${
                   selectedRole?.id === role.id
-                    ? 'border-[#0066FF] dark:border-[#58A6FF] bg-[#0066FF]/5 dark:bg-[#58A6FF]/5'
-                    : 'border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] hover:border-[#0066FF]/50 dark:hover:border-[#58A6FF]/50'
+                    ? 'border-[#7C3AED] dark:border-[#58A6FF] bg-[#7C3AED]/5 dark:bg-[#58A6FF]/5'
+                    : 'border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] hover:border-[#7C3AED]/50 dark:hover:border-[#58A6FF]/50'
                 }`}
               >
                 <div className="flex items-start gap-3">

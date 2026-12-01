@@ -203,7 +203,7 @@ export default function TriggersSettingsPage() {
         {/* Trigger Types */}
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center gap-3 mb-6">
-            <Zap className="w-5 h-5 text-[#0066FF]" />
+            <Zap className="w-5 h-5 text-[#7C3AED]" />
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               Types de declencheurs
             </h2>
@@ -215,7 +215,7 @@ export default function TriggersSettingsPage() {
               return (
                 <div
                   key={trigger.id}
-                  className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-4 hover:border-[#0066FF]/50 transition-colors"
+                  className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-4 hover:border-[#7C3AED]/50 transition-colors"
                 >
                   <div className="flex items-start gap-3">
                     <div
@@ -228,7 +228,7 @@ export default function TriggersSettingsPage() {
                         <h3 className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
                           {trigger.name}
                         </h3>
-                        <span className="text-xs font-medium text-[#0066FF] bg-[#0066FF]/10 px-2 py-0.5 rounded-full">
+                        <span className="text-xs font-medium text-[#7C3AED] bg-[#7C3AED]/10 px-2 py-0.5 rounded-full">
                           {trigger.activeCount} actifs
                         </span>
                       </div>
@@ -247,7 +247,7 @@ export default function TriggersSettingsPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <Timer className="w-5 h-5 text-[#0066FF]" />
+              <Timer className="w-5 h-5 text-[#7C3AED]" />
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                 Declencheurs actifs
               </h2>
@@ -316,7 +316,7 @@ export default function TriggersSettingsPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <Building2 className="w-5 h-5 text-[#0066FF]" />
+              <Building2 className="w-5 h-5 text-[#7C3AED]" />
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                 Configuration des delais
               </h2>
@@ -342,7 +342,7 @@ export default function TriggersSettingsPage() {
               <select
                 value={minDelayBetweenActions}
                 onChange={(e) => updateSetting('minDelayBetweenActions', e.target.value)}
-                className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               >
                 <option value="0">Aucun delai</option>
                 <option value="1">1 minute</option>
@@ -386,7 +386,7 @@ export default function TriggersSettingsPage() {
               <select
                 value={defaultTimezone}
                 onChange={(e) => updateSetting('defaultTimezone', e.target.value)}
-                className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               >
                 <option value="Europe/Paris">Europe/Paris (UTC+1)</option>
                 <option value="Europe/London">Europe/London (UTC+0)</option>

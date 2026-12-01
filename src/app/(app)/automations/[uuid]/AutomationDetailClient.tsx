@@ -217,8 +217,8 @@ export function AutomationDetailClient({
           {/* Header */}
           <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
             <div className="flex items-start gap-4 mb-6">
-              <div className="w-16 h-16 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center flex-shrink-0">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0066FF" strokeWidth="1.5">
+              <div className="w-16 h-16 rounded-[14px] bg-[#7C3AED]/10 flex items-center justify-center flex-shrink-0">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="1.5">
                   <path d="M12 20V10" />
                   <path d="M18 20V4" />
                   <path d="M6 20v-4" />
@@ -417,7 +417,7 @@ export function AutomationDetailClient({
               </h2>
               <button
                 onClick={() => setShowLogs(!showLogs)}
-                className="text-xs text-[#0066FF] hover:underline"
+                className="text-xs text-[#7C3AED] hover:underline"
               >
                 {showLogs ? 'Masquer' : 'Afficher'}
               </button>

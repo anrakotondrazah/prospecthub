@@ -172,12 +172,12 @@ export default function PresetsPage() {
                 onClick={() => setSelectedPresetId(preset.id === selectedPresetId ? null : preset.id)}
                 className={`text-left rounded-[14px] border p-4 transition-all ${
                   selectedPresetId === preset.id
-                    ? 'border-[#0066FF] dark:border-[#58A6FF] bg-[#0066FF]/5 dark:bg-[#58A6FF]/5'
-                    : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/50 dark:hover:border-[#58A6FF]/50'
+                    ? 'border-[#7C3AED] dark:border-[#58A6FF] bg-[#7C3AED]/5 dark:bg-[#58A6FF]/5'
+                    : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#7C3AED]/50 dark:hover:border-[#58A6FF]/50'
                 }`}
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-full bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center text-[#0066FF] dark:text-[#58A6FF]">
+                  <div className="w-10 h-10 rounded-full bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center text-[#7C3AED] dark:text-[#58A6FF]">
                     {preset.icon}
                   </div>
                   <div>
@@ -265,8 +265,8 @@ export default function PresetsPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-start justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
-                <UserPlus className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+              <div className="w-10 h-10 rounded-full bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+                <UserPlus className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
               </div>
               <div>
                 <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -278,7 +278,7 @@ export default function PresetsPage() {
               </div>
             </div>
             <div className="text-right">
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium bg-[#0066FF]/10 text-[#0066FF] dark:bg-[#58A6FF]/10 dark:text-[#58A6FF]">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#58A6FF]/10 dark:text-[#58A6FF]">
                 {completedSteps}/{onboardingSteps.length} etapes
               </span>
             </div>
@@ -287,7 +287,7 @@ export default function PresetsPage() {
           {/* Progress bar */}
           <div className="h-2 rounded-full bg-[#E2E4E6] dark:bg-[#30363D] mb-6 overflow-hidden">
             <div
-              className="h-full bg-[#0066FF] dark:bg-[#58A6FF] rounded-full transition-all duration-300"
+              className="h-full bg-[#7C3AED] dark:bg-[#58A6FF] rounded-full transition-all duration-300"
               style={{ width: `${(completedSteps / onboardingSteps.length) * 100}%` }}
             />
           </div>
@@ -336,7 +336,7 @@ export default function PresetsPage() {
             <button
               onClick={() => setAutoApply(!autoApply)}
               className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                autoApply ? 'bg-[#0066FF] dark:bg-[#58A6FF]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
+                autoApply ? 'bg-[#7C3AED] dark:bg-[#58A6FF]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
               }`}
             >
               <span

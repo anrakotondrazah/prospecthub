@@ -80,7 +80,7 @@ export default function BreezePage() {
               aria-checked={aiEnabled}
               onClick={() => setAiEnabled(!aiEnabled)}
               className={`relative w-11 h-6 rounded-full transition-colors ${
-                aiEnabled ? 'bg-[#0066FF]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
+                aiEnabled ? 'bg-[#7C3AED]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'
               }`}
             >
               <span className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform ${
@@ -150,7 +150,7 @@ export default function BreezePage() {
                             name={`access-${item.role}`}
                             checked={item.access === 'full'}
                             onChange={() => handleAccessChange(item.role, 'full')}
-                            className="w-4 h-4 text-[#0066FF] border-[#E2E4E6] dark:border-[#30363D] focus:ring-[#0066FF]"
+                            className="w-4 h-4 text-[#7C3AED] border-[#E2E4E6] dark:border-[#30363D] focus:ring-[#7C3AED]"
                           />
                         </td>
                         <td className="py-3 px-2 text-center">
@@ -159,7 +159,7 @@ export default function BreezePage() {
                             name={`access-${item.role}`}
                             checked={item.access === 'limited'}
                             onChange={() => handleAccessChange(item.role, 'limited')}
-                            className="w-4 h-4 text-[#0066FF] border-[#E2E4E6] dark:border-[#30363D] focus:ring-[#0066FF]"
+                            className="w-4 h-4 text-[#7C3AED] border-[#E2E4E6] dark:border-[#30363D] focus:ring-[#7C3AED]"
                           />
                         </td>
                         <td className="py-3 px-2 text-center">
@@ -168,7 +168,7 @@ export default function BreezePage() {
                             name={`access-${item.role}`}
                             checked={item.access === 'none'}
                             onChange={() => handleAccessChange(item.role, 'none')}
-                            className="w-4 h-4 text-[#0066FF] border-[#E2E4E6] dark:border-[#30363D] focus:ring-[#0066FF]"
+                            className="w-4 h-4 text-[#7C3AED] border-[#E2E4E6] dark:border-[#30363D] focus:ring-[#7C3AED]"
                           />
                         </td>
                       </tr>

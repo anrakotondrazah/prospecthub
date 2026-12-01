@@ -121,8 +121,8 @@ export function FontPicker() {
           onKeyDown={handleKeyDown}
           className={`w-full h-12 px-4 flex items-center justify-between rounded-[10px] border transition-all duration-200 ${
             isOpen
-              ? 'border-[#0066FF] ring-2 ring-[#0066FF]/20'
-              : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#0066FF]/30'
+              ? 'border-[#7C3AED] ring-2 ring-[#7C3AED]/20'
+              : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#7C3AED]/30'
           } bg-white dark:bg-[#0D1117]`}
           role="combobox"
           aria-haspopup="listbox"
@@ -167,7 +167,7 @@ export function FontPicker() {
                   focusedIndex === index
                     ? 'bg-[#F5F6F8] dark:bg-[#21262D]'
                     : fontFamily === font.value
-                      ? 'bg-[#0066FF]/5 dark:bg-[#58A6FF]/10'
+                      ? 'bg-[#7C3AED]/5 dark:bg-[#58A6FF]/10'
                       : 'hover:bg-[#F5F6F8] dark:hover:bg-[#21262D]'
                 }`}
                 role="option"
@@ -177,7 +177,7 @@ export function FontPicker() {
                   <span
                     className={`text-sm font-medium ${
                       fontFamily === font.value
-                        ? 'text-[#0066FF] dark:text-[#58A6FF]'
+                        ? 'text-[#7C3AED] dark:text-[#58A6FF]'
                         : 'text-[#0D0F14] dark:text-[#E6EDF3]'
                     }`}
                   >
@@ -191,7 +191,7 @@ export function FontPicker() {
                   </span>
                 </div>
                 {fontFamily === font.value && (
-                  <Check className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+                  <Check className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
                 )}
               </button>
             ))}
@@ -213,7 +213,7 @@ export function FontPicker() {
             <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#147A3A]/10 text-[#147A3A] dark:bg-[#147A3A]/20">
               Qualifie
             </span>
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#0066FF]/10 text-[#0066FF] dark:bg-[#58A6FF]/20 dark:text-[#58A6FF]">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#58A6FF]/20 dark:text-[#58A6FF]">
               En cours
             </span>
           </div>

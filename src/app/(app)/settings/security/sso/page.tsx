@@ -157,8 +157,8 @@ export default function SSOPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
-                <Key className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+              <div className="w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+                <Key className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
               </div>
               <div>
                 <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -198,7 +198,7 @@ export default function SSOPage() {
                 value={settings.entityId}
                 onChange={(e) => setSettings((prev) => ({ ...prev, entityId: e.target.value }))}
                 placeholder="https://votre-idp.com/saml/metadata"
-                className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+                className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
               />
             </div>
 
@@ -216,7 +216,7 @@ export default function SSOPage() {
                 value={settings.ssoUrl}
                 onChange={(e) => setSettings((prev) => ({ ...prev, ssoUrl: e.target.value }))}
                 placeholder="https://votre-idp.com/saml/sso"
-                className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+                className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
               />
             </div>
 
@@ -235,7 +235,7 @@ export default function SSOPage() {
                 onChange={(e) => setSettings((prev) => ({ ...prev, certificate: e.target.value }))}
                 placeholder="-----BEGIN CERTIFICATE-----&#10;...&#10;-----END CERTIFICATE-----"
                 rows={5}
-                className="w-full px-3 py-2 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors resize-none"
+                className="w-full px-3 py-2 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors resize-none"
               />
               <p className="mt-1 text-xs text-[#9BA0A6] dark:text-[#8B949E]">
                 Collez le certificat public de votre fournisseur d&apos;identite (IdP)
@@ -247,8 +247,8 @@ export default function SSOPage() {
         {/* Domaines autorises */}
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
-              <Globe className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+            <div className="w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+              <Globe className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
             </div>
             <div>
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -267,12 +267,12 @@ export default function SSOPage() {
               onChange={(e) => setNewDomain(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleAddDomain()}
               placeholder="exemple.com"
-              className="flex-1 h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent transition-colors"
+              className="flex-1 h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
             />
             <button
               onClick={handleAddDomain}
               disabled={!newDomain}
-              className="h-10 px-4 text-sm font-medium text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-[10px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] hover:bg-[#6D28D9] rounded-[10px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Ajouter
             </button>
@@ -341,8 +341,8 @@ export default function SSOPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
-                <PlayCircle className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+              <div className="w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
+                <PlayCircle className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
               </div>
               <div>
                 <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -356,7 +356,7 @@ export default function SSOPage() {
             <button
               onClick={handleTestSSO}
               disabled={isTesting || !settings.entityId || !settings.ssoUrl || !settings.certificate}
-              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-[10px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] hover:bg-[#6D28D9] rounded-[10px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <PlayCircle className="w-4 h-4" />
               {isTesting ? 'Test en cours...' : 'Tester connexion SSO'}

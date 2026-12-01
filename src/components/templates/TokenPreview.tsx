@@ -140,7 +140,7 @@ export function TokenPreview({ subject, body, showToggle = true }: TokenPreviewP
                     className="flex items-center gap-1 text-xs bg-[#F5F7F9] px-2 py-1 rounded"
                     title={token.description}
                   >
-                    <span className="text-[#0066FF] font-medium">[{token.label}]</span>
+                    <span className="text-[#7C3AED] font-medium">[{token.label}]</span>
                     <span className="text-[#9BA0A6]">=</span>
                     <span className="text-[#4E525A]">{token.example}</span>
                   </div>

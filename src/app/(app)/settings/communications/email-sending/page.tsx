@@ -172,7 +172,7 @@ export default function EmailSendingPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <Mail className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+              <Mail className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                 Domaine d&apos;envoi
               </h2>
@@ -200,7 +200,7 @@ export default function EmailSendingPage() {
                   type="text"
                   value={domain}
                   onChange={(e) => updateSetting('domain', e.target.value)}
-                  className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 />
                 <span
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium ${
@@ -228,7 +228,7 @@ export default function EmailSendingPage() {
                 type="email"
                 value={senderEmail}
                 onChange={(e) => updateSetting('senderEmail', e.target.value)}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 placeholder="noreply@votredomaine.com"
               />
             </div>
@@ -239,7 +239,7 @@ export default function EmailSendingPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
-              <Shield className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+              <Shield className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                 Records DNS requis
               </h2>
@@ -251,7 +251,7 @@ export default function EmailSendingPage() {
               <button
                 onClick={handleVerifyDns}
                 disabled={isVerifying}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0066FF] dark:text-[#58A6FF] border border-[#0066FF] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#0066FF]/5 dark:hover:bg-[#58A6FF]/10 transition-colors disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#7C3AED] dark:text-[#58A6FF] border border-[#7C3AED] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#7C3AED]/5 dark:hover:bg-[#58A6FF]/10 transition-colors disabled:opacity-50"
               >
                 <RefreshCw className={`w-4 h-4 ${isVerifying ? 'animate-spin' : ''}`} aria-hidden="true" />
                 {isVerifying ? <span role="status">Verification...</span> : 'Verifier DNS'}
@@ -314,7 +314,7 @@ export default function EmailSendingPage() {
         {/* Sending Limits */}
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center gap-3 mb-6">
-            <TrendingUp className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
+            <TrendingUp className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               Limites d&apos;envoi
             </h2>
@@ -343,7 +343,7 @@ export default function EmailSendingPage() {
                           ? 'bg-red-500'
                           : isWarning
                           ? 'bg-amber-500'
-                          : 'bg-[#0066FF]'
+                          : 'bg-[#7C3AED]'
                       }`}
                       style={{ width: `${percentage}%` }}
                     />

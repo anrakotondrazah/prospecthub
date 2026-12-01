@@ -149,8 +149,8 @@ export function ActionConfigModal({
         <div className="p-6 border-b border-black/[0.06] dark:border-[#30363D]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
-                <definition.icon className="w-5 h-5 text-[#0066FF]" />
+              <div className="w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 flex items-center justify-center">
+                <definition.icon className="w-5 h-5 text-[#7C3AED]" />
               </div>
               <div>
                 <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -196,7 +196,7 @@ export function ActionConfigModal({
                         key={def.type}
                         className={`flex items-center gap-2.5 p-3 rounded-[14px] border cursor-pointer transition-all ${
                           isSelected
-                            ? 'border-[#0066FF] bg-[#0066FF]/5'
+                            ? 'border-[#7C3AED] bg-[#7C3AED]/5'
                             : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.16] dark:hover:border-[#484F58]'
                         }`}
                       >
@@ -210,13 +210,13 @@ export function ActionConfigModal({
                         />
                         <Icon
                           className={`w-4 h-4 ${
-                            isSelected ? 'text-[#0066FF]' : 'text-[#9BA0A6]'
+                            isSelected ? 'text-[#7C3AED]' : 'text-[#9BA0A6]'
                           }`}
                         />
                         <span
                           className={`text-sm font-medium ${
                             isSelected
-                              ? 'text-[#0066FF]'
+                              ? 'text-[#7C3AED]'
                               : 'text-[#0D0F14] dark:text-[#E6EDF3]'
                           }`}
                         >
@@ -244,7 +244,7 @@ export function ActionConfigModal({
                         e.target.value ? Number(e.target.value) : undefined
                       )
                     }
-                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                   >
                     <option value="">Selectionnez un template</option>
                     {emailTemplates.map((template) => (
@@ -268,7 +268,7 @@ export function ActionConfigModal({
                     value={currentAction.action_config.task_title ?? ''}
                     onChange={(e) => handleConfigChange('task_title', e.target.value)}
                     placeholder="Ex: Appeler le prospect"
-                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
@@ -279,7 +279,7 @@ export function ActionConfigModal({
                     <select
                       value={currentAction.action_config.task_type ?? 'call'}
                       onChange={(e) => handleConfigChange('task_type', e.target.value)}
-                      className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                      className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                     >
                       <option value="call">Appel</option>
                       <option value="email">Email</option>
@@ -294,7 +294,7 @@ export function ActionConfigModal({
                     <select
                       value={currentAction.action_config.task_priority ?? 'medium'}
                       onChange={(e) => handleConfigChange('task_priority', e.target.value)}
-                      className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                      className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                     >
                       <option value="low">Basse</option>
                       <option value="medium">Moyenne</option>
@@ -316,7 +316,7 @@ export function ActionConfigModal({
                       const val = parseInt(e.target.value, 10)
                       handleConfigChange('due_days', Number.isNaN(val) ? 1 : val)
                     }}
-                    className="w-32 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                    className="w-32 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                   />
                 </div>
                 {users.length > 0 && (
@@ -329,7 +329,7 @@ export function ActionConfigModal({
                       onChange={(e) =>
                         handleConfigChange('assigned_to', e.target.value || undefined)
                       }
-                      className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                      className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                     >
                       <option value="">Proprietaire de l&apos;entite</option>
                       {users.map((user) => (
@@ -361,7 +361,7 @@ export function ActionConfigModal({
                       onChange={(e) =>
                         handleConfigChange('wait_days', parseInt(e.target.value, 10) || 0)
                       }
-                      className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                      className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                     />
                   </div>
                   <div>
@@ -376,7 +376,7 @@ export function ActionConfigModal({
                       onChange={(e) =>
                         handleConfigChange('wait_hours', parseInt(e.target.value, 10) || 0)
                       }
-                      className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                      className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                     />
                   </div>
                   <div>
@@ -391,7 +391,7 @@ export function ActionConfigModal({
                       onChange={(e) =>
                         handleConfigChange('wait_minutes', parseInt(e.target.value, 10) || 0)
                       }
-                      className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                      className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                     />
                   </div>
                 </div>
@@ -411,7 +411,7 @@ export function ActionConfigModal({
                       e.target.value ? Number(e.target.value) : undefined
                     )
                   }
-                  className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                  className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                 >
                   <option value="">Selectionnez une sequence</option>
                   {sequences.map((seq) => (
@@ -434,7 +434,7 @@ export function ActionConfigModal({
                     value={currentAction.action_config.notification_title ?? ''}
                     onChange={(e) => handleConfigChange('notification_title', e.target.value)}
                     placeholder="Ex: Nouveau lead qualifie"
-                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                   />
                 </div>
                 <div>
@@ -446,7 +446,7 @@ export function ActionConfigModal({
                     onChange={(e) => handleConfigChange('notification_message', e.target.value)}
                     placeholder="Contenu de la notification..."
                     rows={3}
-                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all resize-none"
+                    className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all resize-none"
                   />
                 </div>
                 <div className="flex items-center gap-3">
@@ -491,7 +491,7 @@ export function ActionConfigModal({
                           handleConfigChange('field_updates', updates)
                         }}
                         placeholder="Nom du champ (ex: status)"
-                        className="flex-1 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                        className="flex-1 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                       />
                       <input
                         type="text"
@@ -502,7 +502,7 @@ export function ActionConfigModal({
                           handleConfigChange('field_updates', updates)
                         }}
                         placeholder="Nouvelle valeur"
-                        className="flex-1 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                        className="flex-1 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                       />
                       <button
                         type="button"
@@ -528,7 +528,7 @@ export function ActionConfigModal({
                     updates.push({ field: '', value: '' })
                     handleConfigChange('field_updates', updates)
                   }}
-                  className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#0066FF] hover:bg-[#0066FF]/5 rounded-[10px] transition-colors"
+                  className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#7C3AED] hover:bg-[#7C3AED]/5 rounded-[10px] transition-colors"
                 >
                   <Plus className="w-4 h-4" />
                   Ajouter un champ
@@ -556,7 +556,7 @@ export function ActionConfigModal({
                 max="10080"
                 value={currentAction.delay_minutes}
                 onChange={(e) => handleDelayChange(parseInt(e.target.value, 10) || 0)}
-                className="w-32 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                className="w-32 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
               />
               <p className="mt-1 text-xs text-[#9BA0A6] dark:text-[#8B949E]">
                 0 = execution immediate apres l&apos;action precedente

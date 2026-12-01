@@ -120,7 +120,7 @@ export default function TemplatesPage() {
             onClick={() => setActiveTab('email')}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
               activeTab === 'email'
-                ? 'border-[#0066FF] text-[#0066FF] dark:border-[#58A6FF] dark:text-[#58A6FF]'
+                ? 'border-[#7C3AED] text-[#7C3AED] dark:border-[#58A6FF] dark:text-[#58A6FF]'
                 : 'border-transparent text-[#4E525A] dark:text-[#8B949E] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]'
             }`}
           >
@@ -131,7 +131,7 @@ export default function TemplatesPage() {
             onClick={() => setActiveTab('sms')}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
               activeTab === 'sms'
-                ? 'border-[#0066FF] text-[#0066FF] dark:border-[#58A6FF] dark:text-[#58A6FF]'
+                ? 'border-[#7C3AED] text-[#7C3AED] dark:border-[#58A6FF] dark:text-[#58A6FF]'
                 : 'border-transparent text-[#4E525A] dark:text-[#8B949E] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]'
             }`}
           >
@@ -142,7 +142,7 @@ export default function TemplatesPage() {
             onClick={() => setActiveTab('whatsapp')}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
               activeTab === 'whatsapp'
-                ? 'border-[#0066FF] text-[#0066FF] dark:border-[#58A6FF] dark:text-[#58A6FF]'
+                ? 'border-[#7C3AED] text-[#7C3AED] dark:border-[#58A6FF] dark:text-[#58A6FF]'
                 : 'border-transparent text-[#4E525A] dark:text-[#8B949E] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]'
             }`}
           >
@@ -165,7 +165,7 @@ export default function TemplatesPage() {
                 placeholder="Rechercher..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full sm:w-64 h-10 pl-10 pr-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                className="w-full sm:w-64 h-10 pl-10 pr-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               />
             </div>
 
@@ -175,7 +175,7 @@ export default function TemplatesPage() {
               id="category-filter"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value as Category | 'all')}
-              className="h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+              className="h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
             >
               <option value="all">Toutes les categories</option>
               {categories.map((cat) => (
@@ -190,7 +190,7 @@ export default function TemplatesPage() {
           <button
             disabled
             title="Fonctionnalite a venir"
-            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[10px] opacity-50 cursor-not-allowed"
+            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] opacity-50 cursor-not-allowed"
           >
             <Plus className="w-4 h-4" />
             Creer template
@@ -221,11 +221,11 @@ export default function TemplatesPage() {
             {filteredTemplates.map((template) => (
               <div
                 key={template.id}
-                className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6 hover:border-[#0066FF]/30 dark:hover:border-[#58A6FF]/30 transition-colors"
+                className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6 hover:border-[#7C3AED]/30 dark:hover:border-[#58A6FF]/30 transition-colors"
               >
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center text-[#0066FF] dark:text-[#58A6FF]">
+                    <div className="w-8 h-8 rounded-[10px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center text-[#7C3AED] dark:text-[#58A6FF]">
                       {getTypeIcon(template.type)}
                     </div>
                     <div>

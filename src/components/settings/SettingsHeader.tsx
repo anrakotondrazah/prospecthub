@@ -68,7 +68,7 @@ export function SettingsHeader({
                     href={crumb.href}
                     className={cn(
                       'text-[#4E525A] dark:text-[#8B949E]',
-                      'hover:text-[#0066FF] dark:hover:text-[#58A6FF]',
+                      'hover:text-[#7C3AED] dark:hover:text-[#58A6FF]',
                       'transition-colors'
                     )}
                   >
@@ -109,7 +109,7 @@ export function SettingsHeader({
             className={cn(
               'inline-flex items-center gap-1.5 shrink-0',
               'text-sm font-medium',
-              'text-[#0066FF] dark:text-[#58A6FF]',
+              'text-[#7C3AED] dark:text-[#58A6FF]',
               'hover:underline underline-offset-2',
               'transition-colors'
             )}

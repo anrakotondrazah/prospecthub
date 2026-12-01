@@ -171,8 +171,8 @@ export default function SequencesSettingsPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
-                <Send className="w-5 h-5 text-[#0066FF]" />
+              <div className="w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 flex items-center justify-center">
+                <Send className="w-5 h-5 text-[#7C3AED]" />
               </div>
               <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Emails envoyes</span>
             </div>
@@ -214,7 +214,7 @@ export default function SequencesSettingsPage() {
             </h2>
             <Link
               href="/sequences/new"
-              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#0066FF] rounded-[14px] hover:bg-[#0052CC] transition-colors"
+              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[14px] hover:bg-[#6D28D9] transition-colors"
             >
               <Plus className="w-4 h-4" />
               Creer sequence
@@ -225,7 +225,7 @@ export default function SequencesSettingsPage() {
             {mockSequences.map((sequence) => (
               <div
                 key={sequence.id}
-                className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5 hover:border-[#0066FF]/50 transition-colors"
+                className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5 hover:border-[#7C3AED]/50 transition-colors"
               >
                 <div className="flex items-start justify-between mb-4">
                   <div>
@@ -243,13 +243,13 @@ export default function SequencesSettingsPage() {
                 </div>
 
                 {/* Mini Timeline */}
-                <div className="border-l-2 border-[#0066FF] pl-4 space-y-2 mb-4">
+                <div className="border-l-2 border-[#7C3AED] pl-4 space-y-2 mb-4">
                   {sequence.steps.slice(0, 4).map((step, index) => (
                     <div key={index} className="flex items-center gap-2 text-xs">
                       <div
                         className={`w-5 h-5 rounded flex items-center justify-center ${
                           step.type === 'email'
-                            ? 'bg-[#0066FF]/10 text-[#0066FF]'
+                            ? 'bg-[#7C3AED]/10 text-[#7C3AED]'
                             : step.type === 'wait'
                               ? 'bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400'
                               : 'bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400'
@@ -279,7 +279,7 @@ export default function SequencesSettingsPage() {
                   </div>
                   <div className="h-1.5 bg-[#F5F6F8] dark:bg-[#0D1117] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#0066FF] rounded-full transition-all"
+                      className="h-full bg-[#7C3AED] rounded-full transition-all"
                       style={{ width: `${sequence.completionRate}%` }}
                     />
                   </div>
@@ -321,14 +321,14 @@ export default function SequencesSettingsPage() {
                   type="time"
                   value={sendHoursStart}
                   onChange={(e) => updateSetting('sendHoursStart', e.target.value)}
-                  className="h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 />
                 <span className="text-[#4E525A] dark:text-[#8B949E]">a</span>
                 <input
                   type="time"
                   value={sendHoursEnd}
                   onChange={(e) => updateSetting('sendHoursEnd', e.target.value)}
-                  className="h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                  className="h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 />
               </div>
               <p className="mt-1 text-xs text-[#4E525A] dark:text-[#8B949E]">
@@ -351,7 +351,7 @@ export default function SequencesSettingsPage() {
                     onClick={() => toggleDay(day as keyof typeof sendDays)}
                     className={`w-10 h-10 rounded-[10px] text-sm font-medium transition-colors ${
                       enabled
-                        ? 'bg-[#0066FF] text-white'
+                        ? 'bg-[#7C3AED] text-white'
                         : 'bg-[#F5F6F8] dark:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E2E4E6] dark:hover:bg-[#30363D]'
                     }`}
                   >
@@ -372,7 +372,7 @@ export default function SequencesSettingsPage() {
               <select
                 value={timezone}
                 onChange={(e) => updateSetting('timezone', e.target.value)}
-                className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF] focus:border-transparent"
+                className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               >
                 <option value="Europe/Paris">Europe/Paris (UTC+1)</option>
                 <option value="Europe/London">Europe/London (UTC+0)</option>

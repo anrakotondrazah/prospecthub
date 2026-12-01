@@ -51,8 +51,8 @@ const STEP_TYPE_CONFIG = {
         <polyline points="22,6 12,13 2,6" />
       </svg>
     ),
-    color: 'bg-[#0066FF]',
-    lightColor: 'bg-[#0066FF]/10',
+    color: 'bg-[#7C3AED]',
+    lightColor: 'bg-[#7C3AED]/10',
   },
   task: {
     label: 'Tâche',
@@ -123,7 +123,7 @@ function SortableStepItem({ step, onEdit, onDelete }: SortableStepItemProps) {
           relative flex items-start gap-3 p-4 rounded-[14px]
           bg-white dark:bg-[#161B22]
           border border-[#E2E4E6] dark:border-[#30363D]
-          hover:border-[#0066FF]/30 dark:hover:border-[#0066FF]/30
+          hover:border-[#7C3AED]/30 dark:hover:border-[#7C3AED]/30
           transition-all duration-200
           ${isDragging ? 'shadow-lg' : 'shadow-sm'}
         `}
@@ -228,8 +228,8 @@ function SortableStepItem({ step, onEdit, onDelete }: SortableStepItemProps) {
               backdrop-blur-xl
               border border-[#E2E4E6]/50 dark:border-[#30363D]/50
               text-[#0D0F14] dark:text-[#E6EDF3]
-              hover:bg-[#0066FF]/10 dark:hover:bg-[#0066FF]/20
-              hover:border-[#0066FF]/30 dark:hover:border-[#0066FF]/30
+              hover:bg-[#7C3AED]/10 dark:hover:bg-[#7C3AED]/20
+              hover:border-[#7C3AED]/30 dark:hover:border-[#7C3AED]/30
               transition-all duration-200
             "
             aria-label="Modifier l'étape"
@@ -368,9 +368,9 @@ export function SequenceStepBuilder({
           onClick={onAddStep}
           className="
             inline-flex items-center gap-2 px-4 py-2 rounded-[10px]
-            bg-[#0066FF]
+            bg-[#7C3AED]
             text-white text-sm font-medium
-            hover:bg-[#0052CC]
+            hover:bg-[#6D28D9]
             transition-colors duration-200
           "
         >
@@ -403,9 +403,9 @@ export function SequenceStepBuilder({
             bg-white/60 dark:bg-[#0D1117]/60
             backdrop-blur-xl
             border border-[#E2E4E6]/50 dark:border-[#30363D]/50
-            text-[#0066FF] text-sm font-medium
-            hover:bg-[#0066FF]/10 dark:hover:bg-[#0066FF]/20
-            hover:border-[#0066FF]/30 dark:hover:border-[#0066FF]/30
+            text-[#7C3AED] text-sm font-medium
+            hover:bg-[#7C3AED]/10 dark:hover:bg-[#7C3AED]/20
+            hover:border-[#7C3AED]/30 dark:hover:border-[#7C3AED]/30
             transition-all duration-200
           "
         >

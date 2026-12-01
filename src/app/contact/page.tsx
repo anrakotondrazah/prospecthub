@@ -1,8 +1,8 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'Contact | ProspectHub',
-  description: 'Contactez l\'équipe ProspectHub pour toute question, demande de support ou suggestion.',
+  title: 'Contact | urcrm',
+  description: 'Contactez l\'équipe urcrm pour toute question, demande de support ou suggestion.',
 }
 
 export default function ContactPage() {
@@ -19,7 +19,7 @@ export default function ContactPage() {
                 <path d="M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" className="text-white dark:text-[#17191F]" />
               </svg>
             </div>
-            <span className="text-xl font-semibold text-[#0D0F14] dark:text-white">ProspectHub</span>
+            <span className="text-xl font-semibold text-[#0D0F14] dark:text-white">urcrm</span>
           </Link>
 
           <div className="hidden sm:flex items-center gap-3">
@@ -56,11 +56,11 @@ export default function ContactPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-6 mb-12">
             {/* Support */}
-            <div className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#0066FF] dark:hover:border-[#0066FF] transition-all hover:shadow-lg hover:shadow-[#0066FF]/10">
+            <div className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-all hover:shadow-lg hover:shadow-[#7C3AED]/10">
               <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
               <div className="relative">
-                <div className="mb-6 text-[#0066FF]">
+                <div className="mb-6 text-[#7C3AED]">
                   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
                   </svg>
@@ -71,12 +71,12 @@ export default function ContactPage() {
                 </h3>
 
                 <p className="text-[#4E525A] dark:text-[#9BA0A6] mb-6">
-                  Besoin d&apos;aide avec ProspectHub ? Notre équipe support vous répond sous 24h.
+                  Besoin d&apos;aide avec urcrm ? Notre équipe support vous répond sous 24h.
                 </p>
 
                 <a
                   href="mailto:support@prospecthub.fr"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#0066FF] hover:underline"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#7C3AED] hover:underline"
                 >
                   support@prospecthub.fr
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -88,11 +88,11 @@ export default function ContactPage() {
             </div>
 
             {/* Commercial */}
-            <div className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#0066FF] dark:hover:border-[#0066FF] transition-all hover:shadow-lg hover:shadow-[#0066FF]/10">
+            <div className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-all hover:shadow-lg hover:shadow-[#7C3AED]/10">
               <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
               <div className="relative">
-                <div className="mb-6 text-[#0066FF]">
+                <div className="mb-6 text-[#7C3AED]">
                   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
                     <circle cx="9" cy="7" r="4" />
@@ -111,7 +111,7 @@ export default function ContactPage() {
 
                 <a
                   href="mailto:contact@prospecthub.fr"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#0066FF] hover:underline"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#7C3AED] hover:underline"
                 >
                   contact@prospecthub.fr
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -123,11 +123,11 @@ export default function ContactPage() {
             </div>
 
             {/* DPO */}
-            <div className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#0066FF] dark:hover:border-[#0066FF] transition-all hover:shadow-lg hover:shadow-[#0066FF]/10">
+            <div className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-all hover:shadow-lg hover:shadow-[#7C3AED]/10">
               <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
               <div className="relative">
-                <div className="mb-6 text-[#0066FF]">
+                <div className="mb-6 text-[#7C3AED]">
                   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   </svg>
@@ -143,7 +143,7 @@ export default function ContactPage() {
 
                 <a
                   href="mailto:dpo@prospecthub.fr"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#0066FF] hover:underline"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#7C3AED] hover:underline"
                 >
                   dpo@prospecthub.fr
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -164,7 +164,7 @@ export default function ContactPage() {
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-1 text-[#0066FF]">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-1 text-[#7C3AED]">
                     <circle cx="12" cy="12" r="10" />
                     <polyline points="12 6 12 12 16 14" />
                   </svg>
@@ -179,7 +179,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-1 text-[#0066FF]">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-1 text-[#7C3AED]">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
                     <circle cx="12" cy="10" r="3" />
                   </svg>
@@ -188,7 +188,7 @@ export default function ContactPage() {
                       Localisation
                     </h3>
                     <p className="text-[#4E525A] dark:text-[#9BA0A6]">
-                      ProspectHub SAS<br />
+                      urcrm SAS<br />
                       Antananarivo, Madagascar<br />
                       Service clients basé en France
                     </p>
@@ -196,7 +196,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-1 text-[#0066FF]">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-1 text-[#7C3AED]">
                     <rect x="3" y="11" width="18" height="11" rx="2" />
                     <path d="M7 11V7a5 5 0 0110 0v4" />
                   </svg>
@@ -218,18 +218,18 @@ export default function ContactPage() {
       {/* CTA Section */}
       <section className="pb-24 px-6">
         <div className="max-w-4xl mx-auto">
-          <div className="relative overflow-hidden rounded-[20px] border border-[#E2E4E6] dark:border-[#2D3039] bg-gradient-to-br from-[#0066FF] to-[#0052CC] p-12 text-center">
+          <div className="relative overflow-hidden rounded-[20px] border border-[#E2E4E6] dark:border-[#2D3039] bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] p-12 text-center">
             <div className="absolute inset-0 bg-white/5 backdrop-blur-sm" />
             <div className="relative">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
                 Prêt à transformer votre prospection ?
               </h2>
               <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-                Essayez ProspectHub gratuitement pendant 14 jours. Aucune carte bancaire requise.
+                Essayez urcrm gratuitement pendant 14 jours. Aucune carte bancaire requise.
               </p>
               <Link
                 href="/auth/register"
-                className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#0066FF] bg-white rounded-[10px] hover:bg-[#F5F7F9] transition-all shadow-lg"
+                className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#7C3AED] bg-white rounded-[10px] hover:bg-[#F5F7F9] transition-all shadow-lg"
               >
                 Commencer gratuitement
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -285,14 +285,14 @@ export default function ContactPage() {
               <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">Support</h4>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/contact" className="text-sm text-[#0066FF] font-medium">
+                  <Link href="/contact" className="text-sm text-[#7C3AED] font-medium">
                     Contact
                   </Link>
                 </li>
               </ul>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">ProspectHub</h4>
+              <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">urcrm</h4>
               <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6]">
                 La solution de prospection commerciale B2B pour PME françaises.
               </p>
@@ -300,7 +300,7 @@ export default function ContactPage() {
           </div>
           <div className="pt-8 border-t border-[#E2E4E6] dark:border-[#2D3039]">
             <p className="text-sm text-[#9BA0A6] dark:text-[#4E525A] text-center">
-              © 2026 ProspectHub. Tous droits réservés.
+              © 2026 urcrm. Tous droits réservés.
             </p>
           </div>
         </div>

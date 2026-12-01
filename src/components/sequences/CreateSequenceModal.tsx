@@ -148,8 +148,8 @@ export function CreateSequenceModal({
         <div className="p-6 border-b border-black/[0.06] dark:border-[#30363D]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[14px] bg-[#0066FF]/10 flex items-center justify-center">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0066FF" strokeWidth="1.5">
+              <div className="w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="1.5">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
@@ -195,7 +195,7 @@ export function CreateSequenceModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ex: Relance prospects froids"
-                className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all"
+                className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
                 autoFocus
               />
             </div>
@@ -210,7 +210,7 @@ export function CreateSequenceModal({
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Decrivez l'objectif de cette sequence..."
                 rows={3}
-                className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition-all resize-none"
+                className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all resize-none"
               />
             </div>
 
@@ -225,7 +225,7 @@ export function CreateSequenceModal({
                     key={option.value}
                     className={`flex items-start gap-3 p-4 rounded-[14px] border cursor-pointer transition-all ${
                       triggerType === option.value
-                        ? 'border-[#0066FF] bg-[#0066FF]/5'
+                        ? 'border-[#7C3AED] bg-[#7C3AED]/5'
                         : 'border-black/[0.08] dark:border-[#30363D] hover:border-black/[0.16] dark:hover:border-[#484F58]'
                     }`}
                   >
@@ -239,7 +239,7 @@ export function CreateSequenceModal({
                     />
                     <div className={`flex-shrink-0 w-10 h-10 rounded-[10px] flex items-center justify-center transition-colors ${
                       triggerType === option.value
-                        ? 'bg-[#0066FF]/10 text-[#0066FF]'
+                        ? 'bg-[#7C3AED]/10 text-[#7C3AED]'
                         : 'bg-[#F5F7F9] dark:bg-[#21262D] text-[#9BA0A6]'
                     }`}>
                       {option.icon}
@@ -247,7 +247,7 @@ export function CreateSequenceModal({
                     <div className="flex-1 min-w-0">
                       <p className={`text-sm font-medium ${
                         triggerType === option.value
-                          ? 'text-[#0066FF]'
+                          ? 'text-[#7C3AED]'
                           : 'text-[#0D0F14] dark:text-[#E6EDF3]'
                       }`}>
                         {option.label}
@@ -258,7 +258,7 @@ export function CreateSequenceModal({
                     </div>
                     {triggerType === option.value && (
                       <div className="flex-shrink-0">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0066FF" strokeWidth="2">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="2">
                           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                           <polyline points="22 4 12 14.01 9 11.01" />
                         </svg>

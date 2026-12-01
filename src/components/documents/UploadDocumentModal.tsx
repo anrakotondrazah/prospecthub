@@ -260,8 +260,8 @@ export function UploadDocumentModal({
               onClick={() => fileInputRef.current?.click()}
               className={`relative border-2 border-dashed rounded-[14px] p-8 text-center cursor-pointer transition-all duration-200 ${
                 isDragging
-                  ? 'border-[#0066FF] bg-[#0066FF]/5'
-                  : 'border-black/[0.12] dark:border-[#30363D] hover:border-[#0066FF]/50 hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
+                  ? 'border-[#7C3AED] bg-[#7C3AED]/5'
+                  : 'border-black/[0.12] dark:border-[#30363D] hover:border-[#7C3AED]/50 hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
               }`}
             >
               <input
@@ -283,7 +283,7 @@ export function UploadDocumentModal({
                 <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
               </svg>
               <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-1">
-                Glissez-deposez un fichier ici, ou <span className="text-[#0066FF] font-medium">parcourez</span>
+                Glissez-deposez un fichier ici, ou <span className="text-[#7C3AED] font-medium">parcourez</span>
               </p>
               <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">
                 PDF, Word, Excel, Images (max 50 MB)
@@ -332,11 +332,11 @@ export function UploadDocumentModal({
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-[#4E525A] dark:text-[#8B949E]">Telechargement en cours...</span>
-                <span className="text-[#0066FF] font-medium">{uploadProgress}%</span>
+                <span className="text-[#7C3AED] font-medium">{uploadProgress}%</span>
               </div>
               <div className="h-2 bg-black/[0.06] dark:bg-white/[0.06] rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#0066FF] rounded-full transition-all duration-300"
+                  className="h-full bg-[#7C3AED] rounded-full transition-all duration-300"
                   style={{ width: `${uploadProgress}%` }}
                 />
               </div>
@@ -354,7 +354,7 @@ export function UploadDocumentModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ex: Contrat de service"
-              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
               disabled={isLoading}
               maxLength={255}
             />
@@ -371,7 +371,7 @@ export function UploadDocumentModal({
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Ajoutez une description..."
               rows={2}
-              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D] resize-none"
+              className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D] resize-none"
               disabled={isLoading}
             />
           </div>
@@ -394,7 +394,7 @@ export function UploadDocumentModal({
                   disabled={isLoading}
                   className={`px-3 py-2.5 rounded-[10px] text-xs font-medium transition-all duration-200 flex flex-col items-center gap-1.5 ${
                     visibility === option.value
-                      ? 'bg-[#0066FF]/10 text-[#0066FF] border-2 border-[#0066FF]'
+                      ? 'bg-[#7C3AED]/10 text-[#7C3AED] border-2 border-[#7C3AED]'
                       : 'bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
                   }`}
                 >

@@ -250,7 +250,7 @@ export function FormDetailClient({
               onClick={() => setActiveTab(id as TabType)}
               className={`flex items-center gap-2 px-1 py-3 text-sm font-medium border-b-2 transition-colors ${
                 activeTab === id
-                  ? 'border-[#7C3AED] text-[#7C3AED]'
+                  ? 'border-[#7C3AED] text-[#7C3AED] dark:border-[#A78BFA] dark:text-[#A78BFA]'
                   : 'border-transparent text-[#4E525A] dark:text-[#8B949E] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]'
               }`}
             >
@@ -274,7 +274,7 @@ export function FormDetailClient({
                   </h2>
                   <button
                     onClick={handleAddField}
-                    className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-[#7C3AED] hover:bg-[#7C3AED]/10 rounded-[10px] transition-colors"
+                    className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-[#7C3AED] dark:text-[#A78BFA] hover:bg-[#7C3AED]/10 dark:hover:bg-[#A78BFA]/10 rounded-[10px] transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                     Ajouter un champ
@@ -291,7 +291,7 @@ export function FormDetailClient({
                     </p>
                     <button
                       onClick={handleAddField}
-                      className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#7C3AED] hover:bg-[#7C3AED]/10 rounded-[10px] transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#7C3AED] dark:text-[#A78BFA] hover:bg-[#7C3AED]/10 dark:hover:bg-[#A78BFA]/10 rounded-[10px] transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                       Ajouter votre premier champ

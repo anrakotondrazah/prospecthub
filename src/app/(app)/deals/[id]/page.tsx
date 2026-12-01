@@ -185,7 +185,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
                 <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">Entreprise</p>
                 <Link
                   href={`/companies/${company.id}`}
-                  className="text-sm font-medium text-[#7C3AED] hover:underline"
+                  className="text-sm font-medium text-[#7C3AED] dark:text-[#A78BFA] hover:underline"
                 >
                   {company.name}
                 </Link>

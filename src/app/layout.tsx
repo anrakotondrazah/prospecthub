@@ -92,6 +92,9 @@ export default async function RootLayout({
       lang={defaultLocale}
       className={`${fontVariables} h-full antialiased`}
     >
+      <head>
+        <link rel="manifest" href="/site.webmanifest" />
+      </head>
       <body className="min-h-full flex flex-col transition-colors duration-200">
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>

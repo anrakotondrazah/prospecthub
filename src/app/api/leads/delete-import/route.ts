@@ -9,6 +9,10 @@ import { NextResponse } from 'next/server'
  * - date: filter by date (format: YYYY-MM-DD)
  * - search: search in first_name, last_name, company_name
  * - preview: if 'true', only count without deleting
+ *
+ * Security:
+ * - Only admin/superadmin can use this endpoint
+ * - Deletes ALL matching leads, not just first page
  */
 export async function DELETE(request: Request) {
   try {
@@ -24,7 +28,7 @@ export async function DELETE(request: Request) {
 
     const { data: profile } = await supabase
       .from('profiles')
-      .select('organization_id')
+      .select('organization_id, role')
       .eq('id', user.id)
       .single()
 
@@ -35,13 +39,23 @@ export async function DELETE(request: Request) {
       )
     }
 
+    // Check role - only admin/superadmin can delete imports
+    const allowedRoles = ['admin', 'superadmin']
+    if (!profile.role || !allowedRoles.includes(profile.role)) {
+      return NextResponse.json(
+        { success: false, message: 'Acces refuse - role admin ou superadmin requis' },
+        { status: 403 }
+      )
+    }
+
     const url = new URL(request.url)
     const source = url.searchParams.get('source') || 'import_csv'
     const date = url.searchParams.get('date')
     const search = url.searchParams.get('search')
     const preview = url.searchParams.get('preview') === 'true'
 
-    let query = supabase
+    // Build base query for preview/count
+    let countQuery = supabase
       .from('leads')
       .select('id, first_name, last_name, company_name, created_at', { count: 'exact' })
       .eq('organization_id', profile.organization_id)
@@ -51,14 +65,16 @@ export async function DELETE(request: Request) {
       const startDate = new Date(date)
       const endDate = new Date(date)
       endDate.setDate(endDate.getDate() + 1)
-      query = query.gte('created_at', startDate.toISOString()).lt('created_at', endDate.toISOString())
+      countQuery = countQuery.gte('created_at', startDate.toISOString()).lt('created_at', endDate.toISOString())
     }
 
     if (search) {
-      query = query.or(`first_name.ilike.%${search}%,last_name.ilike.%${search}%,company_name.ilike.%${search}%`)
+      // Escape special characters for ILIKE pattern
+      const escapedSearch = search.replace(/[%_\\]/g, '\\$&')
+      countQuery = countQuery.or(`first_name.ilike.%${escapedSearch}%,last_name.ilike.%${escapedSearch}%,company_name.ilike.%${escapedSearch}%`)
     }
 
-    const { data: leads, count, error: selectError } = await query
+    const { data: leads, count, error: selectError } = await countQuery
 
     if (selectError) {
       return NextResponse.json(
@@ -76,7 +92,7 @@ export async function DELETE(request: Request) {
       })
     }
 
-    if (!leads || leads.length === 0) {
+    if (!count || count === 0) {
       return NextResponse.json({
         success: true,
         deleted: 0,
@@ -84,12 +100,26 @@ export async function DELETE(request: Request) {
       })
     }
 
-    const ids = leads.map(l => l.id)
-
-    const { error: deleteError } = await supabase
+    // Delete ALL matching leads using the same filters (not just first page IDs)
+    let deleteQuery = supabase
       .from('leads')
       .delete()
-      .in('id', ids)
+      .eq('organization_id', profile.organization_id)
+      .eq('source', source)
+
+    if (date) {
+      const startDate = new Date(date)
+      const endDate = new Date(date)
+      endDate.setDate(endDate.getDate() + 1)
+      deleteQuery = deleteQuery.gte('created_at', startDate.toISOString()).lt('created_at', endDate.toISOString())
+    }
+
+    if (search) {
+      const escapedSearch = search.replace(/[%_\\]/g, '\\$&')
+      deleteQuery = deleteQuery.or(`first_name.ilike.%${escapedSearch}%,last_name.ilike.%${escapedSearch}%,company_name.ilike.%${escapedSearch}%`)
+    }
+
+    const { error: deleteError } = await deleteQuery
 
     if (deleteError) {
       return NextResponse.json(
@@ -100,8 +130,8 @@ export async function DELETE(request: Request) {
 
     return NextResponse.json({
       success: true,
-      deleted: ids.length,
-      message: `${ids.length} leads supprimes`,
+      deleted: count,
+      message: `${count} leads supprimes`,
     })
   } catch (error) {
     console.error('Delete import error:', error)

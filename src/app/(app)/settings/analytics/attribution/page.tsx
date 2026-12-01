@@ -188,7 +188,7 @@ export default function AttributionPage() {
                       {deal.amount.toLocaleString('fr-FR')} EUR
                     </td>
                     <td className="py-3 px-2 text-right">
-                      <span className="inline-flex px-2 py-0.5 text-xs rounded-full bg-[#7C3AED]/10 text-[#7C3AED]">
+                      <span className="inline-flex px-2 py-0.5 text-xs rounded-full bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#A78BFA]/20 dark:text-[#A78BFA]">
                         {deal.attribution[selectedModel] || 0}%
                       </span>
                     </td>

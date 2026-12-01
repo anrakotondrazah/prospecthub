@@ -204,7 +204,7 @@ export function FontPicker() {
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-3">Apercu :</p>
         <div style={{ fontFamily: FONT_CSS[fontFamily] }}>
           <h3 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-            ProspectHub CRM
+            urcrm
           </h3>
           <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-3">
             Gerez vos prospects, contacts et opportunites commerciales avec cette police.

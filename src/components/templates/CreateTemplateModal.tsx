@@ -256,7 +256,7 @@ export function CreateTemplateModal({
                       disabled={isLoading}
                       className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-[10px] border transition-all duration-200 ${
                         type === t.value
-                          ? 'border-[#7C3AED] bg-[#7C3AED]/5 text-[#7C3AED]'
+                          ? 'border-[#7C3AED] bg-[#7C3AED]/5 text-[#7C3AED] dark:border-[#A78BFA] dark:bg-[#A78BFA]/10 dark:text-[#A78BFA]'
                           : 'border-black/[0.08] dark:border-[#30363D] text-[#4E525A] dark:text-[#8B949E] hover:border-black/[0.12] dark:hover:border-[#30363D] hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
                       }`}
                     >

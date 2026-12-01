@@ -327,7 +327,7 @@ export function StatusSelector({ currentStatus, onStatusChange }: StatusSelector
             onClick={() => onStatusChange(status.value)}
             className={`w-full flex items-center gap-3 px-3 py-2 rounded-[10px] text-left transition-colors ${
               currentStatus === status.value
-                ? 'bg-[#7C3AED]/5 text-[#7C3AED]'
+                ? 'bg-[#7C3AED]/5 text-[#7C3AED] dark:bg-[#A78BFA]/10 dark:text-[#A78BFA]'
                 : 'hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3]'
             }`}
           >

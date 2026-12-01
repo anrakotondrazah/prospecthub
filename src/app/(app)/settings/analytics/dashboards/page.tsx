@@ -87,7 +87,7 @@ export default function DashboardsSettingsPage() {
                       <span className={`inline-flex px-2 py-0.5 text-xs rounded-full ${
                         dashboard.type === 'standard'
                           ? 'bg-[#E2E4E6] dark:bg-[#30363D] text-[#4E525A] dark:text-[#8B949E]'
-                          : 'bg-[#7C3AED]/10 text-[#7C3AED]'
+                          : 'bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#A78BFA]/20 dark:text-[#A78BFA]'
                       }`}>
                         {dashboard.type === 'standard' ? 'Standard' : 'Personnalise'}
                       </span>

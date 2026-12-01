@@ -203,7 +203,7 @@ export default function TriggersSettingsPage() {
         {/* Trigger Types */}
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center gap-3 mb-6">
-            <Zap className="w-5 h-5 text-[#7C3AED]" />
+            <Zap className="w-5 h-5 text-[#7C3AED] dark:text-[#A78BFA]" />
             <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
               Types de declencheurs
             </h2>
@@ -228,7 +228,7 @@ export default function TriggersSettingsPage() {
                         <h3 className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
                           {trigger.name}
                         </h3>
-                        <span className="text-xs font-medium text-[#7C3AED] bg-[#7C3AED]/10 px-2 py-0.5 rounded-full">
+                        <span className="text-xs font-medium text-[#7C3AED] dark:text-[#A78BFA] bg-[#7C3AED]/10 dark:bg-[#A78BFA]/20 px-2 py-0.5 rounded-full">
                           {trigger.activeCount} actifs
                         </span>
                       </div>
@@ -247,7 +247,7 @@ export default function TriggersSettingsPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <Timer className="w-5 h-5 text-[#7C3AED]" />
+              <Timer className="w-5 h-5 text-[#7C3AED] dark:text-[#A78BFA]" />
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                 Declencheurs actifs
               </h2>
@@ -316,7 +316,7 @@ export default function TriggersSettingsPage() {
         <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <Building2 className="w-5 h-5 text-[#7C3AED]" />
+              <Building2 className="w-5 h-5 text-[#7C3AED] dark:text-[#A78BFA]" />
               <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                 Configuration des delais
               </h2>

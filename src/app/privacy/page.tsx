@@ -445,7 +445,7 @@ export default function PrivacyPage() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/privacy" className="text-sm text-[#7C3AED] font-medium">
+                  <Link href="/privacy" className="text-sm text-[#7C3AED] dark:text-[#A78BFA] font-medium">
                     Confidentialité
                   </Link>
                 </li>

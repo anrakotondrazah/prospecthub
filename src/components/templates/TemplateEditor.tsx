@@ -128,7 +128,7 @@ export function TemplateEditor({
             type="button"
             onClick={() => openTokenPicker('subject')}
             disabled={disabled}
-            className="flex items-center gap-1 text-xs text-[#7C3AED] hover:text-[#6D28D9] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="flex items-center gap-1 text-xs text-[#7C3AED] dark:text-[#A78BFA] hover:text-[#6D28D9] dark:hover:text-[#C4B5FD] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             Token
@@ -158,7 +158,7 @@ export function TemplateEditor({
             type="button"
             onClick={() => openTokenPicker('body')}
             disabled={disabled}
-            className="flex items-center gap-1 text-xs text-[#7C3AED] hover:text-[#6D28D9] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="flex items-center gap-1 text-xs text-[#7C3AED] dark:text-[#A78BFA] hover:text-[#6D28D9] dark:hover:text-[#C4B5FD] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             Token

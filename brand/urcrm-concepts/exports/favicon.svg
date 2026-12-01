@@ -4,8 +4,8 @@
   <!-- Traits plus epais, espacement plus large -->
 
   <!-- Grand cercle -->
-  <circle cx="100" cy="128" r="80" fill="none" stroke="#000000" stroke-width="36"/>
+  <circle cx="100" cy="128" r="80" fill="none" stroke="#7C3AED" stroke-width="36"/>
 
   <!-- Petit cercle -->
-  <circle cx="188" cy="128" r="48" fill="none" stroke="#000000" stroke-width="32"/>
+  <circle cx="188" cy="128" r="48" fill="none" stroke="#7C3AED" stroke-width="32"/>
 </g></svg>

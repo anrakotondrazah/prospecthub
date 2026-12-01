@@ -249,7 +249,7 @@ export function CreatePropertyModal({
                   {options.map((option, index) => (
                     <div
                       key={option.value}
-                      className="flex items-center gap-2 px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px]"
+                      className="flex items-center gap-2 px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]"
                     >
                       <GripVertical className="w-4 h-4 text-[#9BA0A6] dark:text-[#8B949E]" />
                       <span className="flex-1 text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{option.label}</span>

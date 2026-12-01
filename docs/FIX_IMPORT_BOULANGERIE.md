@@ -10,11 +10,15 @@
 
 ## ETAPE 1: Trouver ton organization_id
 
+**IMPORTANT:** Utilise TON email pour identifier TON organization_id:
+
 ```sql
-SELECT id, first_name, last_name, organization_id FROM profiles LIMIT 5;
+SELECT id, email, organization_id FROM profiles WHERE email = 'ton.email@exemple.com';
 ```
 
 Copie le numero `organization_id` (ex: 1)
+
+**ATTENTION:** Ne PAS utiliser un organization_id d'une autre organisation!
 
 ---
 
@@ -31,6 +35,8 @@ WHERE source = 'import_csv'
 ```
 
 Verifie le nombre de lignes = nombre de leads importes par erreur.
+
+**IMPORTANT:** Note les IDs exacts avant de supprimer. La requete DELETE doit matcher exactement ces IDs.
 
 ---
 

@@ -165,7 +165,7 @@ Chaque appel de subagent DOIT inclure dans le prompt:
 ## VERIFICATION APRES RETOUR SUBAGENT (OBLIGATOIRE)
 
 **PAS DE CONFIANCE AVEUGLE!** Quand un subagent termine:
-1. Lire au moins 2-3 fichiers modifies pour verifier la qualite
+1. Lire au moins 2-3 fichiers modifies (ou TOUS si moins de 2) pour verifier la qualite
 2. Grep pour les patterns demandes (ex: `grep -r "rounded-\[14px\]" src/`)
 3. Verifier que les instructions ont ete suivies
 4. SEULEMENT APRES -> lancer les verificateurs

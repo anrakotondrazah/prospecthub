@@ -185,14 +185,14 @@ export default function TwoFactorAuthPage() {
         </div>
 
         {/* Methodes 2FA disponibles */}
-        <div className="rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
+        <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
             Méthodes disponibles
           </h2>
 
           <div className="space-y-4">
             {/* TOTP */}
-            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px]">
+            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-[10px] bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
                   <Smartphone className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
@@ -215,7 +215,7 @@ export default function TwoFactorAuthPage() {
             </div>
 
             {/* SMS */}
-            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px] opacity-60">
+            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] opacity-60">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-[10px] bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
                   <MessageSquare className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
@@ -235,7 +235,7 @@ export default function TwoFactorAuthPage() {
             </div>
 
             {/* Email backup */}
-            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px]">
+            <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-[10px] bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
                   <Mail className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
@@ -260,7 +260,7 @@ export default function TwoFactorAuthPage() {
         </div>
 
         {/* Utilisateurs sans 2FA */}
-        <div className="rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
+        <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-[10px] bg-amber-100 dark:bg-amber-900/20 flex items-center justify-center">
@@ -286,7 +286,7 @@ export default function TwoFactorAuthPage() {
           </div>
 
           {usersWithout2FA.length > 0 ? (
-            <div className="border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] overflow-hidden">
+            <div className="border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] overflow-hidden">
               <table className="w-full">
                 <thead>
                   <tr className="bg-[#F5F7F9] dark:bg-[#0D1117]">

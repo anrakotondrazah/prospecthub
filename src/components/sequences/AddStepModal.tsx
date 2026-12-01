@@ -337,7 +337,7 @@ export function AddStepModal({
 
             {/* Delay type info */}
             {stepType === 'delay' && (
-              <div className="p-4 bg-[#E8F5E9] dark:bg-[#16A34A]/10 border border-[#A5D6A7] dark:border-[#16A34A]/30 rounded-[10px]">
+              <div className="p-4 bg-[#E8F5E9] dark:bg-[#16A34A]/10 border border-[#A5D6A7] dark:border-[#16A34A]/30 rounded-[14px]">
                 <p className="text-sm text-[#147A3A] dark:text-[#16A34A]">
                   Cette étape créera un délai d&apos;attente de {delayDays} jour(s) et {delayHours} heure(s) avant de passer à l&apos;étape suivante.
                 </p>

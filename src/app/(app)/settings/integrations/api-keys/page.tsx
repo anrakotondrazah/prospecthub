@@ -699,7 +699,7 @@ function ApiKeyModal({
             </h3>
 
             {errorMessage && (
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-[10px] p-3 mb-4" role="alert">
+              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-[14px] p-3 mb-4" role="alert">
                 <div className="flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400" aria-hidden="true" />
                   <p className="text-sm text-red-700 dark:text-red-300">{errorMessage}</p>
@@ -874,7 +874,7 @@ function WebhookModal({
             <legend className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
               Events a ecouter
             </legend>
-            <div className="max-h-48 overflow-y-auto border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] p-3 space-y-2">
+            <div className="max-h-48 overflow-y-auto border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] p-3 space-y-2">
               {availableEvents.map((event) => (
                 <label key={event.value} className="flex items-center gap-3 cursor-pointer">
                   <input

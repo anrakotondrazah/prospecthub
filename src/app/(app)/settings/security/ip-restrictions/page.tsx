@@ -170,7 +170,7 @@ export default function IPRestrictionsPage() {
           </div>
 
           {settings.enabled && !isCurrentIPAllowed && (
-            <div className="p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-[10px] border-l-4 border-l-amber-500">
+            <div className="p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-[14px] border-l-4 border-l-amber-500">
               <div className="flex items-start gap-3">
                 <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
                 <div>
@@ -187,7 +187,7 @@ export default function IPRestrictionsPage() {
         </div>
 
         {/* IP Actuelle */}
-        <div className="rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
+        <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-[10px] bg-[#E8F5E9] dark:bg-[#147A3A]/20 flex items-center justify-center">
@@ -214,7 +214,7 @@ export default function IPRestrictionsPage() {
         </div>
 
         {/* Ajouter IP */}
-        <div className="rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
+        <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-[10px] bg-[#0066FF]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
               <Wifi className="w-5 h-5 text-[#0066FF] dark:text-[#58A6FF]" />
@@ -258,13 +258,13 @@ export default function IPRestrictionsPage() {
         </div>
 
         {/* Liste des IPs */}
-        <div className="rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
+        <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
           <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
             IPs / Plages autorisees ({settings.allowedIPs.length})
           </h2>
 
           {settings.allowedIPs.length > 0 ? (
-            <div className="border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] overflow-hidden">
+            <div className="border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] overflow-hidden">
               <table className="w-full">
                 <thead>
                   <tr className="bg-[#F5F7F9] dark:bg-[#0D1117]">

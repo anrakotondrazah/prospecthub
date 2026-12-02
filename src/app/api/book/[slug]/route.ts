@@ -18,7 +18,7 @@ const createPublicBookingSchema = z.object({
   booker_phone: z.string().max(50, 'Telephone trop long').optional(),
   timezone: z.string().max(100).default('Europe/Paris'),
   responses: z.record(
-    z.string().max(100),
+    z.string().max(100).regex(/^[a-zA-Z0-9_-]+$/, 'Cle de reponse invalide'),
     z.union([z.string().max(2000), z.number(), z.boolean(), z.null()])
   ).refine(obj => !obj || Object.keys(obj).length <= 50, 'Trop de reponses').optional(),
   notes: z.string().max(5000, 'Notes trop longues').optional(),
@@ -177,6 +177,43 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     }
 
     const data = validation.data
+
+    // Validate scheduled_at is a valid future date
+    const scheduledDate = new Date(data.scheduled_at)
+    if (isNaN(scheduledDate.getTime())) {
+      return NextResponse.json(
+        { success: false, message: 'Date de rendez-vous invalide' },
+        { status: 400 }
+      )
+    }
+
+    const now = new Date()
+
+    // Check min_notice (minimum MINUTES before booking - stored as minutes in DB)
+    if (meetingType.min_notice != null && meetingType.min_notice > 0) {
+      const minNoticeMs = meetingType.min_notice * 60 * 1000
+      const minAllowedTime = new Date(now.getTime() + minNoticeMs)
+      if (scheduledDate < minAllowedTime) {
+        const minutes = meetingType.min_notice
+        return NextResponse.json(
+          { success: false, message: `Le rendez-vous doit etre reserve au moins ${minutes} minutes a l'avance` },
+          { status: 400 }
+        )
+      }
+    }
+
+    // Check max_days_ahead (maximum days in the future)
+    if (meetingType.max_days_ahead != null && meetingType.max_days_ahead > 0) {
+      const maxDaysMs = meetingType.max_days_ahead * 24 * 60 * 60 * 1000
+      const maxAllowedTime = new Date(now.getTime() + maxDaysMs)
+      if (scheduledDate > maxAllowedTime) {
+        const days = meetingType.max_days_ahead
+        return NextResponse.json(
+          { success: false, message: `Le rendez-vous ne peut pas etre reserve plus de ${days} jours a l'avance` },
+          { status: 400 }
+        )
+      }
+    }
 
     // Stale page protection: if client provided expected_organization_id, verify it matches
     // This prevents submitting personal data to wrong org if slug was reassigned

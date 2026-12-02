@@ -54,6 +54,20 @@ export function TicketControls({
   const [savingPriority, setSavingPriority] = useState(false)
   const [savingAssignee, setSavingAssignee] = useState(false)
 
+  // Sync local state with server props when they change (e.g., after router.refresh())
+  // Only update if not currently saving to avoid overwriting in-flight changes
+  useEffect(() => {
+    if (!savingStatus) setStatus(currentStatus as TicketStatus)
+  }, [currentStatus, savingStatus])
+
+  useEffect(() => {
+    if (!savingPriority) setPriority(currentPriority as TicketPriority)
+  }, [currentPriority, savingPriority])
+
+  useEffect(() => {
+    if (!savingAssignee) setAssigneeId(currentAssigneeId)
+  }, [currentAssigneeId, savingAssignee])
+
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null)
 
   const [openDropdown, setOpenDropdown] = useState<'status' | 'priority' | 'assignee' | null>(null)

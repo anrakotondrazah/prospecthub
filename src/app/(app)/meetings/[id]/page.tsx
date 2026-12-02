@@ -128,8 +128,9 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
     .order('day_of_week', { ascending: true })
     .order('start_time', { ascending: true })
 
-  // Fetch recent bookings with timezone for proper formatting
-  const { data: bookings } = await supabase
+  // Fetch pending bookings (need to show confirmation controls for each)
+  // Limit to 50 to prevent performance issues with spam/abuse
+  const { data: pendingBookings } = await supabase
     .from('meeting_bookings')
     .select(`
       id,
@@ -142,8 +143,30 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
       created_at
     `)
     .eq('meeting_type_id', id)
+    .eq('status', 'pending')
+    .order('scheduled_at', { ascending: true })
+    .limit(50)
+
+  // Fetch recent non-pending bookings for history (limit 10)
+  const { data: recentBookings } = await supabase
+    .from('meeting_bookings')
+    .select(`
+      id,
+      booker_name,
+      booker_email,
+      booker_phone,
+      scheduled_at,
+      timezone,
+      status,
+      created_at
+    `)
+    .eq('meeting_type_id', id)
+    .neq('status', 'pending')
     .order('scheduled_at', { ascending: false })
     .limit(10)
+
+  // Combine: pending first, then recent history
+  const bookings = [...(pendingBookings || []), ...(recentBookings || [])]
 
   const bookingUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/book/${meetingType.slug}`
 

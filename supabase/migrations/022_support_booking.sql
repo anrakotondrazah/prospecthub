@@ -36,6 +36,11 @@ BEGIN
   END IF;
 END $$;
 
+-- Unique constraint on leads (organization_id, email) for ON CONFLICT support
+-- Case-insensitive email comparison via LOWER()
+CREATE UNIQUE INDEX IF NOT EXISTS idx_leads_org_email_unique
+ON leads (organization_id, LOWER(email));
+
 -- Ticket messages (conversation thread) - extends ticket_comments from 014
 CREATE TABLE IF NOT EXISTS ticket_messages (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -706,6 +711,21 @@ BEGIN
     RETURN jsonb_build_object('success', false, 'error', 'Valid email is required');
   END IF;
 
+  -- Validate responses JSONB to prevent XSS and abuse (RPC can bypass API validation)
+  IF p_responses IS NOT NULL THEN
+    IF jsonb_typeof(p_responses) != 'object' THEN
+      RETURN jsonb_build_object('success', false, 'error', 'Responses must be an object');
+    END IF;
+    IF pg_column_size(p_responses) > 100000 THEN
+      RETURN jsonb_build_object('success', false, 'error', 'Responses too large');
+    END IF;
+  END IF;
+
+  -- Validate notes length (API limits to 5000, enforce here too)
+  IF length(COALESCE(p_notes, '')) > 5000 THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Notes too long');
+  END IF;
+
   -- Get meeting type with row lock to prevent duration changes during booking
   -- This ensures get_available_slots and the insert use the same duration value
   SELECT * INTO v_meeting_type FROM meeting_types
@@ -779,21 +799,14 @@ BEGIN
     ELSE NULL
   END;
 
-  -- Lock on (organization_id, email) to prevent duplicate lead creation
-  -- This serializes concurrent bookings for the same email in the same org
-  -- even if they are for different meeting types
-  PERFORM pg_advisory_xact_lock(v_meeting_type.organization_id::bigint, hashtext(p_booker_email));
-
-  -- Find or create contact
-  SELECT id INTO v_contact_id FROM leads
-  WHERE organization_id = v_meeting_type.organization_id AND email = p_booker_email
-  LIMIT 1;
-
-  IF v_contact_id IS NULL THEN
-    INSERT INTO leads (organization_id, first_name, last_name, email, phone, source, status)
-    VALUES (v_meeting_type.organization_id, v_first_name, v_last_name, p_booker_email, p_booker_phone, 'booking', 'new')
-    RETURNING id INTO v_contact_id;
-  END IF;
+  -- Find or create contact using ON CONFLICT for atomicity
+  -- The unique index idx_leads_org_email_unique on (organization_id, LOWER(email))
+  -- ensures no duplicates even under concurrent requests
+  INSERT INTO leads (organization_id, first_name, last_name, email, phone, source, status)
+  VALUES (v_meeting_type.organization_id, v_first_name, v_last_name, p_booker_email, p_booker_phone, 'booking', 'new')
+  ON CONFLICT (organization_id, LOWER(email)) DO UPDATE SET
+    updated_at = NOW()
+  RETURNING id INTO v_contact_id;
 
   -- Create booking
   INSERT INTO meeting_bookings (

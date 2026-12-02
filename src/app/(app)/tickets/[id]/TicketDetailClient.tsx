@@ -160,11 +160,9 @@ export function TicketDetailClient({
           Répondre
         </h2>
 
-        {error && (
-          <div className="mb-4 p-3 bg-[#FDE8E5] rounded-[14px] text-sm text-[#B42318]">
-            {error}
-          </div>
-        )}
+        <div role="status" aria-live="polite" className={error ? "mb-4 p-3 bg-[#FDE8E5] rounded-[14px] text-sm text-[#B42318]" : "sr-only"}>
+          {error || ''}
+        </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Message */}

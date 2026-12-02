@@ -297,8 +297,15 @@ CREATE POLICY "Meeting types viewable by org members" ON meeting_types
 CREATE POLICY "Meeting types viewable by public when active" ON meeting_types
   FOR SELECT USING (is_active = true);
 
-CREATE POLICY "Meeting types manageable by org members" ON meeting_types
-  FOR ALL USING (
+-- Split into separate policies: INSERT and UPDATE only (no DELETE via RLS)
+-- DELETE must go through delete_meeting_type_safe function which checks for future bookings
+CREATE POLICY "Meeting types insertable by org members" ON meeting_types
+  FOR INSERT WITH CHECK (
+    organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
+  );
+
+CREATE POLICY "Meeting types updatable by org members" ON meeting_types
+  FOR UPDATE USING (
     organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
   );
 
@@ -317,8 +324,25 @@ CREATE POLICY "Meeting slots viewable by public" ON meeting_slots
     meeting_type_id IN (SELECT id FROM meeting_types WHERE is_active = true)
   );
 
-CREATE POLICY "Meeting slots manageable by org members" ON meeting_slots
-  FOR ALL USING (
+-- Split into separate policies: INSERT, UPDATE, DELETE (slots don't have booking dependency)
+CREATE POLICY "Meeting slots insertable by org members" ON meeting_slots
+  FOR INSERT WITH CHECK (
+    meeting_type_id IN (
+      SELECT id FROM meeting_types
+      WHERE organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
+    )
+  );
+
+CREATE POLICY "Meeting slots updatable by org members" ON meeting_slots
+  FOR UPDATE USING (
+    meeting_type_id IN (
+      SELECT id FROM meeting_types
+      WHERE organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
+    )
+  );
+
+CREATE POLICY "Meeting slots deletable by org members" ON meeting_slots
+  FOR DELETE USING (
     meeting_type_id IN (
       SELECT id FROM meeting_types
       WHERE organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
@@ -337,8 +361,18 @@ CREATE POLICY "Meeting bookings viewable by org members" ON meeting_bookings
     )
   );
 
-CREATE POLICY "Meeting bookings manageable by org members" ON meeting_bookings
-  FOR ALL USING (
+-- Split into separate policies for bookings (UPDATE for status changes, DELETE for cancellations)
+CREATE POLICY "Meeting bookings updatable by org members" ON meeting_bookings
+  FOR UPDATE USING (
+    organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
+    AND meeting_type_id IN (
+      SELECT id FROM meeting_types
+      WHERE organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
+    )
+  );
+
+CREATE POLICY "Meeting bookings deletable by org members" ON meeting_bookings
+  FOR DELETE USING (
     organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
     AND meeting_type_id IN (
       SELECT id FROM meeting_types
@@ -355,8 +389,25 @@ CREATE POLICY "Date overrides viewable by org members" ON meeting_date_overrides
     )
   );
 
-CREATE POLICY "Date overrides manageable by org members" ON meeting_date_overrides
-  FOR ALL USING (
+-- Split into separate policies for date overrides
+CREATE POLICY "Date overrides insertable by org members" ON meeting_date_overrides
+  FOR INSERT WITH CHECK (
+    meeting_type_id IN (
+      SELECT id FROM meeting_types
+      WHERE organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
+    )
+  );
+
+CREATE POLICY "Date overrides updatable by org members" ON meeting_date_overrides
+  FOR UPDATE USING (
+    meeting_type_id IN (
+      SELECT id FROM meeting_types
+      WHERE organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
+    )
+  );
+
+CREATE POLICY "Date overrides deletable by org members" ON meeting_date_overrides
+  FOR DELETE USING (
     meeting_type_id IN (
       SELECT id FROM meeting_types
       WHERE organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
@@ -617,9 +668,10 @@ BEGIN
 
   -- Validate that the requested time is within an available slot
   -- This prevents booking at times outside configured availability
-  -- Use owner's timezone to derive the correct date for slot lookup
+  -- Use BOOKER's timezone (p_timezone) to derive date - same timezone used by frontend listing
+  -- This ensures consistency: what the booker sees in listing matches what validation accepts
   SELECT EXISTS (
-    SELECT 1 FROM get_available_slots(p_meeting_type_id, (p_scheduled_at AT TIME ZONE v_owner_tz)::DATE, v_owner_tz)
+    SELECT 1 FROM get_available_slots(p_meeting_type_id, (p_scheduled_at AT TIME ZONE p_timezone)::DATE, p_timezone)
     WHERE slot_start = p_scheduled_at
   ) INTO v_slot_exists;
 
@@ -645,9 +697,9 @@ BEGIN
     RETURN jsonb_build_object('success', false, 'error', 'Time slot no longer available');
   END IF;
 
-  -- Parse name
-  v_first_name := split_part(p_booker_name, ' ', 1);
-  v_last_name := NULLIF(trim(substring(p_booker_name from position(' ' in p_booker_name))), '');
+  -- Parse name and truncate to fit lead columns (100 chars max)
+  v_first_name := LEFT(split_part(p_booker_name, ' ', 1), 100);
+  v_last_name := LEFT(NULLIF(trim(substring(p_booker_name from position(' ' in p_booker_name))), ''), 100);
 
   -- Find or create contact
   SELECT id INTO v_contact_id FROM leads

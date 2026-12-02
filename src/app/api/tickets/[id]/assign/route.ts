@@ -83,9 +83,17 @@ export async function PUT(
       .from('profiles')
       .select('id, organization_id')
       .eq('id', assigned_to)
-      .single()
+      .maybeSingle()
 
-    if (userError || !assignedUser) {
+    if (userError) {
+      console.error('Error looking up assignee:', userError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la recherche de l\'utilisateur' },
+        { status: 500 }
+      )
+    }
+
+    if (!assignedUser) {
       return NextResponse.json(
         { success: false, message: 'Utilisateur non trouve' },
         { status: 404 }

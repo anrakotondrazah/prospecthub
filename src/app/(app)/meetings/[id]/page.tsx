@@ -35,6 +35,7 @@ function formatBookingTime(scheduledAt: string, timezone: string | null): string
       hour: '2-digit',
       minute: '2-digit',
       timeZone: tz,
+      timeZoneName: 'short',
     })
   } catch {
     return new Date(scheduledAt).toLocaleDateString('fr-FR', {
@@ -44,6 +45,7 @@ function formatBookingTime(scheduledAt: string, timezone: string | null): string
       hour: '2-digit',
       minute: '2-digit',
       timeZone: 'Europe/Paris',
+      timeZoneName: 'short',
     })
   }
 }

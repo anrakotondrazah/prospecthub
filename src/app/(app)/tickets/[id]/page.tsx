@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { TicketDetailClient } from './TicketDetailClient'
+import { TicketControls } from './TicketControls'
 
 export const instant = false
 
@@ -225,6 +226,16 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
 
         {/* Sidebar */}
         <div className="space-y-6">
+          {/* Ticket Controls - Editable status/priority/assignee */}
+          <TicketControls
+            ticketId={ticket.id}
+            ticketUuid={ticket.uuid}
+            currentStatus={ticket.status}
+            currentPriority={ticket.priority}
+            currentAssigneeId={ticket.assigned_to}
+            organizationId={orgId}
+          />
+
           {/* Details Card */}
           <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6 shadow-sm space-y-4">
             <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
@@ -244,16 +255,6 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
                 {contact.email && (
                   <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mt-0.5">{contact.email}</p>
                 )}
-              </div>
-            )}
-
-            {/* Assigned To */}
-            {assignedTo && (
-              <div>
-                <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">Assigné à</p>
-                <p className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
-                  {assignedTo.first_name} {assignedTo.last_name}
-                </p>
               </div>
             )}
 

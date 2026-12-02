@@ -287,6 +287,10 @@ BEGIN
   IF NEW.created_at IS DISTINCT FROM OLD.created_at THEN
     RAISE EXCEPTION 'Cannot change created_at timestamp';
   END IF;
+  -- Protect idempotency_key (immutable once set)
+  IF OLD.idempotency_key IS NOT NULL AND NEW.idempotency_key IS DISTINCT FROM OLD.idempotency_key THEN
+    RAISE EXCEPTION 'Cannot change idempotency_key';
+  END IF;
   RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
@@ -583,9 +587,11 @@ BEGIN
       )
   ),
   -- Generate individual time slots within windows
+  -- naive_slot tracks the expected local time to detect DST gaps
   slot_times AS (
     SELECT
       (p_date + aw.window_start) AT TIME ZONE aw.tz AS slot_time,
+      (p_date + aw.window_start)::timestamp AS naive_slot,
       (p_date + aw.window_end) AT TIME ZONE aw.tz AS window_end_time,
       aw.tz
     FROM availability_windows aw
@@ -594,6 +600,7 @@ BEGIN
 
     SELECT
       st.slot_time + (v_meeting_type.duration || ' minutes')::INTERVAL,
+      st.naive_slot + (v_meeting_type.duration || ' minutes')::INTERVAL,
       st.window_end_time,
       st.tz
     FROM slot_times st
@@ -619,6 +626,13 @@ BEGIN
     st.slot_time >= v_min_booking_time
     -- Slot must end before window closes
     AND st.slot_time + (v_meeting_type.duration || ' minutes')::INTERVAL <= st.window_end_time
+    -- Filter out DST spring-forward gaps: slot_start local time must match expected naive time
+    -- When a slot falls in a DST gap (e.g., 02:15 on March 28, 2027 Europe/Paris),
+    -- PostgreSQL silently shifts it forward, causing local time mismatch
+    AND (st.slot_time AT TIME ZONE st.tz)::timestamp = st.naive_slot
+    -- Also verify slot_end doesn't fall in a DST gap
+    AND ((st.slot_time + (v_meeting_type.duration || ' minutes')::INTERVAL) AT TIME ZONE st.tz)::timestamp
+        = st.naive_slot + (v_meeting_type.duration || ' minutes')::INTERVAL
     -- No overlap with booked times (including buffers on BOTH sides for consistency with commit)
     -- This ensures listing shows only slots that commit will accept
     AND NOT EXISTS (

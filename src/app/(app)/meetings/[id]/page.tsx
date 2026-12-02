@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MeetingTypeDetailClient } from './MeetingTypeDetailClient'
 import { CopyButton } from './CopyButton'
+import { MeetingSlotsEditor } from './MeetingSlotsEditor'
 
 export const instant = false
 
@@ -67,8 +68,6 @@ interface MeetingType {
   is_active: boolean
   created_at: string
 }
-
-const DAY_LABELS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi']
 
 export default async function MeetingTypeDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -204,39 +203,11 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
             </div>
           )}
 
-          {/* Availability */}
-          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-sm">
-            <div className="p-6 border-b border-[#E2E4E6] dark:border-[#30363D]">
-              <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-                Disponibilités
-              </h2>
-            </div>
-            <div className="p-6">
-              {!slots || slots.length === 0 ? (
-                <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E]">
-                  Aucune disponibilité configurée
-                </p>
-              ) : (
-                <div className="space-y-3">
-                  {slots.map((slot) => (
-                    <div
-                      key={slot.id}
-                      className="flex items-center justify-between p-3 bg-[#F5F7F9] dark:bg-white/[0.05] rounded-[10px]"
-                    >
-                      <div>
-                        <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
-                          {DAY_LABELS[slot.day_of_week]}
-                        </p>
-                        <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">
-                          {slot.start_time.substring(0, 5)} - {slot.end_time.substring(0, 5)} ({slot.timezone})
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
+          {/* Availability - Editable */}
+          <MeetingSlotsEditor
+            meetingTypeId={meetingType.id}
+            initialSlots={slots || []}
+          />
 
           {/* Recent Bookings */}
           <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-sm">

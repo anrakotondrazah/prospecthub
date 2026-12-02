@@ -157,8 +157,8 @@ export function BookingClient({ meetingType }: BookingClientProps) {
         setSlotsLoadError(true)
         setAvailableSlots([])
       } finally {
-        // Only set loading false if this is still the current request
-        if (requestedDate === selectedDate) {
+        // Only set loading false if this is still the current request (compare timestamps)
+        if (requestedDate.getTime() === selectedDate?.getTime()) {
           setIsLoadingSlots(false)
         }
       }

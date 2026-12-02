@@ -20,12 +20,15 @@ const createBookingSchema = z.object({
     (val) => !isNaN(Date.parse(val)),
     { message: 'Date invalide' }
   ),
-  booker_name: z.string().min(1, 'Le nom est obligatoire'),
-  booker_email: z.string().email('Email invalide'),
-  booker_phone: z.string().optional(),
-  timezone: z.string().default('Europe/Paris'),
-  responses: z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])).optional(),
-  notes: z.string().optional(),
+  booker_name: z.string().min(1, 'Le nom est obligatoire').max(200, 'Nom trop long'),
+  booker_email: z.string().email('Email invalide').max(320, 'Email trop long'),
+  booker_phone: z.string().max(50, 'Telephone trop long').optional(),
+  timezone: z.string().max(100).default('Europe/Paris'),
+  responses: z.record(
+    z.string().max(100),
+    z.union([z.string().max(2000), z.number(), z.boolean(), z.null()])
+  ).refine(obj => !obj || Object.keys(obj).length <= 50, 'Trop de reponses').optional(),
+  notes: z.string().max(5000, 'Notes trop longues').optional(),
 })
 
 type RouteParams = {

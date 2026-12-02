@@ -186,9 +186,11 @@ export async function POST(request: NextRequest) {
     const subject = typeof bodyObj.subject === 'string' ? bodyObj.subject : null
     const description = typeof bodyObj.description === 'string' ? bodyObj.description : null
     const priority = typeof bodyObj.priority === 'string' ? bodyObj.priority : null
-    const contact_id = bodyObj.contact_id
-    const lead_id = bodyObj.lead_id
-    const company_id = bodyObj.company_id
+    // Validate lead_id/company_id as integers
+    const rawLeadId = bodyObj.contact_id ?? bodyObj.lead_id
+    const finalLeadId = (typeof rawLeadId === 'number' && Number.isInteger(rawLeadId)) ? rawLeadId : null
+    const rawCompanyId = bodyObj.company_id
+    const finalCompanyId = (typeof rawCompanyId === 'number' && Number.isInteger(rawCompanyId)) ? rawCompanyId : null
     const category = typeof bodyObj.category === 'string' ? bodyObj.category : null
     const source = typeof bodyObj.source === 'string' ? bodyObj.source : null
 
@@ -224,9 +226,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Note: contact_id is deprecated, use lead_id or company_id
-    const finalLeadId = contact_id || lead_id || null
-    const finalCompanyId = company_id || null
+    // Note: lead_id/company_id already validated above
 
     // Insert ticket
     const { data: ticket, error: insertError } = await supabase

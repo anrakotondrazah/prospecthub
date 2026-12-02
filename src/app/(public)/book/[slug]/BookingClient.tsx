@@ -22,6 +22,11 @@ interface TimeSlot {
   formatted: string
 }
 
+interface ApiSlot {
+  slot_start: string
+  slot_end: string
+}
+
 interface BookingClientProps {
   meetingType: MeetingType
 }
@@ -101,7 +106,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
 
         if (!result.success) throw new Error(result.message)
 
-        const slots: TimeSlot[] = (result.available_slots || []).map((slot: any) => ({
+        const slots: TimeSlot[] = (result.available_slots || []).map((slot: ApiSlot) => ({
           start: new Date(slot.slot_start),
           end: new Date(slot.slot_end),
           formatted: new Date(slot.slot_start).toLocaleTimeString('fr-FR', {
@@ -184,7 +189,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
 
   if (success) {
     return (
-      <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-8 text-center">
+      <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-8 text-center">
         <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#E8F5E9] flex items-center justify-center">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#147A3A" strokeWidth="2">
             <polyline points="20 6 9 17 4 12" />
@@ -216,7 +221,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* Calendar */}
-      <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6">
+      <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
         <div className="flex items-center justify-between mb-6">
           <button
             onClick={handlePreviousMonth}
@@ -276,7 +281,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
       </div>
 
       {/* Slots & Form */}
-      <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6">
+      <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
         {!selectedDate ? (
           <div className="text-center py-12">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" className="mx-auto mb-3 text-[#9BA0A6]" stroke="currentColor" strokeWidth="2">
@@ -333,7 +338,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
 
             {/* Form */}
             {selectedSlot && (
-              <form onSubmit={handleSubmit} className="space-y-4 pt-4 border-t border-black/[0.08] dark:border-[#30363D]">
+              <form onSubmit={handleSubmit} className="space-y-4 pt-4 border-t border-[#E2E4E6] dark:border-[#30363D]">
                 <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                   Vos informations
                 </h3>
@@ -352,7 +357,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
+                    className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
                     placeholder="Jean Dupont"
                     required
                   />
@@ -366,7 +371,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
+                    className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
                     placeholder="jean@exemple.fr"
                     required
                   />
@@ -380,7 +385,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
+                    className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
                     placeholder="+33 6 12 34 56 78"
                   />
                 </div>

@@ -76,8 +76,8 @@ export function TicketDetailClient({
   return (
     <div className="space-y-6">
       {/* Messages */}
-      <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] shadow-sm">
-        <div className="p-6 border-b border-black/[0.08] dark:border-[#30363D]">
+      <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-sm">
+        <div className="p-6 border-b border-[#E2E4E6] dark:border-[#30363D]">
           <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
             Conversation
           </h2>
@@ -145,7 +145,7 @@ export function TicketDetailClient({
       </div>
 
       {/* Reply Form */}
-      <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
+      <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6 shadow-sm">
         <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
           Répondre
         </h2>
@@ -166,7 +166,7 @@ export function TicketDetailClient({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               rows={5}
-              className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] resize-none"
+              className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] resize-none"
               placeholder="Votre réponse..."
               required
             />
@@ -179,7 +179,7 @@ export function TicketDetailClient({
               id="isInternal"
               checked={isInternal}
               onChange={(e) => setIsInternal(e.target.checked)}
-              className="w-4 h-4 rounded border-black/[0.08] dark:border-[#30363D] text-[#7C3AED] focus:ring-[#7C3AED]/20"
+              className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#7C3AED] focus:ring-[#7C3AED]/20"
             />
             <label htmlFor="isInternal" className="text-sm text-[#4E525A] dark:text-[#8B949E] cursor-pointer">
               Note interne (invisible au contact)

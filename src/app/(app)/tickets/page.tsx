@@ -75,9 +75,9 @@ export default async function TicketsPage() {
   let profilesMap: Record<string, { id: string; full_name: string }> = {}
 
   if (tickets && tickets.length > 0) {
-    const leadIds = Array.from(new Set(tickets.map((t: any) => t.lead_id).filter(Boolean))) as number[]
-    const companyIds = Array.from(new Set(tickets.map((t: any) => t.company_id).filter(Boolean))) as number[]
-    const assignedIds = Array.from(new Set(tickets.map((t: any) => t.assigned_to).filter(Boolean))) as string[]
+    const leadIds = Array.from(new Set(tickets.map((t) => t.lead_id).filter(Boolean))) as number[]
+    const companyIds = Array.from(new Set(tickets.map((t) => t.company_id).filter(Boolean))) as number[]
+    const assignedIds = Array.from(new Set(tickets.map((t) => t.assigned_to).filter(Boolean))) as string[]
 
     if (leadIds.length > 0) {
       const { data: leads } = await supabase
@@ -122,7 +122,7 @@ export default async function TicketsPage() {
   }
 
   // Transform the data for the client component
-  const transformedTickets = (tickets || []).map((ticket: any) => ({
+  const transformedTickets = (tickets || []).map((ticket) => ({
     id: ticket.id,
     uuid: ticket.uuid,
     subject: ticket.subject,

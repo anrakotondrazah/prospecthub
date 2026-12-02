@@ -201,7 +201,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
         <div className="lg:col-span-2 space-y-6">
           {/* Description */}
           {ticket.description && (
-            <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
+            <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6 shadow-sm">
               <h2 className="text-sm font-medium text-[#9BA0A6] dark:text-[#8B949E] mb-2">Description</h2>
               <p className="text-sm text-[#0D0F14] dark:text-[#E6EDF3] whitespace-pre-wrap">
                 {ticket.description}
@@ -221,7 +221,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
         {/* Sidebar */}
         <div className="space-y-6">
           {/* Details Card */}
-          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm space-y-4">
+          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6 shadow-sm space-y-4">
             <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
               Details
             </h2>

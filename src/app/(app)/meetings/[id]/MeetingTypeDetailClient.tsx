@@ -131,7 +131,7 @@ export function MeetingTypeDetailClient({
 
   if (!isEditing) {
     return (
-      <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
+      <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6 shadow-sm">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
             Actions
@@ -165,7 +165,7 @@ export function MeetingTypeDetailClient({
 
   // Edit form
   return (
-    <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
+    <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6 shadow-sm">
       <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-6">
         Modifier le type de meeting
       </h2>
@@ -192,7 +192,7 @@ export function MeetingTypeDetailClient({
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
+            className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
             placeholder="Nom du type de meeting"
             required
           />
@@ -207,7 +207,7 @@ export function MeetingTypeDetailClient({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={3}
-            className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] resize-none"
+            className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] resize-none"
             placeholder="Description du type de meeting..."
           />
         </div>
@@ -224,7 +224,7 @@ export function MeetingTypeDetailClient({
             min={5}
             max={480}
             step={5}
-            className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
+            className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
             required
           />
         </div>
@@ -238,7 +238,7 @@ export function MeetingTypeDetailClient({
             type="color"
             value={color}
             onChange={(e) => setColor(e.target.value)}
-            className="w-20 h-10 rounded-[10px] border border-black/[0.08] dark:border-[#30363D] cursor-pointer"
+            className="w-20 h-10 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] cursor-pointer"
           />
         </div>
 
@@ -250,7 +250,7 @@ export function MeetingTypeDetailClient({
           <select
             value={locationType}
             onChange={(e) => setLocationType(e.target.value)}
-            className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
+            className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
           >
             <option value="video">Visioconférence</option>
             <option value="phone">Téléphone</option>
@@ -268,7 +268,7 @@ export function MeetingTypeDetailClient({
             type="text"
             value={locationDetails}
             onChange={(e) => setLocationDetails(e.target.value)}
-            className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
+            className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
             placeholder="Lien Zoom, adresse, etc."
           />
         </div>
@@ -280,7 +280,7 @@ export function MeetingTypeDetailClient({
             id="isActive"
             checked={isActive}
             onChange={(e) => setIsActive(e.target.checked)}
-            className="w-4 h-4 rounded border-black/[0.08] dark:border-[#30363D] text-[#7C3AED] focus:ring-[#7C3AED]/20"
+            className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#7C3AED] focus:ring-[#7C3AED]/20"
           />
           <label htmlFor="isActive" className="text-sm text-[#4E525A] dark:text-[#8B949E] cursor-pointer">
             Actif (visible pour les réservations)
@@ -300,7 +300,7 @@ export function MeetingTypeDetailClient({
             type="button"
             onClick={handleCancel}
             disabled={isLoading}
-            className="px-4 py-2.5 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-[#30363D] text-[#0D0F14] dark:text-[#E6EDF3] rounded-[10px] text-sm font-medium hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors disabled:opacity-50"
+            className="px-4 py-2.5 bg-black/[0.03] dark:bg-white/[0.03] border border-[#E2E4E6] dark:border-[#30363D] text-[#0D0F14] dark:text-[#E6EDF3] rounded-[10px] text-sm font-medium hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors disabled:opacity-50"
           >
             Annuler
           </button>

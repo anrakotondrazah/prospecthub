@@ -154,7 +154,7 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
       </div>
 
       {/* Tabs */}
-      <div className="mb-6 border-b border-black/[0.08] dark:border-[#30363D]">
+      <div className="mb-6 border-b border-[#E2E4E6] dark:border-[#30363D]">
         <div className="flex gap-6">
           <button className="px-1 pb-3 text-sm font-medium border-b-2 border-[#7C3AED] text-[#7C3AED]">
             Details
@@ -168,7 +168,7 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
         <div className="lg:col-span-2 space-y-6">
           {/* Description */}
           {meetingType.description && (
-            <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
+            <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6 shadow-sm">
               <h2 className="text-sm font-medium text-[#9BA0A6] dark:text-[#8B949E] mb-2">Description</h2>
               <p className="text-sm text-[#0D0F14] dark:text-[#E6EDF3] whitespace-pre-wrap">
                 {meetingType.description}
@@ -177,8 +177,8 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
           )}
 
           {/* Availability */}
-          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] shadow-sm">
-            <div className="p-6 border-b border-black/[0.08] dark:border-[#30363D]">
+          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-sm">
+            <div className="p-6 border-b border-[#E2E4E6] dark:border-[#30363D]">
               <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                 Disponibilités
               </h2>
@@ -211,8 +211,8 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
           </div>
 
           {/* Recent Bookings */}
-          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] shadow-sm">
-            <div className="p-6 border-b border-black/[0.08] dark:border-[#30363D]">
+          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-sm">
+            <div className="p-6 border-b border-[#E2E4E6] dark:border-[#30363D]">
               <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                 Réservations récentes
               </h2>
@@ -281,7 +281,7 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
         {/* Sidebar */}
         <div className="space-y-6">
           {/* Booking Link */}
-          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm">
+          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6 shadow-sm">
             <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
               Lien de réservation
             </h2>
@@ -299,7 +299,7 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
           </div>
 
           {/* Settings Card */}
-          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6 shadow-sm space-y-4">
+          <div className="bg-white/80 dark:bg-[#0D1117]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6 shadow-sm space-y-4">
             <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
               Paramètres
             </h2>

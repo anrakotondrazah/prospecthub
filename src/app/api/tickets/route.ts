@@ -181,17 +181,21 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Extract fields with proper typing
+    // Extract fields with proper typing and length limits
     const bodyObj = body as Record<string, unknown>
     const subject = typeof bodyObj.subject === 'string' ? bodyObj.subject : null
-    const description = typeof bodyObj.description === 'string' ? bodyObj.description : null
+    // Limit description to 10000 chars (stack traces, logs may be long)
+    const rawDescription = typeof bodyObj.description === 'string' ? bodyObj.description : null
+    const description = rawDescription && rawDescription.length <= 10000 ? rawDescription : (rawDescription ? rawDescription.slice(0, 10000) : null)
     const priority = typeof bodyObj.priority === 'string' ? bodyObj.priority : null
     // Validate lead_id/company_id as integers
     const rawLeadId = bodyObj.contact_id ?? bodyObj.lead_id
     const finalLeadId = (typeof rawLeadId === 'number' && Number.isInteger(rawLeadId)) ? rawLeadId : null
     const rawCompanyId = bodyObj.company_id
     const finalCompanyId = (typeof rawCompanyId === 'number' && Number.isInteger(rawCompanyId)) ? rawCompanyId : null
-    const category = typeof bodyObj.category === 'string' ? bodyObj.category : null
+    // Limit category to 100 chars
+    const rawCategory = typeof bodyObj.category === 'string' ? bodyObj.category : null
+    const category = rawCategory && rawCategory.length <= 100 ? rawCategory : null
     const source = typeof bodyObj.source === 'string' ? bodyObj.source : null
 
     // Validate source is in allowed values to prevent rendering issues

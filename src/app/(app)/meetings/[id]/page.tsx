@@ -20,8 +20,32 @@ interface MeetingBooking {
   booker_email: string
   booker_phone: string | null
   scheduled_at: string
+  timezone: string | null
   status: string
   created_at: string
+}
+
+function formatBookingTime(scheduledAt: string, timezone: string | null): string {
+  try {
+    const tz = timezone || 'Europe/Paris'
+    return new Date(scheduledAt).toLocaleDateString('fr-FR', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: tz,
+    })
+  } catch {
+    return new Date(scheduledAt).toLocaleDateString('fr-FR', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Europe/Paris',
+    })
+  }
 }
 
 interface MeetingType {
@@ -102,7 +126,7 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
     .order('day_of_week', { ascending: true })
     .order('start_time', { ascending: true })
 
-  // Fetch recent bookings
+  // Fetch recent bookings with timezone for proper formatting
   const { data: bookings } = await supabase
     .from('meeting_bookings')
     .select(`
@@ -111,6 +135,7 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
       booker_email,
       booker_phone,
       scheduled_at,
+      timezone,
       status,
       created_at
     `)
@@ -221,7 +246,7 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
             <div className="p-6">
               {!bookings || bookings.length === 0 ? (
                 <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E]">
-                  Aucune réservation pour l'instant
+                  Aucune reservation pour l&apos;instant
                 </p>
               ) : (
                 <div className="space-y-3">
@@ -238,13 +263,7 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
                           {booking.booker_email}
                         </p>
                         <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mt-1">
-                          {new Date(booking.scheduled_at).toLocaleDateString('fr-FR', {
-                            day: 'numeric',
-                            month: 'long',
-                            year: 'numeric',
-                            hour: '2-digit',
-                            minute: '2-digit',
-                          })}
+                          {formatBookingTime(booking.scheduled_at, booking.timezone)}
                         </p>
                       </div>
                       <span
@@ -316,7 +335,7 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
             </div>
 
             <div>
-              <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">Réservation à l'avance</p>
+              <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">Reservation a l&apos;avance</p>
               <p className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{meetingType.max_days_ahead} jours</p>
             </div>
 

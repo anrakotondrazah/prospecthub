@@ -5,15 +5,15 @@ import { z } from 'zod'
 const updateMeetingTypeSchema = z.object({
   name: z.string().min(1).optional(),
   slug: z.string().min(1).regex(/^[a-z0-9-]+$/).optional(),
-  duration: z.number().min(5).max(480).optional(),
+  duration: z.number().int().min(5).max(480).optional(),
   description: z.string().nullable().optional(),
   color: z.string().regex(/^#[0-9A-F]{6}$/i).optional(),
   location_type: z.enum(['video', 'phone', 'in_person', 'custom']).optional(),
   location_details: z.string().nullable().optional(),
-  buffer_before: z.number().min(0).optional(),
-  buffer_after: z.number().min(0).optional(),
-  min_notice: z.number().min(0).optional(),
-  max_days_ahead: z.number().min(1).optional(),
+  buffer_before: z.number().int().min(0).max(1440).optional(),
+  buffer_after: z.number().int().min(0).max(1440).optional(),
+  min_notice: z.number().int().min(0).max(43200).optional(),
+  max_days_ahead: z.number().int().min(1).max(365).optional(),
   requires_confirmation: z.boolean().optional(),
   is_active: z.boolean().optional(),
 })
@@ -176,6 +176,13 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
         return NextResponse.json(
           { success: false, message: 'Ce slug est deja utilise. Choisissez un slug unique.' },
           { status: 409 }
+        )
+      }
+      // Handle no row found (PGRST116)
+      if (updateError.code === 'PGRST116') {
+        return NextResponse.json(
+          { success: false, message: 'Type de rendez-vous non trouve' },
+          { status: 404 }
         )
       }
       return NextResponse.json(

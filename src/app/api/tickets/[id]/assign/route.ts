@@ -43,14 +43,37 @@ export async function PUT(
       )
     }
 
-    const body = await request.json()
+    let body: unknown
+    try {
+      body = await request.json()
+    } catch {
+      return NextResponse.json(
+        { success: false, message: 'JSON invalide' },
+        { status: 400 }
+      )
+    }
 
-    // Validate assigned_to field
-    const { assigned_to } = body
+    // Validate body is object
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return NextResponse.json(
+        { success: false, message: 'Corps de requete invalide' },
+        { status: 400 }
+      )
+    }
 
-    if (!assigned_to) {
+    const { assigned_to } = body as Record<string, unknown>
+
+    // Validate assigned_to is a valid UUID
+    if (!assigned_to || typeof assigned_to !== 'string') {
       return NextResponse.json(
         { success: false, message: 'L\'utilisateur assigne est requis' },
+        { status: 400 }
+      )
+    }
+
+    if (!uuidRegex.test(assigned_to)) {
+      return NextResponse.json(
+        { success: false, message: 'Format UUID invalide pour assigned_to' },
         { status: 400 }
       )
     }

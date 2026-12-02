@@ -410,7 +410,8 @@ BEGIN
     END IF;
 
     -- Validate that start_time < end_time if both are set
-    IF v_override IS NOT NULL AND v_override.start_time IS NOT NULL AND
+    -- Check fields directly (not v_override IS NOT NULL which fails if any field is NULL)
+    IF v_override.start_time IS NOT NULL AND v_override.end_time IS NOT NULL AND
        v_override.start_time >= v_override.end_time THEN
       -- Invalid time range: ignore override
       v_override := NULL;
@@ -429,6 +430,8 @@ BEGIN
   -- 2. Custom override with no recurring slot for that day
   availability_windows AS (
     -- Case 1: Recurring slots for this day of week (may be modified by override)
+    -- Include recurring slots when: no override, reason-only override, or custom-time override
+    -- The CASE handles time replacement when override has custom times
     SELECT
       CASE
         WHEN v_override.start_time IS NOT NULL THEN v_override.start_time
@@ -442,7 +445,6 @@ BEGIN
     FROM meeting_slots ms
     WHERE ms.meeting_type_id = p_meeting_type_id
       AND ms.day_of_week = v_day_of_week
-      AND (v_override.id IS NULL OR v_override.start_time IS NOT NULL)
 
     UNION ALL
 

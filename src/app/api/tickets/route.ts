@@ -53,7 +53,24 @@ export async function GET(request: NextRequest) {
 
     const page = Math.max(1, parseInt(pageParam || '1', 10))
     const limit = Math.min(Math.max(1, parseInt(limitParam || '50', 10)), 100)
+
+    // Validate that computed values are safe integers
+    if (!Number.isSafeInteger(page) || !Number.isSafeInteger(limit)) {
+      return NextResponse.json(
+        { success: false, message: 'Valeurs de pagination hors limites' },
+        { status: 400 }
+      )
+    }
+
     const offset = (page - 1) * limit
+
+    // Validate offset doesn't overflow
+    if (!Number.isSafeInteger(offset) || offset < 0) {
+      return NextResponse.json(
+        { success: false, message: 'Page hors limites' },
+        { status: 400 }
+      )
+    }
 
     // Build query
     // Note: profiles table does not have email column - removed from select
@@ -150,6 +167,15 @@ export async function POST(request: NextRequest) {
 
     // Validate required fields
     const { subject, description, priority, contact_id, lead_id, company_id, category, source } = body
+
+    // Validate source is in allowed values to prevent rendering issues
+    const validSources = ['manual', 'email', 'chat', 'phone', 'api', 'form']
+    if (source && !validSources.includes(source)) {
+      return NextResponse.json(
+        { success: false, message: `Source invalide (valeurs acceptees: ${validSources.join(', ')})` },
+        { status: 400 }
+      )
+    }
 
     if (!subject || subject.trim().length === 0) {
       return NextResponse.json(

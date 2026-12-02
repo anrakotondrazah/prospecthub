@@ -2,10 +2,25 @@ import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 
+const timeSchema = z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/, 'Format de temps invalide (HH:MM)').refine((val) => {
+  const parts = val.split(':')
+  const hours = parseInt(parts[0], 10)
+  const minutes = parseInt(parts[1], 10)
+  return hours >= 0 && hours <= 23 && minutes >= 0 && minutes <= 59
+}, { message: 'Heure invalide' })
+
+function normalizeTime(time: string): string {
+  const parts = time.split(':')
+  if (parts.length === 2) {
+    return `${parts[0]}:${parts[1]}:00`
+  }
+  return time
+}
+
 const createSlotSchema = z.object({
-  day_of_week: z.number().min(0).max(6),
-  start_time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/, 'Format de temps invalide (HH:MM)'),
-  end_time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/, 'Format de temps invalide (HH:MM)'),
+  day_of_week: z.number().int().min(0).max(6),
+  start_time: timeSchema,
+  end_time: timeSchema,
   timezone: z.string().default('Europe/Paris'),
 })
 
@@ -141,22 +156,26 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     const data = validation.data
 
-    // Check time logic (end_time > start_time)
-    if (data.end_time <= data.start_time) {
+    // Normalize times to HH:MM:SS for consistent comparison
+    const normalizedStart = normalizeTime(data.start_time)
+    const normalizedEnd = normalizeTime(data.end_time)
+
+    // Check time logic (end_time > start_time) with normalized values
+    if (normalizedEnd <= normalizedStart) {
       return NextResponse.json(
         { success: false, message: 'L\'heure de fin doit etre apres l\'heure de debut' },
         { status: 400 }
       )
     }
 
-    // Insert slot
+    // Insert slot with normalized times
     const { data: slot, error: insertError } = await supabase
       .from('meeting_slots')
       .insert({
         meeting_type_id: id,
         day_of_week: data.day_of_week,
-        start_time: data.start_time,
-        end_time: data.end_time,
+        start_time: normalizedStart,
+        end_time: normalizedEnd,
         timezone: data.timezone,
       })
       .select()

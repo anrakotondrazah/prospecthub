@@ -5,15 +5,15 @@ import { z } from 'zod'
 const createMeetingTypeSchema = z.object({
   name: z.string().min(1, 'Le nom est obligatoire'),
   slug: z.string().min(1, 'Le slug est obligatoire').regex(/^[a-z0-9-]+$/, 'Le slug doit contenir uniquement des lettres minuscules, chiffres et tirets'),
-  duration: z.number().min(5).max(480),
+  duration: z.number().int().min(5).max(480),
   description: z.string().optional(),
   color: z.string().regex(/^#[0-9A-F]{6}$/i, 'Couleur invalide').default('#7C3AED'),
   location_type: z.enum(['video', 'phone', 'in_person', 'custom']).default('video'),
   location_details: z.string().optional(),
-  buffer_before: z.number().min(0).default(0),
-  buffer_after: z.number().min(0).default(0),
-  min_notice: z.number().min(0).default(60),
-  max_days_ahead: z.number().min(1).default(60),
+  buffer_before: z.number().int().min(0).max(1440).default(0),
+  buffer_after: z.number().int().min(0).max(1440).default(0),
+  min_notice: z.number().int().min(0).max(43200).default(60),
+  max_days_ahead: z.number().int().min(1).max(365).default(60),
   requires_confirmation: z.boolean().default(false),
 })
 

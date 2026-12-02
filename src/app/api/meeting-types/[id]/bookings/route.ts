@@ -3,7 +3,10 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 
 const createBookingSchema = z.object({
-  scheduled_at: z.string(),
+  scheduled_at: z.string().datetime({ offset: true, message: 'Format datetime invalide (ISO 8601 avec offset requis)' }).refine(
+    (val) => !isNaN(Date.parse(val)),
+    { message: 'Date invalide' }
+  ),
   booker_name: z.string().min(1, 'Le nom est obligatoire'),
   booker_email: z.string().email('Email invalide'),
   booker_phone: z.string().optional(),
@@ -171,7 +174,15 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       )
     }
 
-    const body = await request.json()
+    let body: unknown
+    try {
+      body = await request.json()
+    } catch {
+      return NextResponse.json(
+        { success: false, message: 'JSON invalide' },
+        { status: 400 }
+      )
+    }
 
     // Validate with zod
     const validation = createBookingSchema.safeParse(body)

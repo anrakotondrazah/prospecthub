@@ -43,7 +43,7 @@ export async function GET(
       )
     }
 
-    // Fetch ticket with related data
+    // Fetch ticket with related data (use maybeSingle to distinguish error from no row)
     // Note: profiles has first_name, last_name (no full_name)
     // Note: leads has first_name, last_name, email (no name)
     const { data: ticket, error: fetchError } = await supabase
@@ -58,9 +58,17 @@ export async function GET(
       `)
       .eq('uuid', ticketId)
       .eq('organization_id', profile.organization_id)
-      .single()
+      .maybeSingle()
 
-    if (fetchError || !ticket) {
+    if (fetchError) {
+      console.error('Error fetching ticket:', fetchError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la recuperation du ticket' },
+        { status: 500 }
+      )
+    }
+
+    if (!ticket) {
       return NextResponse.json(
         { success: false, message: 'Ticket non trouve' },
         { status: 404 }
@@ -134,20 +142,26 @@ export async function PUT(
       }
     }
 
-    // Validate status
-    if (updateData.status && !['open', 'pending', 'in_progress', 'resolved', 'closed'].includes(updateData.status as string)) {
-      return NextResponse.json(
-        { success: false, message: 'Statut invalide (open, pending, in_progress, resolved, closed)' },
-        { status: 400 }
-      )
+    // Validate status (check presence separately from enum membership)
+    if (updateData.status !== undefined) {
+      const status = updateData.status as string
+      if (!status || !['open', 'pending', 'in_progress', 'resolved', 'closed'].includes(status)) {
+        return NextResponse.json(
+          { success: false, message: 'Statut invalide (open, pending, in_progress, resolved, closed)' },
+          { status: 400 }
+        )
+      }
     }
 
-    // Validate priority
-    if (updateData.priority && !['low', 'medium', 'high', 'urgent'].includes(updateData.priority as string)) {
-      return NextResponse.json(
-        { success: false, message: 'Priorite invalide (low, medium, high, urgent)' },
-        { status: 400 }
-      )
+    // Validate priority (check presence separately from enum membership)
+    if (updateData.priority !== undefined) {
+      const priority = updateData.priority as string
+      if (!priority || !['low', 'medium', 'high', 'urgent'].includes(priority)) {
+        return NextResponse.json(
+          { success: false, message: 'Priorite invalide (low, medium, high, urgent)' },
+          { status: 400 }
+        )
+      }
     }
 
     // Validate assigned_to belongs to same organization (security: prevent cross-org assignment)

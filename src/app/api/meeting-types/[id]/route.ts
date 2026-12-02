@@ -171,6 +171,13 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
 
     if (updateError) {
       console.error('Error updating meeting type:', updateError)
+      // Handle unique constraint violation (slug must be globally unique)
+      if (updateError.code === '23505') {
+        return NextResponse.json(
+          { success: false, message: 'Ce slug est deja utilise. Choisissez un slug unique.' },
+          { status: 409 }
+        )
+      }
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la mise a jour du type de rendez-vous' },
         { status: 500 }

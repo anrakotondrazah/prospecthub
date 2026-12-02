@@ -37,6 +37,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
   const [selectedSlot, setSelectedSlot] = useState<TimeSlot | null>(null)
   const [availableSlots, setAvailableSlots] = useState<TimeSlot[]>([])
   const [isLoadingSlots, setIsLoadingSlots] = useState(false)
+  const [slotsLoadError, setSlotsLoadError] = useState(false)
 
   // Form state
   const [name, setName] = useState('')
@@ -113,6 +114,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
 
     const loadSlots = async () => {
       setIsLoadingSlots(true)
+      setSlotsLoadError(false)
       try {
         // Format date to YYYY-MM-DD using local date components (not UTC)
         // toISOString() converts to UTC which can shift the date
@@ -132,6 +134,13 @@ export function BookingClient({ meetingType }: BookingClientProps) {
 
         if (!result.success) throw new Error(result.message)
 
+        // Handle slots_load_failed from API
+        if (result.slots_load_failed) {
+          setSlotsLoadError(true)
+          setAvailableSlots([])
+          return
+        }
+
         const slots: TimeSlot[] = (result.available_slots || []).map((slot: ApiSlot) => ({
           start: new Date(slot.slot_start),
           end: new Date(slot.slot_end),
@@ -146,6 +155,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
         // Ignore abort errors (expected when date changes)
         if (err instanceof Error && err.name === 'AbortError') return
         console.error('Error loading slots:', err)
+        setSlotsLoadError(true)
         setAvailableSlots([])
       } finally {
         // Only set loading false if this is still the current request
@@ -362,11 +372,23 @@ export function BookingClient({ meetingType }: BookingClientProps) {
 
               {isLoadingSlots ? (
                 <div className="text-center py-8">
-                  <div className="inline-block w-6 h-6 border-2 border-[#7C3AED] border-t-transparent rounded-full animate-spin" />
+                  <div className="inline-block w-6 h-6 border-2 border-[#7C3AED] border-t-transparent rounded-full animate-spin" role="status" aria-label="Chargement" />
+                </div>
+              ) : slotsLoadError ? (
+                <div className="text-center py-4">
+                  <p className="text-sm text-[#B42318] mb-2">
+                    Erreur lors du chargement des creneaux
+                  </p>
+                  <button
+                    onClick={() => setSelectedDate(new Date(selectedDate))}
+                    className="text-sm text-[#7C3AED] hover:underline"
+                  >
+                    Reessayer
+                  </button>
                 </div>
               ) : availableSlots.length === 0 ? (
                 <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E]">
-                  Aucun créneau disponible ce jour
+                  Aucun creneau disponible ce jour
                 </p>
               ) : (
                 <div className="grid grid-cols-2 gap-2 max-h-[200px] overflow-y-auto">
@@ -404,10 +426,11 @@ export function BookingClient({ meetingType }: BookingClientProps) {
                 )}
 
                 <div>
-                  <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
+                  <label htmlFor="booking-name" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
                     Nom complet *
                   </label>
                   <input
+                    id="booking-name"
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -418,10 +441,11 @@ export function BookingClient({ meetingType }: BookingClientProps) {
                 </div>
 
                 <div>
-                  <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
+                  <label htmlFor="booking-email" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
                     Email *
                   </label>
                   <input
+                    id="booking-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -432,10 +456,11 @@ export function BookingClient({ meetingType }: BookingClientProps) {
                 </div>
 
                 <div>
-                  <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
-                    Téléphone
+                  <label htmlFor="booking-phone" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
+                    Telephone
                   </label>
                   <input
+                    id="booking-phone"
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}

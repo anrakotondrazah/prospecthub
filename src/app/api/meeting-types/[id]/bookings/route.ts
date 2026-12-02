@@ -29,6 +29,7 @@ const createBookingSchema = z.object({
     z.union([z.string().max(2000), z.number(), z.boolean(), z.null()])
   ).refine(obj => !obj || Object.keys(obj).length <= 50, 'Trop de reponses').optional(),
   notes: z.string().max(5000, 'Notes trop longues').optional(),
+  idempotency_key: z.string().uuid().optional(),
 })
 
 type RouteParams = {
@@ -223,6 +224,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
         p_timezone: data.timezone,
         p_responses: data.responses || {},
         p_notes: data.notes || null,
+        p_idempotency_key: data.idempotency_key || null,
       })
 
     if (rpcError) {

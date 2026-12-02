@@ -16,6 +16,10 @@ const createPublicBookingSchema = z.object({
     z.union([z.string().max(2000), z.number(), z.boolean(), z.null()])
   ).refine(obj => !obj || Object.keys(obj).length <= 50, 'Trop de reponses').optional(),
   notes: z.string().max(5000, 'Notes trop longues').optional(),
+  // Client-generated UUID for retry safety (prevents duplicate bookings)
+  idempotency_key: z.string().uuid().optional(),
+  // Organization ID from GET response - prevents stale page submitting to wrong org
+  expected_organization_id: z.number().int().positive().optional(),
 })
 
 // Schema for validating SQL function return
@@ -43,10 +47,12 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     // No auth required for public booking page
 
     // Get meeting type by slug (slugs are globally unique per migration 022)
+    // Include organization_id for stale-page protection (client must echo it back in POST)
     const { data: meetingType, error: fetchError } = await supabase
       .from('meeting_types')
       .select(`
         id,
+        organization_id,
         name,
         slug,
         description,
@@ -128,9 +134,10 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     // No auth required for public booking
 
     // Get meeting type by slug (slugs are globally unique)
+    // Include organization_id for stale-page protection
     const { data: meetingType, error: fetchError } = await supabase
       .from('meeting_types')
-      .select('id, min_notice, max_days_ahead, requires_confirmation')
+      .select('id, organization_id, min_notice, max_days_ahead, requires_confirmation')
       .eq('slug', slug)
       .eq('is_active', true)
       .single()
@@ -163,8 +170,18 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     const data = validation.data
 
+    // Stale page protection: if client provided expected_organization_id, verify it matches
+    // This prevents submitting personal data to wrong org if slug was reassigned
+    if (data.expected_organization_id !== undefined && data.expected_organization_id !== meetingType.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Cette page de reservation est obsolete. Veuillez actualiser.' },
+        { status: 409 }
+      )
+    }
+
     // Use SECURITY DEFINER function to create booking atomically
     // This prevents race conditions and handles all validation server-side
+    // Pass idempotency_key if provided to enable safe retries
     const { data: result, error: rpcError } = await supabase
       .rpc('create_public_booking', {
         p_meeting_type_id: meetingType.id,
@@ -175,6 +192,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
         p_timezone: data.timezone,
         p_responses: data.responses || {},
         p_notes: data.notes || null,
+        p_idempotency_key: data.idempotency_key || null,
       })
 
     if (rpcError) {

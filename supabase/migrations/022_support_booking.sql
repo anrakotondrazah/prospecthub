@@ -171,8 +171,15 @@ CREATE TABLE IF NOT EXISTS meeting_bookings (
   google_event_id TEXT,
   outlook_event_id TEXT,
 
+  -- Idempotency key for retry safety (client-generated UUID)
+  -- Prevents duplicate bookings when retrying after network failure
+  idempotency_key UUID,
+
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+  -- Unique constraint on idempotency_key (nullable, so only enforced when set)
+  CONSTRAINT meeting_bookings_idempotency_key_unique UNIQUE (idempotency_key)
 );
 
 -- Date overrides (block specific dates or modify hours)
@@ -620,6 +627,7 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp;
 
 -- Function to create booking with conflict check (atomic, for public API)
+-- p_idempotency_key: Optional client-generated UUID to prevent duplicate bookings on retry
 CREATE OR REPLACE FUNCTION create_public_booking(
   p_meeting_type_id UUID,
   p_scheduled_at TIMESTAMPTZ,
@@ -628,12 +636,14 @@ CREATE OR REPLACE FUNCTION create_public_booking(
   p_booker_phone TEXT DEFAULT NULL,
   p_timezone TEXT DEFAULT 'Europe/Paris',
   p_responses JSONB DEFAULT '{}'::jsonb,
-  p_notes TEXT DEFAULT NULL
+  p_notes TEXT DEFAULT NULL,
+  p_idempotency_key UUID DEFAULT NULL
 )
 RETURNS JSONB AS $$
 DECLARE
   v_meeting_type meeting_types%ROWTYPE;
   v_booking meeting_bookings%ROWTYPE;
+  v_existing_booking meeting_bookings%ROWTYPE;
   v_contact_id INT;  -- leads.id is INT, not UUID
   v_first_name TEXT;
   v_last_name TEXT;
@@ -645,6 +655,27 @@ DECLARE
 BEGIN
   -- Lock to prevent race conditions
   PERFORM pg_advisory_xact_lock(hashtext('booking_' || p_meeting_type_id::TEXT));
+
+  -- Check for existing booking with same idempotency key (retry detection)
+  IF p_idempotency_key IS NOT NULL THEN
+    SELECT * INTO v_existing_booking FROM meeting_bookings
+    WHERE idempotency_key = p_idempotency_key;
+
+    IF FOUND THEN
+      -- Return existing booking (idempotent retry)
+      RETURN jsonb_build_object(
+        'success', true,
+        'booking', jsonb_build_object(
+          'id', v_existing_booking.id,
+          'scheduled_at', v_existing_booking.scheduled_at,
+          'duration', v_existing_booking.duration,
+          'status', v_existing_booking.status,
+          'requires_confirmation', v_existing_booking.status = 'pending'
+        ),
+        'idempotent_retry', true
+      );
+    END IF;
+  END IF;
 
   -- Get meeting type
   SELECT * INTO v_meeting_type FROM meeting_types
@@ -729,14 +760,14 @@ BEGIN
     booker_name, booker_email, booker_phone,
     scheduled_at, duration, timezone,
     location_type, location_details,
-    status, responses, notes
+    status, responses, notes, idempotency_key
   ) VALUES (
     p_meeting_type_id, v_meeting_type.organization_id, v_contact_id,
     p_booker_name, p_booker_email, p_booker_phone,
     p_scheduled_at, v_meeting_type.duration, p_timezone,
     v_meeting_type.location_type, v_meeting_type.location_details,
     CASE WHEN v_meeting_type.requires_confirmation THEN 'pending' ELSE 'confirmed' END,
-    p_responses, p_notes
+    p_responses, p_notes, p_idempotency_key
   ) RETURNING * INTO v_booking;
 
   RETURN jsonb_build_object(
@@ -813,14 +844,15 @@ BEGIN
     RETURN jsonb_build_object('success', false, 'error', 'Meeting type not found');
   END IF;
 
-  -- Lock and check future active bookings
+  -- Lock and check active bookings (including in-progress ones)
   -- The advisory lock prevents concurrent booking creation
   -- FOR UPDATE on the bookings prevents concurrent status changes (confirm/cancel)
   -- This serializes deletion with any booking status change
+  -- Use booking_end instead of scheduled_at to protect ongoing meetings
   SELECT EXISTS (
     SELECT 1 FROM meeting_bookings
     WHERE meeting_type_id = p_meeting_type_id
-      AND scheduled_at >= NOW()
+      AND booking_end >= NOW()
       AND status IN ('pending', 'confirmed')
     FOR UPDATE
   ) INTO v_has_future_bookings;
@@ -871,3 +903,51 @@ CREATE TRIGGER update_meeting_types_updated_at
 CREATE TRIGGER update_meeting_bookings_updated_at
   BEFORE UPDATE ON meeting_bookings
   FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+-- =====================================================
+-- MIGRATE LEGACY TICKET_COMMENTS TO TICKET_MESSAGES
+-- =====================================================
+-- This copies existing ticket_comments to the new ticket_messages table
+-- The old table is preserved for backwards compatibility but new code uses ticket_messages
+
+DO $$
+DECLARE
+  v_migrated_count INT := 0;
+BEGIN
+  -- Only migrate if ticket_comments table exists and has data
+  IF EXISTS (
+    SELECT 1 FROM information_schema.tables
+    WHERE table_name = 'ticket_comments' AND table_schema = 'public'
+  ) THEN
+    -- Insert legacy comments into ticket_messages (only if not already migrated)
+    INSERT INTO ticket_messages (
+      ticket_id,
+      sender_id,
+      sender_type,
+      message,
+      is_internal,
+      created_at
+    )
+    SELECT
+      tc.ticket_id,
+      tc.user_id,
+      CASE WHEN tc.user_id IS NULL THEN 'system' ELSE 'agent' END,
+      tc.content,
+      COALESCE(tc.is_internal, false),
+      tc.created_at
+    FROM ticket_comments tc
+    WHERE NOT EXISTS (
+      -- Avoid duplicates by checking if message with same content and time exists
+      SELECT 1 FROM ticket_messages tm
+      WHERE tm.ticket_id = tc.ticket_id
+        AND tm.message = tc.content
+        AND tm.created_at = tc.created_at
+    );
+
+    GET DIAGNOSTICS v_migrated_count = ROW_COUNT;
+
+    IF v_migrated_count > 0 THEN
+      RAISE NOTICE 'Migrated % legacy ticket comments to ticket_messages', v_migrated_count;
+    END IF;
+  END IF;
+END $$;

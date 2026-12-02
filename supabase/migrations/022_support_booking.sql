@@ -694,6 +694,14 @@ BEGIN
     END IF;
   END IF;
 
+  -- Defense-in-depth: validate booker inputs (API validates with Zod, but RPC can be called directly)
+  IF trim(COALESCE(p_booker_name, '')) = '' THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Booker name is required');
+  END IF;
+  IF p_booker_email IS NULL OR p_booker_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Valid email is required');
+  END IF;
+
   -- Get meeting type with row lock to prevent duration changes during booking
   -- This ensures get_available_slots and the insert use the same duration value
   SELECT * INTO v_meeting_type FROM meeting_types

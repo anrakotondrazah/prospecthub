@@ -6,6 +6,7 @@ export const instant = false
 
 interface MeetingType {
   id: string
+  organization_id: number
   name: string
   slug: string
   description: string | null

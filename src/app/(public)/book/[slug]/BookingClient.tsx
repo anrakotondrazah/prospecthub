@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 
 interface MeetingType {
   id: string
+  organization_id: number
   name: string
   slug: string
   description: string | null
@@ -213,6 +214,9 @@ export function BookingClient({ meetingType }: BookingClientProps) {
           booker_email: email.trim(),
           booker_phone: phone.trim() || undefined,
           timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+          idempotency_key: crypto.randomUUID(),
+          expected_organization_id: meetingType.organization_id,
+          expected_meeting_type_id: meetingType.id,
         }),
       })
 

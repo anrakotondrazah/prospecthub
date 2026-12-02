@@ -55,6 +55,10 @@ CREATE TABLE IF NOT EXISTS ticket_messages (
   is_read BOOLEAN DEFAULT false,
   read_at TIMESTAMPTZ,
 
+  -- Idempotency for retry safety (scoped to ticket + sender)
+  idempotency_key UUID,
+  CONSTRAINT ticket_messages_idempotency_unique UNIQUE (ticket_id, sender_id, idempotency_key),
+
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
@@ -677,9 +681,11 @@ BEGIN
     END IF;
   END IF;
 
-  -- Get meeting type
+  -- Get meeting type with row lock to prevent duration changes during booking
+  -- This ensures get_available_slots and the insert use the same duration value
   SELECT * INTO v_meeting_type FROM meeting_types
-  WHERE id = p_meeting_type_id AND is_active = true;
+  WHERE id = p_meeting_type_id AND is_active = true
+  FOR UPDATE;
 
   IF NOT FOUND THEN
     RETURN jsonb_build_object('success', false, 'error', 'Meeting type not found or inactive');
@@ -740,8 +746,13 @@ BEGIN
   END IF;
 
   -- Parse name and truncate to fit lead columns (100 chars max)
+  -- Only extract last name if there is a space separator (single-word names like "Cher" should have NULL last_name)
   v_first_name := LEFT(split_part(p_booker_name, ' ', 1), 100);
-  v_last_name := LEFT(NULLIF(trim(substring(p_booker_name from position(' ' in p_booker_name))), ''), 100);
+  v_last_name := CASE
+    WHEN position(' ' in p_booker_name) > 0
+    THEN LEFT(trim(substring(p_booker_name from position(' ' in p_booker_name) + 1)), 100)
+    ELSE NULL
+  END;
 
   -- Find or create contact
   SELECT id INTO v_contact_id FROM leads

@@ -20,6 +20,8 @@ const createPublicBookingSchema = z.object({
   idempotency_key: z.string().uuid().optional(),
   // Organization ID from GET response - prevents stale page submitting to wrong org
   expected_organization_id: z.number().int().positive().optional(),
+  // Meeting type ID from GET response - prevents slug reuse attacks within same org
+  expected_meeting_type_id: z.string().uuid().optional(),
 })
 
 // Schema for validating SQL function return
@@ -173,6 +175,15 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     // Stale page protection: if client provided expected_organization_id, verify it matches
     // This prevents submitting personal data to wrong org if slug was reassigned
     if (data.expected_organization_id !== undefined && data.expected_organization_id !== meetingType.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Cette page de reservation est obsolete. Veuillez actualiser.' },
+        { status: 409 }
+      )
+    }
+
+    // Additional stale page protection: verify meeting type ID matches
+    // This prevents slug reuse attacks within the same organization
+    if (data.expected_meeting_type_id !== undefined && data.expected_meeting_type_id !== meetingType.id) {
       return NextResponse.json(
         { success: false, message: 'Cette page de reservation est obsolete. Veuillez actualiser.' },
         { status: 409 }

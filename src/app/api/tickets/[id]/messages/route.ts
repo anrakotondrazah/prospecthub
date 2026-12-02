@@ -161,7 +161,15 @@ export async function POST(
       )
     }
 
-    const { message, is_internal } = body as Record<string, unknown>
+    const { message, is_internal, idempotency_key } = body as Record<string, unknown>
+
+    // Validate idempotency_key is UUID if present (reuse uuidRegex from above)
+    if (idempotency_key !== undefined && (typeof idempotency_key !== 'string' || !uuidRegex.test(idempotency_key))) {
+      return NextResponse.json(
+        { success: false, message: 'idempotency_key doit etre un UUID valide' },
+        { status: 400 }
+      )
+    }
 
     // Validate message is string
     if (typeof message !== 'string') {
@@ -186,6 +194,25 @@ export async function POST(
       )
     }
 
+    // Check for existing message with same idempotency_key (retry safety)
+    if (idempotency_key) {
+      const { data: existingMessage } = await supabase
+        .from('ticket_messages')
+        .select('id, ticket_id, sender_id, sender_type, message, is_internal, created_at, sender:profiles(id, first_name, last_name)')
+        .eq('ticket_id', ticket.id)
+        .eq('sender_id', user.id)
+        .eq('idempotency_key', idempotency_key)
+        .single()
+
+      if (existingMessage) {
+        return NextResponse.json({
+          success: true,
+          message: existingMessage,
+          idempotent_replay: true,
+        })
+      }
+    }
+
     // Insert message (ticket_id is INT, use ticket.id from previous query)
     const { data: newMessage, error: insertError } = await supabase
       .from('ticket_messages')
@@ -196,6 +223,7 @@ export async function POST(
         message: message.trim(),
         is_internal: is_internal === true,
         is_read: false,
+        idempotency_key: idempotency_key || null,
       })
       .select('id, ticket_id, sender_id, sender_type, message, is_internal, created_at, sender:profiles(id, first_name, last_name)')
       .single()

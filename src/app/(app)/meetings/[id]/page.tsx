@@ -228,7 +228,7 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
                           {DAY_LABELS[slot.day_of_week]}
                         </p>
                         <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">
-                          {slot.start_time.substring(0, 5)} - {slot.end_time.substring(0, 5)}
+                          {slot.start_time.substring(0, 5)} - {slot.end_time.substring(0, 5)} ({slot.timezone})
                         </p>
                       </div>
                     </div>

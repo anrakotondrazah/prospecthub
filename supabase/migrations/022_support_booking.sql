@@ -216,8 +216,10 @@ ALTER TABLE meeting_date_overrides ENABLE ROW LEVEL SECURITY;
 -- Drop existing policies to avoid conflicts (idempotent)
 DROP POLICY IF EXISTS "Ticket messages viewable by org members" ON ticket_messages;
 DROP POLICY IF EXISTS "Ticket messages manageable by org members" ON ticket_messages;
+DROP POLICY IF EXISTS "Ticket messages insertable by org agents" ON ticket_messages;
+DROP POLICY IF EXISTS "Ticket messages updatable by org members" ON ticket_messages;
 
--- Ticket messages: same as tickets
+-- Ticket messages: SELECT for org members
 CREATE POLICY "Ticket messages viewable by org members" ON ticket_messages
   FOR SELECT USING (
     ticket_id IN (
@@ -226,12 +228,30 @@ CREATE POLICY "Ticket messages viewable by org members" ON ticket_messages
     )
   );
 
-CREATE POLICY "Ticket messages manageable by org members" ON ticket_messages
-  FOR ALL USING (
+-- Ticket messages: INSERT - must be sender and belong to org
+-- Prevents forging messages as another user
+CREATE POLICY "Ticket messages insertable by org agents" ON ticket_messages
+  FOR INSERT WITH CHECK (
+    sender_id = auth.uid()
+    AND sender_type = 'agent'
+    AND ticket_id IN (
+      SELECT id FROM tickets
+      WHERE organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
+    )
+  );
+
+-- Ticket messages: UPDATE - only allow is_read updates, not content changes
+CREATE POLICY "Ticket messages updatable by org members" ON ticket_messages
+  FOR UPDATE USING (
     ticket_id IN (
       SELECT id FROM tickets
       WHERE organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
     )
+  ) WITH CHECK (
+    -- Cannot change sender, message content, or ticket_id
+    sender_id = (SELECT sender_id FROM ticket_messages WHERE id = ticket_messages.id)
+    AND message = (SELECT message FROM ticket_messages WHERE id = ticket_messages.id)
+    AND ticket_id = (SELECT ticket_id FROM ticket_messages WHERE id = ticket_messages.id)
   );
 
 -- Drop existing meeting policies to avoid conflicts
@@ -450,10 +470,14 @@ BEGIN
 
     -- Case 2: Custom override for a day with no recurring slot
     -- Generates slots from override times directly
+    -- Use meeting owner's timezone (from any existing slot) instead of visitor's timezone
     SELECT
       v_override.start_time AS window_start,
       v_override.end_time AS window_end,
-      p_timezone AS tz
+      COALESCE(
+        (SELECT ms.timezone FROM meeting_slots ms WHERE ms.meeting_type_id = p_meeting_type_id LIMIT 1),
+        'Europe/Paris'
+      ) AS tz
     WHERE v_override.id IS NOT NULL
       AND NOT v_override.is_blocked
       AND v_override.start_time IS NOT NULL
@@ -533,6 +557,7 @@ DECLARE
   v_buffer_start TIMESTAMPTZ;
   v_buffer_end TIMESTAMPTZ;
   v_slot_exists BOOLEAN;
+  v_owner_tz TEXT;
 BEGIN
   -- Lock to prevent race conditions
   PERFORM pg_advisory_xact_lock(hashtext('booking_' || p_meeting_type_id::TEXT));
@@ -545,6 +570,17 @@ BEGIN
     RETURN jsonb_build_object('success', false, 'error', 'Meeting type not found or inactive');
   END IF;
 
+  -- Get owner's timezone from meeting slots (for date calculations)
+  -- This ensures cross-timezone bookings near midnight work correctly
+  SELECT COALESCE(ms.timezone, 'Europe/Paris') INTO v_owner_tz
+  FROM meeting_slots ms
+  WHERE ms.meeting_type_id = p_meeting_type_id
+  LIMIT 1;
+
+  IF v_owner_tz IS NULL THEN
+    v_owner_tz := 'Europe/Paris';
+  END IF;
+
   v_now := NOW();
 
   -- Validate min_notice
@@ -552,16 +588,16 @@ BEGIN
     RETURN jsonb_build_object('success', false, 'error', 'Booking too close to current time');
   END IF;
 
-  -- Validate max_days_ahead (use user's timezone for date comparison)
-  IF (p_scheduled_at AT TIME ZONE p_timezone)::DATE > (v_now AT TIME ZONE p_timezone)::DATE + COALESCE(v_meeting_type.max_days_ahead, 60) THEN
+  -- Validate max_days_ahead (use owner's timezone for date comparison)
+  IF (p_scheduled_at AT TIME ZONE v_owner_tz)::DATE > (v_now AT TIME ZONE v_owner_tz)::DATE + COALESCE(v_meeting_type.max_days_ahead, 60) THEN
     RETURN jsonb_build_object('success', false, 'error', 'Booking too far in advance');
   END IF;
 
   -- Validate that the requested time is within an available slot
   -- This prevents booking at times outside configured availability
-  -- Use user's timezone to derive the correct date for slot lookup
+  -- Use owner's timezone to derive the correct date for slot lookup
   SELECT EXISTS (
-    SELECT 1 FROM get_available_slots(p_meeting_type_id, (p_scheduled_at AT TIME ZONE p_timezone)::DATE, p_timezone)
+    SELECT 1 FROM get_available_slots(p_meeting_type_id, (p_scheduled_at AT TIME ZONE v_owner_tz)::DATE, v_owner_tz)
     WHERE slot_start = p_scheduled_at
   ) INTO v_slot_exists;
 

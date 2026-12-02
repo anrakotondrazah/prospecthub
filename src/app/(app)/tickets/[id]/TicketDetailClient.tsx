@@ -20,6 +20,7 @@ interface TicketMessage {
 interface TicketDetailClientProps {
   ticketId: string
   messages: TicketMessage[]
+  messagesLoadFailed?: boolean
   organizationId: number
   userId: string
 }
@@ -27,6 +28,7 @@ interface TicketDetailClientProps {
 export function TicketDetailClient({
   ticketId,
   messages,
+  messagesLoadFailed = false,
   organizationId,
   userId,
 }: TicketDetailClientProps) {
@@ -84,7 +86,19 @@ export function TicketDetailClient({
         </div>
 
         <div className="p-6 space-y-4 max-h-[600px] overflow-y-auto">
-          {messages.length === 0 ? (
+          {messagesLoadFailed ? (
+            <div className="text-center py-8">
+              <p className="text-sm text-[#B42318] mb-2">
+                Erreur lors du chargement des messages
+              </p>
+              <button
+                onClick={() => window.location.reload()}
+                className="text-sm text-[#7C3AED] hover:underline"
+              >
+                Reessayer
+              </button>
+            </div>
+          ) : messages.length === 0 ? (
             <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E] text-center py-8">
               Aucun message pour l'instant
             </p>
@@ -159,10 +173,11 @@ export function TicketDetailClient({
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Message */}
           <div>
-            <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
+            <label htmlFor="ticket-message" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
               Message *
             </label>
             <textarea
+              id="ticket-message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               rows={5}

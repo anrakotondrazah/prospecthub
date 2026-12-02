@@ -115,7 +115,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
   }
 
   // Fetch messages using ticket.id (INT), not UUID
-  const { data: messages } = await supabase
+  const { data: messages, error: messagesError } = await supabase
     .from('ticket_messages')
     .select(`
       id,
@@ -127,6 +127,9 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
     `)
     .eq('ticket_id', ticket.id)
     .order('created_at', { ascending: true })
+
+  // Track if messages failed to load (vs empty conversation)
+  const messagesLoadFailed = !!messagesError
 
   // Fetch sender profiles for messages
   const messageSenderIds = messages?.map(m => m.sender_id).filter(Boolean) as string[] || []
@@ -216,6 +219,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
           <TicketDetailClient
             ticketId={ticket.uuid}
             messages={messagesWithSenders}
+            messagesLoadFailed={messagesLoadFailed}
             organizationId={orgId}
             userId={user.id}
           />

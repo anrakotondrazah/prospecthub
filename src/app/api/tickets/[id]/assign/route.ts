@@ -76,14 +76,14 @@ export async function PUT(
       )
     }
 
-    // Update ticket assignment
+    // Update ticket assignment (use maybeSingle so zero rows reach 404 branch)
     const { data: ticket, error: updateError } = await supabase
       .from('tickets')
       .update({ assigned_to })
       .eq('uuid', ticketId)
       .eq('organization_id', profile.organization_id)
       .select('*, assigned_to_profile:profiles!tickets_assigned_to_fkey(id, first_name, last_name)')
-      .single()
+      .maybeSingle()
 
     if (updateError) {
       console.error('Error assigning ticket:', updateError)

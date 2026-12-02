@@ -36,10 +36,8 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
     // No auth required for public booking page
 
-    // Get meeting type by slug
-    // Note: slug is unique per org, so multiple orgs may share the same slug
-    // We use limit(1) + order to get deterministic result, and suggest org-specific URLs in future
-    const { data: meetingTypes, error: fetchError } = await supabase
+    // Get meeting type by slug (slugs are globally unique per migration 022)
+    const { data: meetingType, error: fetchError } = await supabase
       .from('meeting_types')
       .select(`
         id,
@@ -69,10 +67,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       `)
       .eq('slug', slug)
       .eq('is_active', true)
-      .order('created_at', { ascending: true })
-      .limit(1)
-
-    const meetingType = meetingTypes?.[0]
+      .single()
 
     if (fetchError || !meetingType) {
       return NextResponse.json(
@@ -86,6 +81,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     const date = searchParams.get('date')
 
     let availableSlots = null
+    let slotsLoadFailed = false
     if (date) {
       // Call the SQL function to get available slots
       const { data: slots, error: slotsError } = await supabase
@@ -95,7 +91,10 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
           p_timezone: searchParams.get('timezone') || 'Europe/Paris',
         })
 
-      if (!slotsError) {
+      if (slotsError) {
+        console.error('Error getting available slots:', slotsError)
+        slotsLoadFailed = true
+      } else {
         availableSlots = slots
       }
     }
@@ -104,6 +103,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       success: true,
       meeting_type: meetingType,
       available_slots: availableSlots,
+      slots_load_failed: slotsLoadFailed,
     })
   } catch (error) {
     console.error('Public booking API error:', error)
@@ -121,17 +121,13 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     // No auth required for public booking
 
-    // Get meeting type by slug (just to verify it exists and is active)
-    // Note: slug is unique per org, so multiple orgs may share the same slug
-    const { data: meetingTypes, error: fetchError } = await supabase
+    // Get meeting type by slug (slugs are globally unique)
+    const { data: meetingType, error: fetchError } = await supabase
       .from('meeting_types')
       .select('id, min_notice, max_days_ahead, requires_confirmation')
       .eq('slug', slug)
       .eq('is_active', true)
-      .order('created_at', { ascending: true })
-      .limit(1)
-
-    const meetingType = meetingTypes?.[0]
+      .single()
 
     if (fetchError || !meetingType) {
       return NextResponse.json(

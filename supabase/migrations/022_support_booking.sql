@@ -102,7 +102,9 @@ CREATE TABLE IF NOT EXISTS meeting_types (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
-  UNIQUE(organization_id, slug)
+  -- Slug must be globally unique to prevent cross-tenant URL collision
+  -- Public booking URL /book/[slug] must resolve to exactly one meeting type
+  UNIQUE(slug)
 );
 
 -- Meeting availability slots (recurring weekly schedule)
@@ -393,8 +395,26 @@ BEGIN
   FROM meeting_date_overrides
   WHERE meeting_type_id = p_meeting_type_id AND override_date = p_date;
 
-  IF FOUND AND v_override.is_blocked THEN
-    RETURN;
+  IF FOUND THEN
+    -- Blocked day: return no slots
+    IF v_override.is_blocked THEN
+      RETURN;
+    END IF;
+
+    -- Custom hours override: require BOTH start_time AND end_time
+    -- An override with only one time is invalid; treat as no change
+    IF (v_override.start_time IS NOT NULL AND v_override.end_time IS NULL) OR
+       (v_override.start_time IS NULL AND v_override.end_time IS NOT NULL) THEN
+      -- Invalid partial override: ignore it and use recurring slots
+      v_override := NULL;
+    END IF;
+
+    -- Validate that start_time < end_time if both are set
+    IF v_override IS NOT NULL AND v_override.start_time IS NOT NULL AND
+       v_override.start_time >= v_override.end_time THEN
+      -- Invalid time range: ignore override
+      v_override := NULL;
+    END IF;
   END IF;
 
   v_day_of_week := EXTRACT(DOW FROM p_date)::INTEGER;
@@ -404,7 +424,11 @@ BEGIN
   RETURN QUERY
   WITH RECURSIVE
   -- Get availability windows for this day (from slots or override)
+  -- UNION handles two cases:
+  -- 1. Recurring slots (optionally modified by override)
+  -- 2. Custom override with no recurring slot for that day
   availability_windows AS (
+    -- Case 1: Recurring slots for this day of week (may be modified by override)
     SELECT
       CASE
         WHEN v_override.start_time IS NOT NULL THEN v_override.start_time
@@ -419,6 +443,24 @@ BEGIN
     WHERE ms.meeting_type_id = p_meeting_type_id
       AND ms.day_of_week = v_day_of_week
       AND (v_override.id IS NULL OR v_override.start_time IS NOT NULL)
+
+    UNION ALL
+
+    -- Case 2: Custom override for a day with no recurring slot
+    -- Generates slots from override times directly
+    SELECT
+      v_override.start_time AS window_start,
+      v_override.end_time AS window_end,
+      p_timezone AS tz
+    WHERE v_override.id IS NOT NULL
+      AND NOT v_override.is_blocked
+      AND v_override.start_time IS NOT NULL
+      AND v_override.end_time IS NOT NULL
+      AND NOT EXISTS (
+        SELECT 1 FROM meeting_slots ms
+        WHERE ms.meeting_type_id = p_meeting_type_id
+          AND ms.day_of_week = v_day_of_week
+      )
   ),
   -- Generate individual time slots within windows
   slot_times AS (
@@ -465,7 +507,7 @@ BEGIN
     )
   ORDER BY st.slot_time;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp;
 
 -- Function to create booking with conflict check (atomic, for public API)
 CREATE OR REPLACE FUNCTION create_public_booking(
@@ -588,7 +630,7 @@ EXCEPTION WHEN unique_violation OR exclusion_violation THEN
   -- Exclusion constraint or unique constraint triggered (race condition)
   RETURN jsonb_build_object('success', false, 'error', 'Time slot no longer available');
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp;
 
 -- =====================================================
 -- BOOKING_END TRIGGER (maintains computed end time)
@@ -622,8 +664,11 @@ CREATE OR REPLACE FUNCTION delete_meeting_type_safe(
 RETURNS JSONB AS $$
 DECLARE
   v_meeting_type meeting_types%ROWTYPE;
-  v_booking_count INT;
+  v_has_future_bookings BOOLEAN;
 BEGIN
+  -- Use same advisory lock as create_public_booking to serialize with booking creation
+  PERFORM pg_advisory_xact_lock(hashtext('booking_' || p_meeting_type_id::TEXT));
+
   -- Lock the meeting type row to prevent concurrent modifications
   SELECT * INTO v_meeting_type
   FROM meeting_types
@@ -634,16 +679,19 @@ BEGIN
     RETURN jsonb_build_object('success', false, 'error', 'Meeting type not found');
   END IF;
 
-  -- Check for future active bookings using EXISTS (FOR UPDATE not allowed with aggregates)
-  -- The parent row lock on meeting_types prevents new bookings from being created
-  -- because create_public_booking also locks meeting_types first
-  IF EXISTS (
+  -- Lock and check future active bookings
+  -- The advisory lock prevents concurrent booking creation
+  -- FOR UPDATE on the bookings prevents concurrent status changes (confirm/cancel)
+  -- This serializes deletion with any booking status change
+  SELECT EXISTS (
     SELECT 1 FROM meeting_bookings
     WHERE meeting_type_id = p_meeting_type_id
       AND scheduled_at >= NOW()
       AND status IN ('pending', 'confirmed')
-    LIMIT 1
-  ) THEN
+    FOR UPDATE
+  ) INTO v_has_future_bookings;
+
+  IF v_has_future_bookings THEN
     RETURN jsonb_build_object('success', false, 'error', 'Cannot delete: future bookings exist');
   END IF;
 
@@ -653,7 +701,7 @@ BEGIN
 
   RETURN jsonb_build_object('success', true);
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp;
 
 -- =====================================================
 -- UPDATED_AT TRIGGERS

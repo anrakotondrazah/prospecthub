@@ -184,119 +184,60 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     const data = validation.data
 
-    // Check if time slot is available (with buffer consideration)
-    const scheduledAt = new Date(data.scheduled_at)
-    const bufferBefore = meetingType.buffer_before || 0
-    const bufferAfter = meetingType.buffer_after || 0
-
-    // Calculate the blocked time range (including buffers)
-    const blockedStart = new Date(scheduledAt.getTime() - bufferBefore * 60000)
-    const blockedEnd = new Date(scheduledAt.getTime() + (meetingType.duration + bufferAfter) * 60000)
-
-    // Check for overlapping bookings (including their buffers)
-    // A conflict exists if any existing booking's blocked range overlaps with new booking's blocked range
-    // Use AND logic: bookings that START within our blocked window
-    const { data: conflictingBookings, error: conflictError } = await supabase
-      .from('meeting_bookings')
-      .select('id, scheduled_at, duration')
-      .eq('meeting_type_id', id)
-      .in('status', ['pending', 'confirmed'])
-      .gte('scheduled_at', blockedStart.toISOString())
-      .lt('scheduled_at', blockedEnd.toISOString())
-      .limit(1)
-
-    if (conflictError) {
-      console.error('Error checking conflicts:', conflictError)
-      return NextResponse.json(
-        { success: false, message: 'Erreur lors de la verification de disponibilite' },
-        { status: 500 }
-      )
-    }
-
-    // Also check for bookings that START before our window but END after our start
-    // (bookings that overlap from the left side)
-    if (!conflictingBookings || conflictingBookings.length === 0) {
-      const { data: leftOverlapBookings, error: leftError } = await supabase
-        .from('meeting_bookings')
-        .select('id, scheduled_at, duration')
-        .eq('meeting_type_id', id)
-        .in('status', ['pending', 'confirmed'])
-        .lt('scheduled_at', blockedStart.toISOString())
-
-      if (!leftError && leftOverlapBookings) {
-        // Check if any of these bookings extend into our time window
-        const hasLeftOverlap = leftOverlapBookings.some(booking => {
-          const existingEnd = new Date(
-            new Date(booking.scheduled_at).getTime() +
-            ((booking.duration || meetingType.duration) + bufferAfter) * 60000
-          )
-          return existingEnd > blockedStart
-        })
-
-        if (hasLeftOverlap) {
-          return NextResponse.json(
-            { success: false, message: 'Ce creneau n\'est plus disponible' },
-            { status: 409 }
-          )
-        }
-      }
-    }
-
-    if (conflictingBookings && conflictingBookings.length > 0) {
-      return NextResponse.json(
-        { success: false, message: 'Ce creneau n\'est plus disponible' },
-        { status: 409 }
-      )
-    }
-
-    // Try to find existing contact by email
-    const { data: existingContact } = await supabase
-      .from('leads')
-      .select('id')
-      .eq('organization_id', profile.organization_id)
-      .eq('email', data.booker_email)
-      .single()
-
-    // Insert booking
-    const { data: booking, error: insertError } = await supabase
-      .from('meeting_bookings')
-      .insert({
-        meeting_type_id: id,
-        organization_id: profile.organization_id,
-        contact_id: existingContact?.id || null,
-        booker_name: data.booker_name,
-        booker_email: data.booker_email,
-        booker_phone: data.booker_phone || null,
-        scheduled_at: data.scheduled_at,
-        duration: meetingType.duration,
-        timezone: data.timezone,
-        location_type: meetingType.location_type,
-        location_details: meetingType.location_details,
-        status: meetingType.requires_confirmation ? 'pending' : 'confirmed',
-        responses: data.responses || {},
-        notes: data.notes || null,
+    // Use atomic function to prevent race conditions
+    // This uses pg_advisory_xact_lock to serialize booking creation
+    const { data: result, error: rpcError } = await supabase
+      .rpc('create_public_booking', {
+        p_meeting_type_id: id,
+        p_scheduled_at: data.scheduled_at,
+        p_booker_name: data.booker_name,
+        p_booker_email: data.booker_email,
+        p_booker_phone: data.booker_phone || null,
+        p_timezone: data.timezone,
+        p_responses: data.responses || {},
+        p_notes: data.notes || null,
       })
-      .select()
-      .single()
 
-    if (insertError) {
-      console.error('Error creating booking:', insertError)
-      // Check for exclusion_violation (23P01) - slot conflict at DB level
-      if (insertError.code === '23P01') {
-        return NextResponse.json(
-          { success: false, message: 'Ce creneau n\'est plus disponible' },
-          { status: 409 }
-        )
-      }
+    if (rpcError) {
+      console.error('Error calling create_public_booking:', rpcError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de la reservation' },
         { status: 500 }
       )
     }
 
+    // Parse result from function
+    const bookingResult = result as { success: boolean; error?: string; booking?: Record<string, unknown> }
+
+    if (!bookingResult.success) {
+      const errorMsg = bookingResult.error || ''
+      if (errorMsg.includes('no longer available') || errorMsg.includes('slot')) {
+        return NextResponse.json(
+          { success: false, message: 'Ce creneau n\'est plus disponible' },
+          { status: 409 }
+        )
+      }
+      if (errorMsg.includes('too close') || errorMsg.includes('min_notice')) {
+        return NextResponse.json(
+          { success: false, message: 'Reservation trop proche de l\'heure actuelle' },
+          { status: 400 }
+        )
+      }
+      if (errorMsg.includes('too far') || errorMsg.includes('advance')) {
+        return NextResponse.json(
+          { success: false, message: 'Reservation trop eloignee dans le futur' },
+          { status: 400 }
+        )
+      }
+      return NextResponse.json(
+        { success: false, message: bookingResult.error || 'Erreur lors de la creation' },
+        { status: 400 }
+      )
+    }
+
     return NextResponse.json({
       success: true,
-      booking,
+      booking: bookingResult.booking,
     }, { status: 201 })
   } catch (error) {
     console.error('Meeting bookings API error:', error)

@@ -143,14 +143,45 @@ export async function POST(
       )
     }
 
-    const body = await request.json()
+    let body: unknown
+    try {
+      body = await request.json()
+    } catch {
+      return NextResponse.json(
+        { success: false, message: 'JSON invalide' },
+        { status: 400 }
+      )
+    }
 
-    // Validate required fields
-    const { message, is_internal, attachments } = body
+    // Validate body is object
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return NextResponse.json(
+        { success: false, message: 'Corps de requete invalide' },
+        { status: 400 }
+      )
+    }
 
-    if (!message || message.trim().length === 0) {
+    const { message, is_internal } = body as Record<string, unknown>
+
+    // Validate message is string
+    if (typeof message !== 'string') {
+      return NextResponse.json(
+        { success: false, message: 'Le message doit etre une chaine de caracteres' },
+        { status: 400 }
+      )
+    }
+
+    if (message.trim().length === 0) {
       return NextResponse.json(
         { success: false, message: 'Le message est requis' },
+        { status: 400 }
+      )
+    }
+
+    // Validate is_internal is boolean if present
+    if (is_internal !== undefined && typeof is_internal !== 'boolean') {
+      return NextResponse.json(
+        { success: false, message: 'is_internal doit etre un booleen' },
         { status: 400 }
       )
     }
@@ -163,7 +194,7 @@ export async function POST(
         sender_id: user.id,
         sender_type: 'agent',
         message: message.trim(),
-        is_internal: is_internal || false,
+        is_internal: is_internal === true,
         is_read: false,
       })
       .select('id, ticket_id, sender_id, sender_type, message, is_internal, created_at, sender:profiles(id, first_name, last_name)')
@@ -183,11 +214,6 @@ export async function POST(
         .from('tickets')
         .update({ first_response_at: new Date().toISOString() })
         .eq('id', ticket.id)
-    }
-
-    // TODO: Handle attachments when file upload is implemented
-    if (attachments && attachments.length > 0) {
-      console.log('Attachments not yet implemented:', attachments)
     }
 
     return NextResponse.json({

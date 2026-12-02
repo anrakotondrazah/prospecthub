@@ -202,14 +202,14 @@ export async function PUT(
       )
     }
 
-    // Update ticket
+    // Update ticket (use maybeSingle so zero rows reach 404 branch)
     const { data: ticket, error: updateError } = await supabase
       .from('tickets')
       .update(updateData)
       .eq('uuid', ticketId)
       .eq('organization_id', profile.organization_id)
       .select()
-      .single()
+      .maybeSingle()
 
     if (updateError) {
       console.error('Error updating ticket:', updateError)

@@ -45,6 +45,12 @@ export function BookingClient({ meetingType }: BookingClientProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
+  // Store confirmed booking details to prevent race condition with selectedSlot
+  const [confirmedBooking, setConfirmedBooking] = useState<{
+    slot: TimeSlot
+    email: string
+    isPending: boolean
+  } | null>(null)
 
   // Generate calendar dates for current month
   const getDaysInMonth = () => {
@@ -207,6 +213,13 @@ export function BookingClient({ meetingType }: BookingClientProps) {
         throw new Error(result.message || 'Erreur lors de la réservation')
       }
 
+      // Store confirmed booking details BEFORE setting success
+      // This prevents race condition if user changes selectedSlot while POST was pending
+      setConfirmedBooking({
+        slot: selectedSlot,
+        email: email,
+        isPending: result.booking?.requires_confirmation ?? false,
+      })
       setSuccess(true)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erreur lors de la réservation')
@@ -215,23 +228,36 @@ export function BookingClient({ meetingType }: BookingClientProps) {
     }
   }
 
-  if (success) {
+  if (success && confirmedBooking) {
+    const isPending = confirmedBooking.isPending
     return (
       <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-8 text-center">
-        <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#E8F5E9] flex items-center justify-center">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#147A3A" strokeWidth="2">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
+        <div className={`w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center ${
+          isPending ? 'bg-[#FFF3E0]' : 'bg-[#E8F5E9]'
+        }`}>
+          {isPending ? (
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E65100" strokeWidth="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          ) : (
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#147A3A" strokeWidth="2">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          )}
         </div>
         <h2 className="text-xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-          Réservation confirmée
+          {isPending ? 'Reservation en attente' : 'Reservation confirmee'}
         </h2>
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-6">
-          Votre rendez-vous a été réservé avec succès. Vous recevrez un email de confirmation à l'adresse {email}.
+          {isPending
+            ? `Votre demande de rendez-vous a ete enregistree et est en attente de confirmation. Vous recevrez un email a l'adresse ${confirmedBooking.email}.`
+            : `Votre rendez-vous a ete reserve avec succes. Vous recevrez un email de confirmation a l'adresse ${confirmedBooking.email}.`
+          }
         </p>
         <div className="p-4 bg-[#F5F7F9] dark:bg-white/[0.05] rounded-[10px]">
           <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-1">
-            {selectedSlot?.start.toLocaleDateString('fr-FR', {
+            {confirmedBooking.slot.start.toLocaleDateString('fr-FR', {
               weekday: 'long',
               day: 'numeric',
               month: 'long',
@@ -239,7 +265,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
             })}
           </p>
           <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-            {selectedSlot?.formatted}
+            {confirmedBooking.slot.formatted}
           </p>
         </div>
       </div>

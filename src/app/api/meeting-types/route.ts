@@ -182,6 +182,13 @@ export async function POST(request: NextRequest) {
 
     if (insertError) {
       console.error('Error creating meeting type:', insertError)
+      // Handle unique constraint violation (slug must be globally unique)
+      if (insertError.code === '23505') {
+        return NextResponse.json(
+          { success: false, message: 'Ce slug est deja utilise. Choisissez un slug unique.' },
+          { status: 409 }
+        )
+      }
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation du type de rendez-vous' },
         { status: 500 }

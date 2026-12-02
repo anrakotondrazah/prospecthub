@@ -665,7 +665,18 @@ RETURNS JSONB AS $$
 DECLARE
   v_meeting_type meeting_types%ROWTYPE;
   v_has_future_bookings BOOLEAN;
+  v_caller_org_id INT;
 BEGIN
+  -- SECURITY: Verify caller belongs to the specified organization
+  -- This prevents cross-tenant deletion via direct RPC even with valid IDs
+  SELECT organization_id INTO v_caller_org_id
+  FROM profiles
+  WHERE id = auth.uid();
+
+  IF v_caller_org_id IS NULL OR v_caller_org_id != p_organization_id THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Unauthorized: not a member of this organization');
+  END IF;
+
   -- Use same advisory lock as create_public_booking to serialize with booking creation
   PERFORM pg_advisory_xact_lock(hashtext('booking_' || p_meeting_type_id::TEXT));
 

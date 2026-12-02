@@ -71,16 +71,22 @@ export function BookingClient({ meetingType }: BookingClientProps) {
   }
 
   const days = getDaysInMonth()
+  const now = new Date()
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
-  const minDate = new Date(today.getTime() + meetingType.min_notice * 60 * 1000)
+  // Calculate min booking time from NOW (not midnight) + min_notice
+  const minBookingTime = new Date(now.getTime() + meetingType.min_notice * 60 * 1000)
+  // Max date is calculated from today's date + max_days_ahead
   const maxDate = new Date(today.getTime() + meetingType.max_days_ahead * 24 * 60 * 60 * 1000)
 
   const isDateAvailable = (date: Date | null): boolean => {
     if (!date) return false
-    const dateTime = date.getTime()
-    return dateTime >= minDate.getTime() && dateTime <= maxDate.getTime()
+    // A day is available if its END (23:59:59) is after minBookingTime
+    // This allows selecting today if there are slots later in the day
+    const endOfDay = new Date(date)
+    endOfDay.setHours(23, 59, 59, 999)
+    return endOfDay.getTime() >= minBookingTime.getTime() && date.getTime() <= maxDate.getTime()
   }
 
   const isDateSelected = (date: Date | null): boolean => {
@@ -95,14 +101,28 @@ export function BookingClient({ meetingType }: BookingClientProps) {
       return
     }
 
+    // Track current date to prevent race conditions
+    const requestedDate = selectedDate
+    const abortController = new AbortController()
+
     const loadSlots = async () => {
       setIsLoadingSlots(true)
       try {
-        // Format date to YYYY-MM-DD
-        const dateStr = selectedDate.toISOString().split('T')[0]
+        // Format date to YYYY-MM-DD using local date components (not UTC)
+        // toISOString() converts to UTC which can shift the date
+        const year = selectedDate.getFullYear()
+        const month = String(selectedDate.getMonth() + 1).padStart(2, '0')
+        const day = String(selectedDate.getDate()).padStart(2, '0')
+        const dateStr = `${year}-${month}-${day}`
 
-        const response = await fetch(`/api/book/${meetingType.slug}?date=${dateStr}&timezone=Europe/Paris`)
+        const response = await fetch(
+          `/api/book/${meetingType.slug}?date=${dateStr}&timezone=Europe/Paris`,
+          { signal: abortController.signal }
+        )
         const result = await response.json()
+
+        // Check if date changed while request was in flight
+        if (requestedDate !== selectedDate) return
 
         if (!result.success) throw new Error(result.message)
 
@@ -117,15 +137,23 @@ export function BookingClient({ meetingType }: BookingClientProps) {
 
         setAvailableSlots(slots)
       } catch (err) {
+        // Ignore abort errors (expected when date changes)
+        if (err instanceof Error && err.name === 'AbortError') return
         console.error('Error loading slots:', err)
         setAvailableSlots([])
       } finally {
-        setIsLoadingSlots(false)
+        // Only set loading false if this is still the current request
+        if (requestedDate === selectedDate) {
+          setIsLoadingSlots(false)
+        }
       }
     }
 
     loadSlots()
-  }, [selectedDate, meetingType.id])
+
+    // Cleanup: abort request if date changes
+    return () => abortController.abort()
+  }, [selectedDate, meetingType.slug])
 
   const handlePreviousMonth = () => {
     setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1))

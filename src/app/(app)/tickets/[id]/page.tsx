@@ -33,8 +33,8 @@ interface AssignedTo {
 }
 
 interface Ticket {
-  id: string
-  ticket_number: string
+  id: number
+  uuid: string
   subject: string
   description: string | null
   status: 'open' | 'pending' | 'in_progress' | 'resolved' | 'closed'
@@ -45,6 +45,8 @@ interface Ticket {
   resolved_at: string | null
   closed_at: string | null
   created_at: string
+  lead_id: number | null
+  assigned_to: string | null
 }
 
 export default async function TicketDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -63,12 +65,12 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
   const orgId = profile?.organization_id as number | null
   if (!orgId) return notFound()
 
-  // Fetch ticket
+  // Fetch ticket by UUID (URL param is UUID, not INT id)
   const { data: ticket, error } = await supabase
     .from('tickets')
     .select(`
       id,
-      ticket_number,
+      uuid,
       subject,
       description,
       status,
@@ -79,10 +81,10 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
       resolved_at,
       closed_at,
       created_at,
-      contact_id,
+      lead_id,
       assigned_to
     `)
-    .eq('id', id)
+    .eq('uuid', id)
     .eq('organization_id', orgId)
     .single()
 
@@ -90,13 +92,13 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
     return notFound()
   }
 
-  // Fetch contact
+  // Fetch contact (lead)
   let contact: Contact | null = null
-  if (ticket.contact_id) {
+  if (ticket.lead_id) {
     const { data } = await supabase
       .from('leads')
       .select('id, first_name, last_name, email')
-      .eq('id', ticket.contact_id)
+      .eq('id', ticket.lead_id)
       .single()
     contact = data
   }
@@ -112,7 +114,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
     assignedTo = data
   }
 
-  // Fetch messages
+  // Fetch messages using ticket.id (INT), not UUID
   const { data: messages } = await supabase
     .from('ticket_messages')
     .select(`
@@ -123,7 +125,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
       is_internal,
       created_at
     `)
-    .eq('ticket_id', id)
+    .eq('ticket_id', ticket.id)
     .order('created_at', { ascending: true })
 
   // Fetch sender profiles for messages
@@ -182,7 +184,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
             <h1 className="text-xl lg:text-[23.5px] font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-              {ticket.ticket_number}
+              Ticket #{ticket.id}
             </h1>
             <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${status.bg} ${status.text}`}>
               {status.label}
@@ -210,8 +212,9 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
           )}
 
           {/* Client component for messages and reply */}
+          {/* Pass UUID for API calls, ticket.id is INT for internal use */}
           <TicketDetailClient
-            ticketId={id}
+            ticketId={ticket.uuid}
             messages={messagesWithSenders}
             organizationId={orgId}
             userId={user.id}

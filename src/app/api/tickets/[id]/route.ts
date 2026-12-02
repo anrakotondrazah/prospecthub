@@ -150,14 +150,49 @@ export async function PUT(
       )
     }
 
-    // Set resolved_at if status is being changed to 'resolved'
-    if (updateData.status === 'resolved') {
-      updateData.resolved_at = new Date().toISOString()
+    // Validate assigned_to belongs to same organization (security: prevent cross-org assignment)
+    if (updateData.assigned_to) {
+      const { data: assignedUser, error: userError } = await supabase
+        .from('profiles')
+        .select('id, organization_id')
+        .eq('id', updateData.assigned_to as string)
+        .single()
+
+      if (userError || !assignedUser) {
+        return NextResponse.json(
+          { success: false, message: 'Utilisateur assigne non trouve' },
+          { status: 404 }
+        )
+      }
+
+      if (assignedUser.organization_id !== profile.organization_id) {
+        return NextResponse.json(
+          { success: false, message: 'Cet utilisateur n\'appartient pas a votre organisation' },
+          { status: 403 }
+        )
+      }
     }
 
-    // Set closed_at if status is being changed to 'closed'
-    if (updateData.status === 'closed') {
-      updateData.closed_at = new Date().toISOString()
+    // Set resolved_at/closed_at only if status actually changes (not on retry)
+    if (updateData.status === 'resolved' || updateData.status === 'closed') {
+      // Get current ticket status to check if it's actually changing
+      const { data: currentTicket } = await supabase
+        .from('tickets')
+        .select('status, resolved_at, closed_at')
+        .eq('uuid', ticketId)
+        .eq('organization_id', profile.organization_id)
+        .single()
+
+      if (currentTicket) {
+        // Only set resolved_at if changing TO resolved and not already resolved
+        if (updateData.status === 'resolved' && currentTicket.status !== 'resolved') {
+          updateData.resolved_at = new Date().toISOString()
+        }
+        // Only set closed_at if changing TO closed and not already closed
+        if (updateData.status === 'closed' && currentTicket.status !== 'closed') {
+          updateData.closed_at = new Date().toISOString()
+        }
+      }
     }
 
     if (Object.keys(updateData).length === 0) {

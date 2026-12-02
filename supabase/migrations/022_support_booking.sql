@@ -437,8 +437,9 @@ BEGIN
     FROM slot_times st
     WHERE st.slot_time + (v_meeting_type.duration || ' minutes')::INTERVAL <= st.window_end_time
   ),
-  -- Get booked times with buffers
-  -- Includes bookings that overlap with the requested date (handles overnight bookings)
+  -- Get booked times with buffers for this meeting type
+  -- No date prefilter: the exact overlap check at lines 463-467 handles all cases
+  -- including overnight bookings and buffer overlaps on adjacent days
   booked_times AS (
     SELECT
       mb.scheduled_at - (COALESCE(v_meeting_type.buffer_before, 0) || ' minutes')::INTERVAL AS blocked_start,
@@ -446,9 +447,6 @@ BEGIN
     FROM meeting_bookings mb
     WHERE mb.meeting_type_id = p_meeting_type_id
       AND mb.status NOT IN ('cancelled')
-      -- Booking overlaps with the requested date (in user's timezone)
-      AND mb.scheduled_at < ((p_date + 1) || ' days')::DATE AT TIME ZONE p_timezone
-      AND mb.booking_end > p_date AT TIME ZONE p_timezone
   )
   SELECT DISTINCT
     st.slot_time AS slot_start,
@@ -606,9 +604,10 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- Trigger to maintain booking_end on INSERT and UPDATE
+-- Includes booking_end in column list to prevent direct manipulation
 DROP TRIGGER IF EXISTS trg_compute_booking_end ON meeting_bookings;
 CREATE TRIGGER trg_compute_booking_end
-  BEFORE INSERT OR UPDATE OF scheduled_at, duration ON meeting_bookings
+  BEFORE INSERT OR UPDATE OF scheduled_at, duration, booking_end ON meeting_bookings
   FOR EACH ROW EXECUTE FUNCTION compute_booking_end();
 
 -- =====================================================
@@ -635,16 +634,16 @@ BEGIN
     RETURN jsonb_build_object('success', false, 'error', 'Meeting type not found');
   END IF;
 
-  -- Count future active bookings with FOR UPDATE to prevent race condition
-  -- This locks the booking rows, preventing new inserts during the check
-  SELECT COUNT(*) INTO v_booking_count
-  FROM meeting_bookings
-  WHERE meeting_type_id = p_meeting_type_id
-    AND scheduled_at >= NOW()
-    AND status IN ('pending', 'confirmed')
-  FOR UPDATE;
-
-  IF v_booking_count > 0 THEN
+  -- Check for future active bookings using EXISTS (FOR UPDATE not allowed with aggregates)
+  -- The parent row lock on meeting_types prevents new bookings from being created
+  -- because create_public_booking also locks meeting_types first
+  IF EXISTS (
+    SELECT 1 FROM meeting_bookings
+    WHERE meeting_type_id = p_meeting_type_id
+      AND scheduled_at >= NOW()
+      AND status IN ('pending', 'confirmed')
+    LIMIT 1
+  ) THEN
     RETURN jsonb_build_object('success', false, 'error', 'Cannot delete: future bookings exist');
   END IF;
 

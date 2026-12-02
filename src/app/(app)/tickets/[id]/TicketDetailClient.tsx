@@ -166,7 +166,8 @@ export function TicketDetailClient({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               rows={5}
-              className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] resize-none"
+              disabled={isLoading}
+              className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] resize-none disabled:opacity-50 disabled:cursor-not-allowed"
               placeholder="Votre réponse..."
               required
             />
@@ -179,7 +180,8 @@ export function TicketDetailClient({
               id="isInternal"
               checked={isInternal}
               onChange={(e) => setIsInternal(e.target.checked)}
-              className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#7C3AED] focus:ring-[#7C3AED]/20"
+              disabled={isLoading}
+              className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#7C3AED] focus:ring-[#7C3AED]/20 disabled:opacity-50"
             />
             <label htmlFor="isInternal" className="text-sm text-[#4E525A] dark:text-[#8B949E] cursor-pointer">
               Note interne (invisible au contact)

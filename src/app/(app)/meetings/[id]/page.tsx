@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MeetingTypeDetailClient } from './MeetingTypeDetailClient'
+import { CopyButton } from './CopyButton'
 
 export const instant = false
 
@@ -290,12 +291,7 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
                 {bookingUrl}
               </code>
             </div>
-            <button
-              onClick={() => navigator.clipboard.writeText(bookingUrl)}
-              className="w-full mt-3 px-4 py-2.5 bg-[#7C3AED] text-white rounded-[10px] text-sm font-medium hover:bg-[#6D28D9] transition-colors"
-            >
-              Copier le lien
-            </button>
+            <CopyButton text={bookingUrl} />
           </div>
 
           {/* Settings Card */}

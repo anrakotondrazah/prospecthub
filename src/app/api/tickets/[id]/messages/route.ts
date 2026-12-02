@@ -7,9 +7,11 @@ export async function GET(
 ) {
   try {
     const { id } = await params
-    const ticketId = parseInt(id, 10)
+    const ticketId = id
 
-    if (isNaN(ticketId)) {
+    // Validate UUID format
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+    if (!uuidRegex.test(ticketId)) {
       return NextResponse.json(
         { success: false, message: 'ID de ticket invalide' },
         { status: 400 }
@@ -90,9 +92,11 @@ export async function POST(
 ) {
   try {
     const { id } = await params
-    const ticketId = parseInt(id, 10)
+    const ticketId = id
 
-    if (isNaN(ticketId)) {
+    // Validate UUID format
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+    if (!uuidRegex.test(ticketId)) {
       return NextResponse.json(
         { success: false, message: 'ID de ticket invalide' },
         { status: 400 }

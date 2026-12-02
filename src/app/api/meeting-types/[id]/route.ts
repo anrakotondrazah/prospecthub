@@ -58,7 +58,8 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         owner:owner_id (
           id,
           email,
-          raw_user_meta_data
+          first_name,
+          last_name
         ),
         slots:meeting_slots (
           id,

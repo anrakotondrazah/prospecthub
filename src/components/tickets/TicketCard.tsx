@@ -15,7 +15,7 @@ export interface TicketData {
   created_at: string
   lead?: { id: number; first_name: string; last_name: string } | null
   company?: { id: number; name: string } | null
-  assigned_to_profile?: { id: string; full_name: string } | null
+  assigned_to_profile?: { id: string; first_name: string; last_name: string } | null
 }
 
 interface TicketCardProps {

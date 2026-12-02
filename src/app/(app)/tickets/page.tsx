@@ -72,7 +72,7 @@ export default async function TicketsPage() {
   // Fetch related data separately to avoid FK issues
   let leadsMap: Record<number, { id: number; first_name: string; last_name: string }> = {}
   let companiesMap: Record<number, { id: number; name: string }> = {}
-  let profilesMap: Record<string, { id: string; full_name: string }> = {}
+  let profilesMap: Record<string, { id: string; first_name: string; last_name: string }> = {}
 
   if (tickets && tickets.length > 0) {
     const leadIds = Array.from(new Set(tickets.map((t) => t.lead_id).filter(Boolean))) as number[]
@@ -102,7 +102,7 @@ export default async function TicketsPage() {
     if (assignedIds.length > 0) {
       const { data: profiles } = await supabase
         .from('profiles')
-        .select('id, full_name')
+        .select('id, first_name, last_name')
         .in('id', assignedIds)
       if (profiles) {
         profilesMap = Object.fromEntries(profiles.map(p => [p.id, p]))

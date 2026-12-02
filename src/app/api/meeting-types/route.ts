@@ -69,7 +69,8 @@ export async function GET(request: NextRequest) {
         owner:owner_id (
           id,
           email,
-          raw_user_meta_data
+          first_name,
+          last_name
         )
       `)
       .eq('organization_id', profile.organization_id)

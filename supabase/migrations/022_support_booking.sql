@@ -2,72 +2,44 @@
 -- Sprint 13: Help Desk + Meeting Scheduler
 
 -- =====================================================
--- TICKETS SYSTEM (Help Desk)
+-- TICKETS SYSTEM - EXTENSION (Migration 014 creates base table)
+-- NOTE: tickets table created in 014_tickets.sql with different schema
+-- This migration adds missing columns and ticket_messages table
 -- =====================================================
 
-CREATE TABLE IF NOT EXISTS tickets (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  organization_id INT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
-  contact_id UUID REFERENCES leads(id) ON DELETE SET NULL,
-  assigned_to UUID REFERENCES profiles(id) ON DELETE SET NULL,
-
-  -- Ticket info
-  ticket_number TEXT NOT NULL UNIQUE,
-  subject TEXT NOT NULL,
-  description TEXT,
-  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'pending', 'in_progress', 'resolved', 'closed')),
-  priority TEXT NOT NULL DEFAULT 'medium' CHECK (priority IN ('low', 'medium', 'high', 'urgent')),
-  category TEXT,
-  tags TEXT[] DEFAULT '{}',
-
-  -- Source tracking
-  source TEXT DEFAULT 'manual' CHECK (source IN ('manual', 'email', 'chat', 'form', 'api')),
-  source_id TEXT,
-
-  -- SLA tracking
-  first_response_at TIMESTAMPTZ,
-  resolved_at TIMESTAMPTZ,
-  closed_at TIMESTAMPTZ,
-
-  -- Metadata
-  custom_fields JSONB DEFAULT '{}'::jsonb,
-  metadata JSONB DEFAULT '{}'::jsonb,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
--- Generate ticket number atomically
-CREATE OR REPLACE FUNCTION generate_ticket_number()
-RETURNS TRIGGER AS $$
-DECLARE
-  next_num INTEGER;
-  prefix TEXT;
+-- Add missing columns to existing tickets table (from migration 014)
+-- Only add if they don't exist to be idempotent
+DO $$
 BEGIN
-  IF NEW.ticket_number IS NULL THEN
-    prefix := 'TKT-';
-    PERFORM pg_advisory_xact_lock(hashtext('ticket_number_gen'));
-
-    SELECT COALESCE(MAX(SUBSTRING(ticket_number FROM 5)::INTEGER), 0) + 1
-    INTO next_num
-    FROM tickets
-    WHERE ticket_number LIKE prefix || '%';
-
-    NEW.ticket_number := prefix || LPAD(next_num::TEXT, 6, '0');
+  -- Add tags column if missing
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                 WHERE table_name = 'tickets' AND column_name = 'tags') THEN
+    ALTER TABLE tickets ADD COLUMN tags TEXT[] DEFAULT '{}';
   END IF;
-  RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
 
-DROP TRIGGER IF EXISTS trigger_generate_ticket_number ON tickets;
-CREATE TRIGGER trigger_generate_ticket_number
-  BEFORE INSERT ON tickets
-  FOR EACH ROW
-  EXECUTE FUNCTION generate_ticket_number();
+  -- Add custom_fields column if missing
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                 WHERE table_name = 'tickets' AND column_name = 'custom_fields') THEN
+    ALTER TABLE tickets ADD COLUMN custom_fields JSONB DEFAULT '{}'::jsonb;
+  END IF;
 
--- Ticket messages (conversation thread)
+  -- Add metadata column if missing
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                 WHERE table_name = 'tickets' AND column_name = 'metadata') THEN
+    ALTER TABLE tickets ADD COLUMN metadata JSONB DEFAULT '{}'::jsonb;
+  END IF;
+
+  -- Add source_id column if missing
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                 WHERE table_name = 'tickets' AND column_name = 'source_id') THEN
+    ALTER TABLE tickets ADD COLUMN source_id TEXT;
+  END IF;
+END $$;
+
+-- Ticket messages (conversation thread) - extends ticket_comments from 014
 CREATE TABLE IF NOT EXISTS ticket_messages (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  ticket_id UUID NOT NULL REFERENCES tickets(id) ON DELETE CASCADE,
+  ticket_id INT NOT NULL REFERENCES tickets(id) ON DELETE CASCADE,
   sender_id UUID REFERENCES profiles(id) ON DELETE SET NULL,
 
   -- Message content
@@ -86,11 +58,7 @@ CREATE TABLE IF NOT EXISTS ticket_messages (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Indexes for tickets
-CREATE INDEX IF NOT EXISTS idx_tickets_org ON tickets(organization_id);
-CREATE INDEX IF NOT EXISTS idx_tickets_status ON tickets(organization_id, status);
-CREATE INDEX IF NOT EXISTS idx_tickets_assigned ON tickets(assigned_to);
-CREATE INDEX IF NOT EXISTS idx_tickets_contact ON tickets(contact_id);
+-- Indexes for ticket_messages
 CREATE INDEX IF NOT EXISTS idx_ticket_messages_ticket ON ticket_messages(ticket_id);
 
 -- =====================================================
@@ -233,23 +201,16 @@ CREATE INDEX IF NOT EXISTS idx_meeting_bookings_contact ON meeting_bookings(cont
 -- RLS POLICIES
 -- =====================================================
 
-ALTER TABLE tickets ENABLE ROW LEVEL SECURITY;
+-- Note: tickets RLS already enabled in migration 014
 ALTER TABLE ticket_messages ENABLE ROW LEVEL SECURITY;
 ALTER TABLE meeting_types ENABLE ROW LEVEL SECURITY;
 ALTER TABLE meeting_slots ENABLE ROW LEVEL SECURITY;
 ALTER TABLE meeting_bookings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE meeting_date_overrides ENABLE ROW LEVEL SECURITY;
 
--- Tickets: org members can view/manage
-CREATE POLICY "Tickets viewable by org members" ON tickets
-  FOR SELECT USING (
-    organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
-  );
-
-CREATE POLICY "Tickets manageable by org members" ON tickets
-  FOR ALL USING (
-    organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
-  );
+-- Drop existing policies to avoid conflicts (idempotent)
+DROP POLICY IF EXISTS "Ticket messages viewable by org members" ON ticket_messages;
+DROP POLICY IF EXISTS "Ticket messages manageable by org members" ON ticket_messages;
 
 -- Ticket messages: same as tickets
 CREATE POLICY "Ticket messages viewable by org members" ON ticket_messages
@@ -268,24 +229,45 @@ CREATE POLICY "Ticket messages manageable by org members" ON ticket_messages
     )
   );
 
--- Meeting types: org members can manage
+-- Drop existing meeting policies to avoid conflicts
+DROP POLICY IF EXISTS "Meeting types viewable by org members" ON meeting_types;
+DROP POLICY IF EXISTS "Meeting types manageable by org members" ON meeting_types;
+DROP POLICY IF EXISTS "Meeting slots viewable by org members" ON meeting_slots;
+DROP POLICY IF EXISTS "Meeting slots manageable by org members" ON meeting_slots;
+DROP POLICY IF EXISTS "Meeting bookings viewable by org members" ON meeting_bookings;
+DROP POLICY IF EXISTS "Meeting bookings manageable by org members" ON meeting_bookings;
+DROP POLICY IF EXISTS "Meeting bookings creatable by anyone" ON meeting_bookings;
+DROP POLICY IF EXISTS "Date overrides viewable by org members" ON meeting_date_overrides;
+DROP POLICY IF EXISTS "Date overrides manageable by org members" ON meeting_date_overrides;
+
+-- Meeting types: org members can manage, public can view active ones
 CREATE POLICY "Meeting types viewable by org members" ON meeting_types
   FOR SELECT USING (
     organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
   );
+
+-- Allow public to view active meeting types (for booking page)
+CREATE POLICY "Meeting types viewable by public when active" ON meeting_types
+  FOR SELECT USING (is_active = true);
 
 CREATE POLICY "Meeting types manageable by org members" ON meeting_types
   FOR ALL USING (
     organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
   );
 
--- Meeting slots: same as meeting types
+-- Meeting slots: same as meeting types (public needs to see for booking)
 CREATE POLICY "Meeting slots viewable by org members" ON meeting_slots
   FOR SELECT USING (
     meeting_type_id IN (
       SELECT id FROM meeting_types
       WHERE organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
     )
+  );
+
+-- Allow public to view slots for active meeting types
+CREATE POLICY "Meeting slots viewable by public" ON meeting_slots
+  FOR SELECT USING (
+    meeting_type_id IN (SELECT id FROM meeting_types WHERE is_active = true)
   );
 
 CREATE POLICY "Meeting slots manageable by org members" ON meeting_slots
@@ -296,7 +278,8 @@ CREATE POLICY "Meeting slots manageable by org members" ON meeting_slots
     )
   );
 
--- Meeting bookings: org members can view/manage, public can create
+-- Meeting bookings: org members can view/manage
+-- SECURITY: No public INSERT policy - bookings created via API route with SECURITY DEFINER function
 CREATE POLICY "Meeting bookings viewable by org members" ON meeting_bookings
   FOR SELECT USING (
     organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
@@ -306,10 +289,6 @@ CREATE POLICY "Meeting bookings manageable by org members" ON meeting_bookings
   FOR ALL USING (
     organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
   );
-
--- Allow public booking creation (for /book/[slug] page)
-CREATE POLICY "Meeting bookings creatable by anyone" ON meeting_bookings
-  FOR INSERT WITH CHECK (true);
 
 -- Date overrides: same as meeting types
 CREATE POLICY "Date overrides viewable by org members" ON meeting_date_overrides
@@ -332,7 +311,34 @@ CREATE POLICY "Date overrides manageable by org members" ON meeting_date_overrid
 -- FUNCTIONS
 -- =====================================================
 
+-- Enable btree_gist for exclusion constraints
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+
+-- Add exclusion constraint to prevent double booking (race condition protection)
+-- This runs at DB level, so even concurrent INSERTs cannot overlap
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'meeting_bookings_no_overlap'
+  ) THEN
+    ALTER TABLE meeting_bookings
+    ADD CONSTRAINT meeting_bookings_no_overlap
+    EXCLUDE USING gist (
+      meeting_type_id WITH =,
+      tstzrange(
+        scheduled_at,
+        scheduled_at + (duration * INTERVAL '1 minute')
+      ) WITH &&
+    ) WHERE (status NOT IN ('cancelled'));
+  END IF;
+EXCEPTION WHEN OTHERS THEN
+  -- Constraint may fail on existing data, log and continue
+  RAISE NOTICE 'Could not add exclusion constraint: %', SQLERRM;
+END $$;
+
 -- Get available slots for a meeting type on a specific date
+-- Returns individual bookable slots, not ranges
 CREATE OR REPLACE FUNCTION get_available_slots(
   p_meeting_type_id UUID,
   p_date DATE,
@@ -346,15 +352,31 @@ DECLARE
   v_meeting_type meeting_types%ROWTYPE;
   v_day_of_week INTEGER;
   v_override meeting_date_overrides%ROWTYPE;
+  v_now TIMESTAMPTZ;
+  v_min_booking_time TIMESTAMPTZ;
+  v_max_booking_date DATE;
 BEGIN
-  -- Get meeting type
+  -- Get meeting type with all settings
   SELECT * INTO v_meeting_type FROM meeting_types WHERE id = p_meeting_type_id;
 
   IF NOT FOUND OR NOT v_meeting_type.is_active THEN
     RETURN;
   END IF;
 
-  -- Check if date is blocked
+  v_now := NOW() AT TIME ZONE p_timezone;
+
+  -- Calculate min booking time (now + min_notice minutes)
+  v_min_booking_time := v_now + (COALESCE(v_meeting_type.min_notice, 60) || ' minutes')::INTERVAL;
+
+  -- Calculate max booking date (today + max_days_ahead)
+  v_max_booking_date := (v_now::DATE) + COALESCE(v_meeting_type.max_days_ahead, 60);
+
+  -- Check if requested date is within booking window
+  IF p_date < v_now::DATE OR p_date > v_max_booking_date THEN
+    RETURN;
+  END IF;
+
+  -- Check if date is blocked by override
   SELECT * INTO v_override
   FROM meeting_date_overrides
   WHERE meeting_type_id = p_meeting_type_id AND override_date = p_date;
@@ -365,31 +387,180 @@ BEGIN
 
   v_day_of_week := EXTRACT(DOW FROM p_date)::INTEGER;
 
-  -- Get slots for this day, excluding already booked times
+  -- Generate individual slots based on duration
+  -- Excludes booked times with buffer consideration
   RETURN QUERY
-  WITH base_slots AS (
+  WITH RECURSIVE
+  -- Get availability windows for this day (from slots or override)
+  availability_windows AS (
     SELECT
-      (p_date + ms.start_time) AT TIME ZONE ms.timezone AS slot_start,
-      (p_date + ms.end_time) AT TIME ZONE ms.timezone AS slot_end
+      CASE
+        WHEN v_override.start_time IS NOT NULL THEN v_override.start_time
+        ELSE ms.start_time
+      END AS window_start,
+      CASE
+        WHEN v_override.end_time IS NOT NULL THEN v_override.end_time
+        ELSE ms.end_time
+      END AS window_end,
+      COALESCE(ms.timezone, p_timezone) AS tz
     FROM meeting_slots ms
     WHERE ms.meeting_type_id = p_meeting_type_id
       AND ms.day_of_week = v_day_of_week
+      AND (v_override.id IS NULL OR v_override.start_time IS NOT NULL)
   ),
+  -- Generate individual time slots within windows
+  slot_times AS (
+    SELECT
+      (p_date + aw.window_start) AT TIME ZONE aw.tz AS slot_time,
+      (p_date + aw.window_end) AT TIME ZONE aw.tz AS window_end_time,
+      aw.tz
+    FROM availability_windows aw
+
+    UNION ALL
+
+    SELECT
+      st.slot_time + (v_meeting_type.duration || ' minutes')::INTERVAL,
+      st.window_end_time,
+      st.tz
+    FROM slot_times st
+    WHERE st.slot_time + (v_meeting_type.duration || ' minutes')::INTERVAL <= st.window_end_time
+  ),
+  -- Get booked times with buffers
   booked_times AS (
     SELECT
-      mb.scheduled_at,
-      mb.scheduled_at + (mb.duration || ' minutes')::INTERVAL AS end_time
+      mb.scheduled_at - (COALESCE(v_meeting_type.buffer_before, 0) || ' minutes')::INTERVAL AS blocked_start,
+      mb.scheduled_at + ((mb.duration + COALESCE(v_meeting_type.buffer_after, 0)) || ' minutes')::INTERVAL AS blocked_end
     FROM meeting_bookings mb
     WHERE mb.meeting_type_id = p_meeting_type_id
       AND mb.scheduled_at::DATE = p_date
       AND mb.status NOT IN ('cancelled')
   )
-  SELECT bs.slot_start, bs.slot_end
-  FROM base_slots bs
-  WHERE NOT EXISTS (
-    SELECT 1 FROM booked_times bt
-    WHERE bs.slot_start < bt.end_time AND bs.slot_end > bt.scheduled_at
+  SELECT DISTINCT
+    st.slot_time AS slot_start,
+    st.slot_time + (v_meeting_type.duration || ' minutes')::INTERVAL AS slot_end
+  FROM slot_times st
+  WHERE
+    -- Slot must be in future (respecting min_notice)
+    st.slot_time >= v_min_booking_time
+    -- Slot must end before window closes
+    AND st.slot_time + (v_meeting_type.duration || ' minutes')::INTERVAL <= st.window_end_time
+    -- No overlap with booked times (including buffers)
+    AND NOT EXISTS (
+      SELECT 1 FROM booked_times bt
+      WHERE st.slot_time < bt.blocked_end
+        AND st.slot_time + (v_meeting_type.duration || ' minutes')::INTERVAL > bt.blocked_start
+    )
+  ORDER BY st.slot_time;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Function to create booking with conflict check (atomic, for public API)
+CREATE OR REPLACE FUNCTION create_public_booking(
+  p_meeting_type_id UUID,
+  p_scheduled_at TIMESTAMPTZ,
+  p_booker_name TEXT,
+  p_booker_email TEXT,
+  p_booker_phone TEXT DEFAULT NULL,
+  p_timezone TEXT DEFAULT 'Europe/Paris',
+  p_responses JSONB DEFAULT '{}'::jsonb,
+  p_notes TEXT DEFAULT NULL
+)
+RETURNS JSONB AS $$
+DECLARE
+  v_meeting_type meeting_types%ROWTYPE;
+  v_booking meeting_bookings%ROWTYPE;
+  v_contact_id UUID;
+  v_first_name TEXT;
+  v_last_name TEXT;
+  v_now TIMESTAMPTZ;
+  v_buffer_start TIMESTAMPTZ;
+  v_buffer_end TIMESTAMPTZ;
+BEGIN
+  -- Lock to prevent race conditions
+  PERFORM pg_advisory_xact_lock(hashtext('booking_' || p_meeting_type_id::TEXT));
+
+  -- Get meeting type
+  SELECT * INTO v_meeting_type FROM meeting_types
+  WHERE id = p_meeting_type_id AND is_active = true;
+
+  IF NOT FOUND THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Meeting type not found or inactive');
+  END IF;
+
+  v_now := NOW();
+
+  -- Validate min_notice
+  IF p_scheduled_at < v_now + (COALESCE(v_meeting_type.min_notice, 60) || ' minutes')::INTERVAL THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Booking too close to current time');
+  END IF;
+
+  -- Validate max_days_ahead
+  IF p_scheduled_at::DATE > v_now::DATE + COALESCE(v_meeting_type.max_days_ahead, 60) THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Booking too far in advance');
+  END IF;
+
+  -- Calculate buffer window
+  v_buffer_start := p_scheduled_at - (COALESCE(v_meeting_type.buffer_before, 0) || ' minutes')::INTERVAL;
+  v_buffer_end := p_scheduled_at + ((v_meeting_type.duration + COALESCE(v_meeting_type.buffer_after, 0)) || ' minutes')::INTERVAL;
+
+  -- Check for conflicts (including buffers)
+  IF EXISTS (
+    SELECT 1 FROM meeting_bookings mb
+    WHERE mb.meeting_type_id = p_meeting_type_id
+      AND mb.status NOT IN ('cancelled')
+      AND (
+        -- New booking overlaps with existing (with buffers)
+        v_buffer_start < mb.scheduled_at + ((mb.duration + COALESCE(v_meeting_type.buffer_after, 0)) || ' minutes')::INTERVAL
+        AND v_buffer_end > mb.scheduled_at - (COALESCE(v_meeting_type.buffer_before, 0) || ' minutes')::INTERVAL
+      )
+  ) THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Time slot no longer available');
+  END IF;
+
+  -- Parse name
+  v_first_name := split_part(p_booker_name, ' ', 1);
+  v_last_name := NULLIF(trim(substring(p_booker_name from position(' ' in p_booker_name))), '');
+
+  -- Find or create contact
+  SELECT id INTO v_contact_id FROM leads
+  WHERE organization_id = v_meeting_type.organization_id AND email = p_booker_email
+  LIMIT 1;
+
+  IF v_contact_id IS NULL THEN
+    INSERT INTO leads (organization_id, first_name, last_name, email, phone, source, status)
+    VALUES (v_meeting_type.organization_id, v_first_name, COALESCE(v_last_name, ''), p_booker_email, p_booker_phone, 'booking', 'new')
+    RETURNING id INTO v_contact_id;
+  END IF;
+
+  -- Create booking
+  INSERT INTO meeting_bookings (
+    meeting_type_id, organization_id, contact_id,
+    booker_name, booker_email, booker_phone,
+    scheduled_at, duration, timezone,
+    location_type, location_details,
+    status, responses, notes
+  ) VALUES (
+    p_meeting_type_id, v_meeting_type.organization_id, v_contact_id,
+    p_booker_name, p_booker_email, p_booker_phone,
+    p_scheduled_at, v_meeting_type.duration, p_timezone,
+    v_meeting_type.location_type, v_meeting_type.location_details,
+    CASE WHEN v_meeting_type.requires_confirmation THEN 'pending' ELSE 'confirmed' END,
+    p_responses, p_notes
+  ) RETURNING * INTO v_booking;
+
+  RETURN jsonb_build_object(
+    'success', true,
+    'booking', jsonb_build_object(
+      'id', v_booking.id,
+      'scheduled_at', v_booking.scheduled_at,
+      'duration', v_booking.duration,
+      'status', v_booking.status,
+      'requires_confirmation', v_meeting_type.requires_confirmation
+    )
   );
+EXCEPTION WHEN unique_violation THEN
+  -- Exclusion constraint triggered
+  RETURN jsonb_build_object('success', false, 'error', 'Time slot no longer available');
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 

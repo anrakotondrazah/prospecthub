@@ -184,18 +184,62 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     const data = validation.data
 
-    // Check if time slot is available
+    // Check if time slot is available (with buffer consideration)
     const scheduledAt = new Date(data.scheduled_at)
-    const endTime = new Date(scheduledAt.getTime() + meetingType.duration * 60000)
+    const bufferBefore = meetingType.buffer_before || 0
+    const bufferAfter = meetingType.buffer_after || 0
 
-    const { data: conflictingBookings } = await supabase
+    // Calculate the blocked time range (including buffers)
+    const blockedStart = new Date(scheduledAt.getTime() - bufferBefore * 60000)
+    const blockedEnd = new Date(scheduledAt.getTime() + (meetingType.duration + bufferAfter) * 60000)
+
+    // Check for overlapping bookings (including their buffers)
+    // A conflict exists if any existing booking's blocked range overlaps with new booking's blocked range
+    const { data: conflictingBookings, error: conflictError } = await supabase
       .from('meeting_bookings')
-      .select('id')
+      .select('id, scheduled_at, duration')
       .eq('meeting_type_id', id)
       .in('status', ['pending', 'confirmed'])
-      .gte('scheduled_at', scheduledAt.toISOString())
-      .lt('scheduled_at', endTime.toISOString())
+      .or(`scheduled_at.gte.${blockedStart.toISOString()},scheduled_at.lt.${blockedEnd.toISOString()}`)
       .limit(1)
+
+    if (conflictError) {
+      console.error('Error checking conflicts:', conflictError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la verification de disponibilite' },
+        { status: 500 }
+      )
+    }
+
+    // Also check for bookings that START before our window but END after our start
+    // (bookings that overlap from the left side)
+    if (!conflictingBookings || conflictingBookings.length === 0) {
+      const { data: leftOverlapBookings, error: leftError } = await supabase
+        .from('meeting_bookings')
+        .select('id, scheduled_at, duration')
+        .eq('meeting_type_id', id)
+        .in('status', ['pending', 'confirmed'])
+        .lt('scheduled_at', blockedStart.toISOString())
+        .limit(10)
+
+      if (!leftError && leftOverlapBookings) {
+        // Check if any of these bookings extend into our time window
+        const hasLeftOverlap = leftOverlapBookings.some(booking => {
+          const existingEnd = new Date(
+            new Date(booking.scheduled_at).getTime() +
+            ((booking.duration || meetingType.duration) + bufferAfter) * 60000
+          )
+          return existingEnd > blockedStart
+        })
+
+        if (hasLeftOverlap) {
+          return NextResponse.json(
+            { success: false, message: 'Ce creneau n\'est plus disponible' },
+            { status: 409 }
+          )
+        }
+      }
+    }
 
     if (conflictingBookings && conflictingBookings.length > 0) {
       return NextResponse.json(

@@ -7,9 +7,11 @@ export async function PUT(
 ) {
   try {
     const { id } = await params
-    const ticketId = parseInt(id, 10)
+    const ticketId = id
 
-    if (isNaN(ticketId)) {
+    // Validate UUID format
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+    if (!uuidRegex.test(ticketId)) {
       return NextResponse.json(
         { success: false, message: 'ID invalide' },
         { status: 400 }
@@ -80,7 +82,7 @@ export async function PUT(
       .update({ assigned_to })
       .eq('id', ticketId)
       .eq('organization_id', profile.organization_id)
-      .select('*, assigned_to_profile:profiles!tickets_assigned_to_fkey(id, full_name, email)')
+      .select('*, assigned_to_profile:profiles!tickets_assigned_to_fkey(id, first_name, last_name, email)')
       .single()
 
     if (updateError) {

@@ -7,9 +7,11 @@ export async function GET(
 ) {
   try {
     const { id } = await params
-    const ticketId = parseInt(id, 10)
+    const ticketId = id
 
-    if (isNaN(ticketId)) {
+    // Validate UUID format
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+    if (!uuidRegex.test(ticketId)) {
       return NextResponse.json(
         { success: false, message: 'ID invalide' },
         { status: 400 }
@@ -42,14 +44,16 @@ export async function GET(
     }
 
     // Fetch ticket with related data
+    // Note: profiles has first_name, last_name (no full_name)
+    // Note: leads has first_name, last_name, email (no name)
     const { data: ticket, error: fetchError } = await supabase
       .from('tickets')
       .select(`
         *,
-        assigned_to_profile:profiles!tickets_assigned_to_fkey(id, full_name, email),
-        created_by_profile:profiles!tickets_created_by_fkey(id, full_name, email),
-        lead:leads(id, name, email),
-        company:companies(id, name),
+        assigned_to_profile:profiles!tickets_assigned_to_fkey(id, first_name, last_name, avatar_url),
+        created_by_profile:profiles!tickets_created_by_fkey(id, first_name, last_name, avatar_url),
+        lead:leads!tickets_lead_id_fkey(id, first_name, last_name, email),
+        company:companies!tickets_company_id_fkey(id, name),
         messages:ticket_messages(id, sender_id, message, is_internal, created_at, sender:profiles(id, first_name, last_name))
       `)
       .eq('id', ticketId)
@@ -82,9 +86,11 @@ export async function PUT(
 ) {
   try {
     const { id } = await params
-    const ticketId = parseInt(id, 10)
+    const ticketId = id
 
-    if (isNaN(ticketId)) {
+    // Validate UUID format
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+    if (!uuidRegex.test(ticketId)) {
       return NextResponse.json(
         { success: false, message: 'ID invalide' },
         { status: 400 }
@@ -204,9 +210,11 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params
-    const ticketId = parseInt(id, 10)
+    const ticketId = id
 
-    if (isNaN(ticketId)) {
+    // Validate UUID format
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+    if (!uuidRegex.test(ticketId)) {
       return NextResponse.json(
         { success: false, message: 'ID invalide' },
         { status: 400 }

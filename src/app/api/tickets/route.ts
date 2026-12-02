@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
     // Build query
     let query = supabase
       .from('tickets')
-      .select('*, assigned_to_profile:profiles!tickets_assigned_to_fkey(id, full_name, email), created_by_profile:profiles!tickets_created_by_fkey(id, full_name, email)', { count: 'exact' })
+      .select('*, assigned_to_profile:profiles!tickets_assigned_to_fkey(id, first_name, last_name, email), created_by_profile:profiles!tickets_created_by_fkey(id, first_name, last_name, email)', { count: 'exact' })
       .eq('organization_id', profile.organization_id)
       .order('created_at', { ascending: false })
       .range(offset, offset + limit - 1)

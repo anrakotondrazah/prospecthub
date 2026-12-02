@@ -24,6 +24,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     // No auth required for public booking page
 
     // Get meeting type by slug
+    // Note: profiles has first_name, last_name (not raw_user_meta_data which is in auth.users)
     const { data: meetingType, error: fetchError } = await supabase
       .from('meeting_types')
       .select(`
@@ -47,7 +48,9 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         ),
         owner:owner_id (
           id,
-          raw_user_meta_data
+          first_name,
+          last_name,
+          avatar_url
         )
       `)
       .eq('slug', slug)
@@ -101,10 +104,10 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     // No auth required for public booking
 
-    // Get meeting type by slug
+    // Get meeting type by slug (just to verify it exists and is active)
     const { data: meetingType, error: fetchError } = await supabase
       .from('meeting_types')
-      .select('*')
+      .select('id, min_notice, max_days_ahead, requires_confirmation')
       .eq('slug', slug)
       .eq('is_active', true)
       .single()
@@ -129,120 +132,61 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     const data = validation.data
 
-    // Validate scheduled time
-    const scheduledAt = new Date(data.scheduled_at)
-    const now = new Date()
-    const minNoticeMs = meetingType.min_notice * 60 * 1000
-    const maxDaysMs = meetingType.max_days_ahead * 24 * 60 * 60 * 1000
-
-    if (scheduledAt.getTime() < now.getTime() + minNoticeMs) {
-      return NextResponse.json(
-        { success: false, message: `Le rendez-vous doit etre reserve au moins ${meetingType.min_notice} minutes a l\'avance` },
-        { status: 400 }
-      )
-    }
-
-    if (scheduledAt.getTime() > now.getTime() + maxDaysMs) {
-      return NextResponse.json(
-        { success: false, message: `Le rendez-vous ne peut pas etre reserve plus de ${meetingType.max_days_ahead} jours a l\'avance` },
-        { status: 400 }
-      )
-    }
-
-    // Check if time slot is available (including buffers)
-    const bufferBefore = meetingType.buffer_before || 0
-    const bufferAfter = meetingType.buffer_after || 0
-    const startWithBuffer = new Date(scheduledAt.getTime() - bufferBefore * 60000)
-    const endWithBuffer = new Date(scheduledAt.getTime() + (meetingType.duration + bufferAfter) * 60000)
-
-    const { data: conflictingBookings } = await supabase
-      .from('meeting_bookings')
-      .select('id, scheduled_at, duration')
-      .eq('meeting_type_id', meetingType.id)
-      .in('status', ['pending', 'confirmed'])
-      .gte('scheduled_at', startWithBuffer.toISOString())
-      .lt('scheduled_at', endWithBuffer.toISOString())
-      .limit(1)
-
-    if (conflictingBookings && conflictingBookings.length > 0) {
-      return NextResponse.json(
-        { success: false, message: 'Ce creneau n\'est plus disponible' },
-        { status: 409 }
-      )
-    }
-
-    // Try to find existing contact by email
-    const { data: existingContact } = await supabase
-      .from('leads')
-      .select('id')
-      .eq('organization_id', meetingType.organization_id)
-      .eq('email', data.booker_email)
-      .single()
-
-    // Create new contact if doesn't exist
-    let contactId = existingContact?.id
-    if (!contactId) {
-      const names = data.booker_name.split(' ')
-      const firstName = names[0]
-      const lastName = names.slice(1).join(' ')
-
-      const { data: newContact } = await supabase
-        .from('leads')
-        .insert({
-          organization_id: meetingType.organization_id,
-          first_name: firstName,
-          last_name: lastName || '',
-          email: data.booker_email,
-          phone: data.booker_phone || null,
-          source: 'booking',
-          status: 'new',
-        })
-        .select('id')
-        .single()
-
-      contactId = newContact?.id || null
-    }
-
-    // Insert booking
-    const { data: booking, error: insertError } = await supabase
-      .from('meeting_bookings')
-      .insert({
-        meeting_type_id: meetingType.id,
-        organization_id: meetingType.organization_id,
-        contact_id: contactId,
-        booker_name: data.booker_name,
-        booker_email: data.booker_email,
-        booker_phone: data.booker_phone || null,
-        scheduled_at: data.scheduled_at,
-        duration: meetingType.duration,
-        timezone: data.timezone,
-        location_type: meetingType.location_type,
-        location_details: meetingType.location_details,
-        status: meetingType.requires_confirmation ? 'pending' : 'confirmed',
-        responses: data.responses || {},
-        notes: data.notes || null,
+    // Use SECURITY DEFINER function to create booking atomically
+    // This prevents race conditions and handles all validation server-side
+    const { data: result, error: rpcError } = await supabase
+      .rpc('create_public_booking', {
+        p_meeting_type_id: meetingType.id,
+        p_scheduled_at: data.scheduled_at,
+        p_booker_name: data.booker_name,
+        p_booker_email: data.booker_email,
+        p_booker_phone: data.booker_phone || null,
+        p_timezone: data.timezone,
+        p_responses: data.responses || {},
+        p_notes: data.notes || null,
       })
-      .select()
-      .single()
 
-    if (insertError) {
-      console.error('Error creating public booking:', insertError)
+    if (rpcError) {
+      console.error('Error calling create_public_booking:', rpcError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de la reservation' },
         { status: 500 }
       )
     }
 
+    // Handle function result
+    const bookingResult = result as { success: boolean; error?: string; booking?: {
+      id: string
+      scheduled_at: string
+      duration: number
+      status: string
+      requires_confirmation: boolean
+    }}
+
+    if (!bookingResult.success) {
+      // Map error messages to user-friendly French
+      let message = 'Erreur lors de la creation de la reservation'
+      const errorCode = bookingResult.error || ''
+
+      if (errorCode.includes('too close')) {
+        message = `Le rendez-vous doit etre reserve au moins ${meetingType.min_notice} minutes a l'avance`
+      } else if (errorCode.includes('too far')) {
+        message = `Le rendez-vous ne peut pas etre reserve plus de ${meetingType.max_days_ahead} jours a l'avance`
+      } else if (errorCode.includes('no longer available') || errorCode.includes('slot')) {
+        message = 'Ce creneau n\'est plus disponible'
+        return NextResponse.json({ success: false, message }, { status: 409 })
+      } else if (errorCode.includes('not found')) {
+        message = 'Type de rendez-vous non trouve ou inactif'
+        return NextResponse.json({ success: false, message }, { status: 404 })
+      }
+
+      return NextResponse.json({ success: false, message }, { status: 400 })
+    }
+
     return NextResponse.json({
       success: true,
-      booking: {
-        id: booking.id,
-        scheduled_at: booking.scheduled_at,
-        duration: booking.duration,
-        status: booking.status,
-        requires_confirmation: meetingType.requires_confirmation,
-      },
-      message: meetingType.requires_confirmation
+      booking: bookingResult.booking,
+      message: bookingResult.booking?.requires_confirmation
         ? 'Reservation en attente de confirmation'
         : 'Reservation confirmee',
     }, { status: 201 })

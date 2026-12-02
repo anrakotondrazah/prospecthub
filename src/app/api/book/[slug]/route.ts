@@ -4,10 +4,16 @@ import { z } from 'zod'
 
 const createPublicBookingSchema = z.object({
   scheduled_at: z.string().datetime({ offset: true, message: 'Format datetime invalide (ISO 8601 avec offset requis)' }).refine(
-    (val) => !isNaN(Date.parse(val)),
+    (val) => {
+      const parsed = new Date(val)
+      return !isNaN(parsed.getTime()) && parsed.toISOString().startsWith(val.substring(0, 10))
+    },
     { message: 'Date invalide' }
   ),
-  booker_name: z.string().min(1, 'Le nom est obligatoire').max(200, 'Nom trop long'),
+  booker_name: z.string().min(1, 'Le nom est obligatoire').max(200, 'Nom trop long').refine(
+    (val) => val.trim().length >= 1,
+    { message: 'Le nom ne peut pas etre vide' }
+  ),
   booker_email: z.string().email('Email invalide').max(320, 'Email trop long'),
   booker_phone: z.string().max(50, 'Telephone trop long').optional(),
   timezone: z.string().max(100).default('Europe/Paris'),
@@ -232,9 +238,9 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       const errorCode = bookingResult.error || ''
 
       if (errorCode.includes('too close')) {
-        message = `Le rendez-vous doit etre reserve au moins ${meetingType.min_notice} minutes a l'avance`
+        message = 'Le rendez-vous doit etre reserve suffisamment a l\'avance'
       } else if (errorCode.includes('too far')) {
-        message = `Le rendez-vous ne peut pas etre reserve plus de ${meetingType.max_days_ahead} jours a l'avance`
+        message = 'Le rendez-vous ne peut pas etre reserve aussi loin dans le futur'
       } else if (errorCode.includes('no longer available') || errorCode.includes('slot')) {
         message = 'Ce creneau n\'est plus disponible'
         return NextResponse.json({ success: false, message }, { status: 409 })

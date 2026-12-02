@@ -68,7 +68,6 @@ export async function GET(request: NextRequest) {
         updated_at,
         owner:owner_id (
           id,
-          email,
           first_name,
           last_name
         )

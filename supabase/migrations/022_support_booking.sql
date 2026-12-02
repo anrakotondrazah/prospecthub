@@ -150,6 +150,8 @@ CREATE TABLE IF NOT EXISTS meeting_bookings (
   timezone TEXT NOT NULL,
   -- End time maintained by trigger (GENERATED ALWAYS not usable: TIMESTAMPTZ + interval is not immutable)
   booking_end TIMESTAMPTZ NOT NULL,
+  -- Range column for exclusion constraint (maintained by trigger, not GENERATED - tstzrange is STABLE)
+  booking_range tstzrange,
 
   -- Location
   location_type TEXT NOT NULL,
@@ -448,7 +450,7 @@ CREATE EXTENSION IF NOT EXISTS btree_gist;
 
 -- Add exclusion constraint to prevent double booking (race condition protection)
 -- This runs at DB level, so even concurrent INSERTs cannot overlap
--- Uses booking_end stored column (IMMUTABLE) instead of computed expression (STABLE)
+-- Uses booking_range column (maintained by trigger) to avoid STABLE function in index
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -459,12 +461,9 @@ BEGIN
     ADD CONSTRAINT meeting_bookings_no_overlap
     EXCLUDE USING gist (
       meeting_type_id WITH =,
-      tstzrange(scheduled_at, booking_end) WITH &&
+      booking_range WITH &&
     ) WHERE (status NOT IN ('cancelled'));
   END IF;
-EXCEPTION WHEN OTHERS THEN
-  -- Constraint may fail on existing data, log and continue
-  RAISE NOTICE 'Could not add exclusion constraint: %', SQLERRM;
 END $$;
 
 -- Get available slots for a meeting type on a specific date
@@ -768,6 +767,11 @@ BEGIN
     ELSE NULL
   END;
 
+  -- Lock on (organization_id, email) to prevent duplicate lead creation
+  -- This serializes concurrent bookings for the same email in the same org
+  -- even if they are for different meeting types
+  PERFORM pg_advisory_xact_lock(v_meeting_type.organization_id::bigint, hashtext(p_booker_email));
+
   -- Find or create contact
   SELECT id INTO v_contact_id FROM leads
   WHERE organization_id = v_meeting_type.organization_id AND email = p_booker_email
@@ -775,7 +779,7 @@ BEGIN
 
   IF v_contact_id IS NULL THEN
     INSERT INTO leads (organization_id, first_name, last_name, email, phone, source, status)
-    VALUES (v_meeting_type.organization_id, v_first_name, COALESCE(v_last_name, ''), p_booker_email, p_booker_phone, 'booking', 'new')
+    VALUES (v_meeting_type.organization_id, v_first_name, v_last_name, p_booker_email, p_booker_phone, 'booking', 'new')
     RETURNING id INTO v_contact_id;
   END IF;
 
@@ -815,20 +819,21 @@ $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp;
 -- BOOKING_END TRIGGER (maintains computed end time)
 -- =====================================================
 
--- Function to compute booking_end from scheduled_at + duration
+-- Function to compute booking_end and booking_range from scheduled_at + duration
 CREATE OR REPLACE FUNCTION compute_booking_end()
 RETURNS TRIGGER AS $$
 BEGIN
   NEW.booking_end := NEW.scheduled_at + (NEW.duration * INTERVAL '1 minute');
+  NEW.booking_range := tstzrange(NEW.scheduled_at, NEW.booking_end);
   RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
--- Trigger to maintain booking_end on INSERT and UPDATE
--- Includes booking_end in column list to prevent direct manipulation
+-- Trigger to maintain booking_end and booking_range on INSERT and UPDATE
+-- Includes booking_end and booking_range in column list to prevent direct manipulation
 DROP TRIGGER IF EXISTS trg_compute_booking_end ON meeting_bookings;
 CREATE TRIGGER trg_compute_booking_end
-  BEFORE INSERT OR UPDATE OF scheduled_at, duration, booking_end ON meeting_bookings
+  BEFORE INSERT OR UPDATE OF scheduled_at, duration, booking_end, booking_range ON meeting_bookings
   FOR EACH ROW EXECUTE FUNCTION compute_booking_end();
 
 -- =====================================================

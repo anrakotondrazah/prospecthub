@@ -256,12 +256,17 @@ export async function POST(
       )
     }
 
-    // Set first_response_at if this is the first response
-    if (!ticket.first_response_at) {
-      await supabase
+    // Set first_response_at if this is the first response (not for internal notes)
+    if (!ticket.first_response_at && is_internal !== true) {
+      const { error: updateError } = await supabase
         .from('tickets')
         .update({ first_response_at: new Date().toISOString() })
         .eq('id', ticket.id)
+        .is('first_response_at', null)
+
+      if (updateError) {
+        console.error('Error updating first_response_at:', updateError)
+      }
     }
 
     return NextResponse.json({

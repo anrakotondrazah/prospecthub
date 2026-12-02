@@ -251,11 +251,14 @@ CREATE POLICY "Ticket messages updatable by org members" ON ticket_messages
   );
 
 -- Trigger to prevent changes to immutable columns in ticket_messages
+-- Note: sender_id can transition to NULL (via FK ON DELETE SET NULL when profile deleted)
+-- but cannot be reassigned to a different user
 CREATE OR REPLACE FUNCTION protect_ticket_message_immutable_columns()
 RETURNS TRIGGER AS $$
 BEGIN
-  IF NEW.sender_id IS DISTINCT FROM OLD.sender_id THEN
-    RAISE EXCEPTION 'Cannot change sender_id';
+  -- Allow sender_id to become NULL (profile deletion), block reassignment to different user
+  IF NEW.sender_id IS DISTINCT FROM OLD.sender_id AND NEW.sender_id IS NOT NULL THEN
+    RAISE EXCEPTION 'Cannot reassign sender_id to another user';
   END IF;
   IF NEW.sender_type IS DISTINCT FROM OLD.sender_type THEN
     RAISE EXCEPTION 'Cannot change sender_type';
@@ -265,6 +268,13 @@ BEGIN
   END IF;
   IF NEW.ticket_id IS DISTINCT FROM OLD.ticket_id THEN
     RAISE EXCEPTION 'Cannot change ticket_id';
+  END IF;
+  -- Protect is_internal flag and creation timestamp
+  IF NEW.is_internal IS DISTINCT FROM OLD.is_internal THEN
+    RAISE EXCEPTION 'Cannot change is_internal flag';
+  END IF;
+  IF NEW.created_at IS DISTINCT FROM OLD.created_at THEN
+    RAISE EXCEPTION 'Cannot change created_at timestamp';
   END IF;
   RETURN NEW;
 END;
@@ -598,11 +608,12 @@ BEGIN
     st.slot_time >= v_min_booking_time
     -- Slot must end before window closes
     AND st.slot_time + (v_meeting_type.duration || ' minutes')::INTERVAL <= st.window_end_time
-    -- No overlap with booked times (including buffers)
+    -- No overlap with booked times (including buffers on BOTH sides for consistency with commit)
+    -- This ensures listing shows only slots that commit will accept
     AND NOT EXISTS (
       SELECT 1 FROM booked_times bt
-      WHERE st.slot_time < bt.blocked_end
-        AND st.slot_time + (v_meeting_type.duration || ' minutes')::INTERVAL > bt.blocked_start
+      WHERE (st.slot_time - (COALESCE(v_meeting_type.buffer_before, 0) || ' minutes')::INTERVAL) < bt.blocked_end
+        AND (st.slot_time + ((v_meeting_type.duration + COALESCE(v_meeting_type.buffer_after, 0)) || ' minutes')::INTERVAL) > bt.blocked_start
     )
   ORDER BY st.slot_time;
 END;

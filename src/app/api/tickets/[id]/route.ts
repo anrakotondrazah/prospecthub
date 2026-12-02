@@ -56,7 +56,7 @@ export async function GET(
         company:companies!tickets_company_id_fkey(id, name),
         messages:ticket_messages(id, sender_id, message, is_internal, created_at, sender:profiles(id, first_name, last_name))
       `)
-      .eq('id', ticketId)
+      .eq('uuid', ticketId)
       .eq('organization_id', profile.organization_id)
       .single()
 
@@ -171,7 +171,7 @@ export async function PUT(
     const { data: ticket, error: updateError } = await supabase
       .from('tickets')
       .update(updateData)
-      .eq('id', ticketId)
+      .eq('uuid', ticketId)
       .eq('organization_id', profile.organization_id)
       .select()
       .single()
@@ -250,7 +250,7 @@ export async function DELETE(
     const { error: deleteError } = await supabase
       .from('tickets')
       .delete()
-      .eq('id', ticketId)
+      .eq('uuid', ticketId)
       .eq('organization_id', profile.organization_id)
 
     if (deleteError) {

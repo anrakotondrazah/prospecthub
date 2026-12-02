@@ -47,7 +47,7 @@ export async function GET(
     const { data: ticket, error: ticketError } = await supabase
       .from('tickets')
       .select('id')
-      .eq('id', ticketId)
+      .eq('uuid', ticketId)
       .eq('organization_id', profile.organization_id)
       .single()
 
@@ -58,11 +58,11 @@ export async function GET(
       )
     }
 
-    // Fetch messages with sender info
+    // Fetch messages with sender info (use ticket.id which is INT)
     const { data: messages, error: fetchError } = await supabase
       .from('ticket_messages')
       .select('id, ticket_id, sender_id, sender_type, message, is_internal, created_at, sender:profiles(id, first_name, last_name)')
-      .eq('ticket_id', ticketId)
+      .eq('ticket_id', ticket.id)
       .order('created_at', { ascending: true })
 
     if (fetchError) {
@@ -132,7 +132,7 @@ export async function POST(
     const { data: ticket, error: ticketError } = await supabase
       .from('tickets')
       .select('id, first_response_at')
-      .eq('id', ticketId)
+      .eq('uuid', ticketId)
       .eq('organization_id', profile.organization_id)
       .single()
 
@@ -155,11 +155,11 @@ export async function POST(
       )
     }
 
-    // Insert message
+    // Insert message (ticket_id is INT, use ticket.id from previous query)
     const { data: newMessage, error: insertError } = await supabase
       .from('ticket_messages')
       .insert({
-        ticket_id: ticketId,
+        ticket_id: ticket.id,
         sender_id: user.id,
         sender_type: 'agent',
         message: message.trim(),
@@ -182,7 +182,7 @@ export async function POST(
       await supabase
         .from('tickets')
         .update({ first_response_at: new Date().toISOString() })
-        .eq('id', ticketId)
+        .eq('id', ticket.id)
     }
 
     // TODO: Handle attachments when file upload is implemented

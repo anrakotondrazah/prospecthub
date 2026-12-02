@@ -80,9 +80,9 @@ export async function PUT(
     const { data: ticket, error: updateError } = await supabase
       .from('tickets')
       .update({ assigned_to })
-      .eq('id', ticketId)
+      .eq('uuid', ticketId)
       .eq('organization_id', profile.organization_id)
-      .select('*, assigned_to_profile:profiles!tickets_assigned_to_fkey(id, first_name, last_name, email)')
+      .select('*, assigned_to_profile:profiles!tickets_assigned_to_fkey(id, first_name, last_name)')
       .single()
 
     if (updateError) {

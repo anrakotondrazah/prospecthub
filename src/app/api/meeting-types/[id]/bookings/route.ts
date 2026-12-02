@@ -195,12 +195,14 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     // Check for overlapping bookings (including their buffers)
     // A conflict exists if any existing booking's blocked range overlaps with new booking's blocked range
+    // Use AND logic: bookings that START within our blocked window
     const { data: conflictingBookings, error: conflictError } = await supabase
       .from('meeting_bookings')
       .select('id, scheduled_at, duration')
       .eq('meeting_type_id', id)
       .in('status', ['pending', 'confirmed'])
-      .or(`scheduled_at.gte.${blockedStart.toISOString()},scheduled_at.lt.${blockedEnd.toISOString()}`)
+      .gte('scheduled_at', blockedStart.toISOString())
+      .lt('scheduled_at', blockedEnd.toISOString())
       .limit(1)
 
     if (conflictError) {
@@ -280,6 +282,13 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     if (insertError) {
       console.error('Error creating booking:', insertError)
+      // Check for exclusion_violation (23P01) - slot conflict at DB level
+      if (insertError.code === '23P01') {
+        return NextResponse.json(
+          { success: false, message: 'Ce creneau n\'est plus disponible' },
+          { status: 409 }
+        )
+      }
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de la reservation' },
         { status: 500 }

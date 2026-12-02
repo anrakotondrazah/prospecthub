@@ -132,7 +132,8 @@ CREATE TABLE IF NOT EXISTS meeting_bookings (
   organization_id INT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
 
   -- Booker info (can be existing contact or new)
-  contact_id UUID REFERENCES leads(id) ON DELETE SET NULL,
+  -- Note: leads.id is INT, not UUID
+  contact_id INT REFERENCES leads(id) ON DELETE SET NULL,
   booker_name TEXT NOT NULL,
   booker_email TEXT NOT NULL,
   booker_phone TEXT,
@@ -141,6 +142,8 @@ CREATE TABLE IF NOT EXISTS meeting_bookings (
   scheduled_at TIMESTAMPTZ NOT NULL,
   duration INTEGER NOT NULL, -- actual duration in minutes
   timezone TEXT NOT NULL,
+  -- Computed end time for exclusion constraint (IMMUTABLE requirement)
+  booking_end TIMESTAMPTZ GENERATED ALWAYS AS (scheduled_at + (duration * INTERVAL '1 minute')) STORED,
 
   -- Location
   location_type TEXT NOT NULL,
@@ -316,6 +319,7 @@ CREATE EXTENSION IF NOT EXISTS btree_gist;
 
 -- Add exclusion constraint to prevent double booking (race condition protection)
 -- This runs at DB level, so even concurrent INSERTs cannot overlap
+-- Uses booking_end stored column (IMMUTABLE) instead of computed expression (STABLE)
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -326,10 +330,7 @@ BEGIN
     ADD CONSTRAINT meeting_bookings_no_overlap
     EXCLUDE USING gist (
       meeting_type_id WITH =,
-      tstzrange(
-        scheduled_at,
-        scheduled_at + (duration * INTERVAL '1 minute')
-      ) WITH &&
+      tstzrange(scheduled_at, booking_end) WITH &&
     ) WHERE (status NOT IN ('cancelled'));
   END IF;
 EXCEPTION WHEN OTHERS THEN
@@ -363,16 +364,18 @@ BEGIN
     RETURN;
   END IF;
 
-  v_now := NOW() AT TIME ZONE p_timezone;
+  -- Use NOW() directly (TIMESTAMPTZ) for UTC-based comparisons
+  -- Timezone conversion happens when displaying/filtering slots, not for cutoff calculation
+  v_now := NOW();
 
   -- Calculate min booking time (now + min_notice minutes)
   v_min_booking_time := v_now + (COALESCE(v_meeting_type.min_notice, 60) || ' minutes')::INTERVAL;
 
-  -- Calculate max booking date (today + max_days_ahead)
-  v_max_booking_date := (v_now::DATE) + COALESCE(v_meeting_type.max_days_ahead, 60);
+  -- Calculate max booking date (today in requested timezone + max_days_ahead)
+  v_max_booking_date := ((v_now AT TIME ZONE p_timezone)::DATE) + COALESCE(v_meeting_type.max_days_ahead, 60);
 
   -- Check if requested date is within booking window
-  IF p_date < v_now::DATE OR p_date > v_max_booking_date THEN
+  IF p_date < (v_now AT TIME ZONE p_timezone)::DATE OR p_date > v_max_booking_date THEN
     RETURN;
   END IF;
 
@@ -469,12 +472,13 @@ RETURNS JSONB AS $$
 DECLARE
   v_meeting_type meeting_types%ROWTYPE;
   v_booking meeting_bookings%ROWTYPE;
-  v_contact_id UUID;
+  v_contact_id INT;  -- leads.id is INT, not UUID
   v_first_name TEXT;
   v_last_name TEXT;
   v_now TIMESTAMPTZ;
   v_buffer_start TIMESTAMPTZ;
   v_buffer_end TIMESTAMPTZ;
+  v_slot_exists BOOLEAN;
 BEGIN
   -- Lock to prevent race conditions
   PERFORM pg_advisory_xact_lock(hashtext('booking_' || p_meeting_type_id::TEXT));
@@ -497,6 +501,17 @@ BEGIN
   -- Validate max_days_ahead
   IF p_scheduled_at::DATE > v_now::DATE + COALESCE(v_meeting_type.max_days_ahead, 60) THEN
     RETURN jsonb_build_object('success', false, 'error', 'Booking too far in advance');
+  END IF;
+
+  -- Validate that the requested time is within an available slot
+  -- This prevents booking at times outside configured availability
+  SELECT EXISTS (
+    SELECT 1 FROM get_available_slots(p_meeting_type_id, p_scheduled_at::DATE, p_timezone)
+    WHERE slot_start = p_scheduled_at
+  ) INTO v_slot_exists;
+
+  IF NOT v_slot_exists THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Requested time is not within available slots');
   END IF;
 
   -- Calculate buffer window
@@ -558,8 +573,8 @@ BEGIN
       'requires_confirmation', v_meeting_type.requires_confirmation
     )
   );
-EXCEPTION WHEN unique_violation THEN
-  -- Exclusion constraint triggered
+EXCEPTION WHEN unique_violation OR exclusion_violation THEN
+  -- Exclusion constraint or unique constraint triggered (race condition)
   RETURN jsonb_build_object('success', false, 'error', 'Time slot no longer available');
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;

@@ -38,9 +38,10 @@ export async function GET(request: NextRequest) {
     const offset = (page - 1) * limit
 
     // Build query
+    // Note: profiles table does not have email column - removed from select
     let query = supabase
       .from('tickets')
-      .select('*, assigned_to_profile:profiles!tickets_assigned_to_fkey(id, first_name, last_name, email), created_by_profile:profiles!tickets_created_by_fkey(id, first_name, last_name, email)', { count: 'exact' })
+      .select('*, assigned_to_profile:profiles!tickets_assigned_to_fkey(id, first_name, last_name), created_by_profile:profiles!tickets_created_by_fkey(id, first_name, last_name)', { count: 'exact' })
       .eq('organization_id', profile.organization_id)
       .order('created_at', { ascending: false })
       .range(offset, offset + limit - 1)

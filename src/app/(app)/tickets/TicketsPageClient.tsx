@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useCallback } from 'react'
+import Link from 'next/link'
 import { FillButton } from '@/components/ui/buttons'
 import { TicketCard, type TicketData } from '@/components/tickets/TicketCard'
 import { CreateTicketModal } from '@/components/tickets/CreateTicketModal'
@@ -222,7 +223,13 @@ export function TicketsPageClient({
         ) : (
           <div className="p-4 space-y-3">
             {filteredTickets.map((ticket) => (
-              <TicketCard key={ticket.id} ticket={ticket} />
+              <Link
+                key={ticket.id}
+                href={`/tickets/${ticket.uuid}`}
+                className="block focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 rounded-[14px]"
+              >
+                <TicketCard ticket={ticket} />
+              </Link>
             ))}
           </div>
         )}

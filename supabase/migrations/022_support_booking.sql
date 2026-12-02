@@ -704,6 +704,25 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp;
 
 -- =====================================================
+-- FUNCTION PERMISSIONS (CRITICAL SECURITY)
+-- =====================================================
+-- Revoke default public execute and grant only to appropriate roles
+-- This prevents direct RPC access to privileged functions
+
+-- get_available_slots: Public booking page needs this
+REVOKE EXECUTE ON FUNCTION get_available_slots FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION get_available_slots TO anon, authenticated;
+
+-- create_public_booking: Public booking page needs this
+REVOKE EXECUTE ON FUNCTION create_public_booking FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION create_public_booking TO anon, authenticated;
+
+-- delete_meeting_type_safe: ONLY authenticated users (via API route with session check)
+-- This is CRITICAL: prevents cross-tenant deletion via direct RPC
+REVOKE EXECUTE ON FUNCTION delete_meeting_type_safe FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION delete_meeting_type_safe TO authenticated;
+
+-- =====================================================
 -- UPDATED_AT TRIGGERS
 -- =====================================================
 

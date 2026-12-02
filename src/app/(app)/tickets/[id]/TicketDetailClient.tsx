@@ -100,7 +100,7 @@ export function TicketDetailClient({
             </div>
           ) : messages.length === 0 ? (
             <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E] text-center py-8">
-              Aucun message pour l'instant
+              Aucun message pour l&apos;instant
             </p>
           ) : (
             messages.map((msg) => (

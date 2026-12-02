@@ -18,6 +18,12 @@ const updateMeetingTypeSchema = z.object({
   is_active: z.boolean().optional(),
 })
 
+// Schema for validating SQL function return
+const deleteResultSchema = z.object({
+  success: z.boolean(),
+  error: z.string().optional(),
+})
+
 type RouteParams = {
   params: Promise<{ id: string }>
 }
@@ -57,9 +63,9 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         *,
         owner:owner_id (
           id,
-          email,
           first_name,
-          last_name
+          last_name,
+          avatar_url
         ),
         slots:meeting_slots (
           id,
@@ -212,32 +218,50 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
       )
     }
 
-    // Check if there are any upcoming bookings
-    const { count } = await supabase
-      .from('meeting_bookings')
-      .select('*', { count: 'exact', head: true })
-      .eq('meeting_type_id', id)
-      .gte('scheduled_at', new Date().toISOString())
-      .in('status', ['pending', 'confirmed'])
+    // Use atomic delete function to prevent race condition between check and delete
+    const { data: result, error: rpcError } = await supabase
+      .rpc('delete_meeting_type_safe', {
+        p_meeting_type_id: id,
+        p_organization_id: profile.organization_id,
+      })
 
-    if (count && count > 0) {
+    if (rpcError) {
+      console.error('Error calling delete_meeting_type_safe:', rpcError)
       return NextResponse.json(
-        { success: false, message: 'Impossible de supprimer: des reservations futures existent' },
-        { status: 409 }
+        { success: false, message: 'Erreur lors de la suppression du type de rendez-vous' },
+        { status: 500 }
       )
     }
 
-    // Delete meeting type (cascade will handle slots and bookings)
-    const { error: deleteError } = await supabase
-      .from('meeting_types')
-      .delete()
-      .eq('id', id)
-      .eq('organization_id', profile.organization_id)
-
-    if (deleteError) {
-      console.error('Error deleting meeting type:', deleteError)
+    // Validate SQL function return format
+    const parseResult = deleteResultSchema.safeParse(result)
+    if (!parseResult.success) {
+      console.error('Unexpected delete_meeting_type_safe response format:', result)
       return NextResponse.json(
-        { success: false, message: 'Erreur lors de la suppression du type de rendez-vous' },
+        { success: false, message: 'Erreur lors de la suppression' },
+        { status: 500 }
+      )
+    }
+
+    const deleteResult = parseResult.data
+
+    // Handle function result
+    if (!deleteResult.success) {
+      const errorMsg = deleteResult?.error || ''
+      if (errorMsg.includes('bookings')) {
+        return NextResponse.json(
+          { success: false, message: 'Impossible de supprimer: des reservations futures existent' },
+          { status: 409 }
+        )
+      }
+      if (errorMsg.includes('not found')) {
+        return NextResponse.json(
+          { success: false, message: 'Type de rendez-vous non trouve' },
+          { status: 404 }
+        )
+      }
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la suppression' },
         { status: 500 }
       )
     }

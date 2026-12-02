@@ -12,6 +12,19 @@ const createPublicBookingSchema = z.object({
   notes: z.string().optional(),
 })
 
+// Schema for validating SQL function return
+const bookingResultSchema = z.object({
+  success: z.boolean(),
+  error: z.string().optional(),
+  booking: z.object({
+    id: z.string(),
+    scheduled_at: z.string(),
+    duration: z.number(),
+    status: z.string(),
+    requires_confirmation: z.boolean(),
+  }).optional(),
+})
+
 type RouteParams = {
   params: Promise<{ slug: string }>
 }
@@ -24,8 +37,9 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     // No auth required for public booking page
 
     // Get meeting type by slug
-    // Note: profiles has first_name, last_name (not raw_user_meta_data which is in auth.users)
-    const { data: meetingType, error: fetchError } = await supabase
+    // Note: slug is unique per org, so multiple orgs may share the same slug
+    // We use limit(1) + order to get deterministic result, and suggest org-specific URLs in future
+    const { data: meetingTypes, error: fetchError } = await supabase
       .from('meeting_types')
       .select(`
         id,
@@ -55,7 +69,10 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       `)
       .eq('slug', slug)
       .eq('is_active', true)
-      .single()
+      .order('created_at', { ascending: true })
+      .limit(1)
+
+    const meetingType = meetingTypes?.[0]
 
     if (fetchError || !meetingType) {
       return NextResponse.json(
@@ -105,12 +122,16 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     // No auth required for public booking
 
     // Get meeting type by slug (just to verify it exists and is active)
-    const { data: meetingType, error: fetchError } = await supabase
+    // Note: slug is unique per org, so multiple orgs may share the same slug
+    const { data: meetingTypes, error: fetchError } = await supabase
       .from('meeting_types')
       .select('id, min_notice, max_days_ahead, requires_confirmation')
       .eq('slug', slug)
       .eq('is_active', true)
-      .single()
+      .order('created_at', { ascending: true })
+      .limit(1)
+
+    const meetingType = meetingTypes?.[0]
 
     if (fetchError || !meetingType) {
       return NextResponse.json(
@@ -154,14 +175,17 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       )
     }
 
-    // Handle function result
-    const bookingResult = result as { success: boolean; error?: string; booking?: {
-      id: string
-      scheduled_at: string
-      duration: number
-      status: string
-      requires_confirmation: boolean
-    }}
+    // Validate SQL function return format
+    const parseResult = bookingResultSchema.safeParse(result)
+    if (!parseResult.success) {
+      console.error('Unexpected create_public_booking response format:', result)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la creation de la reservation' },
+        { status: 500 }
+      )
+    }
+
+    const bookingResult = parseResult.data
 
     if (!bookingResult.success) {
       // Map error messages to user-friendly French

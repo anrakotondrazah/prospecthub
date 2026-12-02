@@ -75,7 +75,7 @@ CREATE TABLE IF NOT EXISTS meeting_types (
   name TEXT NOT NULL,
   slug TEXT NOT NULL,
   description TEXT,
-  duration INTEGER NOT NULL DEFAULT 30, -- minutes
+  duration INTEGER NOT NULL DEFAULT 30 CHECK (duration >= 1 AND duration <= 480), -- 1 min to 8 hours
 
   -- Customization
   color TEXT DEFAULT '#7C3AED',
@@ -140,10 +140,10 @@ CREATE TABLE IF NOT EXISTS meeting_bookings (
 
   -- Meeting details
   scheduled_at TIMESTAMPTZ NOT NULL,
-  duration INTEGER NOT NULL, -- actual duration in minutes
+  duration INTEGER NOT NULL CHECK (duration >= 1 AND duration <= 480), -- 1 min to 8 hours
   timezone TEXT NOT NULL,
-  -- Computed end time for exclusion constraint (IMMUTABLE requirement)
-  booking_end TIMESTAMPTZ GENERATED ALWAYS AS (scheduled_at + (duration * INTERVAL '1 minute')) STORED,
+  -- End time maintained by trigger (GENERATED ALWAYS not usable: TIMESTAMPTZ + interval is not immutable)
+  booking_end TIMESTAMPTZ NOT NULL,
 
   -- Location
   location_type TEXT NOT NULL,
@@ -283,14 +283,23 @@ CREATE POLICY "Meeting slots manageable by org members" ON meeting_slots
 
 -- Meeting bookings: org members can view/manage
 -- SECURITY: No public INSERT policy - bookings created via API route with SECURITY DEFINER function
+-- SECURITY: Verifies org via meeting_type AND direct organization_id to prevent cross-tenant data
 CREATE POLICY "Meeting bookings viewable by org members" ON meeting_bookings
   FOR SELECT USING (
     organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
+    AND meeting_type_id IN (
+      SELECT id FROM meeting_types
+      WHERE organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
+    )
   );
 
 CREATE POLICY "Meeting bookings manageable by org members" ON meeting_bookings
   FOR ALL USING (
     organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
+    AND meeting_type_id IN (
+      SELECT id FROM meeting_types
+      WHERE organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
+    )
   );
 
 -- Date overrides: same as meeting types
@@ -429,14 +438,17 @@ BEGIN
     WHERE st.slot_time + (v_meeting_type.duration || ' minutes')::INTERVAL <= st.window_end_time
   ),
   -- Get booked times with buffers
+  -- Includes bookings that overlap with the requested date (handles overnight bookings)
   booked_times AS (
     SELECT
       mb.scheduled_at - (COALESCE(v_meeting_type.buffer_before, 0) || ' minutes')::INTERVAL AS blocked_start,
       mb.scheduled_at + ((mb.duration + COALESCE(v_meeting_type.buffer_after, 0)) || ' minutes')::INTERVAL AS blocked_end
     FROM meeting_bookings mb
     WHERE mb.meeting_type_id = p_meeting_type_id
-      AND mb.scheduled_at::DATE = p_date
       AND mb.status NOT IN ('cancelled')
+      -- Booking overlaps with the requested date (in user's timezone)
+      AND mb.scheduled_at < ((p_date + 1) || ' days')::DATE AT TIME ZONE p_timezone
+      AND mb.booking_end > p_date AT TIME ZONE p_timezone
   )
   SELECT DISTINCT
     st.slot_time AS slot_start,
@@ -498,15 +510,16 @@ BEGIN
     RETURN jsonb_build_object('success', false, 'error', 'Booking too close to current time');
   END IF;
 
-  -- Validate max_days_ahead
-  IF p_scheduled_at::DATE > v_now::DATE + COALESCE(v_meeting_type.max_days_ahead, 60) THEN
+  -- Validate max_days_ahead (use user's timezone for date comparison)
+  IF (p_scheduled_at AT TIME ZONE p_timezone)::DATE > (v_now AT TIME ZONE p_timezone)::DATE + COALESCE(v_meeting_type.max_days_ahead, 60) THEN
     RETURN jsonb_build_object('success', false, 'error', 'Booking too far in advance');
   END IF;
 
   -- Validate that the requested time is within an available slot
   -- This prevents booking at times outside configured availability
+  -- Use user's timezone to derive the correct date for slot lookup
   SELECT EXISTS (
-    SELECT 1 FROM get_available_slots(p_meeting_type_id, p_scheduled_at::DATE, p_timezone)
+    SELECT 1 FROM get_available_slots(p_meeting_type_id, (p_scheduled_at AT TIME ZONE p_timezone)::DATE, p_timezone)
     WHERE slot_start = p_scheduled_at
   ) INTO v_slot_exists;
 
@@ -576,6 +589,70 @@ BEGIN
 EXCEPTION WHEN unique_violation OR exclusion_violation THEN
   -- Exclusion constraint or unique constraint triggered (race condition)
   RETURN jsonb_build_object('success', false, 'error', 'Time slot no longer available');
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- =====================================================
+-- BOOKING_END TRIGGER (maintains computed end time)
+-- =====================================================
+
+-- Function to compute booking_end from scheduled_at + duration
+CREATE OR REPLACE FUNCTION compute_booking_end()
+RETURNS TRIGGER AS $$
+BEGIN
+  NEW.booking_end := NEW.scheduled_at + (NEW.duration * INTERVAL '1 minute');
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Trigger to maintain booking_end on INSERT and UPDATE
+DROP TRIGGER IF EXISTS trg_compute_booking_end ON meeting_bookings;
+CREATE TRIGGER trg_compute_booking_end
+  BEFORE INSERT OR UPDATE OF scheduled_at, duration ON meeting_bookings
+  FOR EACH ROW EXECUTE FUNCTION compute_booking_end();
+
+-- =====================================================
+-- SAFE DELETE FUNCTION (prevents race condition)
+-- =====================================================
+
+-- Atomically check for future bookings and delete meeting type
+CREATE OR REPLACE FUNCTION delete_meeting_type_safe(
+  p_meeting_type_id UUID,
+  p_organization_id INT
+)
+RETURNS JSONB AS $$
+DECLARE
+  v_meeting_type meeting_types%ROWTYPE;
+  v_booking_count INT;
+BEGIN
+  -- Lock the meeting type row to prevent concurrent modifications
+  SELECT * INTO v_meeting_type
+  FROM meeting_types
+  WHERE id = p_meeting_type_id AND organization_id = p_organization_id
+  FOR UPDATE;
+
+  IF NOT FOUND THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Meeting type not found');
+  END IF;
+
+  -- Count future active bookings with FOR UPDATE to prevent race condition
+  -- This locks the booking rows, preventing new inserts during the check
+  SELECT COUNT(*) INTO v_booking_count
+  FROM meeting_bookings
+  WHERE meeting_type_id = p_meeting_type_id
+    AND scheduled_at >= NOW()
+    AND status IN ('pending', 'confirmed')
+  FOR UPDATE;
+
+  IF v_booking_count > 0 THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Cannot delete: future bookings exist');
+  END IF;
+
+  -- Safe to delete (cascade handles slots and past bookings)
+  DELETE FROM meeting_types
+  WHERE id = p_meeting_type_id AND organization_id = p_organization_id;
+
+  RETURN jsonb_build_object('success', true);
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 

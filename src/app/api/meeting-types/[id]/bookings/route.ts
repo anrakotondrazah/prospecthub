@@ -222,7 +222,6 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
         .eq('meeting_type_id', id)
         .in('status', ['pending', 'confirmed'])
         .lt('scheduled_at', blockedStart.toISOString())
-        .limit(10)
 
       if (!leftError && leftOverlapBookings) {
         // Check if any of these bookings extend into our time window

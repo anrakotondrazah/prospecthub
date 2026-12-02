@@ -81,7 +81,7 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
     .eq('id', user.id)
     .single()
 
-  const orgId = profile?.organization_id as number | null
+  const orgId = typeof profile?.organization_id === 'number' ? profile.organization_id : null
   if (!orgId) return notFound()
 
   // Fetch meeting type
@@ -277,11 +277,11 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
                             : 'bg-[#E3F2FD] text-[#1565C0]'
                         }`}
                       >
-                        {booking.status === 'confirmed' && 'Confirmé'}
-                        {booking.status === 'pending' && 'En attente'}
-                        {booking.status === 'cancelled' && 'Annulé'}
-                        {booking.status === 'completed' && 'Terminé'}
-                        {booking.status === 'no_show' && 'Absent'}
+                        {booking.status === 'confirmed' ? 'Confirme' :
+                         booking.status === 'pending' ? 'En attente' :
+                         booking.status === 'cancelled' ? 'Annule' :
+                         booking.status === 'completed' ? 'Termine' :
+                         booking.status === 'no_show' ? 'Absent' : booking.status}
                       </span>
                     </div>
                   ))}

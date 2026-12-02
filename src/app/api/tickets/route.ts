@@ -163,10 +163,34 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const body = await request.json()
+    let body: unknown
+    try {
+      body = await request.json()
+    } catch {
+      return NextResponse.json(
+        { success: false, message: 'JSON invalide' },
+        { status: 400 }
+      )
+    }
 
-    // Validate required fields
-    const { subject, description, priority, contact_id, lead_id, company_id, category, source } = body
+    // Validate body is object
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return NextResponse.json(
+        { success: false, message: 'Corps de requete invalide' },
+        { status: 400 }
+      )
+    }
+
+    // Extract fields with proper typing
+    const bodyObj = body as Record<string, unknown>
+    const subject = typeof bodyObj.subject === 'string' ? bodyObj.subject : null
+    const description = typeof bodyObj.description === 'string' ? bodyObj.description : null
+    const priority = typeof bodyObj.priority === 'string' ? bodyObj.priority : null
+    const contact_id = bodyObj.contact_id
+    const lead_id = bodyObj.lead_id
+    const company_id = bodyObj.company_id
+    const category = typeof bodyObj.category === 'string' ? bodyObj.category : null
+    const source = typeof bodyObj.source === 'string' ? bodyObj.source : null
 
     // Validate source is in allowed values to prevent rendering issues
     const validSources = ['manual', 'email', 'chat', 'phone', 'api', 'form']

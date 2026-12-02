@@ -62,7 +62,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
     .eq('id', user.id)
     .single()
 
-  const orgId = profile?.organization_id as number | null
+  const orgId = typeof profile?.organization_id === 'number' ? profile.organization_id : null
   if (!orgId) return notFound()
 
   // Fetch ticket by UUID (URL param is UUID, not INT id)
@@ -220,8 +220,6 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
             ticketId={ticket.uuid}
             messages={messagesWithSenders}
             messagesLoadFailed={messagesLoadFailed}
-            organizationId={orgId}
-            userId={user.id}
           />
         </div>
 

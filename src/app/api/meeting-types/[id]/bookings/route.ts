@@ -2,6 +2,19 @@ import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 
+// Schema for validating SQL function return
+const bookingResultSchema = z.object({
+  success: z.boolean(),
+  error: z.string().optional(),
+  booking: z.object({
+    id: z.string(),
+    scheduled_at: z.string(),
+    duration: z.number(),
+    status: z.string(),
+    requires_confirmation: z.boolean(),
+  }).optional(),
+})
+
 const createBookingSchema = z.object({
   scheduled_at: z.string().datetime({ offset: true, message: 'Format datetime invalide (ISO 8601 avec offset requis)' }).refine(
     (val) => !isNaN(Date.parse(val)),
@@ -11,7 +24,7 @@ const createBookingSchema = z.object({
   booker_email: z.string().email('Email invalide'),
   booker_phone: z.string().optional(),
   timezone: z.string().default('Europe/Paris'),
-  responses: z.record(z.string(), z.unknown()).optional(),
+  responses: z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])).optional(),
   notes: z.string().optional(),
 })
 
@@ -217,8 +230,17 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       )
     }
 
-    // Parse result from function
-    const bookingResult = result as { success: boolean; error?: string; booking?: Record<string, unknown> }
+    // Validate SQL function return format
+    const parseResult = bookingResultSchema.safeParse(result)
+    if (!parseResult.success) {
+      console.error('Unexpected create_public_booking response format:', result)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la creation de la reservation' },
+        { status: 500 }
+      )
+    }
+
+    const bookingResult = parseResult.data
 
     if (!bookingResult.success) {
       const errorMsg = bookingResult.error || ''

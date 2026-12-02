@@ -240,19 +240,41 @@ CREATE POLICY "Ticket messages insertable by org agents" ON ticket_messages
     )
   );
 
--- Ticket messages: UPDATE - only allow is_read updates, not content changes
+-- Ticket messages: UPDATE - only allow is_read/read_at updates
+-- Use a trigger to protect immutable columns (RLS cannot compare OLD vs NEW)
 CREATE POLICY "Ticket messages updatable by org members" ON ticket_messages
   FOR UPDATE USING (
     ticket_id IN (
       SELECT id FROM tickets
       WHERE organization_id IN (SELECT organization_id FROM profiles WHERE id = auth.uid())
     )
-  ) WITH CHECK (
-    -- Cannot change sender, message content, or ticket_id
-    sender_id = (SELECT sender_id FROM ticket_messages WHERE id = ticket_messages.id)
-    AND message = (SELECT message FROM ticket_messages WHERE id = ticket_messages.id)
-    AND ticket_id = (SELECT ticket_id FROM ticket_messages WHERE id = ticket_messages.id)
   );
+
+-- Trigger to prevent changes to immutable columns in ticket_messages
+CREATE OR REPLACE FUNCTION protect_ticket_message_immutable_columns()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.sender_id IS DISTINCT FROM OLD.sender_id THEN
+    RAISE EXCEPTION 'Cannot change sender_id';
+  END IF;
+  IF NEW.sender_type IS DISTINCT FROM OLD.sender_type THEN
+    RAISE EXCEPTION 'Cannot change sender_type';
+  END IF;
+  IF NEW.message IS DISTINCT FROM OLD.message THEN
+    RAISE EXCEPTION 'Cannot change message content';
+  END IF;
+  IF NEW.ticket_id IS DISTINCT FROM OLD.ticket_id THEN
+    RAISE EXCEPTION 'Cannot change ticket_id';
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trigger_protect_ticket_message_immutable ON ticket_messages;
+CREATE TRIGGER trigger_protect_ticket_message_immutable
+  BEFORE UPDATE ON ticket_messages
+  FOR EACH ROW
+  EXECUTE FUNCTION protect_ticket_message_immutable_columns();
 
 -- Drop existing meeting policies to avoid conflicts
 DROP POLICY IF EXISTS "Meeting types viewable by org members" ON meeting_types;

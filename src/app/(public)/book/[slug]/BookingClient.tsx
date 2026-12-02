@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react'
 
 interface MeetingType {
   id: string
-  organization_id: number
   name: string
   slug: string
   description: string | null
@@ -129,8 +128,8 @@ export function BookingClient({ meetingType }: BookingClientProps) {
         )
         const result = await response.json()
 
-        // Check if date changed while request was in flight
-        if (requestedDate !== selectedDate) return
+        // Check if date changed while request was in flight (compare timestamps, not references)
+        if (requestedDate.getTime() !== selectedDate?.getTime()) return
 
         if (!result.success) throw new Error(result.message)
 

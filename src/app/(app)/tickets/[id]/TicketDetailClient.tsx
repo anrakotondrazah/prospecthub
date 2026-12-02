@@ -21,16 +21,12 @@ interface TicketDetailClientProps {
   ticketId: string
   messages: TicketMessage[]
   messagesLoadFailed?: boolean
-  organizationId: number
-  userId: string
 }
 
 export function TicketDetailClient({
   ticketId,
   messages,
   messagesLoadFailed = false,
-  organizationId,
-  userId,
 }: TicketDetailClientProps) {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)

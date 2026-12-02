@@ -11,7 +11,7 @@ const createPublicBookingSchema = z.object({
   booker_email: z.string().email('Email invalide'),
   booker_phone: z.string().optional(),
   timezone: z.string().default('Europe/Paris'),
-  responses: z.record(z.string(), z.unknown()).optional(),
+  responses: z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])).optional(),
   notes: z.string().optional(),
 })
 

@@ -130,7 +130,15 @@ export async function PUT(
       )
     }
 
-    const body = await request.json()
+    let body: Record<string, unknown>
+    try {
+      body = await request.json()
+    } catch {
+      return NextResponse.json(
+        { success: false, message: 'JSON invalide' },
+        { status: 400 }
+      )
+    }
 
     // Build update object (only allowed fields)
     const updateData: Record<string, unknown> = {}

@@ -129,7 +129,15 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
       )
     }
 
-    const body = await request.json()
+    let body: unknown
+    try {
+      body = await request.json()
+    } catch {
+      return NextResponse.json(
+        { success: false, message: 'JSON invalide' },
+        { status: 400 }
+      )
+    }
 
     // Validate with zod
     const validation = updateMeetingTypeSchema.safeParse(body)

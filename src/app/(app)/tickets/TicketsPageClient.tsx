@@ -226,7 +226,7 @@ export function TicketsPageClient({
               <Link
                 key={ticket.id}
                 href={`/tickets/${ticket.uuid}`}
-                className="block focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 rounded-[14px]"
+                className="block focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 rounded-[14px]"
               >
                 <TicketCard ticket={ticket} />
               </Link>

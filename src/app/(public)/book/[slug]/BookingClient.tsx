@@ -264,8 +264,8 @@ export function BookingClient({ meetingType }: BookingClientProps) {
         </h2>
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-6">
           {isPending
-            ? `Votre demande de rendez-vous a ete enregistree et est en attente de confirmation. Vous recevrez un email a l'adresse ${confirmedBooking.email}.`
-            : `Votre rendez-vous a ete reserve avec succes. Vous recevrez un email de confirmation a l'adresse ${confirmedBooking.email}.`
+            ? 'Votre demande de rendez-vous a ete enregistree et est en attente de confirmation.'
+            : 'Votre rendez-vous a ete reserve avec succes.'
           }
         </p>
         <div className="p-4 bg-[#F5F7F9] dark:bg-white/[0.05] rounded-[10px]">

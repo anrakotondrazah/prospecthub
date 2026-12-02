@@ -598,12 +598,16 @@ BEGIN
     UNION ALL
 
     SELECT
-      st.slot_time + (v_meeting_type.duration || ' minutes')::INTERVAL,
+      -- Generate on local grid, then convert to TIMESTAMPTZ
+      -- This ensures DST transitions are handled correctly:
+      -- If new naive_slot falls in a DST gap, conversion shifts it forward,
+      -- and the validation below (lines 631-634) will reject it
+      ((st.naive_slot + (v_meeting_type.duration || ' minutes')::INTERVAL) AT TIME ZONE st.tz),
       st.naive_slot + (v_meeting_type.duration || ' minutes')::INTERVAL,
       st.window_end_time,
       st.tz
     FROM slot_times st
-    WHERE st.slot_time + (v_meeting_type.duration || ' minutes')::INTERVAL <= st.window_end_time
+    WHERE ((st.naive_slot + (v_meeting_type.duration || ' minutes')::INTERVAL) AT TIME ZONE st.tz) + (v_meeting_type.duration || ' minutes')::INTERVAL <= st.window_end_time
   ),
   -- Get booked times with buffers for this meeting type
   -- No date prefilter: the exact overlap check at lines 463-467 handles all cases

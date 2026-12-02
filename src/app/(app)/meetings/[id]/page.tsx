@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { MeetingTypeDetailClient } from './MeetingTypeDetailClient'
 import { CopyButton } from './CopyButton'
 import { MeetingSlotsEditor } from './MeetingSlotsEditor'
+import { ConfirmBookingButton } from './ConfirmBookingButton'
 
 export const instant = false
 
@@ -239,23 +240,31 @@ export default async function MeetingTypeDetailPage({ params }: { params: Promis
                           {formatBookingTime(booking.scheduled_at, booking.timezone)}
                         </p>
                       </div>
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
-                          booking.status === 'confirmed'
-                            ? 'bg-[#E8F5E9] text-[#147A3A]'
-                            : booking.status === 'pending'
-                            ? 'bg-[#FFF3E0] text-[#E65100]'
-                            : booking.status === 'cancelled'
-                            ? 'bg-[#F5F7F9] text-[#9BA0A6]'
-                            : 'bg-[#E3F2FD] text-[#1565C0]'
-                        }`}
-                      >
-                        {booking.status === 'confirmed' ? 'Confirme' :
-                         booking.status === 'pending' ? 'En attente' :
-                         booking.status === 'cancelled' ? 'Annule' :
-                         booking.status === 'completed' ? 'Termine' :
-                         booking.status === 'no_show' ? 'Absent' : booking.status}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
+                            booking.status === 'confirmed'
+                              ? 'bg-[#E8F5E9] text-[#147A3A]'
+                              : booking.status === 'pending'
+                              ? 'bg-[#FFF3E0] text-[#E65100]'
+                              : booking.status === 'cancelled'
+                              ? 'bg-[#F5F7F9] text-[#9BA0A6]'
+                              : 'bg-[#E3F2FD] text-[#1565C0]'
+                          }`}
+                        >
+                          {booking.status === 'confirmed' ? 'Confirme' :
+                           booking.status === 'pending' ? 'En attente' :
+                           booking.status === 'cancelled' ? 'Annule' :
+                           booking.status === 'completed' ? 'Termine' :
+                           booking.status === 'no_show' ? 'Absent' : booking.status}
+                        </span>
+                        {booking.status === 'pending' && (
+                          <ConfirmBookingButton
+                            meetingTypeId={meetingType.id}
+                            bookingId={booking.id}
+                          />
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>

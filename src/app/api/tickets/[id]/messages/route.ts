@@ -231,8 +231,8 @@ export async function POST(
     if (insertError) {
       // Handle race condition: if insert fails due to idempotency_key constraint,
       // another request with same key succeeded between our check and insert
-      if (idempotency_key && insertError.code === '23505' && insertError.message?.includes('idempotency_key')) {
-        const { data: existingMessage } = await supabase
+      if (idempotency_key && insertError.code === '23505') {
+        const { data: existingMessage, error: queryError } = await supabase
           .from('ticket_messages')
           .select('id, ticket_id, sender_id, sender_type, message, is_internal, created_at, sender:profiles(id, first_name, last_name)')
           .eq('ticket_id', ticket.id)
@@ -246,6 +246,10 @@ export async function POST(
             message: existingMessage,
             idempotent_replay: true,
           })
+        }
+
+        if (queryError) {
+          console.error('Error re-querying message after race condition:', queryError)
         }
       }
 

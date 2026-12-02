@@ -124,6 +124,8 @@ export function TicketDetailClient({
                         ? 'Système'
                         : msg.sender
                         ? `${msg.sender.first_name} ${msg.sender.last_name}`
+                        : msg.sender_type === 'agent'
+                        ? 'Agent'
                         : 'Contact'}
                     </span>
                     <span className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">

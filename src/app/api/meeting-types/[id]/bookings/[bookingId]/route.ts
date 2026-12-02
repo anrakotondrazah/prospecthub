@@ -24,7 +24,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
       .eq('id', user.id)
       .single()
 
-    if (profileError || !profile?.organization_id) {
+    if (profileError || profile?.organization_id == null) {
       return NextResponse.json(
         { success: false, message: 'Organisation non trouvee' },
         { status: 400 }
@@ -50,6 +50,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
       .update({ status: 'confirmed' })
       .eq('id', bookingId)
       .eq('meeting_type_id', id)
+      .eq('organization_id', profile.organization_id)
       .eq('status', 'pending')
       .select()
       .single()

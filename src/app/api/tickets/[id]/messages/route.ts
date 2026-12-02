@@ -36,7 +36,7 @@ export async function GET(
       .eq('id', user.id)
       .single()
 
-    if (profileError || !profile?.organization_id) {
+    if (profileError || profile?.organization_id == null) {
       return NextResponse.json(
         { success: false, message: 'Organisation non trouvee' },
         { status: 400 }
@@ -121,7 +121,7 @@ export async function POST(
       .eq('id', user.id)
       .single()
 
-    if (profileError || !profile?.organization_id) {
+    if (profileError || profile?.organization_id == null) {
       return NextResponse.json(
         { success: false, message: 'Organisation non trouvee' },
         { status: 400 }

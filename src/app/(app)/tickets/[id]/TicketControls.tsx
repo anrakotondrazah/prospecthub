@@ -85,9 +85,9 @@ export function TicketControls({
     function handleClickOutside(event: MouseEvent) {
       const target = event.target as Node
       if (
-        statusRef.current && !statusRef.current.contains(target) &&
-        priorityRef.current && !priorityRef.current.contains(target) &&
-        assigneeRef.current && !assigneeRef.current.contains(target)
+        !statusRef.current?.contains(target) &&
+        !priorityRef.current?.contains(target) &&
+        !assigneeRef.current?.contains(target)
       ) {
         setOpenDropdown(null)
       }

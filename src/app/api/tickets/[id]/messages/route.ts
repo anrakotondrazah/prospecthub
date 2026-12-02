@@ -1,0 +1,200 @@
+import { createClient } from '@/lib/supabase/server'
+import { NextRequest, NextResponse } from 'next/server'
+
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params
+    const ticketId = parseInt(id, 10)
+
+    if (isNaN(ticketId)) {
+      return NextResponse.json(
+        { success: false, message: 'ID de ticket invalide' },
+        { status: 400 }
+      )
+    }
+
+    const supabase = await createClient()
+
+    // Auth check
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (authError || !user) {
+      return NextResponse.json(
+        { success: false, message: 'Non authentifie' },
+        { status: 401 }
+      )
+    }
+
+    // Get organization_id
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('organization_id')
+      .eq('id', user.id)
+      .single()
+
+    if (profileError || !profile?.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Organisation non trouvee' },
+        { status: 400 }
+      )
+    }
+
+    // Verify ticket exists and belongs to organization
+    const { data: ticket, error: ticketError } = await supabase
+      .from('tickets')
+      .select('id')
+      .eq('id', ticketId)
+      .eq('organization_id', profile.organization_id)
+      .single()
+
+    if (ticketError || !ticket) {
+      return NextResponse.json(
+        { success: false, message: 'Ticket non trouve' },
+        { status: 404 }
+      )
+    }
+
+    // Fetch messages with sender info
+    const { data: messages, error: fetchError } = await supabase
+      .from('ticket_messages')
+      .select('id, ticket_id, sender_id, sender_type, message, is_internal, created_at, sender:profiles(id, first_name, last_name)')
+      .eq('ticket_id', ticketId)
+      .order('created_at', { ascending: true })
+
+    if (fetchError) {
+      console.error('Error fetching ticket messages:', fetchError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la recuperation des messages' },
+        { status: 500 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      messages: messages || [],
+    })
+  } catch (error) {
+    console.error('Ticket messages GET error:', error)
+    return NextResponse.json(
+      { success: false, message: 'Erreur serveur' },
+      { status: 500 }
+    )
+  }
+}
+
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params
+    const ticketId = parseInt(id, 10)
+
+    if (isNaN(ticketId)) {
+      return NextResponse.json(
+        { success: false, message: 'ID de ticket invalide' },
+        { status: 400 }
+      )
+    }
+
+    const supabase = await createClient()
+
+    // Auth check
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (authError || !user) {
+      return NextResponse.json(
+        { success: false, message: 'Non authentifie' },
+        { status: 401 }
+      )
+    }
+
+    // Get organization_id
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('organization_id')
+      .eq('id', user.id)
+      .single()
+
+    if (profileError || !profile?.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Organisation non trouvee' },
+        { status: 400 }
+      )
+    }
+
+    // Verify ticket exists and belongs to organization
+    const { data: ticket, error: ticketError } = await supabase
+      .from('tickets')
+      .select('id, first_response_at')
+      .eq('id', ticketId)
+      .eq('organization_id', profile.organization_id)
+      .single()
+
+    if (ticketError || !ticket) {
+      return NextResponse.json(
+        { success: false, message: 'Ticket non trouve' },
+        { status: 404 }
+      )
+    }
+
+    const body = await request.json()
+
+    // Validate required fields
+    const { message, is_internal, attachments } = body
+
+    if (!message || message.trim().length === 0) {
+      return NextResponse.json(
+        { success: false, message: 'Le message est requis' },
+        { status: 400 }
+      )
+    }
+
+    // Insert message
+    const { data: newMessage, error: insertError } = await supabase
+      .from('ticket_messages')
+      .insert({
+        ticket_id: ticketId,
+        sender_id: user.id,
+        sender_type: 'agent',
+        message: message.trim(),
+        is_internal: is_internal || false,
+        is_read: false,
+      })
+      .select('id, ticket_id, sender_id, sender_type, message, is_internal, created_at, sender:profiles(id, first_name, last_name)')
+      .single()
+
+    if (insertError) {
+      console.error('Error creating ticket message:', insertError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la creation du message' },
+        { status: 500 }
+      )
+    }
+
+    // Set first_response_at if this is the first response
+    if (!ticket.first_response_at) {
+      await supabase
+        .from('tickets')
+        .update({ first_response_at: new Date().toISOString() })
+        .eq('id', ticketId)
+    }
+
+    // TODO: Handle attachments when file upload is implemented
+    if (attachments && attachments.length > 0) {
+      console.log('Attachments not yet implemented:', attachments)
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: newMessage,
+    }, { status: 201 })
+  } catch (error) {
+    console.error('Ticket messages POST error:', error)
+    return NextResponse.json(
+      { success: false, message: 'Erreur serveur' },
+      { status: 500 }
+    )
+  }
+}

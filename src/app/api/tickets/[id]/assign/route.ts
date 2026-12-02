@@ -1,0 +1,112 @@
+import { createClient } from '@/lib/supabase/server'
+import { NextRequest, NextResponse } from 'next/server'
+
+export async function PUT(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params
+    const ticketId = parseInt(id, 10)
+
+    if (isNaN(ticketId)) {
+      return NextResponse.json(
+        { success: false, message: 'ID invalide' },
+        { status: 400 }
+      )
+    }
+
+    const supabase = await createClient()
+
+    // Auth check
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (authError || !user) {
+      return NextResponse.json(
+        { success: false, message: 'Non authentifie' },
+        { status: 401 }
+      )
+    }
+
+    // Get organization_id
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('organization_id')
+      .eq('id', user.id)
+      .single()
+
+    if (profileError || !profile?.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Organisation non trouvee' },
+        { status: 400 }
+      )
+    }
+
+    const body = await request.json()
+
+    // Validate assigned_to field
+    const { assigned_to } = body
+
+    if (!assigned_to) {
+      return NextResponse.json(
+        { success: false, message: 'L\'utilisateur assigne est requis' },
+        { status: 400 }
+      )
+    }
+
+    // Verify assigned user exists and belongs to same organization
+    const { data: assignedUser, error: userError } = await supabase
+      .from('profiles')
+      .select('id, organization_id')
+      .eq('id', assigned_to)
+      .single()
+
+    if (userError || !assignedUser) {
+      return NextResponse.json(
+        { success: false, message: 'Utilisateur non trouve' },
+        { status: 404 }
+      )
+    }
+
+    if (assignedUser.organization_id !== profile.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Cet utilisateur n\'appartient pas a votre organisation' },
+        { status: 403 }
+      )
+    }
+
+    // Update ticket assignment
+    const { data: ticket, error: updateError } = await supabase
+      .from('tickets')
+      .update({ assigned_to })
+      .eq('id', ticketId)
+      .eq('organization_id', profile.organization_id)
+      .select('*, assigned_to_profile:profiles!tickets_assigned_to_fkey(id, full_name, email)')
+      .single()
+
+    if (updateError) {
+      console.error('Error assigning ticket:', updateError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de l\'assignation' },
+        { status: 500 }
+      )
+    }
+
+    if (!ticket) {
+      return NextResponse.json(
+        { success: false, message: 'Ticket non trouve' },
+        { status: 404 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      ticket,
+    })
+  } catch (error) {
+    console.error('Ticket assign error:', error)
+    return NextResponse.json(
+      { success: false, message: 'Erreur serveur' },
+      { status: 500 }
+    )
+  }
+}

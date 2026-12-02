@@ -1,0 +1,198 @@
+import { createClient } from '@/lib/supabase/server'
+import { NextRequest, NextResponse } from 'next/server'
+
+export async function GET(request: NextRequest) {
+  try {
+    const supabase = await createClient()
+
+    // Auth check
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (authError || !user) {
+      return NextResponse.json(
+        { success: false, message: 'Non authentifie' },
+        { status: 401 }
+      )
+    }
+
+    // Get organization_id
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('organization_id')
+      .eq('id', user.id)
+      .single()
+
+    if (profileError || !profile?.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Organisation non trouvee' },
+        { status: 400 }
+      )
+    }
+
+    // Get query params for filtering
+    const searchParams = request.nextUrl.searchParams
+    const status = searchParams.get('status')
+    const priority = searchParams.get('priority')
+    const assignedTo = searchParams.get('assigned_to')
+    const page = parseInt(searchParams.get('page') || '1', 10)
+    const limit = parseInt(searchParams.get('limit') || '50', 10)
+    const offset = (page - 1) * limit
+
+    // Build query
+    let query = supabase
+      .from('tickets')
+      .select('*, assigned_to_profile:profiles!tickets_assigned_to_fkey(id, full_name, email), created_by_profile:profiles!tickets_created_by_fkey(id, full_name, email)', { count: 'exact' })
+      .eq('organization_id', profile.organization_id)
+      .order('created_at', { ascending: false })
+      .range(offset, offset + limit - 1)
+
+    // Apply filters
+    if (status) {
+      if (!['open', 'pending', 'in_progress', 'resolved', 'closed'].includes(status)) {
+        return NextResponse.json(
+          { success: false, message: 'Statut invalide' },
+          { status: 400 }
+        )
+      }
+      query = query.eq('status', status)
+    }
+
+    if (priority) {
+      if (!['low', 'medium', 'high', 'urgent'].includes(priority)) {
+        return NextResponse.json(
+          { success: false, message: 'Priorite invalide' },
+          { status: 400 }
+        )
+      }
+      query = query.eq('priority', priority)
+    }
+
+    if (assignedTo) {
+      query = query.eq('assigned_to', assignedTo)
+    }
+
+    const { data: tickets, error: fetchError, count } = await query
+
+    if (fetchError) {
+      console.error('Error fetching tickets:', fetchError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la recuperation des tickets' },
+        { status: 500 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      tickets: tickets || [],
+      pagination: {
+        page,
+        limit,
+        total: count || 0,
+        totalPages: Math.ceil((count || 0) / limit),
+      },
+    })
+  } catch (error) {
+    console.error('Tickets API error:', error)
+    return NextResponse.json(
+      { success: false, message: 'Erreur serveur' },
+      { status: 500 }
+    )
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const supabase = await createClient()
+
+    // Auth check
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (authError || !user) {
+      return NextResponse.json(
+        { success: false, message: 'Non authentifie' },
+        { status: 401 }
+      )
+    }
+
+    // Get organization_id
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('organization_id')
+      .eq('id', user.id)
+      .single()
+
+    if (profileError || !profile?.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Organisation non trouvee' },
+        { status: 400 }
+      )
+    }
+
+    const body = await request.json()
+
+    // Validate required fields
+    const { subject, description, priority, contact_id, lead_id, company_id, category, source } = body
+
+    if (!subject || subject.trim().length === 0) {
+      return NextResponse.json(
+        { success: false, message: 'Le sujet est requis' },
+        { status: 400 }
+      )
+    }
+
+    if (subject.length > 255) {
+      return NextResponse.json(
+        { success: false, message: 'Le sujet ne peut pas depasser 255 caracteres' },
+        { status: 400 }
+      )
+    }
+
+    // Validate priority
+    const validPriority = priority || 'medium'
+    if (!['low', 'medium', 'high', 'urgent'].includes(validPriority)) {
+      return NextResponse.json(
+        { success: false, message: 'Priorite invalide (low, medium, high, urgent)' },
+        { status: 400 }
+      )
+    }
+
+    // Note: contact_id is deprecated, use lead_id or company_id
+    const finalLeadId = contact_id || lead_id || null
+    const finalCompanyId = company_id || null
+
+    // Insert ticket
+    const { data: ticket, error: insertError } = await supabase
+      .from('tickets')
+      .insert({
+        organization_id: profile.organization_id,
+        created_by: user.id,
+        subject: subject.trim(),
+        description: description || null,
+        priority: validPriority,
+        status: 'open',
+        lead_id: finalLeadId,
+        company_id: finalCompanyId,
+        category: category || null,
+        source: source || 'manual',
+      })
+      .select()
+      .single()
+
+    if (insertError) {
+      console.error('Error creating ticket:', insertError)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la creation du ticket' },
+        { status: 500 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      ticket,
+    }, { status: 201 })
+  } catch (error) {
+    console.error('Tickets POST error:', error)
+    return NextResponse.json(
+      { success: false, message: 'Erreur serveur' },
+      { status: 500 }
+    )
+  }
+}

@@ -1,0 +1,402 @@
+'use client'
+
+import { useState, useEffect } from 'react'
+
+interface MeetingType {
+  id: string
+  organization_id: number
+  name: string
+  slug: string
+  description: string | null
+  duration: number
+  color: string
+  location_type: string
+  location_details: string | null
+  min_notice: number
+  max_days_ahead: number
+}
+
+interface TimeSlot {
+  start: Date
+  end: Date
+  formatted: string
+}
+
+interface BookingClientProps {
+  meetingType: MeetingType
+}
+
+export function BookingClient({ meetingType }: BookingClientProps) {
+  const [currentDate, setCurrentDate] = useState(new Date())
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null)
+  const [selectedSlot, setSelectedSlot] = useState<TimeSlot | null>(null)
+  const [availableSlots, setAvailableSlots] = useState<TimeSlot[]>([])
+  const [isLoadingSlots, setIsLoadingSlots] = useState(false)
+
+  // Form state
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [success, setSuccess] = useState(false)
+
+  // Generate calendar dates for current month
+  const getDaysInMonth = () => {
+    const year = currentDate.getFullYear()
+    const month = currentDate.getMonth()
+    const firstDay = new Date(year, month, 1)
+    const lastDay = new Date(year, month + 1, 0)
+    const daysInMonth = lastDay.getDate()
+    const startingDayOfWeek = firstDay.getDay()
+
+    const days: (Date | null)[] = []
+
+    // Add empty cells for days before month starts
+    for (let i = 0; i < startingDayOfWeek; i++) {
+      days.push(null)
+    }
+
+    // Add days of the month
+    for (let day = 1; day <= daysInMonth; day++) {
+      days.push(new Date(year, month, day))
+    }
+
+    return days
+  }
+
+  const days = getDaysInMonth()
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+
+  const minDate = new Date(today.getTime() + meetingType.min_notice * 60 * 1000)
+  const maxDate = new Date(today.getTime() + meetingType.max_days_ahead * 24 * 60 * 60 * 1000)
+
+  const isDateAvailable = (date: Date | null): boolean => {
+    if (!date) return false
+    const dateTime = date.getTime()
+    return dateTime >= minDate.getTime() && dateTime <= maxDate.getTime()
+  }
+
+  const isDateSelected = (date: Date | null): boolean => {
+    if (!date || !selectedDate) return false
+    return date.toDateString() === selectedDate.toDateString()
+  }
+
+  // Load available slots when date is selected
+  useEffect(() => {
+    if (!selectedDate) {
+      setAvailableSlots([])
+      return
+    }
+
+    const loadSlots = async () => {
+      setIsLoadingSlots(true)
+      try {
+        // Format date to YYYY-MM-DD
+        const dateStr = selectedDate.toISOString().split('T')[0]
+
+        const response = await fetch(`/api/book/${meetingType.slug}?date=${dateStr}&timezone=Europe/Paris`)
+        const result = await response.json()
+
+        if (!result.success) throw new Error(result.message)
+
+        const slots: TimeSlot[] = (result.available_slots || []).map((slot: any) => ({
+          start: new Date(slot.slot_start),
+          end: new Date(slot.slot_end),
+          formatted: new Date(slot.slot_start).toLocaleTimeString('fr-FR', {
+            hour: '2-digit',
+            minute: '2-digit',
+          }),
+        }))
+
+        setAvailableSlots(slots)
+      } catch (err) {
+        console.error('Error loading slots:', err)
+        setAvailableSlots([])
+      } finally {
+        setIsLoadingSlots(false)
+      }
+    }
+
+    loadSlots()
+  }, [selectedDate, meetingType.id])
+
+  const handlePreviousMonth = () => {
+    setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1))
+    setSelectedDate(null)
+    setSelectedSlot(null)
+  }
+
+  const handleNextMonth = () => {
+    setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1))
+    setSelectedDate(null)
+    setSelectedSlot(null)
+  }
+
+  const handleDateSelect = (date: Date) => {
+    setSelectedDate(date)
+    setSelectedSlot(null)
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+
+    if (!selectedSlot) {
+      setError('Veuillez sélectionner un créneau')
+      return
+    }
+
+    if (!name.trim() || !email.trim()) {
+      setError('Nom et email sont obligatoires')
+      return
+    }
+
+    setIsSubmitting(true)
+    setError(null)
+
+    try {
+      const response = await fetch(`/api/book/${meetingType.slug}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          scheduled_at: selectedSlot.start.toISOString(),
+          booker_name: name.trim(),
+          booker_email: email.trim(),
+          booker_phone: phone.trim() || undefined,
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        }),
+      })
+
+      const result = await response.json()
+
+      if (!result.success) {
+        throw new Error(result.message || 'Erreur lors de la réservation')
+      }
+
+      setSuccess(true)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erreur lors de la réservation')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  if (success) {
+    return (
+      <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-8 text-center">
+        <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#E8F5E9] flex items-center justify-center">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#147A3A" strokeWidth="2">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h2 className="text-xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+          Réservation confirmée
+        </h2>
+        <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-6">
+          Votre rendez-vous a été réservé avec succès. Vous recevrez un email de confirmation à l'adresse {email}.
+        </p>
+        <div className="p-4 bg-[#F5F7F9] dark:bg-white/[0.05] rounded-[10px]">
+          <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-1">
+            {selectedSlot?.start.toLocaleDateString('fr-FR', {
+              weekday: 'long',
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })}
+          </p>
+          <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
+            {selectedSlot?.formatted}
+          </p>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* Calendar */}
+      <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6">
+        <div className="flex items-center justify-between mb-6">
+          <button
+            onClick={handlePreviousMonth}
+            className="w-9 h-9 rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] flex items-center justify-center transition-all duration-200"
+            aria-label="Mois précédent"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <h2 className="text-base font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
+            {currentDate.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}
+          </h2>
+          <button
+            onClick={handleNextMonth}
+            className="w-9 h-9 rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] flex items-center justify-center transition-all duration-200"
+            aria-label="Mois suivant"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Weekday headers */}
+        <div className="grid grid-cols-7 gap-1 mb-2">
+          {['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'].map((day) => (
+            <div key={day} className="text-center text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] p-2">
+              {day}
+            </div>
+          ))}
+        </div>
+
+        {/* Calendar grid */}
+        <div className="grid grid-cols-7 gap-1">
+          {days.map((date, index) => (
+            <button
+              key={index}
+              onClick={() => date && isDateAvailable(date) && handleDateSelect(date)}
+              disabled={!date || !isDateAvailable(date)}
+              className={`
+                aspect-square rounded-[10px] text-sm font-medium transition-all duration-200
+                ${!date ? 'invisible' : ''}
+                ${
+                  isDateAvailable(date)
+                    ? isDateSelected(date)
+                      ? 'bg-[#7C3AED] text-white'
+                      : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.05] text-[#0D0F14] dark:text-[#E6EDF3]'
+                    : 'text-[#9BA0A6] dark:text-[#8B949E] opacity-40 cursor-not-allowed'
+                }
+              `}
+            >
+              {date?.getDate()}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Slots & Form */}
+      <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6">
+        {!selectedDate ? (
+          <div className="text-center py-12">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" className="mx-auto mb-3 text-[#9BA0A6]" stroke="currentColor" strokeWidth="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E]">
+              Sélectionnez une date pour voir les créneaux disponibles
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-6">
+            {/* Slots */}
+            <div>
+              <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-3">
+                {selectedDate.toLocaleDateString('fr-FR', {
+                  weekday: 'long',
+                  day: 'numeric',
+                  month: 'long',
+                })}
+              </h3>
+
+              {isLoadingSlots ? (
+                <div className="text-center py-8">
+                  <div className="inline-block w-6 h-6 border-2 border-[#7C3AED] border-t-transparent rounded-full animate-spin" />
+                </div>
+              ) : availableSlots.length === 0 ? (
+                <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E]">
+                  Aucun créneau disponible ce jour
+                </p>
+              ) : (
+                <div className="grid grid-cols-2 gap-2 max-h-[200px] overflow-y-auto">
+                  {availableSlots.map((slot, index) => (
+                    <button
+                      key={index}
+                      onClick={() => setSelectedSlot(slot)}
+                      className={`
+                        px-3 py-2 rounded-[10px] text-sm font-medium transition-all duration-200
+                        ${
+                          selectedSlot === slot
+                            ? 'bg-[#7C3AED] text-white'
+                            : 'bg-[#F5F7F9] dark:bg-white/[0.05] hover:bg-[#E2E4E6] dark:hover:bg-white/[0.08] text-[#0D0F14] dark:text-[#E6EDF3]'
+                        }
+                      `}
+                    >
+                      {slot.formatted}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Form */}
+            {selectedSlot && (
+              <form onSubmit={handleSubmit} className="space-y-4 pt-4 border-t border-black/[0.08] dark:border-[#30363D]">
+                <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
+                  Vos informations
+                </h3>
+
+                {error && (
+                  <div className="p-3 bg-[#FDE8E5] rounded-[14px] text-sm text-[#B42318]">
+                    {error}
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
+                    Nom complet *
+                  </label>
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
+                    placeholder="Jean Dupont"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
+                    Email *
+                  </label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
+                    placeholder="jean@exemple.fr"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
+                    Téléphone
+                  </label>
+                  <input
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
+                    placeholder="+33 6 12 34 56 78"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full px-4 py-2.5 bg-[#7C3AED] text-white rounded-[10px] text-sm font-medium hover:bg-[#6D28D9] transition-colors disabled:opacity-50"
+                >
+                  {isSubmitting ? 'Réservation...' : 'Confirmer la réservation'}
+                </button>
+              </form>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

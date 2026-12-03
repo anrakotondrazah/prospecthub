@@ -1,6 +1,10 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
 
+// Only allow deletion of leads from these sources (protect 'manual', 'web', etc.)
+const ALLOWED_DELETE_SOURCES = ['import_csv', 'api', 'form'] as const
+type AllowedDeleteSource = typeof ALLOWED_DELETE_SOURCES[number]
+
 /**
  * Delete leads from a specific import batch
  *
@@ -51,10 +55,44 @@ export async function DELETE(request: Request) {
     }
 
     const url = new URL(request.url)
-    const source = url.searchParams.get('source') || 'import_csv'
+    const sourceParam = url.searchParams.get('source') || 'import_csv'
     const date = url.searchParams.get('date')
     const search = url.searchParams.get('search')
     const preview = url.searchParams.get('preview') === 'true'
+
+    // Validate source is in allowed list (security: prevent deletion of protected leads)
+    if (!ALLOWED_DELETE_SOURCES.includes(sourceParam as AllowedDeleteSource)) {
+      return NextResponse.json(
+        { success: false, message: `Source non autorisee pour suppression. Sources autorisees: ${ALLOWED_DELETE_SOURCES.join(', ')}` },
+        { status: 400 }
+      )
+    }
+    const source = sourceParam as AllowedDeleteSource
+
+    // Validate date format YYYY-MM-DD (security: prevent invalid date parsing)
+    if (date) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        return NextResponse.json(
+          { success: false, message: 'Format date invalide. Utiliser YYYY-MM-DD' },
+          { status: 400 }
+        )
+      }
+      const parsedDate = new Date(date)
+      if (isNaN(parsedDate.getTime())) {
+        return NextResponse.json(
+          { success: false, message: 'Date invalide' },
+          { status: 400 }
+        )
+      }
+    }
+
+    // Validate search length (security: prevent DoS via long search strings)
+    if (search && search.length > 100) {
+      return NextResponse.json(
+        { success: false, message: 'Recherche trop longue (max 100 caracteres)' },
+        { status: 400 }
+      )
+    }
 
     // Build base query for preview/count
     let countQuery = supabase

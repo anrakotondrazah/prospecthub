@@ -107,7 +107,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
   // Load available slots when date is selected
   useEffect(() => {
     if (!selectedDate) {
-      setAvailableSlots([])
+      // Slots already cleared by month/date handlers
       return
     }
 
@@ -179,12 +179,14 @@ export function BookingClient({ meetingType }: BookingClientProps) {
     setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1))
     setSelectedDate(null)
     setSelectedSlot(null)
+    setAvailableSlots([])
   }
 
   const handleNextMonth = () => {
     setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1))
     setSelectedDate(null)
     setSelectedSlot(null)
+    setAvailableSlots([])
   }
 
   const handleDateSelect = (date: Date) => {

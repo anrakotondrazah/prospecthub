@@ -64,7 +64,9 @@ WHERE id IN (123, 124, 125, 126, 127)
 
 ### Option B: Supprimer par timeframe (SI PAS D'AUTRE IMPORT PREVU)
 
-Remplace `1` par ton organization_id et `2026-11-30` par la date exacte:
+Remplace `1` par ton organization_id et les DEUX dates par celles de ton import:
+- `2026-11-30` = date de debut de l'import
+- `2026-12-01` = jour SUIVANT la date de fin (borne exclusive)
 
 ```sql
 DELETE FROM leads
@@ -74,7 +76,7 @@ WHERE source = 'import_csv'
   AND organization_id = 1;
 ```
 
-**WARNING CRITIQUE:** Si un autre import CSV arrive entre l'etape 2 et l'etape 3, il sera AUSSI supprime! Prefere l'Option A.
+**WARNING CRITIQUE:** Copie les DEUX dates exactes de l'etape 2. Si tu changes seulement la date de debut, tu risques de supprimer des imports non prevus! Prefere l'Option A.
 
 ---
 

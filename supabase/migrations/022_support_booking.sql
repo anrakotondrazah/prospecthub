@@ -502,7 +502,7 @@ BEGIN
   -- Get meeting type with all settings
   SELECT * INTO v_meeting_type FROM meeting_types WHERE id = p_meeting_type_id;
 
-  IF NOT FOUND OR NOT v_meeting_type.is_active THEN
+  IF NOT FOUND OR v_meeting_type.is_active IS NOT TRUE THEN
     RETURN;
   END IF;
 

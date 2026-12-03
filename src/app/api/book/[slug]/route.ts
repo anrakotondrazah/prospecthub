@@ -282,12 +282,16 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       return NextResponse.json({ success: false, message }, { status: 400 })
     }
 
+    // Determine appropriate message based on booking status
+    const booking = bookingResult.booking
+    const message = booking?.requires_confirmation
+      ? 'Reservation en attente de confirmation'
+      : 'Reservation confirmee'
+
     return NextResponse.json({
       success: true,
-      booking: bookingResult.booking,
-      message: bookingResult.booking?.requires_confirmation
-        ? 'Reservation en attente de confirmation'
-        : 'Reservation confirmee',
+      booking,
+      message,
     }, { status: 201 })
   } catch (error) {
     console.error('Public booking API error:', error)

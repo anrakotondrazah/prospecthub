@@ -17,11 +17,23 @@ function normalizeTime(time: string): string {
   return time
 }
 
+// Valid IANA timezone names (common ones used in app)
+const validTimezones = new Set([
+  'Europe/Paris', 'Europe/London', 'Europe/Berlin', 'Europe/Madrid', 'Europe/Rome',
+  'Europe/Amsterdam', 'Europe/Brussels', 'Europe/Zurich', 'Europe/Vienna',
+  'America/New_York', 'America/Chicago', 'America/Los_Angeles', 'America/Toronto',
+  'Asia/Tokyo', 'Asia/Shanghai', 'Asia/Singapore', 'Asia/Dubai',
+  'Australia/Sydney', 'Pacific/Auckland', 'UTC',
+])
+
 const createSlotSchema = z.object({
   day_of_week: z.number().int().min(0).max(6),
   start_time: timeSchema,
   end_time: timeSchema,
-  timezone: z.string().default('Europe/Paris'),
+  timezone: z.string().default('Europe/Paris').refine(
+    (tz) => validTimezones.has(tz),
+    { message: 'Fuseau horaire non reconnu' }
+  ),
 })
 
 type RouteParams = {

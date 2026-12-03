@@ -2,6 +2,15 @@ import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 
+// Valid IANA timezone names (common ones used in app)
+const validTimezones = new Set([
+  'Europe/Paris', 'Europe/London', 'Europe/Berlin', 'Europe/Madrid', 'Europe/Rome',
+  'Europe/Amsterdam', 'Europe/Brussels', 'Europe/Zurich', 'Europe/Vienna',
+  'America/New_York', 'America/Chicago', 'America/Los_Angeles', 'America/Toronto',
+  'Asia/Tokyo', 'Asia/Shanghai', 'Asia/Singapore', 'Asia/Dubai',
+  'Australia/Sydney', 'Pacific/Auckland', 'UTC',
+])
+
 // Schema for validating SQL function return
 const bookingResultSchema = z.object({
   success: z.boolean(),
@@ -23,7 +32,10 @@ const createBookingSchema = z.object({
   booker_name: z.string().min(1, 'Le nom est obligatoire').max(200, 'Nom trop long'),
   booker_email: z.string().email('Email invalide').max(320, 'Email trop long'),
   booker_phone: z.string().max(50, 'Telephone trop long').optional(),
-  timezone: z.string().max(100).default('Europe/Paris'),
+  timezone: z.string().default('Europe/Paris').refine(
+    (tz) => validTimezones.has(tz),
+    { message: 'Fuseau horaire non reconnu' }
+  ),
   responses: z.record(
     z.string().max(100),
     z.union([z.string().max(2000), z.number(), z.boolean(), z.null()])
@@ -83,6 +95,21 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     const status = searchParams.get('status')
     const startDate = searchParams.get('start_date')
     const endDate = searchParams.get('end_date')
+
+    // Validate date filters if provided
+    const isoDateRegex = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d{3})?Z?)?$/
+    if (startDate && !isoDateRegex.test(startDate)) {
+      return NextResponse.json(
+        { success: false, message: 'Format de date invalide pour start_date (YYYY-MM-DD ou ISO 8601)' },
+        { status: 400 }
+      )
+    }
+    if (endDate && !isoDateRegex.test(endDate)) {
+      return NextResponse.json(
+        { success: false, message: 'Format de date invalide pour end_date (YYYY-MM-DD ou ISO 8601)' },
+        { status: 400 }
+      )
+    }
 
     // Get bookings
     let query = supabase

@@ -200,10 +200,11 @@ export function MeetingTypeDetailClient({
 
         {/* Description */}
         <div>
-          <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
+          <label htmlFor="meeting-description" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
             Description
           </label>
           <textarea
+            id="meeting-description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={3}
@@ -214,10 +215,11 @@ export function MeetingTypeDetailClient({
 
         {/* Duration */}
         <div>
-          <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
+          <label htmlFor="meeting-duration" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
             Durée (minutes) *
           </label>
           <input
+            id="meeting-duration"
             type="number"
             value={duration}
             onChange={(e) => setDuration(parseInt(e.target.value, 10))}
@@ -231,10 +233,11 @@ export function MeetingTypeDetailClient({
 
         {/* Color */}
         <div>
-          <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
+          <label htmlFor="meeting-color" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
             Couleur
           </label>
           <input
+            id="meeting-color"
             type="color"
             value={color}
             onChange={(e) => setColor(e.target.value)}
@@ -244,10 +247,11 @@ export function MeetingTypeDetailClient({
 
         {/* Location Type */}
         <div>
-          <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
+          <label htmlFor="meeting-location-type" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
             Type de lieu
           </label>
           <select
+            id="meeting-location-type"
             value={locationType}
             onChange={(e) => setLocationType(e.target.value)}
             className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"

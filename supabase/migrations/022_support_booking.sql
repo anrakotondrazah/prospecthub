@@ -720,6 +720,11 @@ BEGIN
     RETURN jsonb_build_object('success', false, 'error', 'Valid email is required');
   END IF;
 
+  -- Validate timezone is known to PostgreSQL (prevents AT TIME ZONE errors)
+  IF NOT EXISTS (SELECT 1 FROM pg_timezone_names WHERE name = p_timezone) THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Unknown timezone: ' || p_timezone);
+  END IF;
+
   -- Validate responses JSONB to prevent XSS and abuse (RPC can bypass API validation)
   IF p_responses IS NOT NULL THEN
     IF jsonb_typeof(p_responses) != 'object' THEN

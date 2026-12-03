@@ -10,7 +10,17 @@ RETURNS JSONB AS $$
 DECLARE
   v_slot meeting_slots%ROWTYPE;
   v_meeting_type_id UUID;
+  v_caller_org INT;
 BEGIN
+  -- Verify caller belongs to the claimed organization (prevents RPC bypass)
+  SELECT p.organization_id INTO v_caller_org
+  FROM profiles p
+  WHERE p.id = auth.uid();
+
+  IF v_caller_org IS NULL OR v_caller_org != p_organization_id THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Unauthorized');
+  END IF;
+
   -- Get slot and verify ownership
   SELECT ms.* INTO v_slot
   FROM meeting_slots ms
@@ -36,5 +46,6 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER
 SET search_path = public, pg_temp;
 
--- Grant execute to authenticated users
+-- Revoke public access and grant only to authenticated users
+REVOKE EXECUTE ON FUNCTION delete_meeting_slot_safe(UUID, INT) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION delete_meeting_slot_safe(UUID, INT) TO authenticated;

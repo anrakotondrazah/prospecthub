@@ -153,17 +153,22 @@ export async function POST(request: Request) {
       if (insertError) {
         // If upsert fails (non-duplicate error), try individual inserts
         let batchSuccess = 0
+        const retryErrors: string[] = []
         for (const lead of insertData) {
           const { data: singleData, error: singleError } = await supabase
             .from('leads')
             .upsert(lead, { onConflict: 'organization_id,email', ignoreDuplicates: true })
             .select('id')
-          if (!singleError && singleData?.length) {
+          if (singleError) {
+            retryErrors.push(`${lead.email}: ${singleError.message}`)
+          } else if (singleData?.length) {
             batchSuccess++
           }
         }
-        if (batchSuccess === 0) {
-          insertErrors.push(`Batch ${Math.floor(i / BATCH_SIZE) + 1}: ${insertError.message}`)
+        if (retryErrors.length > 0) {
+          const preview = retryErrors.slice(0, 3).join(', ')
+          const suffix = retryErrors.length > 3 ? `... (+${retryErrors.length - 3})` : ''
+          insertErrors.push(`Batch ${Math.floor(i / BATCH_SIZE) + 1}: ${retryErrors.length} failed - ${preview}${suffix}`)
         }
         successCount += batchSuccess
         continue

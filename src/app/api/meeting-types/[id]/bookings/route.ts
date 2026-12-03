@@ -153,7 +153,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       // Otherwise use inclusive bound for explicit timestamps
       if (/^\d{4}-\d{2}-\d{2}$/.test(endDate)) {
         const nextDay = new Date(endDate)
-        nextDay.setDate(nextDay.getDate() + 1)
+        nextDay.setUTCDate(nextDay.getUTCDate() + 1)
         const nextDayStr = nextDay.toISOString().split('T')[0]
         query = query.lt('scheduled_at', nextDayStr)
       } else {

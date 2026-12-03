@@ -111,8 +111,6 @@ export function BookingClient({ meetingType }: BookingClientProps) {
       return
     }
 
-    // Track current date to prevent race conditions
-    const requestedDate = selectedDate
     const abortController = new AbortController()
 
     const loadSlots = async () => {
@@ -133,8 +131,8 @@ export function BookingClient({ meetingType }: BookingClientProps) {
         )
         const result = await response.json()
 
-        // Check if date changed while request was in flight (compare timestamps, not references)
-        if (requestedDate.getTime() !== selectedDate?.getTime()) return
+        // Skip if request was aborted (date changed while request was in flight)
+        if (abortController.signal.aborted) return
 
         if (!result.success) throw new Error(result.message)
 
@@ -162,8 +160,8 @@ export function BookingClient({ meetingType }: BookingClientProps) {
         setSlotsLoadError(true)
         setAvailableSlots([])
       } finally {
-        // Only set loading false if this is still the current request (compare timestamps)
-        if (requestedDate.getTime() === selectedDate?.getTime()) {
+        // Only clear loading if request was not aborted by a date change
+        if (!abortController.signal.aborted) {
           setIsLoadingSlots(false)
         }
       }

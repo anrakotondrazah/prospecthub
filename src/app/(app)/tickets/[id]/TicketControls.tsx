@@ -54,19 +54,33 @@ export function TicketControls({
   const [savingPriority, setSavingPriority] = useState(false)
   const [savingAssignee, setSavingAssignee] = useState(false)
 
-  // Sync local state with server props when they change (e.g., after router.refresh())
-  // Only update if not currently saving to avoid overwriting in-flight changes
+  // Track last server values to detect real server updates vs local edits
+  const lastServerStatus = useRef(currentStatus)
+  const lastServerPriority = useRef(currentPriority)
+  const lastServerAssignee = useRef(currentAssigneeId)
+
+  // Sync local state only when server props actually change (e.g., router.refresh() with new data)
+  // This prevents resetting local edits when saving flag clears
   useEffect(() => {
-    if (!savingStatus) setStatus(currentStatus as TicketStatus)
-  }, [currentStatus, savingStatus])
+    if (currentStatus !== lastServerStatus.current) {
+      lastServerStatus.current = currentStatus
+      setStatus(currentStatus as TicketStatus)
+    }
+  }, [currentStatus])
 
   useEffect(() => {
-    if (!savingPriority) setPriority(currentPriority as TicketPriority)
-  }, [currentPriority, savingPriority])
+    if (currentPriority !== lastServerPriority.current) {
+      lastServerPriority.current = currentPriority
+      setPriority(currentPriority as TicketPriority)
+    }
+  }, [currentPriority])
 
   useEffect(() => {
-    if (!savingAssignee) setAssigneeId(currentAssigneeId)
-  }, [currentAssigneeId, savingAssignee])
+    if (currentAssigneeId !== lastServerAssignee.current) {
+      lastServerAssignee.current = currentAssigneeId
+      setAssigneeId(currentAssigneeId)
+    }
+  }, [currentAssigneeId])
 
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null)
 

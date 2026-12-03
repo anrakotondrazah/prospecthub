@@ -33,6 +33,10 @@ export function TicketDetailClient({
   const [error, setError] = useState<string | null>(null)
   const [message, setMessage] = useState('')
   const [isInternal, setIsInternal] = useState(false)
+  // Idempotency key - stable for retry of same message, regenerated on success or content change
+  const [idempotencyKey, setIdempotencyKey] = useState(() => crypto.randomUUID())
+  // Track last submitted content to detect changes requiring new key
+  const [lastSubmitted, setLastSubmitted] = useState<{ message: string; isInternal: boolean } | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -45,13 +49,21 @@ export function TicketDetailClient({
     setIsLoading(true)
     setError(null)
 
+    // If content changed since last failed submission, regenerate key
+    const trimmedMessage = message.trim()
+    if (lastSubmitted && (lastSubmitted.message !== trimmedMessage || lastSubmitted.isInternal !== isInternal)) {
+      setIdempotencyKey(crypto.randomUUID())
+    }
+    setLastSubmitted({ message: trimmedMessage, isInternal })
+
     try {
       const response = await fetch(`/api/tickets/${ticketId}/messages`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: message.trim(),
-          is_internal: isInternal
+          is_internal: isInternal,
+          idempotency_key: idempotencyKey,
         }),
       })
 
@@ -63,6 +75,7 @@ export function TicketDetailClient({
 
       setMessage('')
       setIsInternal(false)
+      setIdempotencyKey(crypto.randomUUID())
       router.refresh()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erreur lors de l\'envoi du message')

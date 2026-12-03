@@ -128,7 +128,7 @@ export async function POST(request: Request) {
         owner_id: user.id,
         first_name: lead.first_name || null,
         last_name: lead.last_name || null,
-        email: lead.email || null,
+        email: lead.email ? lead.email.trim().toLowerCase() : null,
         phone: lead.phone || null,
         company_name: lead.company_name || null,
         company_siret: lead.company_siret || null,
@@ -140,13 +140,37 @@ export async function POST(request: Request) {
         is_hot: false,
       }))
 
+      // Use upsert with ignoreDuplicates to handle existing emails gracefully
+      // This allows the batch to continue even if some emails already exist
       const { data, error: insertError } = await supabase
         .from('leads')
-        .insert(insertData)
+        .upsert(insertData, {
+          onConflict: 'organization_id,email',
+          ignoreDuplicates: true,
+        })
         .select('id')
 
       if (insertError) {
-        insertErrors.push(`Batch ${Math.floor(i / BATCH_SIZE) + 1}: ${insertError.message}`)
+        // If upsert fails (non-duplicate error), try individual inserts
+        let batchSuccess = 0
+        const retryErrors: string[] = []
+        for (const lead of insertData) {
+          const { data: singleData, error: singleError } = await supabase
+            .from('leads')
+            .upsert(lead, { onConflict: 'organization_id,email', ignoreDuplicates: true })
+            .select('id')
+          if (singleError) {
+            retryErrors.push(`${lead.email}: ${singleError.message}`)
+          } else if (singleData?.length) {
+            batchSuccess++
+          }
+        }
+        if (retryErrors.length > 0) {
+          const preview = retryErrors.slice(0, 3).join(', ')
+          const suffix = retryErrors.length > 3 ? `... (+${retryErrors.length - 3})` : ''
+          insertErrors.push(`Batch ${Math.floor(i / BATCH_SIZE) + 1}: ${retryErrors.length} failed - ${preview}${suffix}`)
+        }
+        successCount += batchSuccess
         continue
       }
 

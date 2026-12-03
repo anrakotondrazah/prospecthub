@@ -72,12 +72,12 @@ export default async function TicketsPage() {
   // Fetch related data separately to avoid FK issues
   let leadsMap: Record<number, { id: number; first_name: string; last_name: string }> = {}
   let companiesMap: Record<number, { id: number; name: string }> = {}
-  let profilesMap: Record<string, { id: string; full_name: string }> = {}
+  let profilesMap: Record<string, { id: string; first_name: string; last_name: string }> = {}
 
   if (tickets && tickets.length > 0) {
-    const leadIds = Array.from(new Set(tickets.map((t: any) => t.lead_id).filter(Boolean))) as number[]
-    const companyIds = Array.from(new Set(tickets.map((t: any) => t.company_id).filter(Boolean))) as number[]
-    const assignedIds = Array.from(new Set(tickets.map((t: any) => t.assigned_to).filter(Boolean))) as string[]
+    const leadIds = Array.from(new Set(tickets.map((t) => t.lead_id).filter(Boolean))) as number[]
+    const companyIds = Array.from(new Set(tickets.map((t) => t.company_id).filter(Boolean))) as number[]
+    const assignedIds = Array.from(new Set(tickets.map((t) => t.assigned_to).filter(Boolean))) as string[]
 
     if (leadIds.length > 0) {
       const { data: leads } = await supabase
@@ -102,7 +102,7 @@ export default async function TicketsPage() {
     if (assignedIds.length > 0) {
       const { data: profiles } = await supabase
         .from('profiles')
-        .select('id, full_name')
+        .select('id, first_name, last_name')
         .in('id', assignedIds)
       if (profiles) {
         profilesMap = Object.fromEntries(profiles.map(p => [p.id, p]))
@@ -122,7 +122,7 @@ export default async function TicketsPage() {
   }
 
   // Transform the data for the client component
-  const transformedTickets = (tickets || []).map((ticket: any) => ({
+  const transformedTickets = (tickets || []).map((ticket) => ({
     id: ticket.id,
     uuid: ticket.uuid,
     subject: ticket.subject,

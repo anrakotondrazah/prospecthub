@@ -222,11 +222,11 @@ export function TicketControls({
         <button
           onClick={() => setOpenDropdown(openDropdown === 'status' ? null : 'status')}
           disabled={savingStatus}
-          aria-labelledby="status-label"
+          aria-labelledby="status-label status-value"
           aria-expanded={openDropdown === 'status'}
           className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-colors disabled:opacity-50"
         >
-          <span className={`inline-flex items-center gap-2 px-2 py-0.5 rounded-full text-xs font-semibold ${currentStatusOption.bg} ${currentStatusOption.text}`}>
+          <span id="status-value" className={`inline-flex items-center gap-2 px-2 py-0.5 rounded-full text-xs font-semibold ${currentStatusOption.bg} ${currentStatusOption.text}`}>
             {currentStatusOption.label}
           </span>
           {savingStatus ? (
@@ -274,11 +274,11 @@ export function TicketControls({
         <button
           onClick={() => setOpenDropdown(openDropdown === 'priority' ? null : 'priority')}
           disabled={savingPriority}
-          aria-labelledby="priority-label"
+          aria-labelledby="priority-label priority-value"
           aria-expanded={openDropdown === 'priority'}
           className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-colors disabled:opacity-50"
         >
-          <span className={`inline-flex items-center gap-2 px-2 py-0.5 rounded-full text-xs font-semibold ${currentPriorityOption.bg} ${currentPriorityOption.text}`}>
+          <span id="priority-value" className={`inline-flex items-center gap-2 px-2 py-0.5 rounded-full text-xs font-semibold ${currentPriorityOption.bg} ${currentPriorityOption.text}`}>
             {currentPriorityOption.label}
           </span>
           {savingPriority ? (
@@ -326,11 +326,11 @@ export function TicketControls({
         <button
           onClick={() => setOpenDropdown(openDropdown === 'assignee' ? null : 'assignee')}
           disabled={savingAssignee || loadingMembers}
-          aria-labelledby="assignee-label"
+          aria-labelledby="assignee-label assignee-value"
           aria-expanded={openDropdown === 'assignee'}
           className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-colors disabled:opacity-50"
         >
-          <span className="flex items-center gap-2 text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
+          <span id="assignee-value" className="flex items-center gap-2 text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
             {loadingMembers ? (
               'Chargement...'
             ) : currentAssignee ? (

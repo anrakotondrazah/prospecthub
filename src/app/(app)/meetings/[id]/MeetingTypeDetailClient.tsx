@@ -185,10 +185,11 @@ export function MeetingTypeDetailClient({
       >
         {/* Name */}
         <div>
-          <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
+          <label htmlFor="meeting-name" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
             Nom *
           </label>
           <input
+            id="meeting-name"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -265,10 +266,11 @@ export function MeetingTypeDetailClient({
 
         {/* Location Details */}
         <div>
-          <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
+          <label htmlFor="meeting-location-details" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
             Détails du lieu
           </label>
           <input
+            id="meeting-location-details"
             type="text"
             value={locationDetails}
             onChange={(e) => setLocationDetails(e.target.value)}

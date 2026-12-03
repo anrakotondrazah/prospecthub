@@ -149,7 +149,16 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     }
 
     if (endDate) {
-      query = query.lte('scheduled_at', endDate)
+      // If endDate is date-only (YYYY-MM-DD), use exclusive bound at start of next day
+      // Otherwise use inclusive bound for explicit timestamps
+      if (/^\d{4}-\d{2}-\d{2}$/.test(endDate)) {
+        const nextDay = new Date(endDate)
+        nextDay.setDate(nextDay.getDate() + 1)
+        const nextDayStr = nextDay.toISOString().split('T')[0]
+        query = query.lt('scheduled_at', nextDayStr)
+      } else {
+        query = query.lte('scheduled_at', endDate)
+      }
     }
 
     const { data: bookings, error: fetchError } = await query

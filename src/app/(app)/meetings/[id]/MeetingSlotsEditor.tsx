@@ -210,10 +210,11 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Day */}
             <div>
-              <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">
+              <label htmlFor="slot-day" className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">
                 Jour
               </label>
               <select
+                id="slot-day"
                 value={formData.day_of_week}
                 onChange={(e) => setFormData((prev) => ({ ...prev, day_of_week: parseInt(e.target.value, 10) }))}
                 className="w-full px-3 py-2 text-sm bg-white dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
@@ -228,10 +229,11 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
 
             {/* Timezone */}
             <div>
-              <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">
+              <label htmlFor="slot-timezone" className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">
                 Fuseau horaire
               </label>
               <select
+                id="slot-timezone"
                 value={formData.timezone}
                 onChange={(e) => setFormData((prev) => ({ ...prev, timezone: e.target.value }))}
                 className="w-full px-3 py-2 text-sm bg-white dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
@@ -246,10 +248,11 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
 
             {/* Start Time */}
             <div>
-              <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">
+              <label htmlFor="slot-start-time" className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">
                 Heure de debut
               </label>
               <input
+                id="slot-start-time"
                 type="time"
                 value={formData.start_time}
                 onChange={(e) => setFormData((prev) => ({ ...prev, start_time: e.target.value }))}
@@ -259,10 +262,11 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
 
             {/* End Time */}
             <div>
-              <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">
+              <label htmlFor="slot-end-time" className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">
                 Heure de fin
               </label>
               <input
+                id="slot-end-time"
                 type="time"
                 value={formData.end_time}
                 onChange={(e) => setFormData((prev) => ({ ...prev, end_time: e.target.value }))}

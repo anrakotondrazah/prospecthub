@@ -252,10 +252,11 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
 
     const { searchParams } = new URL(request.url)
     const slotId = searchParams.get('slot_id')
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
-    if (!slotId) {
+    if (!slotId || !uuidRegex.test(slotId)) {
       return NextResponse.json(
-        { success: false, message: 'ID du creneau requis' },
+        { success: false, message: 'ID de creneau invalide' },
         { status: 400 }
       )
     }
@@ -282,17 +283,26 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
       )
     }
 
-    // Delete slot
-    const { error: deleteError } = await supabase
-      .from('meeting_slots')
-      .delete()
-      .eq('id', slotId)
+    // Delete slot using safe RPC that takes advisory lock
+    // This serializes with booking creation to prevent race conditions
+    const { data: result, error: deleteError } = await supabase
+      .rpc('delete_meeting_slot_safe', {
+        p_slot_id: slotId,
+        p_organization_id: profile.organization_id,
+      })
 
     if (deleteError) {
       console.error('Error deleting slot:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression du creneau' },
         { status: 500 }
+      )
+    }
+
+    if (!result?.success) {
+      return NextResponse.json(
+        { success: false, message: result?.error || 'Creneau non trouve' },
+        { status: 404 }
       )
     }
 

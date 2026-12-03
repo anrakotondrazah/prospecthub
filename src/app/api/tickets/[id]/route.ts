@@ -174,10 +174,17 @@ export async function PUT(
 
     // Validate assigned_to belongs to same organization (security: prevent cross-org assignment)
     if (updateData.assigned_to) {
+      // Validate UUID format before DB query
+      if (typeof updateData.assigned_to !== 'string' || !uuidRegex.test(updateData.assigned_to)) {
+        return NextResponse.json(
+          { success: false, message: 'assigned_to doit etre un UUID valide' },
+          { status: 400 }
+        )
+      }
       const { data: assignedUser, error: userError } = await supabase
         .from('profiles')
         .select('id, organization_id')
-        .eq('id', updateData.assigned_to as string)
+        .eq('id', updateData.assigned_to)
         .single()
 
       if (userError || !assignedUser) {

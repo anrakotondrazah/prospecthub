@@ -1006,3 +1006,71 @@ BEGIN
     END IF;
   END IF;
 END $$;
+
+-- =====================================================
+-- ADDITIONAL SECURITY FIXES (CodeRabbit Sprint 13)
+-- =====================================================
+
+-- Force created_at to NOW() on ticket_messages insert (prevent antidating)
+CREATE OR REPLACE FUNCTION force_ticket_message_created_at()
+RETURNS TRIGGER AS $$
+BEGIN
+  NEW.created_at := NOW();
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trigger_force_ticket_message_created_at ON ticket_messages;
+CREATE TRIGGER trigger_force_ticket_message_created_at
+  BEFORE INSERT ON ticket_messages
+  FOR EACH ROW
+  EXECUTE FUNCTION force_ticket_message_created_at();
+
+-- Cross-owner exclusion constraint: prevent double-booking across meeting types with same owner
+-- Uses owner_id from meeting_types to check conflicts across all meeting types for same owner
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'meeting_bookings_owner_no_overlap'
+  ) THEN
+    -- First add owner_id column if not exists (denormalized for exclusion constraint)
+    IF NOT EXISTS (
+      SELECT 1 FROM information_schema.columns
+      WHERE table_name = 'meeting_bookings' AND column_name = 'owner_id'
+    ) THEN
+      ALTER TABLE meeting_bookings ADD COLUMN owner_id UUID;
+
+      -- Backfill existing rows
+      UPDATE meeting_bookings mb
+      SET owner_id = mt.owner_id
+      FROM meeting_types mt
+      WHERE mb.meeting_type_id = mt.id AND mb.owner_id IS NULL;
+    END IF;
+
+    -- Add exclusion constraint on owner_id + booking_range
+    ALTER TABLE meeting_bookings
+    ADD CONSTRAINT meeting_bookings_owner_no_overlap
+    EXCLUDE USING gist (
+      owner_id WITH =,
+      booking_range WITH &&
+    ) WHERE (status NOT IN ('cancelled') AND owner_id IS NOT NULL);
+  END IF;
+END $$;
+
+-- Trigger to maintain owner_id on insert
+CREATE OR REPLACE FUNCTION set_booking_owner_id()
+RETURNS TRIGGER AS $$
+BEGIN
+  SELECT owner_id INTO NEW.owner_id
+  FROM meeting_types
+  WHERE id = NEW.meeting_type_id;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trigger_set_booking_owner_id ON meeting_bookings;
+CREATE TRIGGER trigger_set_booking_owner_id
+  BEFORE INSERT ON meeting_bookings
+  FOR EACH ROW
+  EXECUTE FUNCTION set_booking_owner_id();

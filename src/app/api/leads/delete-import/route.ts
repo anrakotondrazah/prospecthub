@@ -77,10 +77,18 @@ export async function DELETE(request: Request) {
           { status: 400 }
         )
       }
-      const parsedDate = new Date(date)
+      const parsedDate = new Date(date + 'T00:00:00')
       if (isNaN(parsedDate.getTime())) {
         return NextResponse.json(
           { success: false, message: 'Date invalide' },
+          { status: 400 }
+        )
+      }
+      // Reject impossible dates like 2026-02-30 (JS converts to 2026-03-02)
+      const formatted = `${parsedDate.getFullYear()}-${String(parsedDate.getMonth() + 1).padStart(2, '0')}-${String(parsedDate.getDate()).padStart(2, '0')}`
+      if (formatted !== date) {
+        return NextResponse.json(
+          { success: false, message: 'Date calendrier invalide (ex: 2026-02-30 n\'existe pas)' },
           { status: 400 }
         )
       }

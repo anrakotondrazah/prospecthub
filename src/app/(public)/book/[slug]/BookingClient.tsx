@@ -46,6 +46,8 @@ export function BookingClient({ meetingType }: BookingClientProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
+  // Idempotency key - stable for retry of same booking, regenerated when slot changes
+  const [idempotencyKey, setIdempotencyKey] = useState(() => crypto.randomUUID())
   // Store confirmed booking details to prevent race condition with selectedSlot
   const [confirmedBooking, setConfirmedBooking] = useState<{
     slot: TimeSlot
@@ -186,6 +188,14 @@ export function BookingClient({ meetingType }: BookingClientProps) {
   const handleDateSelect = (date: Date) => {
     setSelectedDate(date)
     setSelectedSlot(null)
+    // Regenerate idempotency key when user starts new booking flow
+    setIdempotencyKey(crypto.randomUUID())
+  }
+
+  const handleSlotSelect = (slot: TimeSlot) => {
+    setSelectedSlot(slot)
+    // Regenerate idempotency key when slot changes (new booking attempt)
+    setIdempotencyKey(crypto.randomUUID())
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -214,7 +224,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
           booker_email: email.trim(),
           booker_phone: phone.trim() || undefined,
           timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-          idempotency_key: crypto.randomUUID(),
+          idempotency_key: idempotencyKey,
           expected_organization_id: meetingType.organization_id,
           expected_meeting_type_id: meetingType.id,
         }),
@@ -398,7 +408,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
                   {availableSlots.map((slot, index) => (
                     <button
                       key={index}
-                      onClick={() => setSelectedSlot(slot)}
+                      onClick={() => handleSlotSelect(slot)}
                       className={`
                         px-3 py-2 rounded-[10px] text-sm font-medium transition-all duration-200
                         ${

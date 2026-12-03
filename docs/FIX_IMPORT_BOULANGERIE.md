@@ -26,17 +26,19 @@ Copie le numero `organization_id` (ex: 1)
 
 ## ETAPE 2: PREVIEW (voir avant supprimer)
 
-Remplace `1` par ton organization_id et `2026-11-30` par la date exacte d'import:
+Remplace `1` par ton organization_id et adapte les DEUX dates (debut ET fin = jour suivant):
 
 ```sql
 SELECT id, first_name, last_name, company_name, source, created_at
 FROM leads
 WHERE source = 'import_csv'
-  AND created_at >= '2026-11-30 00:00:00'
-  AND created_at < '2026-12-01 00:00:00'
+  AND created_at >= '2026-11-30 00:00:00'  -- Date de l'import
+  AND created_at < '2026-12-01 00:00:00'   -- Jour SUIVANT (sinon intervalle vide!)
   AND organization_id = 1
 ORDER BY created_at DESC;
 ```
+
+**ATTENTION:** Si ton import date du 2026-12-02, utilise `created_at < '2026-12-03 00:00:00'`
 
 **IMPORTANT:** 
 1. Verifie le nombre de lignes = nombre de leads importes par erreur
@@ -95,7 +97,8 @@ Doit retourner: `0 rows`
 - Base B2B: NON touchee (organization_id different)
 - Leads manuels: NON touches (source different)
 - Autres imports: PROTEGES si Option A utilisee
-- RLS (Row Level Security): Active sur la table `leads` - tu ne peux voir/supprimer que tes propres leads
+
+**IMPORTANT:** Le SQL Editor Supabase utilise un role privilegie qui **bypass RLS**. Les predicats `organization_id = X` dans ces requetes sont ta SEULE protection. Verifie-les AVANT d'executer!
 
 ## Notes futures
 

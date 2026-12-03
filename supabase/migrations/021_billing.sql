@@ -18,7 +18,7 @@ UPDATE subscription_plans SET limits = jsonb_build_object(
   'users', CASE WHEN max_users = 0 THEN -1 ELSE max_users END,
   'contacts', CASE WHEN max_leads = 0 THEN -1 ELSE max_leads END,
   'emails_per_month', CASE WHEN max_emails_month = 0 THEN -1 ELSE max_emails_month END,
-  'storage_gb', CASE WHEN max_storage_gb = 0 THEN -1 ELSE COALESCE(max_storage_gb, 1) END,
+  'storage_gb', 1, -- Default 1GB, column max_storage_gb does not exist in subscription_plans
   'sequences', CASE WHEN has_sequences THEN 10 ELSE 0 END,
   'automations', CASE WHEN has_automation THEN 10 ELSE 0 END,
   'forms', 10

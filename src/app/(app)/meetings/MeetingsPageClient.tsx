@@ -77,7 +77,7 @@ export function MeetingsPageClient({
             </p>
           </div>
         </div>
-        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-12">
+        <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] p-12">
           <div className="text-center">
             <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-[#FDE8E5] dark:bg-[#B42318]/10 flex items-center justify-center">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2">
@@ -129,8 +129,8 @@ export function MeetingsPageClient({
 
         {/* Upcoming Meetings - Takes 1 column on mobile, 2 columns on desktop */}
         <div className="lg:col-span-2">
-          <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[14px] overflow-hidden">
-            <div className="p-4 border-b border-black/[0.06] dark:border-[#30363D]">
+          <div className="bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] overflow-hidden">
+            <div className="p-4 border-b border-[#E2E4E6] dark:border-[#30363D]">
               <h3 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
                 Prochaines reunions
               </h3>

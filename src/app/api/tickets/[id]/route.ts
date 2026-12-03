@@ -24,7 +24,7 @@ export async function GET(
     const { data: { user }, error: authError } = await supabase.auth.getUser()
     if (authError || !user) {
       return NextResponse.json(
-        { success: false, message: 'Non authentifie' },
+        { success: false, message: 'Non authentifié' },
         { status: 401 }
       )
     }
@@ -38,7 +38,7 @@ export async function GET(
 
     if (profileError || !profile?.organization_id) {
       return NextResponse.json(
-        { success: false, message: 'Organisation non trouvee' },
+        { success: false, message: 'Organisation non trouvée' },
         { status: 400 }
       )
     }
@@ -63,14 +63,14 @@ export async function GET(
     if (fetchError) {
       console.error('Error fetching ticket:', fetchError)
       return NextResponse.json(
-        { success: false, message: 'Erreur lors de la recuperation du ticket' },
+        { success: false, message: 'Erreur lors de la récupération du ticket' },
         { status: 500 }
       )
     }
 
     if (!ticket) {
       return NextResponse.json(
-        { success: false, message: 'Ticket non trouve' },
+        { success: false, message: 'Ticket non trouvé' },
         { status: 404 }
       )
     }
@@ -111,7 +111,7 @@ export async function PUT(
     const { data: { user }, error: authError } = await supabase.auth.getUser()
     if (authError || !user) {
       return NextResponse.json(
-        { success: false, message: 'Non authentifie' },
+        { success: false, message: 'Non authentifié' },
         { status: 401 }
       )
     }
@@ -125,12 +125,12 @@ export async function PUT(
 
     if (profileError || !profile?.organization_id) {
       return NextResponse.json(
-        { success: false, message: 'Organisation non trouvee' },
+        { success: false, message: 'Organisation non trouvée' },
         { status: 400 }
       )
     }
 
-    let body: Record<string, unknown>
+    let body: unknown
     try {
       body = await request.json()
     } catch {
@@ -140,13 +140,23 @@ export async function PUT(
       )
     }
 
+    // Validate body is object (not null, not array)
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return NextResponse.json(
+        { success: false, message: 'Corps de requête invalide' },
+        { status: 400 }
+      )
+    }
+
+    const bodyObj = body as Record<string, unknown>
+
     // Build update object (only allowed fields)
     const updateData: Record<string, unknown> = {}
     const allowedFields = ['status', 'priority', 'assigned_to', 'subject', 'description', 'category', 'resolution']
 
     for (const field of allowedFields) {
-      if (body[field] !== undefined) {
-        updateData[field] = body[field]
+      if (bodyObj[field] !== undefined) {
+        updateData[field] = bodyObj[field]
       }
     }
 
@@ -166,7 +176,7 @@ export async function PUT(
       const priority = updateData.priority as string
       if (!priority || !['low', 'medium', 'high', 'urgent'].includes(priority)) {
         return NextResponse.json(
-          { success: false, message: 'Priorite invalide (low, medium, high, urgent)' },
+          { success: false, message: 'Priorité invalide (low, medium, high, urgent)' },
           { status: 400 }
         )
       }
@@ -189,14 +199,14 @@ export async function PUT(
 
       if (userError || !assignedUser) {
         return NextResponse.json(
-          { success: false, message: 'Utilisateur assigne non trouve' },
+          { success: false, message: 'Utilisateur assigné non trouvé' },
           { status: 404 }
         )
       }
 
       if (assignedUser.organization_id !== profile.organization_id) {
         return NextResponse.json(
-          { success: false, message: 'Cet utilisateur n\'appartient pas a votre organisation' },
+          { success: false, message: 'Cet utilisateur n\'appartient pas à votre organisation' },
           { status: 403 }
         )
       }
@@ -226,7 +236,7 @@ export async function PUT(
 
     if (Object.keys(updateData).length === 0) {
       return NextResponse.json(
-        { success: false, message: 'Aucune donnee a mettre a jour' },
+        { success: false, message: 'Aucune donnée à mettre à jour' },
         { status: 400 }
       )
     }
@@ -243,14 +253,14 @@ export async function PUT(
     if (updateError) {
       console.error('Error updating ticket:', updateError)
       return NextResponse.json(
-        { success: false, message: 'Erreur lors de la mise a jour' },
+        { success: false, message: 'Erreur lors de la mise à jour' },
         { status: 500 }
       )
     }
 
     if (!ticket) {
       return NextResponse.json(
-        { success: false, message: 'Ticket non trouve' },
+        { success: false, message: 'Ticket non trouvé' },
         { status: 404 }
       )
     }
@@ -291,7 +301,7 @@ export async function DELETE(
     const { data: { user }, error: authError } = await supabase.auth.getUser()
     if (authError || !user) {
       return NextResponse.json(
-        { success: false, message: 'Non authentifie' },
+        { success: false, message: 'Non authentifié' },
         { status: 401 }
       )
     }
@@ -305,17 +315,18 @@ export async function DELETE(
 
     if (profileError || !profile?.organization_id) {
       return NextResponse.json(
-        { success: false, message: 'Organisation non trouvee' },
+        { success: false, message: 'Organisation non trouvée' },
         { status: 400 }
       )
     }
 
     // Hard delete ticket (cascade will delete comments via ON DELETE CASCADE)
-    const { error: deleteError } = await supabase
+    const { data: deletedRows, error: deleteError } = await supabase
       .from('tickets')
       .delete()
       .eq('uuid', ticketId)
       .eq('organization_id', profile.organization_id)
+      .select('id')
 
     if (deleteError) {
       console.error('Error deleting ticket:', deleteError)
@@ -325,9 +336,16 @@ export async function DELETE(
       )
     }
 
+    if (!deletedRows || deletedRows.length === 0) {
+      return NextResponse.json(
+        { success: false, message: 'Ticket non trouvé' },
+        { status: 404 }
+      )
+    }
+
     return NextResponse.json({
       success: true,
-      message: 'Ticket supprime',
+      message: 'Ticket supprimé',
     })
   } catch (error) {
     console.error('Ticket DELETE error:', error)

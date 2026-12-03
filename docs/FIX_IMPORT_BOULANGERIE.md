@@ -52,7 +52,7 @@ ORDER BY created_at DESC;
 
 ### Option A: Supprimer par IDs exacts (RECOMMANDE)
 
-Remplace `(123, 124, 125)` par les IDs notes a l'etape 2:
+Remplace `(123, 124, 125, 126, 127)` par les IDs notes a l'etape 2:
 
 ```sql
 DELETE FROM leads

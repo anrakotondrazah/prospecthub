@@ -298,6 +298,10 @@ BEGIN
   IF OLD.idempotency_key IS NOT NULL AND NEW.idempotency_key IS DISTINCT FROM OLD.idempotency_key THEN
     RAISE EXCEPTION 'Cannot change idempotency_key';
   END IF;
+  -- Protect message_html (same as message content)
+  IF NEW.message_html IS DISTINCT FROM OLD.message_html THEN
+    RAISE EXCEPTION 'Cannot change message_html';
+  END IF;
   RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
@@ -328,6 +332,11 @@ CREATE POLICY "Meeting types viewable by org members" ON meeting_types
 -- Allow public to view active meeting types (for booking page)
 CREATE POLICY "Meeting types viewable by public when active" ON meeting_types
   FOR SELECT USING (is_active = true);
+
+-- Grant SELECT to anon role for public booking page (required for RLS policy to work)
+GRANT SELECT ON meeting_types TO anon;
+GRANT SELECT ON meeting_slots TO anon;
+GRANT SELECT ON meeting_date_overrides TO anon;
 
 -- Split into separate policies: INSERT and UPDATE only (no DELETE via RLS)
 -- DELETE must go through delete_meeting_type_safe function which checks for future bookings
@@ -831,7 +840,7 @@ BEGIN
       'scheduled_at', v_booking.scheduled_at,
       'duration', v_booking.duration,
       'status', v_booking.status,
-      'requires_confirmation', v_meeting_type.requires_confirmation
+      'requires_confirmation', (v_booking.status = 'pending')
     )
   );
 EXCEPTION WHEN unique_violation OR exclusion_violation THEN

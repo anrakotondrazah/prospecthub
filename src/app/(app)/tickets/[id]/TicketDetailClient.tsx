@@ -91,7 +91,7 @@ export function TicketDetailClient({
                 onClick={() => window.location.reload()}
                 className="text-sm text-[#7C3AED] hover:underline"
               >
-                Reessayer
+                Réessayer
               </button>
             </div>
           ) : messages.length === 0 ? (
@@ -134,6 +134,7 @@ export function TicketDetailClient({
                         month: 'short',
                         hour: '2-digit',
                         minute: '2-digit',
+                        timeZone: 'Europe/Paris',
                       })}
                     </span>
                     {msg.is_internal && (

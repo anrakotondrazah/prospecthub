@@ -26,8 +26,8 @@ const STATUS_OPTIONS: Array<{ value: TicketStatus; label: string; bg: string; te
   { value: 'open', label: 'Ouvert', bg: 'bg-[#E3F2FD]', text: 'text-[#1565C0]' },
   { value: 'pending', label: 'En attente', bg: 'bg-[#FFF3E0]', text: 'text-[#E65100]' },
   { value: 'in_progress', label: 'En cours', bg: 'bg-[#E8F5E9]', text: 'text-[#147A3A]' },
-  { value: 'resolved', label: 'Resolu', bg: 'bg-[#F5F7F9]', text: 'text-[#9BA0A6]' },
-  { value: 'closed', label: 'Ferme', bg: 'bg-[#F5F7F9]', text: 'text-[#9BA0A6]' },
+  { value: 'resolved', label: 'Résolu', bg: 'bg-[#F5F7F9]', text: 'text-[#9BA0A6]' },
+  { value: 'closed', label: 'Fermé', bg: 'bg-[#F5F7F9]', text: 'text-[#9BA0A6]' },
 ]
 
 const PRIORITY_OPTIONS: Array<{ value: TicketPriority; label: string; bg: string; text: string }> = [
@@ -126,7 +126,7 @@ export function TicketControls({
       })
       const data = await res.json()
       if (!res.ok || !data.success) {
-        throw new Error(data.message || 'Erreur de mise a jour')
+        throw new Error(data.message || 'Erreur de mise à jour')
       }
       return true
     } catch (error) {
@@ -149,7 +149,7 @@ export function TicketControls({
     const success = await updateTicket('status', newStatus)
     if (success) {
       setStatus(newStatus)
-      showToast('success', 'Statut mis a jour')
+      showToast('success', 'Statut mis à jour')
     }
     setSavingStatus(false)
   }
@@ -167,7 +167,7 @@ export function TicketControls({
     const success = await updateTicket('priority', newPriority)
     if (success) {
       setPriority(newPriority)
-      showToast('success', 'Priorite mise a jour')
+      showToast('success', 'Priorité mise à jour')
     }
     setSavingPriority(false)
   }
@@ -185,7 +185,7 @@ export function TicketControls({
     const success = await updateTicket('assigned_to', newAssigneeId)
     if (success) {
       setAssigneeId(newAssigneeId)
-      showToast('success', 'Assignation mise a jour')
+      showToast('success', 'Assignation mise à jour')
     }
     setSavingAssignee(false)
   }
@@ -255,7 +255,7 @@ export function TicketControls({
       {/* Priority Dropdown */}
       <div ref={priorityRef} className="relative">
         <label id="priority-label" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
-          Priorite
+          Priorité
         </label>
         <button
           onClick={() => setOpenDropdown(openDropdown === 'priority' ? null : 'priority')}
@@ -307,7 +307,7 @@ export function TicketControls({
       {/* Assignee Dropdown */}
       <div ref={assigneeRef} className="relative">
         <label id="assignee-label" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
-          Assigne a
+          Assigné à
         </label>
         <button
           onClick={() => setOpenDropdown(openDropdown === 'assignee' ? null : 'assignee')}
@@ -335,7 +335,7 @@ export function TicketControls({
                 {currentAssignee.first_name} {currentAssignee.last_name}
               </>
             ) : (
-              <span className="text-[#9BA0A6]">Non assigne</span>
+              <span className="text-[#9BA0A6]">Non assigné</span>
             )}
           </span>
           {savingAssignee ? (
@@ -360,7 +360,7 @@ export function TicketControls({
                   : 'hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3]'
               }`}
             >
-              <span className="text-[#9BA0A6]">Non assigne</span>
+              <span className="text-[#9BA0A6]">Non assigné</span>
               {assigneeId === null && (
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <polyline points="20 6 9 17 4 12" />

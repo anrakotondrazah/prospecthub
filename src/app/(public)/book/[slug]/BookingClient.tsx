@@ -86,8 +86,9 @@ export function BookingClient({ meetingType }: BookingClientProps) {
 
   // Calculate min booking time from NOW (not midnight) + min_notice
   const minBookingTime = new Date(now.getTime() + meetingType.min_notice * 60 * 1000)
-  // Max date is calculated from today's date + max_days_ahead
-  const maxDate = new Date(today.getTime() + meetingType.max_days_ahead * 24 * 60 * 60 * 1000)
+  // Max date using calendar-day arithmetic (handles DST correctly)
+  const maxDate = new Date(today)
+  maxDate.setDate(maxDate.getDate() + meetingType.max_days_ahead)
 
   const isDateAvailable = (date: Date | null): boolean => {
     if (!date) return false
@@ -125,8 +126,9 @@ export function BookingClient({ meetingType }: BookingClientProps) {
         const day = String(selectedDate.getDate()).padStart(2, '0')
         const dateStr = `${year}-${month}-${day}`
 
+        const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone
         const response = await fetch(
-          `/api/book/${meetingType.slug}?date=${dateStr}&timezone=Europe/Paris`,
+          `/api/book/${meetingType.slug}?date=${dateStr}&timezone=${encodeURIComponent(userTimezone)}`,
           { signal: abortController.signal }
         )
         const result = await response.json()
@@ -270,12 +272,12 @@ export function BookingClient({ meetingType }: BookingClientProps) {
           )}
         </div>
         <h2 className="text-xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-          {isPending ? 'Reservation en attente' : 'Reservation confirmee'}
+          {isPending ? 'Réservation en attente' : 'Réservation confirmée'}
         </h2>
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-6">
           {isPending
-            ? 'Votre demande de rendez-vous a ete enregistree et est en attente de confirmation.'
-            : 'Votre rendez-vous a ete reserve avec succes.'
+            ? 'Votre demande de rendez-vous a été enregistrée et est en attente de confirmation.'
+            : 'Votre rendez-vous a été réservé avec succès.'
           }
         </p>
         <div className="p-4 bg-[#F5F7F9] dark:bg-white/[0.05] rounded-[10px]">
@@ -390,18 +392,18 @@ export function BookingClient({ meetingType }: BookingClientProps) {
               ) : slotsLoadError ? (
                 <div className="text-center py-4">
                   <p className="text-sm text-[#B42318] mb-2">
-                    Erreur lors du chargement des creneaux
+                    Erreur lors du chargement des créneaux
                   </p>
                   <button
                     onClick={() => setSelectedDate(new Date(selectedDate))}
                     className="text-sm text-[#7C3AED] hover:underline"
                   >
-                    Reessayer
+                    Réessayer
                   </button>
                 </div>
               ) : availableSlots.length === 0 ? (
                 <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E]">
-                  Aucun creneau disponible ce jour
+                  Aucun créneau disponible ce jour
                 </p>
               ) : (
                 <div className="grid grid-cols-2 gap-2 max-h-[200px] overflow-y-auto">
@@ -470,7 +472,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
 
                 <div>
                   <label htmlFor="booking-phone" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
-                    Telephone
+                    Téléphone
                   </label>
                   <input
                     id="booking-phone"

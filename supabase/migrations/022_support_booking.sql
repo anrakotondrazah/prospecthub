@@ -1058,10 +1058,11 @@ BEGIN
   END IF;
 END $$;
 
--- Trigger to maintain owner_id on insert
+-- Trigger to maintain owner_id on insert AND update (prevent bypass via NULL)
 CREATE OR REPLACE FUNCTION set_booking_owner_id()
 RETURNS TRIGGER AS $$
 BEGIN
+  -- Always derive owner_id from meeting_type, never trust client value
   SELECT owner_id INTO NEW.owner_id
   FROM meeting_types
   WHERE id = NEW.meeting_type_id;
@@ -1071,6 +1072,6 @@ $$ LANGUAGE plpgsql;
 
 DROP TRIGGER IF EXISTS trigger_set_booking_owner_id ON meeting_bookings;
 CREATE TRIGGER trigger_set_booking_owner_id
-  BEFORE INSERT ON meeting_bookings
+  BEFORE INSERT OR UPDATE ON meeting_bookings
   FOR EACH ROW
   EXECUTE FUNCTION set_booking_owner_id();

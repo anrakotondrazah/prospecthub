@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Plus, X, ChevronDown } from 'lucide-react'
+import { IOSDatePicker } from '@/components/ui/ios-date-picker'
 
 export type FilterOperator = 'equals' | 'not_equals' | 'contains' | 'not_contains' | 'gt' | 'lt' | 'gte' | 'lte' | 'is_empty' | 'is_not_empty'
 
@@ -141,7 +142,7 @@ export function ViewFilters({
           return (
             <div
               key={filter.id}
-              className="bg-[#F5F7F9] rounded-[14px] overflow-hidden"
+              className="bg-[#F5F7F9] rounded-[14px] overflow-visible"
             >
               {/* Filter Summary */}
               <div
@@ -237,11 +238,9 @@ export function ViewFilters({
                           <option value="false">Non</option>
                         </select>
                       ) : fieldType === 'date' ? (
-                        <input
-                          type="date"
+                        <IOSDatePicker
                           value={String(filter.value)}
-                          onChange={(e) => updateFilter(filter.id, { value: e.target.value })}
-                          className="w-full px-3 py-2 bg-white border border-black/[0.08] rounded-[10px] text-sm focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/10"
+                          onChange={(value) => updateFilter(filter.id, { value })}
                         />
                       ) : fieldType === 'number' ? (
                         <input

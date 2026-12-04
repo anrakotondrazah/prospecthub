@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
+import { IOSDatePicker } from '@/components/ui/ios-date-picker'
 // DownloadButton available if needed
 import {
   FileSearch,
@@ -206,12 +207,11 @@ export default function AuditLogsPage() {
                 <Calendar className="w-4 h-4" />
                 Date debut
               </label>
-              <input
-                type="date"
-                value={filterDateStart}
-                onChange={(e) => setFilterDateStart(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-              />
+              <IOSDatePicker
+              value={filterDateStart}
+              onChange={setFilterDateStart}
+              className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+            />
             </div>
 
             {/* Date Range - End */}
@@ -220,12 +220,11 @@ export default function AuditLogsPage() {
                 <Calendar className="w-4 h-4" />
                 Date fin
               </label>
-              <input
-                type="date"
-                value={filterDateEnd}
-                onChange={(e) => setFilterDateEnd(e.target.value)}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-              />
+              <IOSDatePicker
+              value={filterDateEnd}
+              onChange={setFilterDateEnd}
+              className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+            />
             </div>
           </div>
 

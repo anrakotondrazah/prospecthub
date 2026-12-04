@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
+import { IOSDatePicker } from '@/components/ui/ios-date-picker'
 import { DownloadButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import { Download, FileDown, Check, Clock, Calendar, User } from 'lucide-react'
 
@@ -249,12 +250,11 @@ export default function ExportPage() {
                 <Calendar className="w-4 h-4" />
                 Date debut
               </label>
-              <input
-                type="date"
-                value={dateRange.start}
-                onChange={(e) => setDateRange(prev => ({ ...prev, start: e.target.value }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-              />
+              <IOSDatePicker
+              value={dateRange.start}
+              onChange={(v) => setDateRange(prev => ({ ...prev, start: v }))}
+              className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+            />
             </div>
 
             {/* Date Range - End */}
@@ -263,12 +263,11 @@ export default function ExportPage() {
                 <Calendar className="w-4 h-4" />
                 Date fin
               </label>
-              <input
-                type="date"
-                value={dateRange.end}
-                onChange={(e) => setDateRange(prev => ({ ...prev, end: e.target.value }))}
-                className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-              />
+              <IOSDatePicker
+              value={dateRange.end}
+              onChange={(v) => setDateRange(prev => ({ ...prev, end: v }))}
+              className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+            />
             </div>
 
             {/* Owner */}

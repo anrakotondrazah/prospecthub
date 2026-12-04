@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useCallback } from 'react'
+import { IOSDatePicker } from '@/components/ui/ios-date-picker'
 
 export type FilterOperator = 'equals' | 'not_equals' | 'contains' | 'not_contains' | 'greater_than' | 'less_than' | 'is_empty' | 'is_not_empty'
 
@@ -232,10 +233,9 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
 
     if (fieldType === 'date') {
       return (
-        <input
-          type="date"
+        <IOSDatePicker
           value={condition.value}
-          onChange={(e) => handleUpdateCondition(groupId, condition.id, { value: e.target.value })}
+          onChange={(v) => handleUpdateCondition(groupId, condition.id, { value: v })}
           disabled={disabled}
           className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
         />

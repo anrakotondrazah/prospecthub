@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Check, ChevronDown, X } from 'lucide-react'
+import { IOSDatePicker } from '@/components/ui/ios-date-picker'
 
 export type PropertyType = 'text' | 'number' | 'date' | 'select' | 'multiselect' | 'checkbox' | 'url' | 'email' | 'phone'
 
@@ -238,12 +239,10 @@ export function PropertyField({
 
       case 'date':
         return (
-          <input
-            type="date"
+          <IOSDatePicker
             value={getCurrentValue() as string}
-            onChange={(e) => handleChange(e.target.value)}
+            onChange={handleChange}
             disabled={disabled}
-            className={baseInputClasses}
           />
         )
 

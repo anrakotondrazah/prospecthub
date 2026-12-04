@@ -142,7 +142,7 @@ export function ViewFilters({
           return (
             <div
               key={filter.id}
-              className="bg-[#F5F7F9] rounded-[14px] overflow-hidden"
+              className="bg-[#F5F7F9] rounded-[14px] overflow-visible"
             >
               {/* Filter Summary */}
               <div

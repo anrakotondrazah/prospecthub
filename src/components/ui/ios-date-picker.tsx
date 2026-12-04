@@ -184,11 +184,25 @@ export function IOSDatePicker({
             <button
               type="button"
               onClick={() => {
-                handleDateSelect(new Date())
+                onChange('')
+                setIsOpen(false)
               }}
-              className="flex-1 px-3 py-2 text-sm font-medium text-[#7C3AED] hover:bg-[#7C3AED]/5 rounded-[10px] transition-colors"
+              className="flex-1 px-3 py-2 text-sm font-medium text-[#B42318] hover:bg-[#B42318]/5 rounded-[10px] transition-colors"
             >
-              Aujourd'hui
+              Effacer
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const today = new Date()
+                if (!isDateDisabled(today)) {
+                  handleDateSelect(today)
+                }
+              }}
+              disabled={isDateDisabled(new Date())}
+              className="flex-1 px-3 py-2 text-sm font-medium text-[#7C3AED] hover:bg-[#7C3AED]/5 rounded-[10px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Aujourd&apos;hui
             </button>
             <button
               type="button"

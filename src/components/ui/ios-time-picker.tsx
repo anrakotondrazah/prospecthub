@@ -21,11 +21,23 @@ export function IOSTimePicker({
   placeholder = 'HH:MM',
 }: IOSTimePickerProps) {
   const [isOpen, setIsOpen] = useState(false)
-  const [hours, setHours] = useState('09')
-  const [minutes, setMinutes] = useState('00')
+  const [hours, setHours] = useState(() => {
+    if (value) {
+      const [h] = value.split(':')
+      return h?.padStart(2, '0') || '09'
+    }
+    return '09'
+  })
+  const [minutes, setMinutes] = useState(() => {
+    if (value) {
+      const parts = value.split(':')
+      return parts[1]?.padStart(2, '0') || '00'
+    }
+    return '00'
+  })
   const containerRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  const syncFromValue = useCallback(() => {
     if (value) {
       const [h, m] = value.split(':')
       if (h) setHours(h.padStart(2, '0'))
@@ -60,7 +72,11 @@ export function IOSTimePicker({
       )}
       <button
         type="button"
-        onClick={() => !disabled && setIsOpen(!isOpen)}
+        onClick={() => {
+          if (disabled) return
+          if (!isOpen) syncFromValue()
+          setIsOpen(!isOpen)
+        }}
         disabled={disabled}
         className={`
           w-full flex items-center gap-3 px-4 py-2.5
@@ -83,7 +99,7 @@ export function IOSTimePicker({
         <div className="absolute top-full left-0 mt-2 z-50 bg-white/95 dark:bg-[#161B22]/95 backdrop-blur-xl rounded-[14px] border border-black/[0.08] dark:border-[#30363D] shadow-lg overflow-hidden min-w-[200px]">
           <div className="p-3 border-b border-black/[0.06] dark:border-[#30363D]">
             <span className="text-xs font-medium text-[#4E525A] dark:text-[#8B949E] uppercase tracking-wide">
-              Selectionner l'heure
+              Selectionner l&apos;heure
             </span>
           </div>
 

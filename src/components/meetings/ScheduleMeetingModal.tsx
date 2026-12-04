@@ -66,11 +66,14 @@ export function ScheduleMeetingModal({
   defaultDate,
 }: ScheduleMeetingModalProps) {
   const now = defaultDate || new Date()
-  const defaultDateStr = now.toISOString().split('T')[0]
   const roundedMinutes = Math.ceil(now.getMinutes() / 15) * 15
-  const hours = now.getHours() + (roundedMinutes >= 60 ? 1 : 0)
+  const rawHours = now.getHours() + (roundedMinutes >= 60 ? 1 : 0)
+  const crossesMidnight = rawHours >= 24
+  const adjustedDate = crossesMidnight ? new Date(now.getTime() + 24 * 60 * 60 * 1000) : now
+  const defaultDateStr = adjustedDate.toISOString().split('T')[0]
+  const hours = rawHours % 24
   const minutes = roundedMinutes >= 60 ? 0 : roundedMinutes
-  const defaultTimeStr = `${String(hours % 24).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
+  const defaultTimeStr = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
 
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')

@@ -70,7 +70,10 @@ export function ScheduleMeetingModal({
   const rawHours = now.getHours() + (roundedMinutes >= 60 ? 1 : 0)
   const crossesMidnight = rawHours >= 24
   const adjustedDate = crossesMidnight ? new Date(now.getTime() + 24 * 60 * 60 * 1000) : now
-  const defaultDateStr = adjustedDate.toISOString().split('T')[0]
+  const year = adjustedDate.getFullYear()
+  const month = String(adjustedDate.getMonth() + 1).padStart(2, '0')
+  const day = String(adjustedDate.getDate()).padStart(2, '0')
+  const defaultDateStr = `${year}-${month}-${day}`
   const hours = rawHours % 24
   const minutes = roundedMinutes >= 60 ? 0 : roundedMinutes
   const defaultTimeStr = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`

@@ -15,6 +15,7 @@ import {
   endOfWeek,
   isToday,
   parseISO,
+  isValid,
 } from 'date-fns'
 import { fr } from 'date-fns/locale'
 
@@ -23,10 +24,20 @@ interface IOSDatePickerProps {
   onChange: (value: string) => void
   disabled?: boolean
   className?: string
+  id?: string
   label?: string
   placeholder?: string
   minDate?: Date
   maxDate?: Date
+}
+
+function safeParse(dateStr: string): Date | null {
+  try {
+    const parsed = parseISO(dateStr)
+    return isValid(parsed) ? parsed : null
+  } catch {
+    return null
+  }
 }
 
 export function IOSDatePicker({
@@ -34,6 +45,7 @@ export function IOSDatePicker({
   onChange,
   disabled = false,
   className = '',
+  id,
   label,
   placeholder = 'Selectionner une date',
   minDate,
@@ -41,24 +53,12 @@ export function IOSDatePicker({
 }: IOSDatePickerProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [currentMonth, setCurrentMonth] = useState(() => {
-    if (value) {
-      try {
-        return parseISO(value)
-      } catch {
-        return new Date()
-      }
-    }
-    return new Date()
+    const parsed = value ? safeParse(value) : null
+    return parsed || new Date()
   })
   const containerRef = useRef<HTMLDivElement>(null)
 
-  const selectedDate = value ? (() => {
-    try {
-      return parseISO(value)
-    } catch {
-      return null
-    }
-  })() : null
+  const selectedDate = value ? safeParse(value) : null
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -87,11 +87,12 @@ export function IOSDatePicker({
   return (
     <div ref={containerRef} className={`relative ${className}`}>
       {label && (
-        <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+        <label htmlFor={id} className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
           {label}
         </label>
       )}
       <button
+        id={id}
         type="button"
         onClick={() => !disabled && setIsOpen(!isOpen)}
         disabled={disabled}

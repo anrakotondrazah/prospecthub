@@ -8,6 +8,7 @@ interface IOSTimePickerProps {
   onChange: (value: string) => void
   disabled?: boolean
   className?: string
+  id?: string
   label?: string
   placeholder?: string
 }
@@ -17,6 +18,7 @@ export function IOSTimePicker({
   onChange,
   disabled = false,
   className = '',
+  id,
   label,
   placeholder = 'HH:MM',
 }: IOSTimePickerProps) {
@@ -66,11 +68,12 @@ export function IOSTimePicker({
   return (
     <div ref={containerRef} className={`relative ${className}`}>
       {label && (
-        <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+        <label htmlFor={id} className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
           {label}
         </label>
       )}
       <button
+        id={id}
         type="button"
         onClick={() => {
           if (disabled) return

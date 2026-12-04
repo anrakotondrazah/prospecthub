@@ -268,6 +268,7 @@ export function ScheduleMeetingModal({
                 Date <span className="text-[#B42318]">*</span>
               </label>
               <IOSDatePicker
+                id="meeting-date"
                 value={date}
                 onChange={setDate}
                 disabled={isLoading}
@@ -278,6 +279,7 @@ export function ScheduleMeetingModal({
                 Heure <span className="text-[#B42318]">*</span>
               </label>
               <IOSTimePicker
+                id="meeting-time"
                 value={time}
                 onChange={setTime}
                 disabled={isLoading}

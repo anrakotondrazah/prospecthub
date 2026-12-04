@@ -3,6 +3,7 @@
 // TODO: Scoper STORAGE_KEY par userId pour isolation multi-comptes
 
 import { useState } from 'react'
+import { IOSTimePicker } from '@/components/ui/ios-time-picker'
 
 const STORAGE_KEY = 'prospecthub_sequences_settings'
 
@@ -317,18 +318,14 @@ export default function SequencesSettingsPage() {
                 </div>
               </label>
               <div className="flex items-center gap-3">
-                <input
-                  type="time"
+                <IOSTimePicker
                   value={sendHoursStart}
-                  onChange={(e) => updateSetting('sendHoursStart', e.target.value)}
-                  className="h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+                  onChange={(value) => updateSetting('sendHoursStart', value)}
                 />
                 <span className="text-[#4E525A] dark:text-[#8B949E]">a</span>
-                <input
-                  type="time"
+                <IOSTimePicker
                   value={sendHoursEnd}
-                  onChange={(e) => updateSetting('sendHoursEnd', e.target.value)}
-                  className="h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+                  onChange={(value) => updateSetting('sendHoursEnd', value)}
                 />
               </div>
               <p className="mt-1 text-xs text-[#4E525A] dark:text-[#8B949E]">

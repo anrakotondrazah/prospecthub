@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { IOSTimePicker } from '@/components/ui/ios-time-picker'
+import { IOSDatePicker } from '@/components/ui/ios-date-picker'
 import { FillButton } from '@/components/ui/buttons'
 
 type ScheduleMeetingModalProps = {
@@ -65,7 +67,10 @@ export function ScheduleMeetingModal({
 }: ScheduleMeetingModalProps) {
   const now = defaultDate || new Date()
   const defaultDateStr = now.toISOString().split('T')[0]
-  const defaultTimeStr = `${String(now.getHours()).padStart(2, '0')}:${String(Math.ceil(now.getMinutes() / 15) * 15).padStart(2, '0')}`
+  const roundedMinutes = Math.ceil(now.getMinutes() / 15) * 15
+  const hours = now.getHours() + (roundedMinutes >= 60 ? 1 : 0)
+  const minutes = roundedMinutes >= 60 ? 0 : roundedMinutes
+  const defaultTimeStr = `${String(hours % 24).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
 
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
@@ -259,12 +264,9 @@ export function ScheduleMeetingModal({
               <label htmlFor="meeting-date" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
                 Date <span className="text-[#B42318]">*</span>
               </label>
-              <input
-                id="meeting-date"
-                type="date"
+              <IOSDatePicker
                 value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+                onChange={setDate}
                 disabled={isLoading}
               />
             </div>
@@ -272,12 +274,9 @@ export function ScheduleMeetingModal({
               <label htmlFor="meeting-time" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
                 Heure <span className="text-[#B42318]">*</span>
               </label>
-              <input
-                id="meeting-time"
-                type="time"
+              <IOSTimePicker
                 value={time}
-                onChange={(e) => setTime(e.target.value)}
-                className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+                onChange={setTime}
                 disabled={isLoading}
               />
             </div>

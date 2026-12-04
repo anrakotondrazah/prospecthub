@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { IOSTimePicker } from '@/components/ui/ios-time-picker'
 
 interface MeetingSlot {
   id: string
@@ -251,12 +252,9 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
               <label htmlFor="slot-start-time" className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">
                 Heure de debut
               </label>
-              <input
-                id="slot-start-time"
-                type="time"
+              <IOSTimePicker
                 value={formData.start_time}
-                onChange={(e) => setFormData((prev) => ({ ...prev, start_time: e.target.value }))}
-                className="w-full px-3 py-2 text-sm bg-white dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                onChange={(value) => setFormData((prev) => ({ ...prev, start_time: value }))}
               />
             </div>
 
@@ -265,12 +263,9 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
               <label htmlFor="slot-end-time" className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">
                 Heure de fin
               </label>
-              <input
-                id="slot-end-time"
-                type="time"
+              <IOSTimePicker
                 value={formData.end_time}
-                onChange={(e) => setFormData((prev) => ({ ...prev, end_time: e.target.value }))}
-                className="w-full px-3 py-2 text-sm bg-white dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                onChange={(value) => setFormData((prev) => ({ ...prev, end_time: value }))}
               />
             </div>
           </div>

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { Logo, LogoText } from '@/components/ui/Logo'
+import { Mascot } from '@/components/ui/Mascot'
 
 const features = [
   {
@@ -470,9 +471,12 @@ export default function LandingPage() {
       </section>
 
       {/* Features */}
-      <section id="features" className="py-24 px-6">
+      <section id="features" className="py-24 px-6 relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 relative">
+            <div className="absolute -left-4 top-1/2 -translate-y-1/2 hidden xl:block opacity-80">
+              <Mascot type="features" size="lg" />
+            </div>
             <h2 className="text-[36px] font-bold text-foreground mb-4">
               Tout ce dont vous avez besoin
             </h2>
@@ -505,14 +509,17 @@ export default function LandingPage() {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" className="py-24 px-6 bg-muted">
+      <section id="pricing" className="py-24 px-6 bg-muted relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 relative">
+            <div className="absolute -right-4 top-1/2 -translate-y-1/2 hidden xl:block opacity-80">
+              <Mascot type="pricing" size="lg" />
+            </div>
             <h2 className="text-[36px] font-bold text-foreground mb-4">
               Tarifs simples et transparents
             </h2>
             <p className="text-lg text-muted-foreground">
-              Commencez gratuitement, évoluez selon vos besoins.
+              Commencez gratuitement, evoluez selon vos besoins.
             </p>
           </div>
 
@@ -684,18 +691,50 @@ export default function LandingPage() {
               </ul>
             </div>
 
+            {/* Ressources */}
+            <div>
+              <h3 className="text-sm font-semibold text-foreground mb-4">Ressources</h3>
+              <ul className="space-y-3">
+                <li>
+                  <Link href="/docs" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Documentation
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/help" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Centre d&apos;aide
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/faq" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    FAQ
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/status" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Statut
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
             {/* Entreprise */}
             <div>
               <h3 className="text-sm font-semibold text-foreground mb-4">Entreprise</h3>
               <ul className="space-y-3">
+                <li>
+                  <Link href="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    A propos
+                  </Link>
+                </li>
                 <li>
                   <Link href="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                     Contact
                   </Link>
                 </li>
                 <li>
-                  <Link href="/demo" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Demo
+                  <Link href="/careers" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Carrieres
                   </Link>
                 </li>
               </ul>

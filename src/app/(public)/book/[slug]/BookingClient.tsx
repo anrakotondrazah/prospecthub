@@ -46,8 +46,6 @@ export function BookingClient({ meetingType }: BookingClientProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
-  // Idempotency key - stable for retry of same booking, regenerated when slot changes
-  const [idempotencyKey, setIdempotencyKey] = useState(() => crypto.randomUUID())
   // Store confirmed booking details to prevent race condition with selectedSlot
   const [confirmedBooking, setConfirmedBooking] = useState<{
     slot: TimeSlot
@@ -86,9 +84,8 @@ export function BookingClient({ meetingType }: BookingClientProps) {
 
   // Calculate min booking time from NOW (not midnight) + min_notice
   const minBookingTime = new Date(now.getTime() + meetingType.min_notice * 60 * 1000)
-  // Max date using calendar-day arithmetic (handles DST correctly)
-  const maxDate = new Date(today)
-  maxDate.setDate(maxDate.getDate() + meetingType.max_days_ahead)
+  // Max date is calculated from today's date + max_days_ahead
+  const maxDate = new Date(today.getTime() + meetingType.max_days_ahead * 24 * 60 * 60 * 1000)
 
   const isDateAvailable = (date: Date | null): boolean => {
     if (!date) return false
@@ -107,10 +104,12 @@ export function BookingClient({ meetingType }: BookingClientProps) {
   // Load available slots when date is selected
   useEffect(() => {
     if (!selectedDate) {
-      // Slots already cleared by month/date handlers
+      setAvailableSlots([])
       return
     }
 
+    // Track current date to prevent race conditions
+    const requestedDate = selectedDate
     const abortController = new AbortController()
 
     const loadSlots = async () => {
@@ -124,14 +123,19 @@ export function BookingClient({ meetingType }: BookingClientProps) {
         const day = String(selectedDate.getDate()).padStart(2, '0')
         const dateStr = `${year}-${month}-${day}`
 
-        const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone
+        let visitorTimezone = 'Europe/Paris'
+        try {
+          visitorTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Paris'
+        } catch {
+          // Fallback for environments where Intl is not fully supported
+        }
         const response = await fetch(
-          `/api/book/${meetingType.slug}?date=${dateStr}&timezone=${encodeURIComponent(userTimezone)}`,
+          `/api/book/${meetingType.slug}?date=${dateStr}&timezone=${encodeURIComponent(visitorTimezone)}`,
           { signal: abortController.signal }
         )
         const result = await response.json()
 
-        // Skip if request was aborted (date changed while request was in flight)
+        // Check if request was aborted (date changed triggers abort in cleanup)
         if (abortController.signal.aborted) return
 
         if (!result.success) throw new Error(result.message)
@@ -160,7 +164,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
         setSlotsLoadError(true)
         setAvailableSlots([])
       } finally {
-        // Only clear loading if request was not aborted by a date change
+        // Only set loading false if request was not aborted (date changed triggers abort)
         if (!abortController.signal.aborted) {
           setIsLoadingSlots(false)
         }
@@ -177,27 +181,17 @@ export function BookingClient({ meetingType }: BookingClientProps) {
     setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1))
     setSelectedDate(null)
     setSelectedSlot(null)
-    setAvailableSlots([])
   }
 
   const handleNextMonth = () => {
     setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1))
     setSelectedDate(null)
     setSelectedSlot(null)
-    setAvailableSlots([])
   }
 
   const handleDateSelect = (date: Date) => {
     setSelectedDate(date)
     setSelectedSlot(null)
-    // Regenerate idempotency key when user starts new booking flow
-    setIdempotencyKey(crypto.randomUUID())
-  }
-
-  const handleSlotSelect = (slot: TimeSlot) => {
-    setSelectedSlot(slot)
-    // Regenerate idempotency key when slot changes (new booking attempt)
-    setIdempotencyKey(crypto.randomUUID())
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -226,7 +220,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
           booker_email: email.trim(),
           booker_phone: phone.trim() || undefined,
           timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-          idempotency_key: idempotencyKey,
+          idempotency_key: crypto.randomUUID(),
           expected_organization_id: meetingType.organization_id,
           expected_meeting_type_id: meetingType.id,
         }),
@@ -272,12 +266,12 @@ export function BookingClient({ meetingType }: BookingClientProps) {
           )}
         </div>
         <h2 className="text-xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-          {isPending ? 'Réservation en attente' : 'Réservation confirmée'}
+          {isPending ? 'Reservation en attente' : 'Reservation confirmee'}
         </h2>
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-6">
           {isPending
-            ? 'Votre demande de rendez-vous a été enregistrée et est en attente de confirmation.'
-            : 'Votre rendez-vous a été réservé avec succès.'
+            ? 'Votre demande de rendez-vous a ete enregistree et est en attente de confirmation.'
+            : 'Votre rendez-vous a ete reserve avec succes.'
           }
         </p>
         <div className="p-4 bg-[#F5F7F9] dark:bg-white/[0.05] rounded-[10px]">
@@ -392,25 +386,25 @@ export function BookingClient({ meetingType }: BookingClientProps) {
               ) : slotsLoadError ? (
                 <div className="text-center py-4">
                   <p className="text-sm text-[#B42318] mb-2">
-                    Erreur lors du chargement des créneaux
+                    Erreur lors du chargement des creneaux
                   </p>
                   <button
                     onClick={() => setSelectedDate(new Date(selectedDate))}
                     className="text-sm text-[#7C3AED] hover:underline"
                   >
-                    Réessayer
+                    Reessayer
                   </button>
                 </div>
               ) : availableSlots.length === 0 ? (
                 <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E]">
-                  Aucun créneau disponible ce jour
+                  Aucun creneau disponible ce jour
                 </p>
               ) : (
                 <div className="grid grid-cols-2 gap-2 max-h-[200px] overflow-y-auto">
                   {availableSlots.map((slot, index) => (
                     <button
                       key={index}
-                      onClick={() => handleSlotSelect(slot)}
+                      onClick={() => setSelectedSlot(slot)}
                       className={`
                         px-3 py-2 rounded-[10px] text-sm font-medium transition-all duration-200
                         ${
@@ -472,7 +466,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
 
                 <div>
                   <label htmlFor="booking-phone" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
-                    Téléphone
+                    Telephone
                   </label>
                   <input
                     id="booking-phone"

@@ -26,8 +26,8 @@ const STATUS_OPTIONS: Array<{ value: TicketStatus; label: string; bg: string; te
   { value: 'open', label: 'Ouvert', bg: 'bg-[#E3F2FD]', text: 'text-[#1565C0]' },
   { value: 'pending', label: 'En attente', bg: 'bg-[#FFF3E0]', text: 'text-[#E65100]' },
   { value: 'in_progress', label: 'En cours', bg: 'bg-[#E8F5E9]', text: 'text-[#147A3A]' },
-  { value: 'resolved', label: 'Résolu', bg: 'bg-[#F5F7F9]', text: 'text-[#9BA0A6]' },
-  { value: 'closed', label: 'Fermé', bg: 'bg-[#F5F7F9]', text: 'text-[#9BA0A6]' },
+  { value: 'resolved', label: 'Resolu', bg: 'bg-[#F5F7F9]', text: 'text-[#9BA0A6]' },
+  { value: 'closed', label: 'Ferme', bg: 'bg-[#F5F7F9]', text: 'text-[#9BA0A6]' },
 ]
 
 const PRIORITY_OPTIONS: Array<{ value: TicketPriority; label: string; bg: string; text: string }> = [
@@ -54,33 +54,39 @@ export function TicketControls({
   const [savingPriority, setSavingPriority] = useState(false)
   const [savingAssignee, setSavingAssignee] = useState(false)
 
-  // Track last server values to detect real server updates vs local edits
-  const lastServerStatus = useRef(currentStatus)
-  const lastServerPriority = useRef(currentPriority)
-  const lastServerAssignee = useRef(currentAssigneeId)
+  // Track last locally-set values to avoid overwriting successful updates with stale props
+  const lastLocalStatus = useRef<TicketStatus | null>(null)
+  const lastLocalPriority = useRef<TicketPriority | null>(null)
+  const lastLocalAssignee = useRef<string | null | undefined>(undefined)
 
-  // Sync local state only when server props actually change (e.g., router.refresh() with new data)
-  // This prevents resetting local edits when saving flag clears
+  // Sync local state with server props when they change (e.g., after router.refresh())
+  // Skip sync if: currently saving OR props haven't caught up with our local change yet
   useEffect(() => {
-    if (currentStatus !== lastServerStatus.current) {
-      lastServerStatus.current = currentStatus
+    // Props caught up with our local change - clear marker
+    if (lastLocalStatus.current === (currentStatus as TicketStatus)) {
+      lastLocalStatus.current = null
+    }
+    // Sync props to state only when not saving AND no pending local change
+    else if (!savingStatus && lastLocalStatus.current === null) {
       setStatus(currentStatus as TicketStatus)
     }
-  }, [currentStatus])
+  }, [currentStatus, savingStatus])
 
   useEffect(() => {
-    if (currentPriority !== lastServerPriority.current) {
-      lastServerPriority.current = currentPriority
+    if (lastLocalPriority.current === (currentPriority as TicketPriority)) {
+      lastLocalPriority.current = null
+    } else if (!savingPriority && lastLocalPriority.current === null) {
       setPriority(currentPriority as TicketPriority)
     }
-  }, [currentPriority])
+  }, [currentPriority, savingPriority])
 
   useEffect(() => {
-    if (currentAssigneeId !== lastServerAssignee.current) {
-      lastServerAssignee.current = currentAssigneeId
+    if (lastLocalAssignee.current === currentAssigneeId) {
+      lastLocalAssignee.current = undefined
+    } else if (!savingAssignee && lastLocalAssignee.current === undefined) {
       setAssigneeId(currentAssigneeId)
     }
-  }, [currentAssigneeId])
+  }, [currentAssigneeId, savingAssignee])
 
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null)
 
@@ -140,7 +146,7 @@ export function TicketControls({
       })
       const data = await res.json()
       if (!res.ok || !data.success) {
-        throw new Error(data.message || 'Erreur de mise à jour')
+        throw new Error(data.message || 'Erreur de mise a jour')
       }
       return true
     } catch (error) {
@@ -162,8 +168,9 @@ export function TicketControls({
 
     const success = await updateTicket('status', newStatus)
     if (success) {
+      lastLocalStatus.current = newStatus
       setStatus(newStatus)
-      showToast('success', 'Statut mis à jour')
+      showToast('success', 'Statut mis a jour')
     }
     setSavingStatus(false)
   }
@@ -180,8 +187,9 @@ export function TicketControls({
 
     const success = await updateTicket('priority', newPriority)
     if (success) {
+      lastLocalPriority.current = newPriority
       setPriority(newPriority)
-      showToast('success', 'Priorité mise à jour')
+      showToast('success', 'Priorite mise a jour')
     }
     setSavingPriority(false)
   }
@@ -198,8 +206,9 @@ export function TicketControls({
 
     const success = await updateTicket('assigned_to', newAssigneeId)
     if (success) {
+      lastLocalAssignee.current = newAssigneeId
       setAssigneeId(newAssigneeId)
-      showToast('success', 'Assignation mise à jour')
+      showToast('success', 'Assignation mise a jour')
     }
     setSavingAssignee(false)
   }
@@ -222,11 +231,11 @@ export function TicketControls({
         <button
           onClick={() => setOpenDropdown(openDropdown === 'status' ? null : 'status')}
           disabled={savingStatus}
-          aria-labelledby="status-label status-value"
+          aria-labelledby="status-label"
           aria-expanded={openDropdown === 'status'}
           className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-colors disabled:opacity-50"
         >
-          <span id="status-value" className={`inline-flex items-center gap-2 px-2 py-0.5 rounded-full text-xs font-semibold ${currentStatusOption.bg} ${currentStatusOption.text}`}>
+          <span className={`inline-flex items-center gap-2 px-2 py-0.5 rounded-full text-xs font-semibold ${currentStatusOption.bg} ${currentStatusOption.text}`}>
             {currentStatusOption.label}
           </span>
           {savingStatus ? (
@@ -269,16 +278,16 @@ export function TicketControls({
       {/* Priority Dropdown */}
       <div ref={priorityRef} className="relative">
         <label id="priority-label" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
-          Priorité
+          Priorite
         </label>
         <button
           onClick={() => setOpenDropdown(openDropdown === 'priority' ? null : 'priority')}
           disabled={savingPriority}
-          aria-labelledby="priority-label priority-value"
+          aria-labelledby="priority-label"
           aria-expanded={openDropdown === 'priority'}
           className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-colors disabled:opacity-50"
         >
-          <span id="priority-value" className={`inline-flex items-center gap-2 px-2 py-0.5 rounded-full text-xs font-semibold ${currentPriorityOption.bg} ${currentPriorityOption.text}`}>
+          <span className={`inline-flex items-center gap-2 px-2 py-0.5 rounded-full text-xs font-semibold ${currentPriorityOption.bg} ${currentPriorityOption.text}`}>
             {currentPriorityOption.label}
           </span>
           {savingPriority ? (
@@ -321,25 +330,26 @@ export function TicketControls({
       {/* Assignee Dropdown */}
       <div ref={assigneeRef} className="relative">
         <label id="assignee-label" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
-          Assigné à
+          Assigne a
         </label>
         <button
           onClick={() => setOpenDropdown(openDropdown === 'assignee' ? null : 'assignee')}
           disabled={savingAssignee || loadingMembers}
-          aria-labelledby="assignee-label assignee-value"
+          aria-labelledby="assignee-label"
           aria-expanded={openDropdown === 'assignee'}
           className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-colors disabled:opacity-50"
         >
-          <span id="assignee-value" className="flex items-center gap-2 text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
+          <span className="flex items-center gap-2 text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
             {loadingMembers ? (
               'Chargement...'
             ) : currentAssignee ? (
               <>
-                {currentAssignee.avatar_url ? (
+                {currentAssignee.avatar_url?.startsWith('https://') ? (
                   <img
                     src={currentAssignee.avatar_url}
                     alt=""
                     className="w-5 h-5 rounded-full object-cover"
+                    referrerPolicy="no-referrer"
                   />
                 ) : (
                   <span className="w-5 h-5 rounded-full bg-[#7C3AED]/10 flex items-center justify-center text-xs font-medium text-[#7C3AED]">
@@ -349,7 +359,7 @@ export function TicketControls({
                 {currentAssignee.first_name} {currentAssignee.last_name}
               </>
             ) : (
-              <span className="text-[#9BA0A6]">Non assigné</span>
+              <span className="text-[#9BA0A6]">Non assigne</span>
             )}
           </span>
           {savingAssignee ? (
@@ -374,7 +384,7 @@ export function TicketControls({
                   : 'hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3]'
               }`}
             >
-              <span className="text-[#9BA0A6]">Non assigné</span>
+              <span className="text-[#9BA0A6]">Non assigne</span>
               {assigneeId === null && (
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <polyline points="20 6 9 17 4 12" />
@@ -393,11 +403,12 @@ export function TicketControls({
                 }`}
               >
                 <span className="flex items-center gap-2">
-                  {member.avatar_url ? (
+                  {member.avatar_url?.startsWith('https://') ? (
                     <img
                       src={member.avatar_url}
                       alt=""
                       className="w-5 h-5 rounded-full object-cover"
+                      referrerPolicy="no-referrer"
                     />
                   ) : (
                     <span className="w-5 h-5 rounded-full bg-[#7C3AED]/10 flex items-center justify-center text-xs font-medium text-[#7C3AED]">

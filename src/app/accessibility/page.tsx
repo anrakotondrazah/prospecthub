@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Logo } from '@/components/ui/Logo'
+import { Mascot } from '@/components/ui/Mascot'
 
 export const metadata = {
   title: 'Accessibilité | urcrm',
@@ -35,8 +36,11 @@ export default function AccessibilityPage() {
       </nav>
 
       {/* Hero */}
-      <section className="pt-20 pb-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="pt-20 pb-16 px-6 relative overflow-hidden">
+        <div className="absolute right-0 top-1/2 -translate-y-1/2 hidden xl:block opacity-80">
+          <Mascot type="accessibility" size="xl" />
+        </div>
+        <div className="max-w-4xl mx-auto text-center relative">
           <h1 className="text-[48px] md:text-[56px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
             Déclaration d&apos;Accessibilité
           </h1>

@@ -619,6 +619,41 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Newsletter */}
+      <section className="py-24 px-6 bg-muted relative overflow-hidden">
+        <div className="absolute left-0 top-1/2 -translate-y-1/2 hidden xl:block opacity-80">
+          <Mascot type="newsletter" size="xl" />
+        </div>
+        <div className="max-w-4xl mx-auto">
+          <div className="rounded-[20px] border border-border bg-card/80 backdrop-blur-sm p-12 text-center relative">
+            <h2 className="text-[32px] md:text-[36px] font-bold text-foreground mb-4">
+              Restez informe
+            </h2>
+            <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
+              Recevez nos conseils prospection, mises a jour produit et tendances B2B.
+            </p>
+            <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" action="/api/newsletter" method="POST">
+              <input
+                type="email"
+                name="email"
+                placeholder="votre@email.com"
+                required
+                className="flex-1 px-4 py-3 rounded-[10px] border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+              />
+              <button
+                type="submit"
+                className="px-6 py-3 bg-[#7C3AED] text-white font-semibold rounded-[10px] hover:bg-[#6D28D9] transition-colors whitespace-nowrap"
+              >
+                S&apos;inscrire
+              </button>
+            </form>
+            <p className="mt-4 text-sm text-muted-foreground/70">
+              Pas de spam. Desinscription en un clic.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-24 px-6 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMC41IiBvcGFjaXR5PSIwLjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiLz48L3N2Zz4=')] opacity-30" />

@@ -54,36 +54,36 @@ export function TicketControls({
   const [savingPriority, setSavingPriority] = useState(false)
   const [savingAssignee, setSavingAssignee] = useState(false)
 
-  // Track last locally-set values to avoid overwriting successful updates with stale props
-  const lastLocalStatus = useRef<TicketStatus | null>(null)
-  const lastLocalPriority = useRef<TicketPriority | null>(null)
-  const lastLocalAssignee = useRef<string | null | undefined>(undefined)
+  // Track last observed server props to detect actual server-side changes
+  const lastObservedStatus = useRef<TicketStatus | null>(null)
+  const lastObservedPriority = useRef<TicketPriority | null>(null)
+  const lastObservedAssignee = useRef<string | null | undefined>(undefined)
 
-  // Sync local state with server props when they change (e.g., after router.refresh())
-  // Skip sync if: currently saving OR props haven't caught up with our local change yet
+  // Sync local state with server props when they change
+  // Accept server changes even if different from our local change (another user may have modified)
   useEffect(() => {
-    // Props caught up with our local change - clear marker
-    if (lastLocalStatus.current === (currentStatus as TicketStatus)) {
-      lastLocalStatus.current = null
-    }
-    // Sync props to state only when not saving AND no pending local change
-    else if (!savingStatus && lastLocalStatus.current === null) {
-      setStatus(currentStatus as TicketStatus)
+    if (savingStatus) return
+    const serverStatus = currentStatus as TicketStatus
+    // Only sync when server prop actually changed (avoids stale props after save)
+    if (lastObservedStatus.current !== serverStatus) {
+      lastObservedStatus.current = serverStatus
+      setStatus(serverStatus)
     }
   }, [currentStatus, savingStatus])
 
   useEffect(() => {
-    if (lastLocalPriority.current === (currentPriority as TicketPriority)) {
-      lastLocalPriority.current = null
-    } else if (!savingPriority && lastLocalPriority.current === null) {
-      setPriority(currentPriority as TicketPriority)
+    if (savingPriority) return
+    const serverPriority = currentPriority as TicketPriority
+    if (lastObservedPriority.current !== serverPriority) {
+      lastObservedPriority.current = serverPriority
+      setPriority(serverPriority)
     }
   }, [currentPriority, savingPriority])
 
   useEffect(() => {
-    if (lastLocalAssignee.current === currentAssigneeId) {
-      lastLocalAssignee.current = undefined
-    } else if (!savingAssignee && lastLocalAssignee.current === undefined) {
+    if (savingAssignee) return
+    if (lastObservedAssignee.current !== currentAssigneeId) {
+      lastObservedAssignee.current = currentAssigneeId
       setAssigneeId(currentAssigneeId)
     }
   }, [currentAssigneeId, savingAssignee])
@@ -168,7 +168,7 @@ export function TicketControls({
 
     const success = await updateTicket('status', newStatus)
     if (success) {
-      lastLocalStatus.current = newStatus
+      lastObservedStatus.current = newStatus
       setStatus(newStatus)
       showToast('success', 'Statut mis a jour')
     }
@@ -187,7 +187,7 @@ export function TicketControls({
 
     const success = await updateTicket('priority', newPriority)
     if (success) {
-      lastLocalPriority.current = newPriority
+      lastObservedPriority.current = newPriority
       setPriority(newPriority)
       showToast('success', 'Priorite mise a jour')
     }
@@ -206,7 +206,7 @@ export function TicketControls({
 
     const success = await updateTicket('assigned_to', newAssigneeId)
     if (success) {
-      lastLocalAssignee.current = newAssigneeId
+      lastObservedAssignee.current = newAssigneeId
       setAssigneeId(newAssigneeId)
       showToast('success', 'Assignation mise a jour')
     }

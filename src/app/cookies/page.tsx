@@ -77,7 +77,7 @@ export default function CookiesPage() {
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span className="text-[#4E525A] dark:text-[#9BA0A6]">
-                    <strong className="text-[#0D0F14] dark:text-white">Cookies de session :</strong> maintiennent votre connexion pendant votre visite (supprimés à la fermeture du navigateur)
+                    <strong className="text-[#0D0F14] dark:text-white">Cookies d&apos;authentification :</strong> maintiennent votre connexion (conserves jusqu&apos;a 400 jours ou jusqu&apos;a deconnexion)
                   </span>
                 </li>
                 <li className="flex items-start gap-3">

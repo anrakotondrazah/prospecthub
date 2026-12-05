@@ -90,9 +90,14 @@ export default function LandingPage() {
 
   const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault()
-    const element = document.querySelector(targetId)
+    const element = document.querySelector(targetId) as HTMLElement | null
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      // Update URL hash for bookmarking/sharing
+      window.history.pushState(null, '', targetId)
+      // Move focus for keyboard users (make target focusable)
+      element.setAttribute('tabindex', '-1')
+      element.focus({ preventScroll: true })
       setIsMenuOpen(false)
     }
   }
@@ -185,7 +190,7 @@ export default function LandingPage() {
 
         {/* Mobile Menu Overlay */}
         {isMenuOpen && (
-          <div className="md:hidden absolute top-[72px] left-0 right-0 bg-background border-b border-border shadow-lg animate-in slide-in-from-top-2 duration-300">
+          <div className="md:hidden absolute top-[72px] left-0 right-0 bg-background border-b border-border shadow-lg animate-in slide-in-from-top-2 duration-300 max-h-[calc(100vh-72px)] overflow-y-auto">
             <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-4">
               <a
                 href="#features"
@@ -684,40 +689,13 @@ export default function LandingPage() {
               <h3 className="text-sm font-semibold text-foreground mb-4">Entreprise</h3>
               <ul className="space-y-3">
                 <li>
-                  <Link href="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    À propos
-                  </Link>
-                </li>
-                <li>
                   <Link href="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                     Contact
                   </Link>
                 </li>
                 <li>
-                  <Link href="/careers" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Carrières
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Ressources */}
-            <div>
-              <h3 className="text-sm font-semibold text-foreground mb-4">Ressources</h3>
-              <ul className="space-y-3">
-                <li>
-                  <Link href="/help" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Centre d&apos;aide
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/docs" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Documentation
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/status" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Statut
+                  <Link href="/demo" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Demo
                   </Link>
                 </li>
               </ul>
@@ -753,8 +731,8 @@ export default function LandingPage() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/security" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Sécurité
+                  <Link href="/securite" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Securite
                   </Link>
                 </li>
               </ul>

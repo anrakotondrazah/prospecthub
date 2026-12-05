@@ -1,4 +1,4 @@
--- Migration 024: Booking System Fixes
+-- Migration 028: Booking System Fixes
 -- Fixes CodeRabbit review comments on migrations 022 and 023
 -- Date: 2026-12-05
 
@@ -73,6 +73,11 @@ BEGIN
 
   IF length(COALESCE(p_notes, '')) > 5000 THEN
     RETURN jsonb_build_object('success', false, 'error', 'Notes too long');
+  END IF;
+
+  -- Validate timezone is a valid IANA identifier (after idempotency check, before use)
+  IF NOT EXISTS (SELECT 1 FROM pg_timezone_names WHERE name = p_timezone) THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Invalid timezone');
   END IF;
 
   SELECT * INTO v_meeting_type FROM meeting_types
@@ -305,11 +310,19 @@ END $$;
 -- =====================================================
 -- FIX 5: Add unique constraint scoped to meeting type for idempotency
 -- This is a more robust solution than just checking in the function
+-- Idempotent: safe to run multiple times
 -- =====================================================
 
 -- Drop old constraint if exists
 ALTER TABLE meeting_bookings DROP CONSTRAINT IF EXISTS meeting_bookings_idempotency_key_unique;
 
--- Create new scoped constraint (meeting_type_id, idempotency_key)
-ALTER TABLE meeting_bookings ADD CONSTRAINT meeting_bookings_idempotency_scoped_unique
-  UNIQUE (meeting_type_id, idempotency_key);
+-- Create new scoped constraint only if it doesn't exist (idempotent)
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint WHERE conname = 'meeting_bookings_idempotency_scoped_unique'
+  ) THEN
+    ALTER TABLE meeting_bookings ADD CONSTRAINT meeting_bookings_idempotency_scoped_unique
+      UNIQUE (meeting_type_id, idempotency_key);
+  END IF;
+END $$;

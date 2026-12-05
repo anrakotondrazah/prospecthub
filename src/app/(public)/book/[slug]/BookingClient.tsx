@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 interface MeetingType {
   id: string
@@ -52,6 +52,8 @@ export function BookingClient({ meetingType }: BookingClientProps) {
     email: string
     isPending: boolean
   } | null>(null)
+  // Idempotency key - persists across retries to allow recovery from lost responses
+  const idempotencyKeyRef = useRef<string | null>(null)
 
   // Generate calendar dates for current month
   const getDaysInMonth = () => {
@@ -104,7 +106,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
   // Load available slots when date is selected
   useEffect(() => {
     if (!selectedDate) {
-      setAvailableSlots([])
+      // Slots cleared by month/date handlers, just return
       return
     }
 
@@ -181,17 +183,22 @@ export function BookingClient({ meetingType }: BookingClientProps) {
     setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1))
     setSelectedDate(null)
     setSelectedSlot(null)
+    setAvailableSlots([])
+    idempotencyKeyRef.current = null
   }
 
   const handleNextMonth = () => {
     setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1))
     setSelectedDate(null)
     setSelectedSlot(null)
+    setAvailableSlots([])
+    idempotencyKeyRef.current = null
   }
 
   const handleDateSelect = (date: Date) => {
     setSelectedDate(date)
     setSelectedSlot(null)
+    idempotencyKeyRef.current = null
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -210,6 +217,19 @@ export function BookingClient({ meetingType }: BookingClientProps) {
     setIsSubmitting(true)
     setError(null)
 
+    // Generate idempotency key once per submission attempt (reused on retry if response lost)
+    if (!idempotencyKeyRef.current) {
+      idempotencyKeyRef.current = crypto.randomUUID()
+    }
+
+    // Safe timezone lookup with fallback
+    let visitorTimezone = 'Europe/Paris'
+    try {
+      visitorTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Paris'
+    } catch {
+      // Fallback already set
+    }
+
     try {
       const response = await fetch(`/api/book/${meetingType.slug}`, {
         method: 'POST',
@@ -219,8 +239,8 @@ export function BookingClient({ meetingType }: BookingClientProps) {
           booker_name: name.trim(),
           booker_email: email.trim(),
           booker_phone: phone.trim() || undefined,
-          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-          idempotency_key: crypto.randomUUID(),
+          timezone: visitorTimezone,
+          idempotency_key: idempotencyKeyRef.current,
           expected_organization_id: meetingType.organization_id,
           expected_meeting_type_id: meetingType.id,
         }),
@@ -232,6 +252,9 @@ export function BookingClient({ meetingType }: BookingClientProps) {
         throw new Error(result.message || 'Erreur lors de la réservation')
       }
 
+      // Success - clear idempotency key for next booking
+      idempotencyKeyRef.current = null
+
       // Store confirmed booking details BEFORE setting success
       // This prevents race condition if user changes selectedSlot while POST was pending
       setConfirmedBooking({
@@ -241,6 +264,7 @@ export function BookingClient({ meetingType }: BookingClientProps) {
       })
       setSuccess(true)
     } catch (err) {
+      // Keep idempotency key on error - allows retry with same key
       setError(err instanceof Error ? err.message : 'Erreur lors de la réservation')
     } finally {
       setIsSubmitting(false)

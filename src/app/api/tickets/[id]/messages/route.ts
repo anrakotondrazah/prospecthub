@@ -205,6 +205,16 @@ export async function POST(
         .single()
 
       if (existingMessage) {
+        // Reject if idempotency key was used for a different message (key reuse)
+        // Check both message content AND is_internal flag
+        const trimmedMessage = message.trim()
+        const requestIsInternal = is_internal === true
+        if (existingMessage.message !== trimmedMessage || existingMessage.is_internal !== requestIsInternal) {
+          return NextResponse.json(
+            { success: false, message: 'Cette cle d\'idempotence a deja ete utilisee pour un message different' },
+            { status: 409 }
+          )
+        }
         return NextResponse.json({
           success: true,
           message: existingMessage,
@@ -241,6 +251,15 @@ export async function POST(
           .single()
 
         if (existingMessage) {
+          // Verify payload matches before returning (defense-in-depth)
+          const trimmedMessage = message.trim()
+          const requestIsInternal = is_internal === true
+          if (existingMessage.message !== trimmedMessage || existingMessage.is_internal !== requestIsInternal) {
+            return NextResponse.json(
+              { success: false, message: 'Cette cle d\'idempotence a deja ete utilisee pour un message different' },
+              { status: 409 }
+            )
+          }
           return NextResponse.json({
             success: true,
             message: existingMessage,

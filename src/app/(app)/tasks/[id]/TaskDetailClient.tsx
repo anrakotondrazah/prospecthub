@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
+import { IOSDatePicker } from '@/components/ui/ios-date-picker'
 
 interface TaskData {
   id: number
@@ -304,10 +305,9 @@ export function TaskDetailClient({ task, organizationId, userId }: TaskDetailCli
           <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
             Échéance
           </label>
-          <input
-            type="date"
+          <IOSDatePicker
             value={dueDate}
-            onChange={(e) => setDueDate(e.target.value)}
+            onChange={setDueDate}
             className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF]"
           />
         </div>

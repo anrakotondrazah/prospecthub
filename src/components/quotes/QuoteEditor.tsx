@@ -6,6 +6,7 @@ import { QuoteSummary } from './QuoteSummary'
 import { QuoteStatusBadge, type QuoteStatus } from './QuoteStatusBadge'
 import { ProductPicker } from '@/components/products/ProductPicker'
 import { PayButton, SaveButton, DownloadButton } from '@/components/ui/buttons'
+import { IOSDatePicker } from '@/components/ui/ios-date-picker'
 
 export type Quote = {
   id?: number
@@ -233,22 +234,18 @@ export function QuoteEditor({
               <div className="space-y-4">
                 <div>
                   <label className="block text-xs font-medium text-[#4E525A] mb-1.5">Date du devis</label>
-                  <input
-                    type="date"
+                  <IOSDatePicker
                     value={quote.quote_date}
-                    onChange={(e) => updateQuote({ quote_date: e.target.value })}
+                    onChange={(value) => updateQuote({ quote_date: value })}
                     disabled={disabled}
-                    className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-[#4E525A] mb-1.5">Valide jusqu&apos;au</label>
-                  <input
-                    type="date"
+                  <IOSDatePicker
                     value={quote.valid_until}
-                    onChange={(e) => updateQuote({ valid_until: e.target.value })}
+                    onChange={(value) => updateQuote({ valid_until: value })}
                     disabled={disabled}
-                    className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
                   />
                 </div>
                 {deals.length > 0 && (

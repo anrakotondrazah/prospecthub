@@ -189,18 +189,11 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     const now = new Date()
 
-    // Check min_notice (minimum MINUTES before booking - stored as minutes in DB)
-    if (meetingType.min_notice != null && meetingType.min_notice > 0) {
-      const minNoticeMs = meetingType.min_notice * 60 * 1000
-      const minAllowedTime = new Date(now.getTime() + minNoticeMs)
-      if (scheduledDate < minAllowedTime) {
-        const minutes = meetingType.min_notice
-        return NextResponse.json(
-          { success: false, message: `Le rendez-vous doit etre reserve au moins ${minutes} minutes a l'avance` },
-          { status: 400 }
-        )
-      }
-    }
+    // Note: min_notice check removed from route to allow idempotent retries.
+    // If the original booking was accepted at 10:09 for 11:10 (60min notice),
+    // and the response is lost, a retry at 10:11 would fail here but succeed
+    // in the RPC which checks idempotency first. The RPC enforces min_notice
+    // for new bookings after its idempotency lookup.
 
     // Check max_days_ahead (maximum days in the future)
     if (meetingType.max_days_ahead != null && meetingType.max_days_ahead > 0) {
@@ -289,12 +282,16 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       return NextResponse.json({ success: false, message }, { status: 400 })
     }
 
+    // Determine appropriate message based on booking status
+    const booking = bookingResult.booking
+    const message = booking?.requires_confirmation
+      ? 'Reservation en attente de confirmation'
+      : 'Reservation confirmee'
+
     return NextResponse.json({
       success: true,
-      booking: bookingResult.booking,
-      message: bookingResult.booking?.requires_confirmation
-        ? 'Reservation en attente de confirmation'
-        : 'Reservation confirmee',
+      booking,
+      message,
     }, { status: 201 })
   } catch (error) {
     console.error('Public booking API error:', error)

@@ -51,7 +51,7 @@ export function Mascot({ type, size = 'md', className = '', priority = false }: 
   return (
     <Image
       src={url}
-      alt={`Mascotte ${type}`}
+      alt=""
       width={width}
       height={height}
       className={`object-contain select-none pointer-events-none ${className}`}

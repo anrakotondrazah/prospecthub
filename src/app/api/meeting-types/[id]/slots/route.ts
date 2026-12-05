@@ -17,21 +17,43 @@ function normalizeTime(time: string): string {
   return time
 }
 
+// Validate IANA timezone identifier
+function isValidTimezone(tz: string): boolean {
+  try {
+    Intl.DateTimeFormat(undefined, { timeZone: tz })
+    return true
+  } catch {
+    return false
+  }
+}
+
 const createSlotSchema = z.object({
   day_of_week: z.number().int().min(0).max(6),
   start_time: timeSchema,
   end_time: timeSchema,
-  timezone: z.string().default('Europe/Paris'),
+  timezone: z.string().default('Europe/Paris').refine(
+    (tz) => isValidTimezone(tz),
+    { message: 'Fuseau horaire invalide (format IANA requis, ex: Europe/Paris)' }
+  ),
 })
 
 type RouteParams = {
   params: Promise<{ id: string }>
 }
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 export async function GET(request: NextRequest, { params }: RouteParams) {
   try {
     const supabase = await createClient()
     const { id } = await params
+
+    if (!UUID_REGEX.test(id)) {
+      return NextResponse.json(
+        { success: false, message: 'ID invalide' },
+        { status: 400 }
+      )
+    }
 
     // Auth check
     const { data: { user }, error: authError } = await supabase.auth.getUser()
@@ -104,6 +126,13 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
   try {
     const supabase = await createClient()
     const { id } = await params
+
+    if (!UUID_REGEX.test(id)) {
+      return NextResponse.json(
+        { success: false, message: 'ID invalide' },
+        { status: 400 }
+      )
+    }
 
     // Auth check
     const { data: { user }, error: authError } = await supabase.auth.getUser()
@@ -215,6 +244,13 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
     const supabase = await createClient()
     const { id } = await params
 
+    if (!UUID_REGEX.test(id)) {
+      return NextResponse.json(
+        { success: false, message: 'ID invalide' },
+        { status: 400 }
+      )
+    }
+
     // Auth check
     const { data: { user }, error: authError } = await supabase.auth.getUser()
     if (authError || !user) {
@@ -244,6 +280,13 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
     if (!slotId) {
       return NextResponse.json(
         { success: false, message: 'ID du creneau requis' },
+        { status: 400 }
+      )
+    }
+
+    if (!UUID_REGEX.test(slotId)) {
+      return NextResponse.json(
+        { success: false, message: 'ID du creneau invalide' },
         { status: 400 }
       )
     }

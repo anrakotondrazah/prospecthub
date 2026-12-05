@@ -54,18 +54,38 @@ export function TicketControls({
   const [savingPriority, setSavingPriority] = useState(false)
   const [savingAssignee, setSavingAssignee] = useState(false)
 
+  // Track last locally-set values to avoid overwriting successful updates with stale props
+  const lastLocalStatus = useRef<TicketStatus | null>(null)
+  const lastLocalPriority = useRef<TicketPriority | null>(null)
+  const lastLocalAssignee = useRef<string | null | undefined>(undefined)
+
   // Sync local state with server props when they change (e.g., after router.refresh())
-  // Only update if not currently saving to avoid overwriting in-flight changes
+  // Skip sync if: currently saving OR props haven't caught up with our local change yet
   useEffect(() => {
-    if (!savingStatus) setStatus(currentStatus as TicketStatus)
+    // Props caught up with our local change - clear marker
+    if (lastLocalStatus.current === (currentStatus as TicketStatus)) {
+      lastLocalStatus.current = null
+    }
+    // Sync props to state only when not saving AND no pending local change
+    else if (!savingStatus && lastLocalStatus.current === null) {
+      setStatus(currentStatus as TicketStatus)
+    }
   }, [currentStatus, savingStatus])
 
   useEffect(() => {
-    if (!savingPriority) setPriority(currentPriority as TicketPriority)
+    if (lastLocalPriority.current === (currentPriority as TicketPriority)) {
+      lastLocalPriority.current = null
+    } else if (!savingPriority && lastLocalPriority.current === null) {
+      setPriority(currentPriority as TicketPriority)
+    }
   }, [currentPriority, savingPriority])
 
   useEffect(() => {
-    if (!savingAssignee) setAssigneeId(currentAssigneeId)
+    if (lastLocalAssignee.current === currentAssigneeId) {
+      lastLocalAssignee.current = undefined
+    } else if (!savingAssignee && lastLocalAssignee.current === undefined) {
+      setAssigneeId(currentAssigneeId)
+    }
   }, [currentAssigneeId, savingAssignee])
 
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null)
@@ -148,6 +168,7 @@ export function TicketControls({
 
     const success = await updateTicket('status', newStatus)
     if (success) {
+      lastLocalStatus.current = newStatus
       setStatus(newStatus)
       showToast('success', 'Statut mis a jour')
     }
@@ -166,6 +187,7 @@ export function TicketControls({
 
     const success = await updateTicket('priority', newPriority)
     if (success) {
+      lastLocalPriority.current = newPriority
       setPriority(newPriority)
       showToast('success', 'Priorite mise a jour')
     }
@@ -184,6 +206,7 @@ export function TicketControls({
 
     const success = await updateTicket('assigned_to', newAssigneeId)
     if (success) {
+      lastLocalAssignee.current = newAssigneeId
       setAssigneeId(newAssigneeId)
       showToast('success', 'Assignation mise a jour')
     }
@@ -321,11 +344,12 @@ export function TicketControls({
               'Chargement...'
             ) : currentAssignee ? (
               <>
-                {currentAssignee.avatar_url ? (
+                {currentAssignee.avatar_url?.startsWith('https://') ? (
                   <img
                     src={currentAssignee.avatar_url}
                     alt=""
                     className="w-5 h-5 rounded-full object-cover"
+                    referrerPolicy="no-referrer"
                   />
                 ) : (
                   <span className="w-5 h-5 rounded-full bg-[#7C3AED]/10 flex items-center justify-center text-xs font-medium text-[#7C3AED]">
@@ -379,11 +403,12 @@ export function TicketControls({
                 }`}
               >
                 <span className="flex items-center gap-2">
-                  {member.avatar_url ? (
+                  {member.avatar_url?.startsWith('https://') ? (
                     <img
                       src={member.avatar_url}
                       alt=""
                       className="w-5 h-5 rounded-full object-cover"
+                      referrerPolicy="no-referrer"
                     />
                   ) : (
                     <span className="w-5 h-5 rounded-full bg-[#7C3AED]/10 flex items-center justify-center text-xs font-medium text-[#7C3AED]">

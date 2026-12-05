@@ -123,14 +123,20 @@ export function BookingClient({ meetingType }: BookingClientProps) {
         const day = String(selectedDate.getDate()).padStart(2, '0')
         const dateStr = `${year}-${month}-${day}`
 
+        let visitorTimezone = 'Europe/Paris'
+        try {
+          visitorTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Paris'
+        } catch {
+          // Fallback for environments where Intl is not fully supported
+        }
         const response = await fetch(
-          `/api/book/${meetingType.slug}?date=${dateStr}&timezone=Europe/Paris`,
+          `/api/book/${meetingType.slug}?date=${dateStr}&timezone=${encodeURIComponent(visitorTimezone)}`,
           { signal: abortController.signal }
         )
         const result = await response.json()
 
-        // Check if date changed while request was in flight (compare timestamps, not references)
-        if (requestedDate.getTime() !== selectedDate?.getTime()) return
+        // Check if request was aborted (date changed triggers abort in cleanup)
+        if (abortController.signal.aborted) return
 
         if (!result.success) throw new Error(result.message)
 
@@ -158,8 +164,8 @@ export function BookingClient({ meetingType }: BookingClientProps) {
         setSlotsLoadError(true)
         setAvailableSlots([])
       } finally {
-        // Only set loading false if this is still the current request (compare timestamps)
-        if (requestedDate.getTime() === selectedDate?.getTime()) {
+        // Only set loading false if request was not aborted (date changed triggers abort)
+        if (!abortController.signal.aborted) {
           setIsLoadingSlots(false)
         }
       }

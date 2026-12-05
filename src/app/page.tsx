@@ -1,7 +1,8 @@
-import Link from 'next/link'
-import { Logo, LogoText } from '@/components/ui/Logo'
+'use client'
 
-export const instant = false
+import Link from 'next/link'
+import { useState } from 'react'
+import { Logo, LogoText } from '@/components/ui/Logo'
 
 const features = [
   {
@@ -85,6 +86,22 @@ const testimonials = [
 ]
 
 export default function LandingPage() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    e.preventDefault()
+    const element = document.querySelector(targetId) as HTMLElement | null
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      // Update URL hash for bookmarking/sharing
+      window.history.pushState(null, '', targetId)
+      // Move focus for keyboard users (make target focusable)
+      element.setAttribute('tabindex', '-1')
+      element.focus({ preventScroll: true })
+      setIsMenuOpen(false)
+    }
+  }
+
   return (
     <div className="min-h-screen bg-background">
       {/* Navigation */}
@@ -100,22 +117,36 @@ export default function LandingPage() {
             </div>
           </Link>
 
+          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-1">
-            <a href="#features" className="px-3 py-2 text-muted-foreground font-medium hover:text-foreground hover:bg-muted rounded-[10px] transition-colors">
+            <a
+              href="#features"
+              onClick={(e) => handleSmoothScroll(e, '#features')}
+              className="px-3 py-2 text-muted-foreground font-medium hover:text-foreground hover:bg-muted rounded-[10px] transition-colors"
+            >
               Fonctionnalités
             </a>
-            <a href="#pricing" className="px-3 py-2 text-muted-foreground font-medium hover:text-foreground hover:bg-muted rounded-[10px] transition-colors">
+            <a
+              href="#pricing"
+              onClick={(e) => handleSmoothScroll(e, '#pricing')}
+              className="px-3 py-2 text-muted-foreground font-medium hover:text-foreground hover:bg-muted rounded-[10px] transition-colors"
+            >
               Tarifs
             </a>
-            <a href="#testimonials" className="px-3 py-2 text-muted-foreground font-medium hover:text-foreground hover:bg-muted rounded-[10px] transition-colors">
+            <a
+              href="#testimonials"
+              onClick={(e) => handleSmoothScroll(e, '#testimonials')}
+              className="px-3 py-2 text-muted-foreground font-medium hover:text-foreground hover:bg-muted rounded-[10px] transition-colors"
+            >
               Témoignages
             </a>
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* Desktop CTA */}
+          <div className="hidden md:flex items-center gap-3">
             <Link
               href="/demo"
-              className="hidden sm:flex px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               Démo
             </Link>
@@ -132,7 +163,78 @@ export default function LandingPage() {
               Commencer
             </Link>
           </div>
+
+          {/* Mobile Hamburger */}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="md:hidden p-2 text-foreground hover:bg-muted rounded-[10px] transition-colors"
+            aria-label="Menu de navigation"
+            aria-expanded={isMenuOpen}
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              {isMenuOpen ? (
+                <>
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </>
+              ) : (
+                <>
+                  <line x1="3" y1="12" x2="21" y2="12" />
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <line x1="3" y1="18" x2="21" y2="18" />
+                </>
+              )}
+            </svg>
+          </button>
         </div>
+
+        {/* Mobile Menu Overlay */}
+        {isMenuOpen && (
+          <div className="md:hidden absolute top-[72px] left-0 right-0 bg-background border-b border-border shadow-lg animate-in slide-in-from-top-2 duration-300 max-h-[calc(100vh-72px)] overflow-y-auto">
+            <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-4">
+              <a
+                href="#features"
+                onClick={(e) => handleSmoothScroll(e, '#features')}
+                className="px-4 py-3 text-foreground font-medium hover:bg-muted rounded-[10px] transition-colors"
+              >
+                Fonctionnalités
+              </a>
+              <a
+                href="#pricing"
+                onClick={(e) => handleSmoothScroll(e, '#pricing')}
+                className="px-4 py-3 text-foreground font-medium hover:bg-muted rounded-[10px] transition-colors"
+              >
+                Tarifs
+              </a>
+              <a
+                href="#testimonials"
+                onClick={(e) => handleSmoothScroll(e, '#testimonials')}
+                className="px-4 py-3 text-foreground font-medium hover:bg-muted rounded-[10px] transition-colors"
+              >
+                Témoignages
+              </a>
+              <div className="h-px bg-border my-2" />
+              <Link
+                href="/demo"
+                className="px-4 py-3 text-foreground font-medium hover:bg-muted rounded-[10px] transition-colors"
+              >
+                Démo
+              </Link>
+              <Link
+                href="/auth/login"
+                className="px-4 py-3 text-foreground font-medium hover:bg-muted rounded-[10px] transition-colors"
+              >
+                Connexion
+              </Link>
+              <Link
+                href="/auth/register"
+                className="relative px-4 py-3 text-center text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-[#6D28D9] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full active:scale-95"
+              >
+                Commencer gratuitement
+              </Link>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Hero */}
@@ -543,9 +645,103 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 border-t border-border">
+      <footer className="py-16 px-6 border-t border-border bg-muted/30">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Footer Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-12">
+            {/* Produit */}
+            <div>
+              <h3 className="text-sm font-semibold text-foreground mb-4">Produit</h3>
+              <ul className="space-y-3">
+                <li>
+                  <a
+                    href="#features"
+                    onClick={(e) => handleSmoothScroll(e, '#features')}
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    Fonctionnalités
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#pricing"
+                    onClick={(e) => handleSmoothScroll(e, '#pricing')}
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    Tarifs
+                  </a>
+                </li>
+                <li>
+                  <Link href="/demo" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Démo
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/changelog" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Changelog
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Entreprise */}
+            <div>
+              <h3 className="text-sm font-semibold text-foreground mb-4">Entreprise</h3>
+              <ul className="space-y-3">
+                <li>
+                  <Link href="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Contact
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/demo" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Demo
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Légal */}
+            <div>
+              <h3 className="text-sm font-semibold text-foreground mb-4">Légal</h3>
+              <ul className="space-y-3">
+                <li>
+                  <Link href="/legal" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Mentions légales
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/privacy" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Confidentialité
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    CGU
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/cookies" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Cookies
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/accessibility" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Accessibilité
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/securite" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Securite
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Footer Bottom */}
+          <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-6">
+            {/* Logo */}
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center shadow-sm">
                 <Logo size="sm" color="white" />
@@ -553,14 +749,35 @@ export default function LandingPage() {
               <LogoText className="text-base" />
             </div>
 
-            <div className="flex items-center gap-6 text-sm text-muted-foreground">
-              <Link href="/privacy" className="hover:text-foreground">Confidentialité</Link>
-              <Link href="/terms" className="hover:text-foreground">CGU</Link>
-              <Link href="/contact" className="hover:text-foreground">Contact</Link>
+            {/* Social Links */}
+            <div className="flex items-center gap-4">
+              <a
+                href="https://www.linkedin.com/company/urcrm"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 flex items-center justify-center rounded-[10px] text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                aria-label="LinkedIn"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+              </a>
+              <a
+                href="https://twitter.com/urcrm"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 flex items-center justify-center rounded-[10px] text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                aria-label="Twitter / X"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
             </div>
 
+            {/* Copyright */}
             <p className="text-sm text-muted-foreground/70">
-              2026 urcrm. Tous droits réservés.
+              &copy; 2026 urcrm. Tous droits réservés.
             </p>
           </div>
         </div>

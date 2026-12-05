@@ -22,7 +22,7 @@ export default function CareersPage() {
             <Logo size="md" />
             <span className="text-xl font-semibold text-[#0D0F14] dark:text-white">urcrm</span>
           </Link>
-          <div className="flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-3">
             <Link href="/auth/login" className="px-4 py-2 text-sm font-medium text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">Connexion</Link>
             <Link href="/auth/register" className="px-4 py-2 text-sm font-medium text-white bg-[#17191F] dark:bg-white dark:text-[#17191F] rounded-[10px] hover:bg-[#2D3039] dark:hover:bg-[#E2E4E6] transition-colors">Commencer</Link>
           </div>

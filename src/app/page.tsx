@@ -632,10 +632,12 @@ export default function LandingPage() {
             <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
               Recevez nos conseils prospection, mises a jour produit et tendances B2B.
             </p>
-            <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+            <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" action="/api/newsletter" method="POST">
               <input
                 type="email"
+                name="email"
                 placeholder="votre@email.com"
+                required
                 className="flex-1 px-4 py-3 rounded-[10px] border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               />
               <button

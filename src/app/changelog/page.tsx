@@ -15,7 +15,6 @@ const releases = [
     title: 'Systeme de rendez-vous integre',
     changes: [
       'Nouveau module de prise de rendez-vous avec calendrier',
-      'Synchronisation Google Calendar et Outlook',
       'Pages de reservation publiques personnalisables',
       'Rappels automatiques par email',
     ],

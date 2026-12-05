@@ -53,7 +53,7 @@ const faqs = [
       },
       {
         q: 'Comment supprimer mon compte ?',
-        a: 'Depuis Parametres > Securite > Supprimer mon compte. Toutes vos donnees seront effacees sous 30 jours conformement a notre politique de retention.',
+        a: 'Pour supprimer votre compte, contactez notre equipe support via la page Contact. Nous traiterons votre demande sous 48h et vos donnees seront effacees sous 30 jours conformement a notre politique de retention.',
       },
     ],
   },
@@ -136,6 +136,7 @@ export default function FAQPage() {
                         <button
                           onClick={() => toggleItem(key)}
                           className="w-full flex items-center justify-between text-left py-2 group"
+                          aria-expanded={isOpen}
                         >
                           <span className="font-medium text-[#0D0F14] dark:text-white group-hover:text-[#7C3AED] transition-colors">
                             {item.q}

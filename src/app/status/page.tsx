@@ -59,6 +59,9 @@ export default function StatusPage() {
               </div>
             ))}
           </div>
+          <p className="mt-4 text-center text-sm text-[#9BA0A6] dark:text-[#4E525A]">
+            Valeurs indicatives. Le monitoring temps reel sera disponible prochainement.
+          </p>
         </div>
       </section>
 

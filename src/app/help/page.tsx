@@ -89,8 +89,9 @@ export default function HelpPage() {
               </svg>
               <input
                 type="text"
-                placeholder="Rechercher dans l'aide..."
-                className="w-full pl-12 pr-4 py-4 rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white dark:bg-[#17191F] text-[#0D0F14] dark:text-white placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+                placeholder="Recherche bientot disponible..."
+                disabled
+                className="w-full pl-12 pr-4 py-4 rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white dark:bg-[#17191F] text-[#0D0F14] dark:text-white placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent disabled:opacity-60 disabled:cursor-not-allowed"
               />
             </div>
           </div>
@@ -117,7 +118,7 @@ export default function HelpPage() {
                 <ul className="space-y-2">
                   {cat.articles.map((article, j) => (
                     <li key={j}>
-                      <Link href="#" className="text-sm text-[#7C3AED] hover:underline flex items-center gap-2">
+                      <Link href="/faq" className="text-sm text-[#7C3AED] hover:underline flex items-center gap-2">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                           <path d="M9 18l6-6-6-6" />
                         </svg>

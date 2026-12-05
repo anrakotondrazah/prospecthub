@@ -28,7 +28,7 @@ export default function DocsPage() {
           <Mascot type="docs" size="xl" />
         </div>
         <div className="max-w-4xl mx-auto text-center relative">
-          <h1 className="text-[48px] md:text-[56px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">Documentation</h1>
+          <h1 className="text-[36px] sm:text-[48px] md:text-[56px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">Documentation</h1>
           <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl mx-auto leading-relaxed">Tout ce dont vous avez besoin pour integrer urcrm.</p>
         </div>
       </section>
@@ -40,7 +40,7 @@ export default function DocsPage() {
             <div className="space-y-6">
               <div>
                 <h3 className="font-semibold text-[#0D0F14] dark:text-white mb-2">1. Obtenez votre cle API</h3>
-                <p className="text-[#4E525A] dark:text-[#9BA0A6]">Depuis Parametres &gt; API &gt; Generer une cle.</p>
+                <p className="text-[#4E525A] dark:text-[#9BA0A6]">La generation de cles API sera disponible prochainement. <Link href="/contact" className="text-[#7C3AED] hover:underline">Contactez-nous</Link> pour un acces anticipe.</p>
               </div>
               <div>
                 <h3 className="font-semibold text-[#0D0F14] dark:text-white mb-2">2. Premier appel</h3>

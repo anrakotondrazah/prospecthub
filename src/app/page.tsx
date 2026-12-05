@@ -691,18 +691,50 @@ export default function LandingPage() {
               </ul>
             </div>
 
+            {/* Ressources */}
+            <div>
+              <h3 className="text-sm font-semibold text-foreground mb-4">Ressources</h3>
+              <ul className="space-y-3">
+                <li>
+                  <Link href="/docs" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Documentation
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/help" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Centre d&apos;aide
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/faq" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    FAQ
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/status" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Statut
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
             {/* Entreprise */}
             <div>
               <h3 className="text-sm font-semibold text-foreground mb-4">Entreprise</h3>
               <ul className="space-y-3">
+                <li>
+                  <Link href="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    A propos
+                  </Link>
+                </li>
                 <li>
                   <Link href="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                     Contact
                   </Link>
                 </li>
                 <li>
-                  <Link href="/demo" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Demo
+                  <Link href="/careers" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    Carrieres
                   </Link>
                 </li>
               </ul>

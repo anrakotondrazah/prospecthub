@@ -219,7 +219,11 @@ export default function FeaturesPage() {
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto space-y-24">
           {featureCategories.map((category, idx) => (
-            <div key={idx} className="scroll-mt-24">
+            <div
+              key={idx}
+              id={category.title.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}
+              className="scroll-mt-24"
+            >
               <div className="mb-12 text-center">
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-[14px] bg-[#7C3AED]/10 dark:bg-[#7C3AED]/20 mb-6">
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-[#7C3AED]">

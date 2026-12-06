@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     question: 'Combien d\'utilisateurs peuvent accéder à mon compte ?',
-    answer: 'Le nombre d\'utilisateurs dépend de votre offre. L\'offre Starter permet 3 utilisateurs, Pro jusqu\'à 10, et Business offre un nombre illimité. Vous pouvez gérer finement les permissions de chaque utilisateur (lecture, écriture, admin) par module.',
+    answer: 'Le nombre d\'utilisateurs dépend de votre offre. L\'offre Free permet 1 utilisateur, Pro jusqu\'à 5, et Business offre un nombre illimité. Vous pouvez gérer finement les permissions de chaque utilisateur (lecture, écriture, admin) par module.',
   },
   {
     question: 'Mes données sont-elles sécurisées et conformes au RGPD ?',
@@ -146,6 +146,7 @@ export default function FAQPage() {
                   className={`transition-all duration-200 ease-in-out ${
                     openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
                   } overflow-hidden`}
+                  aria-hidden={openIndex !== index}
                 >
                   <div className="px-6 pb-6">
                     <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">

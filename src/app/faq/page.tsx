@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     question: 'Combien d\'utilisateurs peuvent accéder à mon compte ?',
-    answer: 'Le nombre d\'utilisateurs dépend de votre offre. L\'offre Free permet 1 utilisateur, Pro jusqu\'à 5, et Business offre un nombre illimité. Vous pouvez gérer finement les permissions de chaque utilisateur (lecture, écriture, admin) par module.',
+    answer: 'Le nombre d\'utilisateurs dépend de votre offre. L\'offre Free permet 2 utilisateurs, Pro jusqu\'à 5, et Business offre un nombre illimité. Vous pouvez gérer finement les permissions de chaque utilisateur (lecture, écriture, admin) par module.',
   },
   {
     question: 'Mes données sont-elles sécurisées et conformes au RGPD ?',

@@ -72,7 +72,7 @@ export function MegaMenu() {
             onMouseLeave={() => setActiveMenu(null)}
           >
             <button
-              onClick={() => setActiveMenu(activeMenu === key ? null : key)}
+              onClick={() => setActiveMenu(key)}
               onKeyDown={(e) => e.key === 'Escape' && setActiveMenu(null)}
               aria-expanded={activeMenu === key}
               aria-haspopup="true"

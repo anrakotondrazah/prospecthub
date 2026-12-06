@@ -12,12 +12,19 @@ export async function GET(request: Request) {
 
     const { data: profile } = await supabase
       .from('profiles')
-      .select('organization_id')
+      .select('organization_id, role:roles(code)')
       .eq('id', user.id)
       .single()
 
     if (!profile?.organization_id) {
       return NextResponse.json({ success: false, error: 'Organisation non trouvee' }, { status: 404 })
+    }
+
+    // Check admin role
+    const role = profile.role as { code: string } | { code: string }[] | null
+    const roleCode = Array.isArray(role) ? role[0]?.code : role?.code
+    if (!roleCode || !['admin', 'super_admin'].includes(roleCode)) {
+      return NextResponse.json({ success: false, error: 'Acces refuse - role admin requis' }, { status: 403 })
     }
 
     const { searchParams } = new URL(request.url)

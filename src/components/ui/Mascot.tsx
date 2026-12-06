@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
 type MascotType =
   | 'legal'
@@ -17,10 +17,12 @@ type MascotType =
   | 'pricing'
   | 'newsletter'
   | 'security'
+  | 'accessibility'
+  | 'cookies'
 
 interface MascotProps {
   type: MascotType
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'sm' | 'md' | 'lg' | 'xl'
   position?: 'left' | 'right'
   className?: string
   animate?: boolean
@@ -97,18 +99,30 @@ const mascotIcons: Record<MascotType, { icon: string; color: string; bgColor: st
     color: '#059669',
     bgColor: '#D1FAE5',
   },
+  accessibility: {
+    icon: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z',
+    color: '#2563EB',
+    bgColor: '#DBEAFE',
+  },
+  cookies: {
+    icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
+    color: '#F59E0B',
+    bgColor: '#FEF3C7',
+  },
 }
 
 const sizeClasses = {
   sm: 'w-16 h-16',
   md: 'w-24 h-24',
   lg: 'w-32 h-32',
+  xl: 'w-40 h-40',
 }
 
 const iconSizes = {
   sm: 32,
   md: 48,
   lg: 64,
+  xl: 80,
 }
 
 export function Mascot({
@@ -119,13 +133,17 @@ export function Mascot({
   animate = true
 }: MascotProps) {
   const mascot = mascotIcons[type]
+  const prefersReducedMotion = useReducedMotion()
+
+  // Respect prefers-reduced-motion: disable infinite animation
+  const shouldAnimate = animate && !prefersReducedMotion
 
   return (
     <motion.div
       className={`flex-shrink-0 ${position === 'right' ? 'order-last' : ''} ${className}`}
       initial={{ opacity: 0, scale: 0.8 }}
-      animate={animate ? { opacity: 1, scale: 1, y: [0, -8, 0] } : { opacity: 1, scale: 1 }}
-      transition={animate ? { duration: 3, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.5 }}
+      animate={shouldAnimate ? { opacity: 1, scale: 1, y: [0, -8, 0] } : { opacity: 1, scale: 1 }}
+      transition={shouldAnimate ? { duration: 3, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.5 }}
     >
       <div
         className={`${sizeClasses[size]} rounded-[20px] flex items-center justify-center shadow-lg`}

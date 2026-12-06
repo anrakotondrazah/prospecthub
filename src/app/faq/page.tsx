@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     question: 'Combien d\'utilisateurs peuvent accéder à mon compte ?',
-    answer: 'Le nombre d\'utilisateurs dépend de votre offre. L\'offre Starter permet 3 utilisateurs, Pro jusqu\'à 10, et Business offre un nombre illimité. Vous pouvez gérer finement les permissions de chaque utilisateur (lecture, écriture, admin) par module.',
+    answer: 'Le nombre d\'utilisateurs dépend de votre offre. L\'offre Free permet 2 utilisateurs, Pro jusqu\'à 5, et Business offre un nombre illimité. Vous pouvez gérer finement les permissions de chaque utilisateur (lecture, écriture, admin) par module.',
   },
   {
     question: 'Mes données sont-elles sécurisées et conformes au RGPD ?',
@@ -47,11 +47,11 @@ const faqs = [
   },
   {
     question: 'Comment fonctionne la période d\'essai gratuite ?',
-    answer: '14 jours d\'essai complet sans carte bancaire. Accès à toutes les fonctionnalités Pro, import illimité, support prioritaire. À la fin de l\'essai, choisissez votre offre ou repassez au plan gratuit (500 contacts max). Vos données sont conservées dans tous les cas.',
+    answer: '14 jours d\'essai complet sans carte bancaire. Accès à toutes les fonctionnalités Pro, import illimité, support prioritaire. À la fin de l\'essai, choisissez votre offre ou repassez au plan gratuit. Vos données sont conservées dans tous les cas.',
   },
   {
     question: 'Puis-je annuler mon abonnement à tout moment ?',
-    answer: 'Oui, sans engagement. Annulation en un clic depuis les paramètres. En cas d\'abonnement annuel, vous bénéficiez du service jusqu\'à la fin de la période payée. Vous pouvez exporter toutes vos données avant ou après l\'annulation au format CSV ou via l\'API.',
+    answer: 'Oui, sans engagement. Pour annuler, contactez notre support ou envoyez un email à support@prospecthub.fr. En cas d\'abonnement annuel, vous bénéficiez du service jusqu\'à la fin de la période payée. Vous pouvez exporter toutes vos données avant ou après l\'annulation au format CSV ou via l\'API.',
   },
   {
     question: 'Comment migrer depuis mon CRM actuel vers urcrm ?',
@@ -144,8 +144,9 @@ export default function FAQPage() {
 
                 <div
                   className={`transition-all duration-200 ease-in-out ${
-                    openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                    openIndex === index ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'
                   } overflow-hidden`}
+                  aria-hidden={openIndex !== index}
                 >
                   <div className="px-6 pb-6">
                     <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">

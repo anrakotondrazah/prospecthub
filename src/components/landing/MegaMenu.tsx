@@ -28,7 +28,7 @@ const menuData: Record<string, MenuSection> = {
     featured: {
       title: 'Nouveau: Automations',
       description: 'Creez des workflows automatiques pour gagner du temps sur vos taches repetitives.',
-      href: '/features#automations',
+      href: '/features#automatisation-workflows',
     },
     items: [
       { label: 'Fonctionnalites', href: '/features', description: 'Decouvrez toutes nos fonctionnalites', icon: 'M13 10V3L4 14h7v7l9-11h-7z' },
@@ -72,6 +72,10 @@ export function MegaMenu() {
             onMouseLeave={() => setActiveMenu(null)}
           >
             <button
+              onClick={() => setActiveMenu(key)}
+              onKeyDown={(e) => e.key === 'Escape' && setActiveMenu(null)}
+              aria-expanded={activeMenu === key}
+              aria-haspopup="true"
               className={`flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-[10px] transition-colors ${
                 activeMenu === key
                   ? 'text-foreground bg-muted'
@@ -94,12 +98,13 @@ export function MegaMenu() {
 
             <AnimatePresence>
               {activeMenu === key && (
+                <div className="absolute top-full left-0 pt-2">
                 <motion.div
                   initial={{ opacity: 0, y: 8, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.96 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                  className="absolute top-full left-0 mt-2 w-[480px] p-4 rounded-[14px] backdrop-blur-xl bg-card/95 dark:bg-[#17191F]/95 border border-border shadow-xl z-50"
+                  className="w-[480px] p-4 rounded-[14px] backdrop-blur-xl bg-card/95 dark:bg-[#17191F]/95 border border-border shadow-xl z-50"
                 >
                   <div className="flex gap-4">
                     {/* Featured Card */}
@@ -165,6 +170,7 @@ export function MegaMenu() {
                     </div>
                   </div>
                 </motion.div>
+                </div>
               )}
             </AnimatePresence>
           </div>
@@ -228,7 +234,7 @@ export function MegaMenu() {
             transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
             className="absolute top-full left-0 right-0 mt-2 mx-4 md:hidden overflow-hidden"
           >
-            <div className="p-4 rounded-[14px] backdrop-blur-xl bg-card/95 dark:bg-[#17191F]/95 border border-border shadow-xl">
+            <div className="p-4 rounded-[14px] backdrop-blur-xl bg-card/95 dark:bg-[#17191F]/95 border border-border shadow-xl max-h-[80vh] overflow-y-auto">
               {Object.entries(menuData).map(([key, section]) => (
                 <MobileAccordion key={key} title={section.title} items={section.items} />
               ))}

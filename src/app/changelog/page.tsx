@@ -375,10 +375,11 @@ export default function ChangelogPage() {
                           {releaseTypes[release.type].badge}
                         </span>
                         <span className="text-sm text-[#4E525A] dark:text-[#9BA0A6]">
-                          {new Date(release.date).toLocaleDateString('fr-FR', {
+                          {new Date(release.date + 'T00:00:00Z').toLocaleDateString('fr-FR', {
                             year: 'numeric',
                             month: 'long',
                             day: 'numeric',
+                            timeZone: 'UTC',
                           })}
                         </span>
                       </div>

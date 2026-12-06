@@ -300,8 +300,8 @@ export default function PricingPage() {
 
                 <div className="divide-y divide-[#E2E4E6] dark:divide-[#2D3039]">
                   {category.items.map((item, itemIdx) => (
-                    <div key={itemIdx} className="grid grid-cols-4 gap-4 px-6 py-4 hover:bg-[#F5F7F9]/50 dark:hover:bg-[#0D0F14]/30 transition-colors">
-                      <div className="col-span-1 text-sm font-medium text-[#0D0F14] dark:text-white">
+                    <div key={itemIdx} className="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-4 px-6 py-4 hover:bg-[#F5F7F9]/50 dark:hover:bg-[#0D0F14]/30 transition-colors">
+                      <div className="col-span-1 text-sm font-medium text-[#0D0F14] dark:text-white mb-2 md:mb-0">
                         {item.name}
                       </div>
                       <div className="text-sm text-center text-[#4E525A] dark:text-[#9BA0A6]">

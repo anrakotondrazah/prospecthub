@@ -20,6 +20,13 @@ export async function GET() {
       return NextResponse.json({ success: false, error: 'Organisation non trouvee' }, { status: 404 })
     }
 
+    // Check admin role
+    const role = profile.role as { code: string } | { code: string }[] | null
+    const roleCode = Array.isArray(role) ? role[0]?.code : role?.code
+    if (!roleCode || !['admin', 'super_admin'].includes(roleCode)) {
+      return NextResponse.json({ success: false, error: 'Acces refuse - role admin requis' }, { status: 403 })
+    }
+
     const { data: address, error } = await supabase
       .from('billing_addresses')
       .select('*')

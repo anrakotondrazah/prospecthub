@@ -136,12 +136,12 @@ const featureCategories = [
         description: 'Consentement tracé, droit à l\'oubli en 1 clic, portabilité des données, registre des traitements',
       },
       {
-        name: 'Chiffrement end-to-end',
+        name: 'Chiffrement en transit et au repos',
         description: 'TLS 1.3 en transit, AES-256 au repos, clés gérées par AWS KMS',
       },
       {
         name: 'Authentification forte',
-        description: 'SSO SAML/OAuth2, 2FA obligatoire, rotation des tokens, sessions à durée limitée',
+        description: 'SSO SAML/OAuth2, 2FA recommandé, rotation des tokens, sessions à durée limitée',
       },
     ],
   },

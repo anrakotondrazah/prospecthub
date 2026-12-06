@@ -228,8 +228,8 @@ export default function AboutPage() {
                   <span className="text-sm font-bold text-[#7C3AED]">{milestone.year}</span>
                 </div>
                 <div className="flex-shrink-0 w-4 h-4 mt-1 rounded-full bg-[#7C3AED] ring-4 ring-[#7C3AED]/20" />
-                <div className="flex-1 pb-8 border-l-2 border-border -ml-2 pl-8">
-                  <p className="text-foreground leading-relaxed">{milestone.event}</p>
+                <div className="flex-1 min-w-0 pb-8 border-l-2 border-border -ml-2 pl-8">
+                  <p className="text-foreground leading-relaxed break-words">{milestone.event}</p>
                 </div>
               </div>
             ))}

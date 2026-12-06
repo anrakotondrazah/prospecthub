@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Logo, LogoText } from '@/components/ui/Logo'
+import { MegaMenu, ThemeToggle } from '@/components/landing'
 
 export const instant = false
 
@@ -100,28 +101,19 @@ export default function LandingPage() {
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1">
-            <a href="#features" className="px-3 py-2 text-muted-foreground font-medium hover:text-foreground hover:bg-muted rounded-[10px] transition-colors">
-              Fonctionnalités
-            </a>
-            <a href="#pricing" className="px-3 py-2 text-muted-foreground font-medium hover:text-foreground hover:bg-muted rounded-[10px] transition-colors">
-              Tarifs
-            </a>
-            <a href="#testimonials" className="px-3 py-2 text-muted-foreground font-medium hover:text-foreground hover:bg-muted rounded-[10px] transition-colors">
-              Témoignages
-            </a>
-          </div>
+          <MegaMenu />
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
             <Link
               href="/demo"
               className="hidden sm:flex px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
-              Démo
+              Demo
             </Link>
             <Link
               href="/auth/login"
-              className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="hidden sm:flex px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               Connexion
             </Link>

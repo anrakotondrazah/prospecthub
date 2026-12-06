@@ -132,8 +132,8 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Validate description length
-    if (description && (typeof description !== 'string' || description.length > 500)) {
+    // Validate description length (count Unicode code points, not UTF-16 units)
+    if (description && (typeof description !== 'string' || [...description].length > 500)) {
       return NextResponse.json(
         { success: false, message: 'Description trop longue (max 500 caracteres)' },
         { status: 400 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
 type MascotType =
   | 'legal'
@@ -133,13 +133,17 @@ export function Mascot({
   animate = true
 }: MascotProps) {
   const mascot = mascotIcons[type]
+  const prefersReducedMotion = useReducedMotion()
+
+  // Respect prefers-reduced-motion: disable infinite animation
+  const shouldAnimate = animate && !prefersReducedMotion
 
   return (
     <motion.div
       className={`flex-shrink-0 ${position === 'right' ? 'order-last' : ''} ${className}`}
       initial={{ opacity: 0, scale: 0.8 }}
-      animate={animate ? { opacity: 1, scale: 1, y: [0, -8, 0] } : { opacity: 1, scale: 1 }}
-      transition={animate ? { duration: 3, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.5 }}
+      animate={shouldAnimate ? { opacity: 1, scale: 1, y: [0, -8, 0] } : { opacity: 1, scale: 1 }}
+      transition={shouldAnimate ? { duration: 3, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.5 }}
     >
       <div
         className={`${sizeClasses[size]} rounded-[20px] flex items-center justify-center shadow-lg`}

@@ -17,22 +17,23 @@ function normalizeTime(time: string): string {
   return time
 }
 
-// Valid IANA timezone names (common ones used in app)
-const validTimezones = new Set([
-  'Europe/Paris', 'Europe/London', 'Europe/Berlin', 'Europe/Madrid', 'Europe/Rome',
-  'Europe/Amsterdam', 'Europe/Brussels', 'Europe/Zurich', 'Europe/Vienna',
-  'America/New_York', 'America/Chicago', 'America/Los_Angeles', 'America/Toronto',
-  'Asia/Tokyo', 'Asia/Shanghai', 'Asia/Singapore', 'Asia/Dubai',
-  'Australia/Sydney', 'Pacific/Auckland', 'UTC',
-])
+// Validate IANA timezone identifier
+function isValidTimezone(tz: string): boolean {
+  try {
+    Intl.DateTimeFormat(undefined, { timeZone: tz })
+    return true
+  } catch {
+    return false
+  }
+}
 
 const createSlotSchema = z.object({
   day_of_week: z.number().int().min(0).max(6),
   start_time: timeSchema,
   end_time: timeSchema,
   timezone: z.string().default('Europe/Paris').refine(
-    (tz) => validTimezones.has(tz),
-    { message: 'Fuseau horaire non reconnu' }
+    (tz) => isValidTimezone(tz),
+    { message: 'Fuseau horaire invalide (format IANA requis, ex: Europe/Paris)' }
   ),
 })
 
@@ -40,10 +41,19 @@ type RouteParams = {
   params: Promise<{ id: string }>
 }
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 export async function GET(request: NextRequest, { params }: RouteParams) {
   try {
     const supabase = await createClient()
     const { id } = await params
+
+    if (!UUID_REGEX.test(id)) {
+      return NextResponse.json(
+        { success: false, message: 'ID invalide' },
+        { status: 400 }
+      )
+    }
 
     // Auth check
     const { data: { user }, error: authError } = await supabase.auth.getUser()
@@ -116,6 +126,13 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
   try {
     const supabase = await createClient()
     const { id } = await params
+
+    if (!UUID_REGEX.test(id)) {
+      return NextResponse.json(
+        { success: false, message: 'ID invalide' },
+        { status: 400 }
+      )
+    }
 
     // Auth check
     const { data: { user }, error: authError } = await supabase.auth.getUser()
@@ -227,6 +244,13 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
     const supabase = await createClient()
     const { id } = await params
 
+    if (!UUID_REGEX.test(id)) {
+      return NextResponse.json(
+        { success: false, message: 'ID invalide' },
+        { status: 400 }
+      )
+    }
+
     // Auth check
     const { data: { user }, error: authError } = await supabase.auth.getUser()
     if (authError || !user) {
@@ -252,11 +276,17 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
 
     const { searchParams } = new URL(request.url)
     const slotId = searchParams.get('slot_id')
-    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
-    if (!slotId || !uuidRegex.test(slotId)) {
+    if (!slotId) {
       return NextResponse.json(
-        { success: false, message: 'ID de creneau invalide' },
+        { success: false, message: 'ID du creneau requis' },
+        { status: 400 }
+      )
+    }
+
+    if (!UUID_REGEX.test(slotId)) {
+      return NextResponse.json(
+        { success: false, message: 'ID du creneau invalide' },
         { status: 400 }
       )
     }
@@ -283,26 +313,17 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
       )
     }
 
-    // Delete slot using safe RPC that takes advisory lock
-    // This serializes with booking creation to prevent race conditions
-    const { data: result, error: deleteError } = await supabase
-      .rpc('delete_meeting_slot_safe', {
-        p_slot_id: slotId,
-        p_organization_id: profile.organization_id,
-      })
+    // Delete slot
+    const { error: deleteError } = await supabase
+      .from('meeting_slots')
+      .delete()
+      .eq('id', slotId)
 
     if (deleteError) {
       console.error('Error deleting slot:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression du creneau' },
         { status: 500 }
-      )
-    }
-
-    if (!result?.success) {
-      return NextResponse.json(
-        { success: false, message: result?.error || 'Creneau non trouve' },
-        { status: 404 }
       )
     }
 

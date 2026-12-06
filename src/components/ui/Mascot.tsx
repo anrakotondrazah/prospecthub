@@ -17,10 +17,12 @@ type MascotType =
   | 'pricing'
   | 'newsletter'
   | 'security'
+  | 'accessibility'
+  | 'cookies'
 
 interface MascotProps {
   type: MascotType
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'sm' | 'md' | 'lg' | 'xl'
   position?: 'left' | 'right'
   className?: string
   animate?: boolean
@@ -97,18 +99,30 @@ const mascotIcons: Record<MascotType, { icon: string; color: string; bgColor: st
     color: '#059669',
     bgColor: '#D1FAE5',
   },
+  accessibility: {
+    icon: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z',
+    color: '#2563EB',
+    bgColor: '#DBEAFE',
+  },
+  cookies: {
+    icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
+    color: '#F59E0B',
+    bgColor: '#FEF3C7',
+  },
 }
 
 const sizeClasses = {
   sm: 'w-16 h-16',
   md: 'w-24 h-24',
   lg: 'w-32 h-32',
+  xl: 'w-40 h-40',
 }
 
 const iconSizes = {
   sm: 32,
   md: 48,
   lg: 64,
+  xl: 80,
 }
 
 export function Mascot({

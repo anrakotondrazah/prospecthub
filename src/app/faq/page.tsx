@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     question: 'Puis-je annuler mon abonnement à tout moment ?',
-    answer: 'Oui, sans engagement. Pour annuler, contactez notre support ou envoyez un email à support@urcrm.fr. En cas d\'abonnement annuel, vous bénéficiez du service jusqu\'à la fin de la période payée. Vous pouvez exporter toutes vos données avant ou après l\'annulation au format CSV ou via l\'API.',
+    answer: 'Oui, sans engagement. Pour annuler, contactez notre support ou envoyez un email à support@prospecthub.fr. En cas d\'abonnement annuel, vous bénéficiez du service jusqu\'à la fin de la période payée. Vous pouvez exporter toutes vos données avant ou après l\'annulation au format CSV ou via l\'API.',
   },
   {
     question: 'Comment migrer depuis mon CRM actuel vers urcrm ?',

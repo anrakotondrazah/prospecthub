@@ -90,10 +90,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, message: 'Non authentifie' }, { status: 401 })
     }
 
-    // Get user's organization
+    // Get user's organization and role
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('organization_id, is_owner')
+      .select('organization_id, is_owner, role:roles(hierarchy_level)')
       .eq('id', user.id)
       .single()
 
@@ -101,6 +101,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { success: false, message: 'Organisation non trouvee' },
         { status: 400 }
+      )
+    }
+
+    // Check manager role (hierarchy_level >= 70) or owner
+    const role = profile.role as { hierarchy_level: number } | { hierarchy_level: number }[] | null
+    const hierarchyLevel = Array.isArray(role) ? role[0]?.hierarchy_level : role?.hierarchy_level
+    if (!profile.is_owner && (!hierarchyLevel || hierarchyLevel < 70)) {
+      return NextResponse.json(
+        { success: false, message: 'Acces refuse - role manager requis' },
+        { status: 403 }
       )
     }
 
@@ -118,6 +128,14 @@ export async function POST(request: NextRequest) {
     if (!name || typeof name !== 'string' || name.trim() === '') {
       return NextResponse.json(
         { success: false, message: 'Nom de l\'equipe obligatoire' },
+        { status: 400 }
+      )
+    }
+
+    // Validate description length
+    if (description && (typeof description !== 'string' || description.length > 500)) {
+      return NextResponse.json(
+        { success: false, message: 'Description trop longue (max 500 caracteres)' },
         { status: 400 }
       )
     }

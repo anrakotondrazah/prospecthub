@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Logo, LogoText } from '@/components/ui/Logo'
+import { Mascot } from '@/components/ui/Mascot'
 
 export const metadata = {
   title: 'À propos | urcrm',
@@ -65,7 +66,7 @@ const milestones = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       {/* Navigation */}
       <nav className="sticky top-0 z-50 h-[72px] border-b border-border bg-background/98 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
@@ -104,17 +105,24 @@ export default function AboutPage() {
 
       {/* Hero */}
       <section className="pt-20 pb-24 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-[48px] md:text-[56px] font-bold text-foreground leading-[1.1] tracking-[-0.02em] mb-6">
-            Nous construisons le CRM
-            <br />
-            <span className="text-[#7C3AED]">que nous aurions voulu avoir.</span>
-          </h1>
-          <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-            Pas de bullshit marketing. Pas de fonctionnalités gadget.
-            <br />
-            Juste un outil qui aide les commerciaux à faire leur métier.
-          </p>
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row items-center gap-12">
+            <div className="flex-1 text-center md:text-left">
+              <h1 className="text-[48px] md:text-[56px] font-bold text-foreground leading-[1.1] tracking-[-0.02em] mb-6">
+                Nous construisons le CRM
+                <br />
+                <span className="text-[#7C3AED]">que nous aurions voulu avoir.</span>
+              </h1>
+              <p className="text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed">
+                Pas de bullshit marketing. Pas de fonctionnalites gadget.
+                <br />
+                Juste un outil qui aide les commerciaux a faire leur metier.
+              </p>
+            </div>
+            <div className="hidden md:block flex-shrink-0">
+              <Mascot type="about" size="2xl" animate={false} />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -250,19 +258,31 @@ export default function AboutPage() {
 
       {/* Stats */}
       <section className="pb-24 px-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center p-8 bg-card/80 backdrop-blur-sm border border-border rounded-[14px]">
-              <div className="text-[48px] font-bold text-[#7C3AED] mb-2">150+</div>
-              <p className="text-muted-foreground">Commerciaux actifs</p>
-            </div>
-            <div className="text-center p-8 bg-card/80 backdrop-blur-sm border border-border rounded-[14px]">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-[36px] font-bold text-foreground mb-4">
+              Chiffres clés
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Notre impact en quelques chiffres
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="text-center p-8 bg-card/80 backdrop-blur-sm border border-border rounded-[14px] hover:border-[#7C3AED] hover:shadow-lg hover:shadow-[#7C3AED]/10 transition-all">
               <div className="text-[48px] font-bold text-[#7C3AED] mb-2">50K+</div>
-              <p className="text-muted-foreground">Entreprises vérifiées</p>
+              <p className="text-muted-foreground font-medium">Entreprises indexées</p>
             </div>
-            <div className="text-center p-8 bg-card/80 backdrop-blur-sm border border-border rounded-[14px]">
-              <div className="text-[48px] font-bold text-[#7C3AED] mb-2">24h</div>
-              <p className="text-muted-foreground">Délai de support</p>
+            <div className="text-center p-8 bg-card/80 backdrop-blur-sm border border-border rounded-[14px] hover:border-[#7C3AED] hover:shadow-lg hover:shadow-[#7C3AED]/10 transition-all">
+              <div className="text-[48px] font-bold text-[#7C3AED] mb-2">99.9%</div>
+              <p className="text-muted-foreground font-medium">Disponibilité uptime</p>
+            </div>
+            <div className="text-center p-8 bg-card/80 backdrop-blur-sm border border-border rounded-[14px] hover:border-[#7C3AED] hover:shadow-lg hover:shadow-[#7C3AED]/10 transition-all">
+              <div className="text-[48px] font-bold text-[#7C3AED] mb-2">1000+</div>
+              <p className="text-muted-foreground font-medium">Utilisateurs actifs</p>
+            </div>
+            <div className="text-center p-8 bg-card/80 backdrop-blur-sm border border-border rounded-[14px] hover:border-[#7C3AED] hover:shadow-lg hover:shadow-[#7C3AED]/10 transition-all">
+              <div className="text-[48px] font-bold text-[#7C3AED] mb-2">24/7</div>
+              <p className="text-muted-foreground font-medium">Support disponible</p>
             </div>
           </div>
         </div>

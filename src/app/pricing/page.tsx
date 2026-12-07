@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Logo, LogoText } from '@/components/ui/Logo'
+import { Mascot } from '@/components/ui/Mascot'
 
 export const metadata = {
   title: 'Tarifs | urcrm',
@@ -144,7 +145,7 @@ const comparisonFeatures = [
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0D0F14]">
+    <div className="min-h-screen">
       {/* Navigation */}
       <nav className="sticky top-0 z-50 h-[72px] border-b border-[#E2E4E6] dark:border-[#2D3039] bg-white/98 dark:bg-[#0D0F14]/98 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
@@ -181,15 +182,25 @@ export default function PricingPage() {
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="pt-20 pb-16 px-6 bg-gradient-to-b from-[#7C3AED]/5 to-transparent dark:from-[#7C3AED]/10">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-[48px] md:text-[64px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
-            Choisissez votre plan
-          </h1>
-          <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl mx-auto leading-relaxed">
-            Essai gratuit 14 jours sur tous les plans. Aucune carte bancaire requise. Annulation en 1 clic.
-          </p>
+      {/* Hero with Mascot */}
+      <section className="pt-20 pb-16 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row-reverse items-center gap-8 md:gap-12">
+            {/* Mascot - right side */}
+            <div className="hidden md:block flex-shrink-0">
+              <Mascot type="pricing" size="2xl" animate={false} />
+            </div>
+
+            {/* Text content - left side */}
+            <div className="flex-1 text-center md:text-left">
+              <h1 className="text-[48px] md:text-[56px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
+                Choisissez votre plan
+              </h1>
+              <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl leading-relaxed">
+                Essai gratuit 14 jours sur tous les plans. Aucune carte bancaire requise. Annulation en 1 clic.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -268,12 +279,93 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <p className="text-center text-sm text-[#4E525A] dark:text-[#9BA0A6]">
-            Besoin d&apos;un plan Enterprise sur-mesure ?{' '}
-            <Link href="/contact" className="text-[#7C3AED] font-medium hover:underline">
-              Contactez-nous
-            </Link>
-          </p>
+          {/* Enterprise Section */}
+          <div className="max-w-4xl mx-auto mt-16">
+            <div className="relative overflow-hidden rounded-[20px] border border-[#E2E4E6] dark:border-[#2D3039] bg-gradient-to-br from-[#F5F7F9] to-white dark:from-[#17191F] dark:to-[#0D0F14] p-12">
+              <div className="absolute inset-0 bg-gradient-to-br from-[#7C3AED]/5 to-transparent pointer-events-none" />
+              <div className="relative text-center">
+                <div className="mb-6 inline-flex items-center justify-center w-16 h-16 bg-[#7C3AED]/10 rounded-[14px]">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#7C3AED]">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                  </svg>
+                </div>
+                <h3 className="text-3xl font-bold text-[#0D0F14] dark:text-white mb-4">
+                  Plan Entreprise sur-mesure
+                </h3>
+                <p className="text-lg text-[#4E525A] dark:text-[#9BA0A6] mb-8 max-w-2xl mx-auto">
+                  Pour les grandes organisations avec des besoins spécifiques : volumes élevés, intégrations personnalisées,
+                  SLA garantis, formation sur site et accompagnement dédié.
+                </p>
+                <div className="grid md:grid-cols-3 gap-6 mb-8 text-left">
+                  <div className="flex items-start gap-3">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-1 text-[#147A3A]">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <div>
+                      <p className="font-semibold text-[#0D0F14] dark:text-white mb-1">Infrastructure dédiée</p>
+                      <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6]">Base de données isolée, instance privée</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-1 text-[#147A3A]">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <div>
+                      <p className="font-semibold text-[#0D0F14] dark:text-white mb-1">Intégrations personnalisées</p>
+                      <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6]">Connecteurs sur-mesure pour vos outils</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-1 text-[#147A3A]">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <div>
+                      <p className="font-semibold text-[#0D0F14] dark:text-white mb-1">SLA 99.99% uptime</p>
+                      <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6]">Garantie contractuelle haute disponibilité</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-1 text-[#147A3A]">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <div>
+                      <p className="font-semibold text-[#0D0F14] dark:text-white mb-1">Formation & onboarding</p>
+                      <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6]">Sessions sur site, documentation privée</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-1 text-[#147A3A]">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <div>
+                      <p className="font-semibold text-[#0D0F14] dark:text-white mb-1">Account Manager dédié</p>
+                      <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6]">Point de contact unique et prioritaire</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-1 text-[#147A3A]">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <div>
+                      <p className="font-semibold text-[#0D0F14] dark:text-white mb-1">Conformité avancée</p>
+                      <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6]">ISO 27001, SOC 2, audit annuel</p>
+                    </div>
+                  </div>
+                </div>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-all shadow-lg shadow-[#7C3AED]/30"
+                >
+                  Demander un devis personnalisé
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

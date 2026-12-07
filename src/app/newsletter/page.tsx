@@ -257,7 +257,7 @@ export default function NewsletterPage() {
                   <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6] mb-4">
                     {article.excerpt}
                   </p>
-                  <span className="inline-flex items-center gap-2 text-sm font-medium text-[#4E525A]">
+                  <span className="inline-flex items-center gap-2 text-sm font-medium text-[#4E525A] dark:text-[#9BA0A6]">
                     Bientot disponible
                   </span>
                 </div>

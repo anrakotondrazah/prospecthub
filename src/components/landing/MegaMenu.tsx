@@ -104,7 +104,7 @@ export function MegaMenu() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.96 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                  className="w-[480px] p-4 rounded-[14px] backdrop-blur-xl bg-card/95 dark:bg-[#17191F]/95 border border-border shadow-xl z-50"
+                  className="w-[480px] p-4 rounded-[14px] glass-ios-menu shadow-xl z-50"
                 >
                   <div className="flex gap-4">
                     {/* Featured Card */}
@@ -234,7 +234,7 @@ export function MegaMenu() {
             transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
             className="absolute top-full left-0 right-0 mt-2 mx-4 md:hidden overflow-hidden"
           >
-            <div className="p-4 rounded-[14px] backdrop-blur-xl bg-card/95 dark:bg-[#17191F]/95 border border-border shadow-xl max-h-[80vh] overflow-y-auto">
+            <div className="p-4 rounded-[14px] glass-ios-menu shadow-xl max-h-[80vh] overflow-y-auto">
               {Object.entries(menuData).map(([key, section]) => (
                 <MobileAccordion key={key} title={section.title} items={section.items} />
               ))}

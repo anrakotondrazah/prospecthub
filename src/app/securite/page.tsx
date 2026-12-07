@@ -109,7 +109,7 @@ const securitySections = [
 
 export default function SecurityPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0D0F14]">
+    <div className="min-h-screen">
       {/* Navigation */}
       <nav className="sticky top-0 z-50 h-[72px] border-b border-[#E2E4E6] dark:border-[#2D3039] bg-white/98 dark:bg-[#0D0F14]/98 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
@@ -140,25 +140,33 @@ export default function SecurityPage() {
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="pt-20 pb-16 px-6 relative overflow-hidden">
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 hidden xl:block opacity-80">
-          <Mascot type="security" size="xl" />
-        </div>
-        <div className="max-w-4xl mx-auto text-center relative">
+      {/* Hero - clean, no mascot */}
+      <section className="pt-20 pb-12 px-6">
+        <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-[48px] md:text-[56px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
             Sécurité et confidentialité
           </h1>
-
           <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl mx-auto leading-relaxed">
             Comment nous protégeons vos données et celles de vos prospects
           </p>
         </div>
       </section>
 
-      {/* Security Sections */}
+      {/* Security Sections - with mascot */}
       <section className="pb-24 px-6">
         <div className="max-w-6xl mx-auto">
+          {/* Mascot + intro - asymmetric layout (mascot right) */}
+          <div className="flex flex-col-reverse md:flex-row items-start gap-8 mb-12">
+            <div className="flex-1">
+              <p className="text-lg text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
+                La sécurité de vos données est notre priorité absolue. Découvrez les mesures que nous mettons en place.
+              </p>
+            </div>
+            {/* Mascot - right side */}
+            <div className="hidden md:block flex-shrink-0">
+              <Mascot type="security" size="2xl" animate={false} />
+            </div>
+          </div>
           <div className="grid md:grid-cols-2 gap-6">
             {securitySections.map((section) => (
               <div

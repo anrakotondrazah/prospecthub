@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function AccessibilityPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0D0F14]">
+    <div className="min-h-screen">
       {/* Navigation */}
       <nav className="sticky top-0 z-50 h-[72px] border-b border-[#E2E4E6] dark:border-[#2D3039] bg-white/98 dark:bg-[#0D0F14]/98 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
@@ -35,12 +35,9 @@ export default function AccessibilityPage() {
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="pt-20 pb-16 px-6 relative overflow-hidden">
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 hidden xl:block opacity-80">
-          <Mascot type="accessibility" size="xl" />
-        </div>
-        <div className="max-w-4xl mx-auto text-center relative">
+      {/* Hero - clean, no mascot */}
+      <section className="pt-20 pb-12 px-6">
+        <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-[48px] md:text-[56px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
             Déclaration d&apos;Accessibilité
           </h1>
@@ -50,9 +47,21 @@ export default function AccessibilityPage() {
         </div>
       </section>
 
-      {/* Content */}
+      {/* Content - with mascot */}
       <section className="pb-24 px-6">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
+          {/* Mascot + intro - asymmetric layout (mascot right for this page) */}
+          <div className="flex flex-col-reverse md:flex-row items-start gap-8 mb-12">
+            <div className="flex-1">
+              <p className="text-lg text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
+                Nous nous engageons à rendre urcrm accessible à tous. Voici notre politique d&apos;accessibilité et les mesures que nous prenons.
+              </p>
+            </div>
+            {/* Mascot - right side */}
+            <div className="hidden md:block flex-shrink-0">
+              <Mascot type="accessibility" size="2xl" animate={false} />
+            </div>
+          </div>
           <div className="space-y-8">
             {/* Section */}
             <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">

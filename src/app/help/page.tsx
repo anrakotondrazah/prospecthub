@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Logo, LogoText } from '@/components/ui/Logo'
+import { Mascot } from '@/components/ui/Mascot'
 
 export const metadata = {
   title: 'Centre d\'aide | urcrm',
@@ -8,7 +9,7 @@ export const metadata = {
 
 export default function HelpPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0D0F14]">
+    <div className="min-h-screen">
       {/* Navigation */}
       <nav className="sticky top-0 z-50 h-[72px] border-b border-[#E2E4E6] dark:border-[#2D3039] bg-white/98 dark:bg-[#0D0F14]/98 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
@@ -39,15 +40,22 @@ export default function HelpPage() {
         </div>
       </nav>
 
-      {/* Hero */}
+      {/* Hero with mascot */}
       <section className="pt-20 pb-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-[48px] md:text-[56px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
-            Comment pouvons-nous vous aider ?
-          </h1>
-          <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl mx-auto leading-relaxed mb-8">
-            Recherchez dans notre centre d&apos;aide ou explorez par catégorie
-          </p>
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row items-center gap-8 mb-8">
+            <div className="hidden md:block flex-shrink-0">
+              <Mascot type="help" size="2xl" animate={false} />
+            </div>
+            <div className="flex-1 text-center md:text-left">
+              <h1 className="text-[48px] md:text-[56px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
+                Comment pouvons-nous vous aider ?
+              </h1>
+              <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl leading-relaxed">
+                Recherchez dans notre centre d&apos;aide ou explorez par catégorie
+              </p>
+            </div>
+          </div>
 
           {/* Search */}
           <div className="max-w-2xl mx-auto">

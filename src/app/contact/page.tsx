@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0D0F14]">
+    <div className="min-h-screen">
       {/* Navigation */}
       <nav className="sticky top-0 z-50 h-[72px] border-b border-[#E2E4E6] dark:border-[#2D3039] bg-white/98 dark:bg-[#0D0F14]/98 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
@@ -40,12 +40,9 @@ export default function ContactPage() {
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="pt-20 pb-16 px-6 relative overflow-hidden">
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 hidden xl:block opacity-80">
-          <Mascot type="contact" size="xl" />
-        </div>
-        <div className="max-w-4xl mx-auto text-center relative">
+      {/* Hero - clean, no mascot */}
+      <section className="pt-20 pb-12 px-6">
+        <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-[48px] md:text-[56px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
             Contactez-nous
           </h1>
@@ -55,9 +52,108 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Contact Options */}
-      <section className="pb-24 px-6">
+      {/* Contact Form */}
+      <section className="pb-16 px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="rounded-[20px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 md:p-12">
+            <h2 className="text-3xl font-bold text-[#0D0F14] dark:text-white mb-6">
+              Envoyez-nous un message
+            </h2>
+            <form className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label htmlFor="name" className="block text-sm font-medium text-[#0D0F14] dark:text-white mb-2">
+                    Nom complet
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    className="w-full px-4 py-3 text-[#0D0F14] dark:text-white bg-white dark:bg-[#0D0F14] border border-[#E2E4E6] dark:border-[#2D3039] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all"
+                    placeholder="Jean Dupont"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="email" className="block text-sm font-medium text-[#0D0F14] dark:text-white mb-2">
+                    Email professionnel
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    className="w-full px-4 py-3 text-[#0D0F14] dark:text-white bg-white dark:bg-[#0D0F14] border border-[#E2E4E6] dark:border-[#2D3039] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all"
+                    placeholder="jean@entreprise.fr"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="subject" className="block text-sm font-medium text-[#0D0F14] dark:text-white mb-2">
+                  Sujet
+                </label>
+                <select
+                  id="subject"
+                  name="subject"
+                  required
+                  className="w-full px-4 py-3 text-[#0D0F14] dark:text-white bg-white dark:bg-[#0D0F14] border border-[#E2E4E6] dark:border-[#2D3039] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all"
+                >
+                  <option value="">Choisissez un sujet</option>
+                  <option value="demo">Demande de démonstration</option>
+                  <option value="pricing">Question sur les tarifs</option>
+                  <option value="support">Support technique</option>
+                  <option value="feature">Demande de fonctionnalité</option>
+                  <option value="partnership">Partenariat</option>
+                  <option value="other">Autre</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-sm font-medium text-[#0D0F14] dark:text-white mb-2">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={6}
+                  className="w-full px-4 py-3 text-[#0D0F14] dark:text-white bg-white dark:bg-[#0D0F14] border border-[#E2E4E6] dark:border-[#2D3039] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all resize-none"
+                  placeholder="Décrivez votre demande..."
+                />
+              </div>
+
+              <button
+                type="button"
+                disabled
+                className="w-full md:w-auto px-8 py-4 text-base font-semibold text-white/70 bg-primary/50 rounded-[10px] cursor-not-allowed"
+              >
+                Bientôt disponible
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Options - with mascot */}
+      <section className="pb-16 px-6">
         <div className="max-w-6xl mx-auto">
+          {/* Mascot + Section header - asymmetric layout */}
+          <div className="flex flex-col md:flex-row items-start gap-8 mb-12">
+            {/* Mascot - left side */}
+            <div className="hidden md:block flex-shrink-0">
+              <Mascot type="contact" size="2xl" animate={false} />
+            </div>
+            {/* Section intro - text shifts right when mascot present */}
+            <div className="flex-1">
+              <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-4">
+                Autres moyens de nous contacter
+              </h2>
+              <p className="text-[#4E525A] dark:text-[#9BA0A6]">
+                Choisissez le canal qui vous convient le mieux.
+              </p>
+            </div>
+          </div>
           <div className="grid md:grid-cols-3 gap-6 mb-12">
             {/* Support */}
             <div className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-all hover:shadow-lg hover:shadow-[#7C3AED]/10">
@@ -159,7 +255,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Additional Info */}
+          {/* Additional Info + Horaires */}
           <div className="max-w-3xl mx-auto">
             <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
               <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-6 text-center">
@@ -174,10 +270,43 @@ export default function ContactPage() {
                   </svg>
                   <div>
                     <h3 className="text-lg font-semibold text-[#0D0F14] dark:text-white mb-2">
+                      Horaires de disponibilité
+                    </h3>
+                    <p className="text-[#4E525A] dark:text-[#9BA0A6]">
+                      <strong>Support:</strong> Lundi - Vendredi, 9h00 - 18h00 (heure de Paris)<br />
+                      <strong>Urgences:</strong> 24/7 pour les clients Business et Entreprise
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-1 text-[#7C3AED]">
+                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                  </svg>
+                  <div>
+                    <h3 className="text-lg font-semibold text-[#0D0F14] dark:text-white mb-2">
+                      Téléphone
+                    </h3>
+                    <p className="text-[#4E525A] dark:text-[#9BA0A6]">
+                      +33 1 83 62 40 00<br />
+                      <span className="text-xs">(Numéro non surtaxé, horaires de bureau)</span>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-1 text-[#7C3AED]">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <div>
+                    <h3 className="text-lg font-semibold text-[#0D0F14] dark:text-white mb-2">
                       Délai de réponse
                     </h3>
                     <p className="text-[#4E525A] dark:text-[#9BA0A6]">
-                      Nous nous engageons à répondre à toutes les demandes sous 24h ouvrées maximum.
+                      <strong>Email:</strong> Réponse sous 24h ouvrées maximum<br />
+                      <strong>Clients Pro/Business:</strong> Réponse sous 4h<br />
+                      <strong>Formulaire:</strong> Traitement sous 48h
                     </p>
                   </div>
                 </div>
@@ -215,6 +344,61 @@ export default function ContactPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Rapide */}
+      <section className="pb-16 px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-[#0D0F14] dark:text-white mb-4">
+              Questions fréquentes
+            </h2>
+            <p className="text-[#4E525A] dark:text-[#9BA0A6]">
+              Trouvez rapidement une réponse à vos questions
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {[
+              {
+                question: 'Quel est le délai de réponse pour une demande urgente ?',
+                answer: 'Pour les clients Pro et Business, nous garantissons une réponse sous 4h ouvrées. Les clients Free bénéficient d\'une réponse sous 24h ouvrées. Pour les urgences critiques (incidents de production), nos clients Business ont accès au support 24/7.',
+              },
+              {
+                question: 'Puis-je planifier une démonstration personnalisée ?',
+                answer: 'Absolument ! Contactez-nous via le formulaire ci-dessus en sélectionnant "Demande de démonstration" ou écrivez directement à contact@prospecthub.fr. Nous vous proposerons un créneau dans les 48h pour une démo adaptée à vos besoins.',
+              },
+              {
+                question: 'Comment obtenir de l\'aide pour migrer depuis un autre CRM ?',
+                answer: 'Notre équipe vous accompagne gratuitement dans votre migration depuis HubSpot, Salesforce, Pipedrive ou tout autre CRM. Contactez support@prospecthub.fr avec le nom de votre CRM actuel, et nous vous enverrons un guide de migration personnalisé sous 24h.',
+              },
+            ].map((faq, idx) => (
+              <details
+                key={idx}
+                className="group rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm overflow-hidden"
+              >
+                <summary className="cursor-pointer px-6 py-4 font-semibold text-[#0D0F14] dark:text-white hover:bg-[#F5F7F9] dark:hover:bg-[#0D0F14]/30 transition-colors flex items-center justify-between">
+                  {faq.question}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 group-open:rotate-180 transition-transform">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </summary>
+                <div className="px-6 py-4 border-t border-[#E2E4E6] dark:border-[#2D3039] text-[#4E525A] dark:text-[#9BA0A6]">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6]">
+              Vous ne trouvez pas votre réponse ?{' '}
+              <Link href="/help" className="text-[#7C3AED] font-medium hover:underline">
+                Consultez notre centre d&apos;aide complet
+              </Link>
+            </p>
           </div>
         </div>
       </section>

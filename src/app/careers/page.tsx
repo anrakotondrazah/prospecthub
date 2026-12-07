@@ -1,10 +1,35 @@
 import Link from 'next/link'
 import { Logo, LogoText } from '@/components/ui/Logo'
+import { Minus, Lightbulb, Eye, Target, Scale } from 'lucide-react'
+import { Mascot } from '@/components/ui/Mascot'
 
 export const metadata = {
   title: 'Carrières | urcrm',
   description: 'Rejoignez l\'équipe urcrm. Nous recherchons des talents passionnés pour révolutionner la prospection B2B en France.',
 }
+
+const values = [
+  {
+    icon: Lightbulb,
+    title: 'Innovation',
+    description: 'On remet en question les methodes traditionnelles. Si ca peut etre automatise, on l\'automatise.',
+  },
+  {
+    icon: Eye,
+    title: 'Transparence',
+    description: 'Pas de politique interne. Les decisions sont expliquees, les chiffres partages avec l\'equipe.',
+  },
+  {
+    icon: Target,
+    title: 'Impact',
+    description: 'Chaque fonctionnalite lancee touche de vrais utilisateurs. Pas de projets qui finissent au placard.',
+  },
+  {
+    icon: Scale,
+    title: 'Equilibre',
+    description: 'On livre vite mais sans sacrifier la qualite de vie. Pas de crunch, pas de sprints infinis.',
+  },
+]
 
 const perks = [
   {
@@ -148,7 +173,7 @@ const openings = [
 
 export default function CareersPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       {/* Navigation */}
       <nav className="sticky top-0 z-50 h-[72px] border-b border-border bg-background/98 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
@@ -185,26 +210,72 @@ export default function CareersPage() {
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="pt-20 pb-24 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 text-sm font-medium text-[#147A3A] bg-[#D1FAE5] rounded-full">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
-              <polyline points="22 4 12 14.01 9 11.01" />
-            </svg>
-            4 postes ouverts
+      {/* Hero with Mascot */}
+      <section className="pt-20 pb-16 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+            {/* Mascot Left */}
+            <div className="flex-shrink-0">
+              <Mascot type="careers" size="2xl" animate={false} />
+            </div>
+
+            {/* Content Right */}
+            <div className="flex-1 text-center md:text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 text-sm font-medium text-[#147A3A] bg-[#D1FAE5] rounded-full">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+                4 postes ouverts
+              </div>
+
+              <h1 className="text-[42px] md:text-[52px] font-bold text-foreground leading-[1.1] tracking-[-0.02em] mb-6">
+                Rejoignez l&apos;aventure
+                <br />
+                <span className="text-[#7C3AED]">ProspectHub.</span>
+              </h1>
+
+              <p className="text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
+                Une equipe reduite ou chaque membre a un impact direct. Pas de hierarchie lourde, que des gens passionnes qui construisent ensemble.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Values */}
+      <section className="pb-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-[32px] font-bold text-foreground mb-4">
+              Nos valeurs
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Ce qui guide nos decisions au quotidien
+            </p>
           </div>
 
-          <h1 className="text-[48px] md:text-[56px] font-bold text-foreground leading-[1.1] tracking-[-0.02em] mb-6">
-            Construisons ensemble
-            <br />
-            <span className="text-[#7C3AED]">le CRM de demain.</span>
-          </h1>
-
-          <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-            Rejoignez une équipe réduite et passionnée. Chaque membre a un impact direct sur le produit et l&apos;entreprise.
-          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {values.map((value, i) => {
+              const Icon = value.icon
+              return (
+                <div
+                  key={i}
+                  className="p-6 bg-card/80 backdrop-blur-sm border border-border rounded-[14px] hover:border-[#7C3AED]/50 transition-all"
+                >
+                  <div className="w-12 h-12 mb-4 rounded-[10px] bg-[#7C3AED]/10 flex items-center justify-center">
+                    <Icon className="w-6 h-6 text-[#7C3AED]" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-foreground mb-2">
+                    {value.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {value.description}
+                  </p>
+                </div>
+              )
+            })}
+          </div>
         </div>
       </section>
 
@@ -339,11 +410,7 @@ export default function CareersPage() {
                     <ul className="space-y-2">
                       {job.niceToHave.map((nice, j) => (
                         <li key={j} className="flex items-start gap-2 text-sm text-muted-foreground">
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" strokeWidth="2" className="flex-shrink-0 mt-0.5">
-                            <circle cx="12" cy="12" r="10" />
-                            <line x1="12" y1="8" x2="12" y2="12" />
-                            <line x1="12" y1="16" x2="12.01" y2="16" />
-                          </svg>
+                          <Minus className="flex-shrink-0 mt-1 text-muted-foreground/50" size={12} />
                           {nice}
                         </li>
                       ))}
@@ -445,7 +512,7 @@ export default function CareersPage() {
       {/* CTA */}
       <section className="pb-24 px-6">
         <div className="max-w-4xl mx-auto">
-          <div className="relative overflow-hidden rounded-[20px] border border-border bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] p-12 text-center">
+          <div className="relative overflow-hidden rounded-[14px] border border-border bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] p-12 text-center">
             <div className="absolute inset-0 bg-white/5 backdrop-blur-sm" />
             <div className="relative">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">

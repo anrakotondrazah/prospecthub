@@ -1,5 +1,7 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { Logo, LogoText } from '@/components/ui/Logo'
+import { Mascot } from '@/components/ui/Mascot'
 
 export const metadata = {
   title: 'Fonctionnalités | urcrm',
@@ -148,23 +150,23 @@ const featureCategories = [
 ]
 
 const integrations = [
-  { name: 'Zapier', logo: 'Z', color: '#FF4F00' },
-  { name: 'n8n', logo: 'n8n', color: '#FF6D5A' },
-  { name: 'Make', logo: 'M', color: '#6E42D3' },
-  { name: 'Slack', logo: 'S', color: '#4A154B' },
-  { name: 'Gmail', logo: 'G', color: '#EA4335' },
-  { name: 'Outlook', logo: 'O', color: '#0078D4' },
-  { name: 'Google Sheets', logo: 'GS', color: '#34A853' },
-  { name: 'Airtable', logo: 'A', color: '#18BFFF' },
-  { name: 'HubSpot', logo: 'H', color: '#FF7A59' },
-  { name: 'Salesforce', logo: 'SF', color: '#00A1E0' },
-  { name: 'Pipedrive', logo: 'P', color: '#F05654' },
-  { name: 'Calendly', logo: 'C', color: '#006BFF' },
+  { name: 'Zapier', logo: '/logos/zapier.svg' },
+  { name: 'n8n', logo: '/logos/n8n-light.svg', logoDark: '/logos/n8n-dark.svg' },
+  { name: 'Make', logo: '/logos/make.svg' },
+  { name: 'Slack', logo: '/logos/slack.svg' },
+  { name: 'Gmail', logo: '/logos/gmail.svg' },
+  { name: 'Outlook', logo: '/logos/outlook.svg' },
+  { name: 'Google Sheets', logo: '/logos/google-sheets.svg' },
+  { name: 'Airtable', logo: '/logos/airtable.svg' },
+  { name: 'HubSpot', logo: '/logos/hubspot.svg' },
+  { name: 'Salesforce', logo: '/logos/salesforce.svg' },
+  { name: 'Pipedrive', logo: '/logos/pipedrive.svg' },
+  { name: 'Calendly', logo: '/logos/calendly.svg' },
 ]
 
 export default function FeaturesPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0D0F14]">
+    <div className="min-h-screen">
       {/* Navigation */}
       <nav className="sticky top-0 z-50 h-[72px] border-b border-[#E2E4E6] dark:border-[#2D3039] bg-white/98 dark:bg-[#0D0F14]/98 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
@@ -201,17 +203,27 @@ export default function FeaturesPage() {
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="pt-20 pb-16 px-6 bg-gradient-to-b from-[#7C3AED]/5 to-transparent dark:from-[#7C3AED]/10">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-[48px] md:text-[64px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
-            Toutes les fonctionnalités
-            <br />
-            <span className="text-[#7C3AED]">pour votre croissance</span>
-          </h1>
-          <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl mx-auto leading-relaxed">
-            Un CRM complet pensé pour les PME françaises. Enrichissement automatique, workflows intelligents, sécurité RGPD native.
-          </p>
+      {/* Hero with Mascot */}
+      <section className="pt-20 pb-16 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+            {/* Mascot - left side */}
+            <div className="hidden md:block flex-shrink-0">
+              <Mascot type="features" size="2xl" animate={false} />
+            </div>
+
+            {/* Text content - right side */}
+            <div className="flex-1 text-center md:text-left">
+              <h1 className="text-[48px] md:text-[56px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
+                Toutes les fonctionnalités
+                <br />
+                <span className="text-[#7C3AED]">pour votre croissance</span>
+              </h1>
+              <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl leading-relaxed">
+                Un CRM complet pensé pour les PME françaises. Enrichissement automatique, workflows intelligents, sécurité RGPD native.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -280,11 +292,33 @@ export default function FeaturesPage() {
                 key={idx}
                 className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-6 hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-all hover:shadow-lg hover:shadow-[#7C3AED]/10 flex flex-col items-center justify-center gap-3"
               >
-                <div
-                  className="w-12 h-12 rounded-[10px] flex items-center justify-center text-white font-bold text-sm"
-                  style={{ backgroundColor: integration.color }}
-                >
-                  {integration.logo}
+                <div className="w-12 h-12 rounded-[10px] flex items-center justify-center overflow-hidden bg-white dark:bg-[#17191F]">
+                  {integration.logoDark ? (
+                    <>
+                      <Image
+                        src={integration.logo}
+                        alt={integration.name}
+                        width={40}
+                        height={40}
+                        className="object-contain dark:hidden"
+                      />
+                      <Image
+                        src={integration.logoDark}
+                        alt={integration.name}
+                        width={40}
+                        height={40}
+                        className="object-contain hidden dark:block"
+                      />
+                    </>
+                  ) : (
+                    <Image
+                      src={integration.logo}
+                      alt={integration.name}
+                      width={40}
+                      height={40}
+                      className="object-contain"
+                    />
+                  )}
                 </div>
                 <span className="text-xs font-medium text-[#4E525A] dark:text-[#9BA0A6] text-center">
                   {integration.name}

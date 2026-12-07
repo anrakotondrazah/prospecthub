@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Logo, LogoText } from '@/components/ui/Logo'
+import { Mascot } from '@/components/ui/Mascot'
 
 export const metadata = {
   title: 'Documentation | urcrm',
@@ -8,7 +9,7 @@ export const metadata = {
 
 export default function DocsPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0D0F14]">
+    <div className="min-h-screen">
       {/* Navigation */}
       <nav className="sticky top-0 z-50 h-[72px] border-b border-[#E2E4E6] dark:border-[#2D3039] bg-white/98 dark:bg-[#0D0F14]/98 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
@@ -39,15 +40,47 @@ export default function DocsPage() {
         </div>
       </nav>
 
-      {/* Hero */}
+      {/* Hero with mascot */}
       <section className="pt-20 pb-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-[48px] md:text-[56px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
-            Documentation
-          </h1>
-          <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl mx-auto leading-relaxed">
-            Tout ce dont vous avez besoin pour maîtriser urcrm
-          </p>
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row-reverse items-center gap-8">
+            <div className="hidden md:block flex-shrink-0">
+              <Mascot type="docs" size="2xl" animate={false} />
+            </div>
+            <div className="flex-1 text-center md:text-left">
+              <h1 className="text-[48px] md:text-[56px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
+                Documentation
+              </h1>
+              <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl leading-relaxed">
+                Tout ce dont vous avez besoin pour maîtriser urcrm
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Search Bar */}
+      <section className="pb-16 px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="relative">
+            <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#9BA0A6]">
+                <circle cx="11" cy="11" r="8" />
+                <path d="M21 21l-4.35-4.35" />
+              </svg>
+            </div>
+            <input
+              type="text"
+              placeholder="Rechercher dans la documentation..."
+              disabled
+              className="w-full pl-12 pr-4 py-4 text-base text-[#0D0F14] dark:text-white bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm border border-[#E2E4E6] dark:border-[#2D3039] rounded-[14px] focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20 transition-all placeholder:text-[#9BA0A6] cursor-not-allowed opacity-75"
+            />
+            <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+              <span className="text-xs font-medium text-[#9BA0A6] bg-[#F5F7F9] dark:bg-[#2D3039] px-2 py-1 rounded-[6px]">
+                Bientôt disponible
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Logo, LogoText } from '@/components/ui/Logo'
+import { Mascot } from '@/components/ui/Mascot'
 
 export const metadata = {
   title: 'Nouveautés | urcrm',
@@ -293,7 +294,7 @@ const releaseTypes = {
 
 export default function ChangelogPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0D0F14]">
+    <div className="min-h-screen">
       {/* Navigation */}
       <nav className="sticky top-0 z-50 h-[72px] border-b border-[#E2E4E6] dark:border-[#2D3039] bg-white/98 dark:bg-[#0D0F14]/98 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
@@ -336,15 +337,25 @@ export default function ChangelogPage() {
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="pt-20 pb-16 px-6 bg-gradient-to-b from-[#7C3AED]/5 to-transparent dark:from-[#7C3AED]/10">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-[48px] md:text-[64px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
-            Nouveautés & Mises à jour
-          </h1>
-          <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl mx-auto leading-relaxed">
-            Suivez l&apos;évolution de urcrm. Nouvelles fonctionnalités, améliorations et corrections de bugs.
-          </p>
+      {/* Hero with Mascot */}
+      <section className="pt-20 pb-16 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row-reverse items-center gap-8 md:gap-12">
+            {/* Mascot - right side */}
+            <div className="hidden md:block flex-shrink-0">
+              <Mascot type="changelog" size="2xl" animate={false} />
+            </div>
+
+            {/* Text content - left side */}
+            <div className="flex-1 text-center md:text-left">
+              <h1 className="text-[48px] md:text-[56px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
+                Nouveautés & Mises à jour
+              </h1>
+              <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl leading-relaxed">
+                Suivez l&apos;évolution de urcrm. Nouvelles fonctionnalités, améliorations et corrections de bugs.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

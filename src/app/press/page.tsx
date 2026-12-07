@@ -102,14 +102,16 @@ export default function PressPage() {
             {pressReleases.map((release) => (
               <div
                 key={release.title}
-                className="border border-border rounded-[14px] p-6 bg-card hover:border-[#7C3AED]/30 transition-all duration-300 hover:shadow-lg hover:shadow-[#7C3AED]/5 cursor-pointer"
+                className="border border-border rounded-[14px] p-6 bg-card transition-all duration-300"
               >
                 <div className="flex items-start justify-between gap-4 mb-3">
                   <div>
                     <span className="text-sm text-muted-foreground">{release.date}</span>
                     <h3 className="text-xl font-semibold mt-2">{release.title}</h3>
                   </div>
-                  <Download className="w-5 h-5 text-muted-foreground hover:text-[#7C3AED] transition-colors flex-shrink-0" />
+                  <span className="text-xs px-3 py-1.5 rounded-full bg-muted text-muted-foreground font-medium flex-shrink-0">
+                    Bientot
+                  </span>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
                   {release.excerpt}
@@ -131,12 +133,17 @@ export default function PressPage() {
             {mediaKit.map((item) => (
               <div
                 key={item.title}
-                className="border border-border rounded-[14px] p-6 bg-card hover:border-[#7C3AED]/30 transition-all duration-300 hover:shadow-lg hover:shadow-[#7C3AED]/5 group cursor-pointer"
+                className="border border-border rounded-[14px] p-6 bg-card transition-all duration-300"
               >
-                <div className="w-12 h-12 rounded-[10px] bg-[#7C3AED]/10 flex items-center justify-center mb-4 group-hover:bg-[#7C3AED]/20 transition-colors">
+                <div className="w-12 h-12 rounded-[10px] bg-[#7C3AED]/10 flex items-center justify-center mb-4">
                   <Download className="w-6 h-6 text-[#7C3AED]" />
                 </div>
-                <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <h3 className="text-lg font-semibold">{item.title}</h3>
+                  <span className="text-xs px-2 py-1 rounded-full bg-muted text-muted-foreground font-medium flex-shrink-0">
+                    Bientot
+                  </span>
+                </div>
                 <p className="text-sm text-muted-foreground mb-3">
                   {item.description}
                 </p>

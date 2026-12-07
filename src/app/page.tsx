@@ -620,7 +620,7 @@ export default function LandingPage() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/api" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <Link href="/docs" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                     API
                   </Link>
                 </li>
@@ -706,7 +706,7 @@ export default function LandingPage() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/security" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <Link href="/securite" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                     Sécurité
                   </Link>
                 </li>

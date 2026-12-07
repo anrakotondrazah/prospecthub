@@ -195,6 +195,7 @@ export default function PartnersPage() {
                 className="w-full px-4 py-3 rounded-[10px] border border-border bg-background focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50"
               />
               <select
+                aria-label="Type de partenariat"
                 className="w-full px-4 py-3 rounded-[10px] border border-border bg-background focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50"
               >
                 <option value="">Type de partenariat souhaité</option>
@@ -207,8 +208,8 @@ export default function PartnersPage() {
                 rows={4}
                 className="w-full px-4 py-3 rounded-[10px] border border-border bg-background focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 resize-none"
               />
-              <button className="w-full px-6 py-3 rounded-[10px] bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-medium transition-colors">
-                Envoyer ma candidature
+              <button type="button" disabled className="w-full px-6 py-3 rounded-[10px] bg-primary/50 text-white/70 font-medium cursor-not-allowed">
+                Bientôt disponible
               </button>
               <p className="text-xs text-muted-foreground">
                 Ou contactez-nous directement : <a href="mailto:partners@urcrm.fr" className="text-[#7C3AED] hover:underline">partners@urcrm.fr</a>

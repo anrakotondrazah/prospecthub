@@ -74,9 +74,7 @@ export default function SupportPage() {
 
           <div className="grid md:grid-cols-3 gap-6">
             {/* Chat en direct */}
-            <div className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-all hover:shadow-lg hover:shadow-[#7C3AED]/10 cursor-pointer">
-              <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-
+            <div className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 transition-all opacity-70">
               <div className="relative">
                 <div className="mb-6 w-14 h-14 bg-[#7C3AED]/10 dark:bg-[#7C3AED]/20 rounded-[14px] flex items-center justify-center">
                   <MessageCircle className="w-7 h-7 text-[#7C3AED]" />
@@ -90,9 +88,10 @@ export default function SupportPage() {
                   Réponse immédiate pendant les heures d&apos;ouverture
                 </p>
 
-                <div className="flex items-center gap-2 text-xs text-[#147A3A] dark:text-[#4CAF50]">
-                  <div className="w-2 h-2 bg-[#147A3A] dark:bg-[#4CAF50] rounded-full animate-pulse" />
-                  <span className="font-medium">En ligne</span>
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="px-2 py-1 rounded-full bg-[#E2E4E6] dark:bg-[#2D3039] text-[#4E525A] dark:text-[#9BA0A6] font-medium">
+                    Bientot disponible
+                  </span>
                 </div>
               </div>
             </div>
@@ -292,10 +291,11 @@ export default function SupportPage() {
               </div>
 
               <button
-                type="submit"
-                className="w-full md:w-auto px-6 py-3 text-sm font-semibold text-white bg-[#7C3AED] hover:bg-[#6D28D9] rounded-[10px] transition-colors shadow-lg shadow-[#7C3AED]/20"
+                type="button"
+                disabled
+                className="w-full md:w-auto px-6 py-3 text-sm font-semibold text-white/70 bg-primary/50 rounded-[10px] cursor-not-allowed"
               >
-                Envoyer le signalement
+                Bientôt disponible
               </button>
             </form>
           </div>

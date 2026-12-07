@@ -121,8 +121,8 @@ export default function WebinarsPage() {
                 </p>
                 <div className="flex items-center justify-between pt-4 border-t border-border">
                   <span className="text-sm text-muted-foreground">{webinar.duration}</span>
-                  <button className="px-4 py-2 rounded-[10px] bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-medium transition-colors text-sm">
-                    S'inscrire
+                  <button type="button" disabled className="px-4 py-2 rounded-[10px] bg-primary/50 text-white/70 font-medium cursor-not-allowed text-sm">
+                    Bientôt disponible
                   </button>
                 </div>
               </div>
@@ -142,10 +142,15 @@ export default function WebinarsPage() {
             {replays.map((replay) => (
               <div
                 key={replay.title}
-                className="border border-border rounded-[14px] p-6 bg-card hover:border-[#7C3AED]/30 transition-all duration-300 hover:shadow-lg hover:shadow-[#7C3AED]/5 cursor-pointer group"
+                className="border border-border rounded-[14px] p-6 bg-card transition-all duration-300 opacity-70"
               >
-                <div className="w-12 h-12 rounded-[10px] bg-[#7C3AED]/10 flex items-center justify-center mb-4 group-hover:bg-[#7C3AED]/20 transition-colors">
-                  <Play className="w-6 h-6 text-[#7C3AED]" />
+                <div className="flex items-start justify-between mb-4">
+                  <div className="w-12 h-12 rounded-[10px] bg-[#7C3AED]/10 flex items-center justify-center">
+                    <Play className="w-6 h-6 text-[#7C3AED]" />
+                  </div>
+                  <span className="text-xs px-2 py-1 rounded-full bg-muted text-muted-foreground font-medium">
+                    Bientot
+                  </span>
                 </div>
                 <h3 className="text-lg font-semibold mb-2">{replay.title}</h3>
                 <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
@@ -179,8 +184,8 @@ export default function WebinarsPage() {
                 placeholder="votre@email.fr"
                 className="flex-1 px-4 py-3 rounded-[10px] border border-border bg-background focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50"
               />
-              <button className="px-6 py-3 rounded-[10px] bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-medium transition-colors whitespace-nowrap">
-                S'inscrire
+              <button type="button" disabled className="px-6 py-3 rounded-[10px] bg-primary/50 text-white/70 font-medium cursor-not-allowed whitespace-nowrap">
+                Bientôt disponible
               </button>
             </div>
           </div>

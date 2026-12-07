@@ -118,11 +118,17 @@ export default function BlogPage() {
             {articles.map((article, i) => (
               <article
                 key={i}
-                className="group bg-card/80 backdrop-blur-sm border border-border rounded-[14px] overflow-hidden hover:border-[#7C3AED] hover:shadow-lg hover:shadow-[#7C3AED]/10 transition-all cursor-pointer"
+                className="group bg-card/80 backdrop-blur-sm border border-border rounded-[14px] overflow-hidden transition-all"
               >
                 {/* Image placeholder avec gradient */}
                 <div className={`h-48 bg-gradient-to-br ${article.gradient} relative overflow-hidden`}>
                   <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMC41IiBvcGFjaXR5PSIwLjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiLz48L3N2Zz4=')] opacity-30" />
+                  {/* Badge "Bientot" */}
+                  <div className="absolute top-4 right-4">
+                    <span className="px-3 py-1.5 text-xs font-medium bg-white/95 backdrop-blur-sm text-[#4E525A] rounded-full border border-white/40">
+                      Bientot
+                    </span>
+                  </div>
                 </div>
 
                 <div className="p-6">
@@ -139,7 +145,7 @@ export default function BlogPage() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-[#7C3AED] transition-colors">
+                  <h3 className="text-xl font-bold text-foreground mb-3">
                     {article.title}
                   </h3>
 
@@ -148,8 +154,8 @@ export default function BlogPage() {
                     {article.excerpt}
                   </p>
 
-                  {/* Read more link */}
-                  <div className="flex items-center gap-2 text-[#7C3AED] font-medium group-hover:gap-3 transition-all">
+                  {/* Read more link - disabled */}
+                  <div className="flex items-center gap-2 text-muted-foreground/50 font-medium">
                     <span>Lire l&apos;article</span>
                     <ArrowRight className="w-4 h-4" />
                   </div>
@@ -179,14 +185,15 @@ export default function BlogPage() {
                 <input
                   type="email"
                   placeholder="votre@email.com"
-                  className="w-full px-4 py-3 rounded-[10px] text-foreground bg-white border-0 focus:outline-none focus:ring-2 focus:ring-white/50"
+                  className="w-full px-4 py-3 rounded-[10px] text-gray-900 bg-white border-0 focus:outline-none focus:ring-2 focus:ring-white/50"
                   aria-label="Adresse email"
                 />
                 <button
                   type="button"
-                  className="w-full sm:w-auto px-6 py-3 text-base font-semibold text-[#7C3AED] bg-white rounded-[10px] shadow-xl hover:shadow-2xl transition-all active:scale-95 whitespace-nowrap"
+                  disabled
+                  className="w-full sm:w-auto px-6 py-3 text-base font-semibold text-white/70 bg-white/50 rounded-[10px] cursor-not-allowed whitespace-nowrap"
                 >
-                  S&apos;inscrire
+                  Bientôt disponible
                 </button>
               </div>
             </div>

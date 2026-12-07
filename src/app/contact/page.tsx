@@ -124,10 +124,11 @@ export default function ContactPage() {
               </div>
 
               <button
-                type="submit"
-                className="w-full md:w-auto px-8 py-4 text-base font-semibold text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-all shadow-lg shadow-[#7C3AED]/30"
+                type="button"
+                disabled
+                className="w-full md:w-auto px-8 py-4 text-base font-semibold text-white/70 bg-primary/50 rounded-[10px] cursor-not-allowed"
               >
-                Envoyer le message
+                Bientôt disponible
               </button>
             </form>
           </div>

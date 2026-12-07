@@ -136,7 +136,7 @@ function IntegrationCard({ integration }: { integration: Integration }) {
   const isComingSoon = integration.status === 'coming'
 
   return (
-    <div className={`group relative p-6 rounded-[14px] border border-border bg-card transition-all duration-200 ${!isComingSoon ? 'hover:-translate-y-1 hover:shadow-lg hover:border-primary/20 cursor-pointer' : 'opacity-70'}`}>
+    <div className={`group relative p-6 rounded-[14px] border border-border bg-card transition-all duration-200 ${!isComingSoon ? 'hover:-translate-y-1 hover:shadow-lg hover:border-[#7C3AED]/20 cursor-pointer' : 'opacity-70'}`}>
       <div className="flex items-start gap-4">
         <div className="w-12 h-12 rounded-[10px] bg-muted flex items-center justify-center overflow-hidden">
           {integration.logo ? (
@@ -164,7 +164,7 @@ function IntegrationCard({ integration }: { integration: Integration }) {
           <div className="flex items-center gap-2">
             <h3 className="font-semibold text-foreground">{integration.name}</h3>
             {isComingSoon && (
-              <span className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-[#7C3AED]/10 text-[#7C3AED]">
                 Bientot
               </span>
             )}
@@ -189,12 +189,12 @@ export default function IntegrationsPage() {
             <Link href="/pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Tarifs
             </Link>
-            <Link href="/login" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+            <Link href="/auth/login" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Connexion
             </Link>
             <Link
-              href="/register"
-              className="text-sm px-4 py-2 rounded-[10px] bg-primary text-white hover:bg-primary/90 transition-colors"
+              href="/auth/register"
+              className="text-sm px-4 py-2 rounded-[10px] bg-[#7C3AED] text-white hover:bg-[#6D28D9] transition-colors"
             >
               Commencer
             </Link>
@@ -205,13 +205,13 @@ export default function IntegrationsPage() {
       <main>
         <section className="py-20 text-center">
           <div className="max-w-4xl mx-auto px-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#7C3AED]/10 text-[#7C3AED] text-sm mb-6">
               <Zap className="w-4 h-4" />
               <span>50+ integrations disponibles</span>
             </div>
             <h1 className="text-[36px] sm:text-[48px] font-bold text-foreground leading-[1.1] tracking-[-0.02em]">
               Connectez vos outils
-              <span className="text-primary italic"> preferes</span>
+              <span className="text-[#7C3AED] italic"> preferes</span>
             </h1>
             <p className="text-lg text-muted-foreground mt-6 max-w-2xl mx-auto">
               urcrm s'integre avec les outils que vous utilisez deja.
@@ -224,8 +224,8 @@ export default function IntegrationsPage() {
           <section key={category.title} className="py-16 border-t border-border">
             <div className="max-w-6xl mx-auto px-6">
               <div className="flex items-center gap-4 mb-8">
-                <div className="w-12 h-12 rounded-[14px] bg-primary/10 flex items-center justify-center">
-                  <category.icon className="w-6 h-6 text-primary" />
+                <div className="w-12 h-12 rounded-[14px] bg-[#7C3AED]/10 flex items-center justify-center">
+                  <category.icon className="w-6 h-6 text-[#7C3AED]" />
                 </div>
                 <div>
                   <h2 className="text-2xl font-bold text-foreground">{category.title}</h2>
@@ -244,8 +244,8 @@ export default function IntegrationsPage() {
         <section className="py-20 border-t border-border">
           <div className="max-w-6xl mx-auto px-6">
             <div className="flex items-center gap-4 mb-8">
-              <div className="w-12 h-12 rounded-[14px] bg-primary/10 flex items-center justify-center">
-                <Webhook className="w-6 h-6 text-primary" />
+              <div className="w-12 h-12 rounded-[14px] bg-[#7C3AED]/10 flex items-center justify-center">
+                <Webhook className="w-6 h-6 text-[#7C3AED]" />
               </div>
               <div>
                 <h2 className="text-2xl font-bold text-foreground">API & Webhooks</h2>
@@ -254,30 +254,30 @@ export default function IntegrationsPage() {
             </div>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="p-8 rounded-[14px] border border-border bg-card">
-                <Code2 className="w-8 h-8 text-primary mb-4" />
+                <Code2 className="w-8 h-8 text-[#7C3AED] mb-4" />
                 <h3 className="text-xl font-semibold text-foreground mb-2">API REST</h3>
                 <p className="text-muted-foreground mb-4">
                   API complete pour acceder a toutes vos donnees : leads, entreprises, activites, utilisateurs.
                   Documentation OpenAPI disponible.
                 </p>
                 <Link
-                  href="/docs/api"
-                  className="inline-flex items-center gap-2 text-primary hover:underline"
+                  href="/docs"
+                  className="inline-flex items-center gap-2 text-[#7C3AED] hover:underline"
                 >
                   Voir la documentation
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
               <div className="p-8 rounded-[14px] border border-border bg-card">
-                <Webhook className="w-8 h-8 text-primary mb-4" />
+                <Webhook className="w-8 h-8 text-[#7C3AED] mb-4" />
                 <h3 className="text-xl font-semibold text-foreground mb-2">Webhooks</h3>
                 <p className="text-muted-foreground mb-4">
                   Recevez des notifications en temps reel sur les evenements : nouveau lead,
                   changement de statut, enrichissement complete.
                 </p>
                 <Link
-                  href="/docs/webhooks"
-                  className="inline-flex items-center gap-2 text-primary hover:underline"
+                  href="/docs"
+                  className="inline-flex items-center gap-2 text-[#7C3AED] hover:underline"
                 >
                   Configurer les webhooks
                   <ArrowRight className="w-4 h-4" />
@@ -298,7 +298,7 @@ export default function IntegrationsPage() {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-[10px] bg-primary text-white hover:bg-primary/90 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-[10px] bg-[#7C3AED] text-white hover:bg-[#6D28D9] transition-colors"
             >
               Demander une integration
               <ArrowRight className="w-4 h-4" />

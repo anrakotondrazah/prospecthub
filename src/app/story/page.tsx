@@ -27,7 +27,7 @@ export default function StoryPage() {
                 Carrières
               </Link>
               <Link
-                href="/register"
+                href="/auth/register"
                 className="px-4 py-2 bg-primary text-white text-sm font-medium rounded-[10px] hover:bg-primary/90 transition-colors"
               >
                 Essayer gratuitement
@@ -186,7 +186,7 @@ export default function StoryPage() {
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <Link
-                href="/register"
+                href="/auth/register"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-card text-primary font-medium rounded-[10px] border-2 border-primary hover:bg-primary/5 transition-colors"
               >
                 Essayer gratuitement

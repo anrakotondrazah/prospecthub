@@ -71,8 +71,8 @@ export default function UseCasesPage() {
               </p>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center mt-0.5">
-                    <Calendar className="w-4 h-4 text-primary" />
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#7C3AED]/10 flex items-center justify-center mt-0.5">
+                    <Calendar className="w-4 h-4 text-[#7C3AED]" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Gain de temps considérable</h3>
@@ -93,8 +93,8 @@ export default function UseCasesPage() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center mt-0.5">
-                    <Users className="w-4 h-4 text-primary" />
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#7C3AED]/10 flex items-center justify-center mt-0.5">
+                    <Users className="w-4 h-4 text-[#7C3AED]" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Centralisation des informations</h3>
@@ -125,8 +125,8 @@ export default function UseCasesPage() {
               </p>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center mt-0.5">
-                    <Target className="w-4 h-4 text-primary" />
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#7C3AED]/10 flex items-center justify-center mt-0.5">
+                    <Target className="w-4 h-4 text-[#7C3AED]" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Meilleur taux de contact</h3>
@@ -136,8 +136,8 @@ export default function UseCasesPage() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center mt-0.5">
-                    <Phone className="w-4 h-4 text-primary" />
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#7C3AED]/10 flex items-center justify-center mt-0.5">
+                    <Phone className="w-4 h-4 text-[#7C3AED]" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Historique complet</h3>
@@ -147,8 +147,8 @@ export default function UseCasesPage() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center mt-0.5">
-                    <PieChart className="w-4 h-4 text-primary" />
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#7C3AED]/10 flex items-center justify-center mt-0.5">
+                    <PieChart className="w-4 h-4 text-[#7C3AED]" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Scoring automatique</h3>
@@ -181,10 +181,10 @@ export default function UseCasesPage() {
               return (
                 <div
                   key={index}
-                  className="bg-background border border-border rounded-[14px] p-6 hover:border-primary/50 transition-colors group"
+                  className="bg-background border border-border rounded-[14px] p-6 hover:border-[#7C3AED]/50 transition-colors group"
                 >
-                  <div className="w-12 h-12 rounded-[10px] bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                    <Icon className="w-6 h-6 text-primary" />
+                  <div className="w-12 h-12 rounded-[10px] bg-[#7C3AED]/10 flex items-center justify-center mb-4 group-hover:bg-[#7C3AED]/20 transition-colors">
+                    <Icon className="w-6 h-6 text-[#7C3AED]" />
                   </div>
                   <h3 className="text-[20px] font-semibold text-foreground mb-2">
                     {profession.title}
@@ -211,13 +211,13 @@ export default function UseCasesPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center px-6 py-3 bg-primary hover:bg-primary-hover text-white font-medium rounded-[10px] transition-colors"
+              className="inline-flex items-center justify-center px-6 py-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-medium rounded-[10px] transition-colors"
             >
               Contactez-nous
             </Link>
             <Link
               href="/demo"
-              className="inline-flex items-center justify-center px-6 py-3 border border-border hover:border-primary/50 text-foreground font-medium rounded-[10px] transition-colors"
+              className="inline-flex items-center justify-center px-6 py-3 border border-border hover:border-[#7C3AED]/50 text-foreground font-medium rounded-[10px] transition-colors"
             >
               Demander une démo
             </Link>

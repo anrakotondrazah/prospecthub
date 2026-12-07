@@ -94,10 +94,11 @@ export default function NewsletterPage() {
               </div>
 
               <button
-                type="submit"
-                className="w-full px-8 py-4 text-base font-semibold text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-all shadow-lg shadow-[#7C3AED]/30"
+                type="button"
+                disabled
+                className="w-full px-8 py-4 text-base font-semibold text-white/70 bg-primary/50 rounded-[10px] cursor-not-allowed"
               >
-                S&apos;inscrire
+                Bientôt disponible
               </button>
 
               <p className="text-xs text-center text-[#4E525A] dark:text-[#9BA0A6]">
@@ -239,7 +240,7 @@ export default function NewsletterPage() {
             ].map((article, idx) => (
               <Link
                 key={idx}
-                href={`/blog/${article.slug}`}
+                href="/blog"
                 className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-6 hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-all hover:shadow-lg hover:shadow-[#7C3AED]/10"
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />

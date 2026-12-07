@@ -137,10 +137,11 @@ export default function GuidesPage() {
                   {/* Download button */}
                   <button
                     type="button"
-                    className="w-full flex items-center justify-center gap-2 px-6 py-3 text-base font-semibold text-white bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] shadow-lg shadow-[#7C3AED]/20 hover:shadow-xl hover:shadow-[#7C3AED]/30 transition-all active:scale-95"
+                    disabled
+                    className="w-full flex items-center justify-center gap-2 px-6 py-3 text-base font-semibold text-muted-foreground bg-muted/50 rounded-[10px] border border-border cursor-not-allowed opacity-60"
                   >
                     <Download className="w-5 h-5" />
-                    <span>Télécharger</span>
+                    <span>Bientot disponible</span>
                   </button>
                 </div>
               )

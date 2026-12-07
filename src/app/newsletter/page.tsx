@@ -238,33 +238,30 @@ export default function NewsletterPage() {
                 slug: 'guide-prospection-multicanal',
               },
             ].map((article, idx) => (
-              <Link
+              <div
                 key={idx}
-                href="/blog"
-                className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-6 hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-all hover:shadow-lg hover:shadow-[#7C3AED]/10"
+                className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-6 opacity-70"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                <div className="absolute top-3 right-3 px-2 py-1 rounded-full bg-[#7C3AED]/10 text-[#7C3AED] text-xs font-medium">
+                  Bientot
+                </div>
 
                 <div className="relative">
                   <div className="flex items-center gap-2 text-xs text-[#4E525A] dark:text-[#9BA0A6] mb-3">
                     <Clock className="w-4 h-4" />
                     {article.date}
                   </div>
-                  <h3 className="text-xl font-semibold text-[#0D0F14] dark:text-white mb-3 group-hover:text-[#7C3AED] transition-colors">
+                  <h3 className="text-xl font-semibold text-[#0D0F14] dark:text-white mb-3">
                     {article.title}
                   </h3>
                   <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6] mb-4">
                     {article.excerpt}
                   </p>
-                  <span className="inline-flex items-center gap-2 text-sm font-medium text-[#7C3AED]">
-                    Lire l&apos;article
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
+                  <span className="inline-flex items-center gap-2 text-sm font-medium text-[#4E525A]">
+                    Bientot disponible
                   </span>
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
 

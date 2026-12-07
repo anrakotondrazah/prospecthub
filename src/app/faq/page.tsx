@@ -1,86 +1,69 @@
 'use client'
 
 import Link from 'next/link'
+import { Logo, LogoText } from '@/components/ui/Logo'
 import { useState } from 'react'
-import { Logo } from '@/components/ui/Logo'
-import { Mascot } from '@/components/ui/Mascot'
 
 const faqs = [
   {
-    category: 'General',
-    questions: [
-      {
-        q: 'Qu\'est-ce que urcrm ?',
-        a: 'urcrm est une plateforme de prospection B2B qui vous donne acces a une base de +50 000 entreprises francaises verifiees. Vous pouvez rechercher, filtrer et reveler les coordonnees de vos prospects avec un systeme de credits.',
-      },
-      {
-        q: 'Comment fonctionne le systeme de credits ?',
-        a: 'Chaque fois que vous revelez les coordonnees completes d\'une entreprise (email, telephone, dirigeants), vous utilisez 1 credit. Les credits sont inclus dans votre abonnement mensuel et ne sont pas reportables.',
-      },
-      {
-        q: 'D\'ou viennent vos donnees ?',
-        a: 'Nos donnees proviennent de sources publiques officielles (registres des entreprises, annonces legales) et de partenaires certifies. Chaque fiche affiche sa date de derniere verification.',
-      },
-    ],
+    question: 'Comment importer mes contacts existants ?',
+    answer: 'Vous pouvez importer vos contacts de plusieurs façons : via un fichier CSV/Excel, en vous connectant directement à Gmail, Outlook ou LinkedIn, ou en utilisant notre API. Le processus d\'import détecte automatiquement les doublons et enrichit les données manquantes.',
   },
   {
-    category: 'Abonnements',
-    questions: [
-      {
-        q: 'Puis-je essayer gratuitement ?',
-        a: 'Oui ! Le plan Free vous donne acces a 50 leads par mois gratuitement, sans engagement et sans carte bancaire.',
-      },
-      {
-        q: 'Comment changer de formule ?',
-        a: 'Vous pouvez upgrader ou downgrader a tout moment depuis votre espace Parametres > Abonnement. Les changements prennent effet immediatement.',
-      },
-      {
-        q: 'Proposez-vous des tarifs pour les grandes equipes ?',
-        a: 'Oui, le plan Business inclut des utilisateurs illimites et des fonctionnalites avancees (SSO, API dediee). Contactez-nous pour un devis personnalise.',
-      },
-    ],
+    question: 'Quelle est la différence entre un lead et une opportunité ?',
+    answer: 'Un lead est un contact potentiel qui n\'a pas encore manifesté d\'intérêt commercial concret. Une opportunité (deal) est un lead qualifié qui entre dans votre pipeline de vente avec une valeur estimée et une probabilité de conversion. urcrm facilite la conversion automatique des leads en opportunités selon vos critères.',
   },
   {
-    category: 'Securite & Donnees',
-    questions: [
-      {
-        q: 'Mes donnees sont-elles securisees ?',
-        a: 'Absolument. Vos donnees sont hebergees en France sur des serveurs certifies ISO 27001. Nous utilisons le chiffrement bout-en-bout et l\'isolation complete entre organisations (RLS PostgreSQL).',
-      },
-      {
-        q: 'Etes-vous conforme RGPD ?',
-        a: 'Oui, urcrm est 100% conforme RGPD. Nous ne traitons que des donnees d\'entreprises (B2B) issues de sources publiques. Vous pouvez exercer vos droits a tout moment.',
-      },
-      {
-        q: 'Comment supprimer mon compte ?',
-        a: 'Pour supprimer votre compte, contactez notre equipe support via la page Contact. Nous traiterons votre demande sous 48h et vos donnees seront effacees sous 30 jours conformement a notre politique de retention.',
-      },
-    ],
+    question: 'Comment fonctionne l\'enrichissement automatique des données ?',
+    answer: 'urcrm utilise plusieurs sources de données publiques et privées (SIRENE, Pappers, LinkedIn, Google Places) pour compléter automatiquement les informations de vos prospects : raison sociale, SIRET, effectif, chiffre d\'affaires, secteur d\'activité, et coordonnées de contact.',
   },
   {
-    category: 'Technique',
-    questions: [
-      {
-        q: 'urcrm propose-t-il une API ?',
-        a: 'Oui, notre API REST permet d\'integrer urcrm a vos outils existants (CRM, automatisation). Disponible sur les plans Pro et Business.',
-      },
-      {
-        q: 'Quelles integrations sont disponibles ?',
-        a: 'urcrm s\'integre nativement avec Zapier, n8n, et propose des webhooks pour vos workflows personnalises. D\'autres integrations arrivent bientot.',
-      },
-      {
-        q: 'L\'application est-elle disponible sur mobile ?',
-        a: 'urcrm est une application web responsive, accessible depuis n\'importe quel navigateur mobile. Une application native est prevue pour 2027.',
-      },
-    ],
+    question: 'Puis-je personnaliser mes campagnes d\'emailing ?',
+    answer: 'Absolument. urcrm propose un éditeur visuel de templates, des variables de personnalisation dynamiques (nom, entreprise, secteur, etc.), des tests A/B, et des règles d\'envoi intelligentes basées sur le comportement des destinataires (ouverture, clic, réponse).',
+  },
+  {
+    question: 'Combien d\'utilisateurs peuvent accéder à mon compte ?',
+    answer: 'Le nombre d\'utilisateurs dépend de votre offre. L\'offre Free permet 2 utilisateurs, Pro jusqu\'à 5, et Business offre un nombre illimité. Vous pouvez gérer finement les permissions de chaque utilisateur (lecture, écriture, admin) par module.',
+  },
+  {
+    question: 'Mes données sont-elles sécurisées et conformes au RGPD ?',
+    answer: 'Oui, urcrm est 100% conforme RGPD. Vos données sont hébergées en Europe (France), chiffrées au repos et en transit (AES-256 + TLS 1.3), sauvegardées quotidiennement, et vous gardez le contrôle total avec des exports à la demande et la suppression définitive à tout moment.',
+  },
+  {
+    question: 'Comment fonctionnent les workflows d\'automatisation ?',
+    answer: 'Les workflows permettent d\'automatiser vos processus répétitifs : envoi d\'emails de suivi, création de tâches, notifications Slack, mise à jour de statuts, scoring de leads, etc. Vous configurez des déclencheurs (nouveau lead, email ouvert, deal gagné) et des actions consécutives sans coder.',
+  },
+  {
+    question: 'Puis-je intégrer urcrm avec mes outils existants ?',
+    answer: 'urcrm s\'intègre nativement avec Gmail, Google Calendar, Outlook, LinkedIn, Slack, Zapier, Make, et propose une API REST complète pour toute intégration personnalisée. De nouvelles intégrations sont ajoutées chaque mois selon les demandes des utilisateurs.',
+  },
+  {
+    question: 'Comment est calculé le scoring des leads ?',
+    answer: 'Le scoring combine des critères démographiques (taille entreprise, secteur, localisation) et comportementaux (ouverture d\'emails, visites site, téléchargements). Vous pouvez personnaliser la pondération de chaque critère et définir vos propres règles de scoring adaptées à votre business.',
+  },
+  {
+    question: 'Que se passe-t-il si je dépasse ma limite de contacts ?',
+    answer: 'Vous recevez une alerte à 80% et 95% de votre quota. À 100%, vous pouvez toujours accéder à vos données en lecture, mais l\'ajout de nouveaux contacts est bloqué. Vous pouvez alors nettoyer votre base, archiver des contacts inactifs, ou passer à l\'offre supérieure en un clic.',
+  },
+  {
+    question: 'Comment fonctionne la période d\'essai gratuite ?',
+    answer: '14 jours d\'essai complet sans carte bancaire. Accès à toutes les fonctionnalités Pro, import illimité, support prioritaire. À la fin de l\'essai, choisissez votre offre ou repassez au plan gratuit. Vos données sont conservées dans tous les cas.',
+  },
+  {
+    question: 'Puis-je annuler mon abonnement à tout moment ?',
+    answer: 'Oui, sans engagement. Pour annuler, contactez notre support ou envoyez un email à support@prospecthub.fr. En cas d\'abonnement annuel, vous bénéficiez du service jusqu\'à la fin de la période payée. Vous pouvez exporter toutes vos données avant ou après l\'annulation au format CSV ou via l\'API.',
+  },
+  {
+    question: 'Comment migrer depuis mon CRM actuel vers urcrm ?',
+    answer: 'Notre équipe vous accompagne gratuitement dans la migration : import des contacts, deals, et historique, mapping des champs personnalisés, configuration des pipelines et workflows. Comptez 2-3 jours pour une migration complète selon le volume de données. Support dédié inclus.',
   },
 ]
 
 export default function FAQPage() {
-  const [openItems, setOpenItems] = useState<Record<string, boolean>>({})
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
 
-  const toggleItem = (key: string) => {
-    setOpenItems(prev => ({ ...prev, [key]: !prev[key] }))
+  const toggleQuestion = (index: number) => {
+    setOpenIndex(openIndex === index ? null : index)
   }
 
   return (
@@ -88,15 +71,27 @@ export default function FAQPage() {
       {/* Navigation */}
       <nav className="sticky top-0 z-50 h-[72px] border-b border-[#E2E4E6] dark:border-[#2D3039] bg-white/98 dark:bg-[#0D0F14]/98 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
-            <Logo size="md" />
-            <span className="text-xl font-semibold text-[#0D0F14] dark:text-white">urcrm</span>
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] rounded-[10px] flex items-center justify-center shadow-lg shadow-[#7C3AED]/20 group-hover:shadow-xl group-hover:shadow-[#7C3AED]/30 transition-all duration-300">
+              <Logo size="sm" color="white" animated />
+            </div>
+            <div className="flex flex-col">
+              <LogoText className="text-xl" />
+              <span className="text-[9px] text-[#6B7280] dark:text-[#8B949E] tracking-wide">Our CRM is Your CRM.</span>
+            </div>
           </Link>
-          <div className="flex items-center gap-3">
-            <Link href="/auth/login" className="px-4 py-2 text-sm font-medium text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
+
+          <div className="hidden sm:flex items-center gap-3">
+            <Link
+              href="/auth/login"
+              className="px-4 py-2 text-sm font-medium text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors"
+            >
               Connexion
             </Link>
-            <Link href="/auth/register" className="px-4 py-2 text-sm font-medium text-white bg-[#17191F] dark:bg-white dark:text-[#17191F] rounded-[10px] hover:bg-[#2D3039] dark:hover:bg-[#E2E4E6] transition-colors">
+            <Link
+              href="/auth/register"
+              className="px-4 py-2 text-sm font-medium text-white bg-[#17191F] dark:bg-white dark:text-[#17191F] rounded-[10px] hover:bg-[#2D3039] dark:hover:bg-[#E2E4E6] transition-colors"
+            >
               Commencer
             </Link>
           </div>
@@ -104,90 +99,83 @@ export default function FAQPage() {
       </nav>
 
       {/* Hero */}
-      <section className="pt-20 pb-16 px-6 relative overflow-hidden">
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 hidden xl:block opacity-80">
-          <Mascot type="faq" size="xl" />
-        </div>
-        <div className="max-w-4xl mx-auto text-center relative">
+      <section className="pt-20 pb-16 px-6">
+        <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-[48px] md:text-[56px] font-bold text-[#0D0F14] dark:text-white leading-[1.1] tracking-[-0.02em] mb-6">
-            Questions frequentes
+            Questions fréquentes
           </h1>
           <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl mx-auto leading-relaxed">
-            Trouvez rapidement les reponses a vos questions.
+            Trouvez rapidement des réponses à vos questions
           </p>
         </div>
       </section>
 
-      {/* FAQ Content */}
+      {/* FAQ Accordion */}
       <section className="pb-24 px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="space-y-8">
-            {faqs.map((category, ci) => (
-              <div key={ci} className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8">
-                <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-6">
-                  {category.category}
-                </h2>
-                <div className="space-y-4">
-                  {category.questions.map((item, qi) => {
-                    const key = `${ci}-${qi}`
-                    const isOpen = openItems[key]
-                    return (
-                      <div key={qi} className="border-b border-[#E2E4E6] dark:border-[#2D3039] last:border-0 pb-4 last:pb-0">
-                        <button
-                          onClick={() => toggleItem(key)}
-                          className="w-full flex items-center justify-between text-left py-2 group"
-                          aria-expanded={isOpen}
-                        >
-                          <span className="font-medium text-[#0D0F14] dark:text-white group-hover:text-[#7C3AED] transition-colors">
-                            {item.q}
-                          </span>
-                          <svg
-                            width="20"
-                            height="20"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            className={`text-[#4E525A] transition-transform ${isOpen ? 'rotate-180' : ''}`}
-                          >
-                            <polyline points="6 9 12 15 18 9" />
-                          </svg>
-                        </button>
-                        {isOpen && (
-                          <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed mt-2 pl-0">
-                            {item.a}
-                          </p>
-                        )}
-                      </div>
-                    )
-                  })}
+        <div className="max-w-3xl mx-auto">
+          <div className="space-y-4">
+            {faqs.map((faq, index) => (
+              <div
+                key={index}
+                className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm overflow-hidden transition-all"
+              >
+                <button
+                  onClick={() => toggleQuestion(index)}
+                  className="w-full flex items-center justify-between p-6 text-left hover:bg-[#F5F7F9] dark:hover:bg-[#0D0F14] transition-colors"
+                  aria-expanded={openIndex === index}
+                >
+                  <span className="text-lg font-semibold text-[#0D0F14] dark:text-white pr-4">
+                    {faq.question}
+                  </span>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className={`flex-shrink-0 text-[#7C3AED] transition-transform duration-200 ${
+                      openIndex === index ? 'rotate-180' : ''
+                    }`}
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+
+                <div
+                  className={`transition-all duration-200 ease-in-out ${
+                    openIndex === index ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'
+                  } overflow-hidden`}
+                  aria-hidden={openIndex !== index}
+                >
+                  <div className="px-6 pb-6">
+                    <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </div>
                 </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* CTA */}
-      <section className="pb-24 px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="relative overflow-hidden rounded-[20px] border border-[#E2E4E6] dark:border-[#2D3039] bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] p-12 text-center">
-            <div className="absolute inset-0 bg-white/5 backdrop-blur-sm" />
-            <div className="relative">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Vous n&apos;avez pas trouve votre reponse ?
-              </h2>
-              <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-                Notre equipe support est la pour vous aider.
-              </p>
-              <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#7C3AED] bg-white rounded-[10px] hover:bg-[#F5F7F9] transition-all shadow-lg">
-                Nous contacter
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </Link>
-            </div>
+          {/* Contact CTA */}
+          <div className="mt-12 rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 text-center">
+            <h3 className="text-xl font-semibold text-[#0D0F14] dark:text-white mb-3">
+              Vous ne trouvez pas votre réponse ?
+            </h3>
+            <p className="text-[#4E525A] dark:text-[#9BA0A6] mb-6">
+              Notre équipe support est là pour vous aider
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#7C3AED] hover:bg-[#6D28D9] rounded-[10px] transition-colors"
+            >
+              Contacter le support
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </Link>
           </div>
         </div>
       </section>
@@ -197,34 +185,75 @@ export default function FAQPage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
+              <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">Produit</h4>
+              <ul className="space-y-2">
+                <li>
+                  <Link href="/#features" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
+                    Fonctionnalités
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#pricing" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
+                    Tarifs
+                  </Link>
+                </li>
+              </ul>
+            </div>
+            <div>
               <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">Ressources</h4>
               <ul className="space-y-2">
-                <li><Link href="/help" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">Centre d&apos;aide</Link></li>
-                <li><Link href="/docs" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">Documentation</Link></li>
-                <li><Link href="/faq" className="text-sm text-[#7C3AED] font-medium">FAQ</Link></li>
+                <li>
+                  <Link href="/docs" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
+                    Documentation
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/faq" className="text-sm text-[#7C3AED] font-medium">
+                    FAQ
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/help" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
+                    Centre d&apos;aide
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/status" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
+                    Statut des services
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">Entreprise</h4>
+              <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">Légal</h4>
               <ul className="space-y-2">
-                <li><Link href="/about" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">A propos</Link></li>
-                <li><Link href="/contact" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">Contact</Link></li>
+                <li>
+                  <Link href="/terms" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
+                    CGU
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/privacy" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
+                    Confidentialité
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">Legal</h4>
+              <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">Support</h4>
               <ul className="space-y-2">
-                <li><Link href="/legal" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">Mentions legales</Link></li>
-                <li><Link href="/privacy" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">Confidentialite</Link></li>
+                <li>
+                  <Link href="/contact" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
+                    Contact
+                  </Link>
+                </li>
               </ul>
-            </div>
-            <div>
-              <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">urcrm</h4>
-              <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6]">La solution de prospection B2B pour PME francaises.</p>
             </div>
           </div>
           <div className="pt-8 border-t border-[#E2E4E6] dark:border-[#2D3039]">
-            <p className="text-sm text-[#9BA0A6] text-center">© 2026 urcrm. Tous droits reserves.</p>
+            <p className="text-sm text-[#9BA0A6] dark:text-[#4E525A] text-center">
+              © 2026 urcrm. Tous droits réservés.
+            </p>
           </div>
         </div>
       </footer>

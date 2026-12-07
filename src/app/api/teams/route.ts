@@ -132,6 +132,14 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Validate description length (count Unicode code points, not UTF-16 units)
+    if (description && (typeof description !== 'string' || [...description].length > 500)) {
+      return NextResponse.json(
+        { success: false, message: 'Description trop longue (max 500 caracteres)' },
+        { status: 400 }
+      )
+    }
+
     // Validate manager_id if provided (must be in same organization)
     if (manager_id) {
       const { data: manager, error: managerError } = await supabase

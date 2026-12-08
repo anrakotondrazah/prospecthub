@@ -90,7 +90,7 @@ export async function GET(
     const url = new URL(request.url)
     const MAX_LIMIT = 100
     const requestedLimit = parseInt(url.searchParams.get('limit') || '10')
-    const limit = Math.min(Math.max(1, requestedLimit), MAX_LIMIT)
+    const limit = isNaN(requestedLimit) ? 10 : Math.min(Math.max(1, requestedLimit), MAX_LIMIT)
     const since = url.searchParams.get('since') // ISO date
 
     // Validation date ISO si fournie
@@ -121,7 +121,13 @@ export async function GET(
           query = query.gt('created_at', since)
         }
 
-        const { data: leads } = await query
+        const { data: leads, error: leadsError } = await query
+        if (leadsError) {
+          return NextResponse.json(
+            { success: false, message: 'Erreur lors de la recuperation des leads' },
+            { status: 500 }
+          )
+        }
         data = leads || []
         break
       }
@@ -140,7 +146,13 @@ export async function GET(
           query = query.gt('created_at', since)
         }
 
-        const { data: deals } = await query
+        const { data: deals, error: dealsError } = await query
+        if (dealsError) {
+          return NextResponse.json(
+            { success: false, message: 'Erreur lors de la recuperation des deals' },
+            { status: 500 }
+          )
+        }
         data = deals || []
         break
       }
@@ -160,7 +172,13 @@ export async function GET(
           query = query.gt('actual_close_date', since)
         }
 
-        const { data: deals } = await query
+        const { data: deals, error: dealsError } = await query
+        if (dealsError) {
+          return NextResponse.json(
+            { success: false, message: 'Erreur lors de la recuperation des deals' },
+            { status: 500 }
+          )
+        }
         data = deals || []
         break
       }
@@ -181,7 +199,13 @@ export async function GET(
           query = query.gt('actual_close_date', since)
         }
 
-        const { data: deals } = await query
+        const { data: deals, error: dealsError } = await query
+        if (dealsError) {
+          return NextResponse.json(
+            { success: false, message: 'Erreur lors de la recuperation des deals' },
+            { status: 500 }
+          )
+        }
         data = deals || []
         break
       }

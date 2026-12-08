@@ -326,11 +326,16 @@ export default function SlackIntegrationPage() {
    </div>
 
    {/* Save Button */}
-   <SaveButton
-    onClick={handleSave}
-    isSaving={isSaving}
-    saveMessage={saveMessage}
-   />
+   <div className="flex items-center gap-3">
+    <SaveButton onClick={handleSave} disabled={isSaving}>
+     {isSaving ? 'Enregistrement...' : 'Enregistrer'}
+    </SaveButton>
+    {saveMessage && (
+     <span className={`text-sm ${saveMessage.includes('succes') ? 'text-green-600' : 'text-red-600'}`}>
+      {saveMessage}
+     </span>
+    )}
+   </div>
   </div>
  )
 }

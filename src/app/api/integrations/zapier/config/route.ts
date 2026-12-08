@@ -72,12 +72,14 @@ export async function POST(request: Request) {
       enabled: body.enabled || false,
     }
 
-    // Validation basique
-    if (config.apiKey && !config.apiKey.startsWith('zpk_')) {
-      return NextResponse.json(
-        { success: false, message: 'API Key invalide' },
-        { status: 400 }
-      )
+    // Validation basique (skip si API key masquee)
+    if (config.apiKey && config.apiKey !== '••••••••••••••••••••••••••••••••') {
+      if (!config.apiKey.startsWith('zpk_')) {
+        return NextResponse.json(
+          { success: false, message: 'API Key invalide (doit commencer par zpk_)' },
+          { status: 400 }
+        )
+      }
     }
 
     // Verifier si l'integration existe
@@ -101,7 +103,7 @@ export async function POST(request: Request) {
 
     if (existing) {
       // Mettre a jour
-      await supabase
+      const { error: updateError } = await supabase
         .from('integrations')
         .update({
           config: finalConfig,
@@ -109,14 +111,28 @@ export async function POST(request: Request) {
           updated_at: new Date().toISOString(),
         })
         .eq('id', existing.id)
+
+      if (updateError) {
+        return NextResponse.json(
+          { success: false, message: 'Erreur lors de la mise a jour' },
+          { status: 500 }
+        )
+      }
     } else {
       // Creer
-      await supabase.from('integrations').insert({
+      const { error: insertError } = await supabase.from('integrations').insert({
         user_id: user.id,
         type: 'zapier',
         config: finalConfig,
         enabled: config.enabled,
       })
+
+      if (insertError) {
+        return NextResponse.json(
+          { success: false, message: 'Erreur lors de la creation' },
+          { status: 500 }
+        )
+      }
     }
 
     const hasApiKey = !!finalConfig.apiKey

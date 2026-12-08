@@ -48,7 +48,7 @@ const steps = [
  {
   icon: Send,
   title: 'Creez une automation',
-  description: 'Utilisez l\'action "Envoyer en signature" dans vos workflows pour automatiser l\'envoi de documents.',
+  description: 'Configurez des workflows pour automatiser l\'envoi de documents (action "Envoyer en signature" bientot disponible).', 
  },
  {
   icon: BarChart3,

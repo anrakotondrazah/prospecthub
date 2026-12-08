@@ -25,6 +25,12 @@ export interface SlackBlock {
     type: 'mrkdwn' | 'plain_text'
     text: string
   }>
+  elements?: Array<{
+    type: 'mrkdwn' | 'plain_text' | 'image'
+    text?: string
+    image_url?: string
+    alt_text?: string
+  }>
   accessory?: unknown
 }
 

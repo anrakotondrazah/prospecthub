@@ -137,10 +137,12 @@ export class SlackClient {
     if (lead.source) {
       blocks.push({
         type: 'context',
-        text: {
-          type: 'mrkdwn',
-          text: `Source: ${lead.source}`,
-        },
+        elements: [
+          {
+            type: 'mrkdwn',
+            text: `Source: ${lead.source}`,
+          },
+        ],
       })
     }
 

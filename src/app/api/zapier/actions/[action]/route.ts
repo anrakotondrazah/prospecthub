@@ -185,6 +185,23 @@ export async function POST(
           )
         }
 
+        // SECURITE: Verifier que lead_id appartient a l'organisation
+        if (payload.lead_id) {
+          const { data: leadExists, error: leadCheckError } = await supabase
+            .from('leads')
+            .select('id')
+            .eq('id', payload.lead_id)
+            .eq('organization_id', organizationId)
+            .single()
+
+          if (leadCheckError || !leadExists) {
+            return NextResponse.json(
+              { success: false, message: 'Lead non trouve ou acces refuse' },
+              { status: 403 }
+            )
+          }
+        }
+
         const { data: deal, error } = await supabase
           .from('deals')
           .insert({

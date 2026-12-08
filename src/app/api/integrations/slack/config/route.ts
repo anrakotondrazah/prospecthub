@@ -69,21 +69,14 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json()
+    let webhookUrl = body.webhookUrl || ''
     const config: SlackConfig = {
-      webhookUrl: body.webhookUrl || '',
+      webhookUrl,
       channel: body.channel || '#general',
       enabled: body.enabled || false,
     }
 
-    // Validation basique
-    if (config.webhookUrl && !config.webhookUrl.startsWith('https://hooks.slack.com/services/')) {
-      return NextResponse.json(
-        { success: false, message: 'Webhook URL invalide' },
-        { status: 400 }
-      )
-    }
-
-    // Verifier si l'integration existe
+    // Verifier si l'integration existe AVANT validation
     const { data: existing } = await supabase
       .from('integrations')
       .select('id, config')
@@ -91,20 +84,29 @@ export async function POST(request: Request) {
       .eq('type', 'slack')
       .single()
 
-    let finalConfig = config
-
-    // Si le webhook URL est masque, garder l'ancien
-    if (config.webhookUrl === '••••••••••••••••••••••••••••••••' && existing) {
+    // Detecter si l'URL est masquee
+    const isMasked = webhookUrl.startsWith('•') || webhookUrl.includes('•••')
+    
+    // Si masquee et existante, recuperer l'URL reelle
+    if (isMasked && existing) {
       const oldConfig = existing.config as SlackConfig
-      finalConfig = {
-        ...config,
-        webhookUrl: oldConfig.webhookUrl,
-      }
+      webhookUrl = oldConfig.webhookUrl
+      config.webhookUrl = webhookUrl
     }
 
+    // Validation seulement si URL non masquee et fournie
+    if (!isMasked && webhookUrl && !webhookUrl.startsWith('https://hooks.slack.com/services/')) {
+      return NextResponse.json(
+        { success: false, message: 'Webhook URL invalide' },
+        { status: 400 }
+      )
+    }
+
+    const finalConfig = config
+
     if (existing) {
-      // Mettre a jour
-      await supabase
+      // Mettre a jour avec verification d'erreur
+      const { error } = await supabase
         .from('integrations')
         .update({
           config: finalConfig,
@@ -112,14 +114,30 @@ export async function POST(request: Request) {
           updated_at: new Date().toISOString(),
         })
         .eq('id', existing.id)
+
+      if (error) {
+        console.error('[Slack Config POST] Erreur update:', error)
+        return NextResponse.json(
+          { success: false, message: 'Erreur lors de la mise a jour' },
+          { status: 500 }
+        )
+      }
     } else {
-      // Creer
-      await supabase.from('integrations').insert({
+      // Creer avec verification d'erreur
+      const { error } = await supabase.from('integrations').insert({
         user_id: user.id,
         type: 'slack',
         config: finalConfig,
         enabled: config.enabled,
       })
+
+      if (error) {
+        console.error('[Slack Config POST] Erreur insert:', error)
+        return NextResponse.json(
+          { success: false, message: 'Erreur lors de la creation' },
+          { status: 500 }
+        )
+      }
     }
 
     const hasWebhookUrl = !!finalConfig.webhookUrl

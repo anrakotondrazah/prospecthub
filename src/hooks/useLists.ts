@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { ListFilters } from '@/components/lists/ListFiltersEditor'
 
@@ -69,7 +69,12 @@ export function useLists({ organizationId, userId }: UseListsOptions): UseListsR
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
+  // Race condition guard - track current org to avoid stale updates
+  const currentOrgIdRef = useRef(organizationId)
+  currentOrgIdRef.current = organizationId
+
   const fetchLists = useCallback(async () => {
+    const fetchOrgId = organizationId
     setIsLoading(true)
     setError(null)
 
@@ -78,17 +83,25 @@ export function useLists({ organizationId, userId }: UseListsOptions): UseListsR
       const { data, error: fetchError } = await supabase
         .from('lists')
         .select('*')
-        .eq('organization_id', organizationId)
+        .eq('organization_id', fetchOrgId)
         .order('updated_at', { ascending: false })
 
       if (fetchError) throw fetchError
-      setLists(data || [])
+
+      // Only update if org hasn't changed during fetch
+      if (currentOrgIdRef.current === fetchOrgId) {
+        setLists(data || [])
+      }
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Erreur inconnue'
-      console.error('Error fetching lists:', err)
-      setError(message)
+      if (currentOrgIdRef.current === fetchOrgId) {
+        const message = err instanceof Error ? err.message : 'Erreur inconnue'
+        console.error('Error fetching lists:', err)
+        setError(message)
+      }
     } finally {
-      setIsLoading(false)
+      if (currentOrgIdRef.current === fetchOrgId) {
+        setIsLoading(false)
+      }
     }
   }, [organizationId])
 

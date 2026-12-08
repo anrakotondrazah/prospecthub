@@ -68,7 +68,7 @@ export async function GET(
       success: true,
       steps: steps || [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Steps API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -241,7 +241,7 @@ export async function POST(
       success: true,
       step,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Steps API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -384,7 +384,7 @@ export async function PUT(
       success: true,
       steps,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Steps reorder API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

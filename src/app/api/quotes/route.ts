@@ -53,7 +53,7 @@ export async function GET() {
       success: true,
       quotes: quotes || [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Quotes API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -141,7 +141,7 @@ export async function POST(request: NextRequest) {
       success: true,
       quote,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Create quote API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

@@ -142,7 +142,7 @@ export async function GET(request: NextRequest) {
       success: true,
       meetings: meetingsWithAttendees,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Meetings API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -291,7 +291,7 @@ export async function POST(request: NextRequest) {
       success: true,
       meeting,
     }, { status: 201 })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Meetings API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -380,7 +380,7 @@ export async function PATCH(request: NextRequest) {
       success: true,
       meeting,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Meetings API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -445,7 +445,7 @@ export async function DELETE(request: NextRequest) {
       success: true,
       message: 'Rendez-vous supprime',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Meetings API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

@@ -91,7 +91,7 @@ export function useQuotes(organizationId: number | null) {
       if (fetchError) throw fetchError
 
       setQuotes(data || [])
-    } catch (err) {
+    } catch (err: unknown) {
       setError(err instanceof Error ? err : new Error('Failed to fetch quotes'))
     } finally {
       setIsLoading(false)

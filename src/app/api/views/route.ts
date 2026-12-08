@@ -56,7 +56,7 @@ export async function GET(request: Request) {
       success: true,
       views: views || [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Views API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -140,7 +140,7 @@ export async function POST(request: Request) {
       success: true,
       view,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Views API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -210,7 +210,7 @@ export async function DELETE(request: Request) {
       success: true,
       message: 'Vue supprimee',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Views API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

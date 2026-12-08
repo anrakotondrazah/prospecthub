@@ -120,7 +120,7 @@ export async function GET(request: NextRequest) {
         totalPages: Math.ceil((count ?? 0) / limit),
       },
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('WFM sessions GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -216,7 +216,7 @@ export async function POST(request: NextRequest) {
         session_id: session.id, // Alias pour compatibilite
       },
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('WFM sessions POST error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -354,7 +354,7 @@ export async function PATCH(request: NextRequest) {
       message: 'Session fermee',
       session,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('WFM sessions PATCH error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

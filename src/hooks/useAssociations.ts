@@ -45,7 +45,7 @@ export function useAssociations({
       }
 
       setAssociations(data.associations || [])
-    } catch (err) {
+    } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Erreur inconnue')
       setAssociations([])
     } finally {
@@ -80,7 +80,7 @@ export function useAssociations({
       // Refetch to get updated list
       await fetchAssociations()
       return true
-    } catch (err) {
+    } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Erreur inconnue')
       return false
     }
@@ -103,7 +103,7 @@ export function useAssociations({
       // Update local state
       setAssociations(prev => prev.filter(a => a.id !== associationId))
       return true
-    } catch (err) {
+    } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Erreur inconnue')
       return false
     }

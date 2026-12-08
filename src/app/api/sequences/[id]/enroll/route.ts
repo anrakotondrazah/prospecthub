@@ -168,7 +168,7 @@ export async function POST(
       enrollments: insertedEnrollments,
       message: `${insertedEnrollments?.length || 0} lead(s) inscrit(s) avec succes`,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Enroll API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

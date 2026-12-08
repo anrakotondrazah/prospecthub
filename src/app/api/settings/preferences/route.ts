@@ -59,7 +59,7 @@ export async function GET() {
       success: true,
       settings,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Settings API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -176,7 +176,7 @@ export async function PATCH(request: NextRequest) {
       success: true,
       settings: updatedSettings,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Settings API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

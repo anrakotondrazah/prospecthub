@@ -158,7 +158,7 @@ export async function POST(request: Request) {
       credits_spent: cost,
       new_balance: newBalance,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

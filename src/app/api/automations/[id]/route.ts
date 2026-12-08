@@ -138,7 +138,7 @@ export async function GET(
       success: true,
       automation,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Automation API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -241,7 +241,7 @@ export async function PATCH(
       success: true,
       automation,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Automation API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -308,7 +308,7 @@ export async function DELETE(
       success: true,
       message: 'Automation supprimee avec succes',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Automation API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

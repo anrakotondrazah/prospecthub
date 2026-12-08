@@ -5,13 +5,13 @@
  * Les pages enfants sont wrappees dans une section dediee
  */
 export default function SecuritySettingsLayout({
-  children,
+ children,
 }: {
-  children: React.ReactNode
+ children: React.ReactNode
 }) {
-  return (
-    <section className="security-settings">
-      {children}
-    </section>
-  )
+ return (
+  <section className="security-settings">
+   {children}
+  </section>
+ )
 }

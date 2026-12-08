@@ -135,7 +135,7 @@ export async function PUT(
       success: true,
       ticket,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Ticket assign error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

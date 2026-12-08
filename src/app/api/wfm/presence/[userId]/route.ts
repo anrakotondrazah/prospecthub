@@ -189,7 +189,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         totalPages: Math.ceil((count ?? 0) / limit),
       },
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('WFM presence GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

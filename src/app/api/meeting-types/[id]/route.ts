@@ -92,7 +92,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       success: true,
       meeting_type: meetingType,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Meeting type API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -203,7 +203,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
       success: true,
       meeting_type: meetingType,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Meeting type API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -292,7 +292,7 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
       success: true,
       message: 'Type de rendez-vous supprime',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Meeting type API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

@@ -62,7 +62,7 @@ export async function GET() {
       members: members || [],
       currentUserIsOwner: profile.is_owner,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Members API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -142,7 +142,7 @@ export async function POST(request: NextRequest) {
         status: 'pending',
       },
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Members API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

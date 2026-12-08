@@ -103,7 +103,7 @@ export async function PATCH(
       success: true,
       step,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Step API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -176,7 +176,7 @@ export async function DELETE(
       success: true,
       message: 'Etape supprimee avec succes',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Step API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

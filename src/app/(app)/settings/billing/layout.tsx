@@ -3,9 +3,9 @@
  * Server component basique qui rend les children
  */
 export default function BillingLayout({
-  children,
+ children,
 }: {
-  children: React.ReactNode
+ children: React.ReactNode
 }) {
-  return <>{children}</>
+ return <>{children}</>
 }

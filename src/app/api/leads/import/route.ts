@@ -186,7 +186,7 @@ export async function POST(request: Request) {
         insert_errors: insertErrors,
       },
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Import error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

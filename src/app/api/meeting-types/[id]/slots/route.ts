@@ -113,7 +113,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       success: true,
       slots: slots || [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Meeting slots API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -230,7 +230,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       success: true,
       slot,
     }, { status: 201 })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Meeting slots API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -331,7 +331,7 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
       success: true,
       message: 'Creneau supprime',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Meeting slots API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

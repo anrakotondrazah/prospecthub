@@ -49,7 +49,7 @@ export function useProducts(organizationId: number | null) {
       if (currentOrgIdRef.current === organizationId) {
         setProducts(data || [])
       }
-    } catch (err) {
+    } catch (err: unknown) {
       if (currentOrgIdRef.current === organizationId) {
         setError(err instanceof Error ? err : new Error('Failed to fetch products'))
       }

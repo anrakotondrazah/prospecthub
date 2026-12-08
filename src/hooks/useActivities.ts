@@ -101,7 +101,7 @@ export function useActivities(): UseActivitiesReturn {
 
       setActivities(data.activities)
       return data.activities
-    } catch (err) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(message)
       return []
@@ -137,7 +137,7 @@ export function useActivities(): UseActivitiesReturn {
       // Add to activities list
       setActivities(prev => [result.activity, ...prev])
       return result.activity
-    } catch (err) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(message)
       return null
@@ -175,7 +175,7 @@ export function useActivities(): UseActivitiesReturn {
       // Add to activities list
       setActivities(prev => [result.activity, ...prev])
       return result.activity
-    } catch (err) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(message)
       return null
@@ -203,7 +203,7 @@ export function useActivities(): UseActivitiesReturn {
 
       setActivities(prev => [result.activity, ...prev])
       return result.activity
-    } catch (err) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(message)
       return null
@@ -237,7 +237,7 @@ export function useActivities(): UseActivitiesReturn {
         prev.map(a => a.id === id ? result.activity : a)
       )
       return result.activity
-    } catch (err) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(message)
       return null
@@ -264,7 +264,7 @@ export function useActivities(): UseActivitiesReturn {
       // Remove from list
       setActivities(prev => prev.filter(a => a.id !== id))
       return true
-    } catch (err) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(message)
       return false

@@ -396,7 +396,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
           { status: 400 }
         )
     }
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Error in bulk operation:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

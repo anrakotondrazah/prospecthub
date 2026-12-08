@@ -305,7 +305,7 @@ const integrationsSection: SettingsNavSection = {
     {
       id: 'connected-apps',
       label: 'Applications connectees',
-      href: href('integrations', 'marketplace'),
+      href: href('integrations', 'connected-apps'),
       description: 'Voir et gerer les integrations actives',
       icon: 'Boxes',
     },

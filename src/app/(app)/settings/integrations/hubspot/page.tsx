@@ -114,11 +114,6 @@ export default function HubSpotIntegrationPage() {
    return
   }
 
-  if (!config.portalId) {
-   setTestResult({ success: false, message: 'Portal ID requis' })
-   return
-  }
-
   setIsTesting(true)
   setTestResult(null)
 
@@ -366,7 +361,7 @@ export default function HubSpotIntegrationPage() {
 
      <FillButton
       onClick={handleTestConnection}
-      disabled={isTesting || (!config.accessToken && !hasAccessToken) || !config.portalId}
+      disabled={isTesting || (!config.accessToken && !hasAccessToken)}
       className="flex items-center gap-2"
       title="Tester la connexion a HubSpot"
      >

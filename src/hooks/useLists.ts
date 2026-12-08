@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useEffect, useRef } from 'react'
+import { useState, useCallback, useEffect, useRef, useLayoutEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { ListFilters } from '@/components/lists/ListFiltersEditor'
 
@@ -71,7 +71,11 @@ export function useLists({ organizationId, userId }: UseListsOptions): UseListsR
 
   // Race condition guard - track current org to avoid stale updates
   const currentOrgIdRef = useRef(organizationId)
-  currentOrgIdRef.current = organizationId
+
+  // Sync ref in commit phase before fetch effect runs
+  useLayoutEffect(() => {
+    currentOrgIdRef.current = organizationId
+  }, [organizationId])
 
   const fetchLists = useCallback(async () => {
     const fetchOrgId = organizationId

@@ -28,10 +28,14 @@ function verifySlackSignature(
       .update(signatureBaseString)
       .digest('hex')
 
-  return crypto.timingSafeEqual(
-    Buffer.from(mySignature),
-    Buffer.from(signature)
-  )
+  const myBuffer = Buffer.from(mySignature)
+  const sigBuffer = Buffer.from(signature)
+
+  if (myBuffer.length !== sigBuffer.length) {
+    return false
+  }
+
+  return crypto.timingSafeEqual(myBuffer, sigBuffer)
 }
 
 export async function POST(request: NextRequest) {

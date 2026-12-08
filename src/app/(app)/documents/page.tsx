@@ -62,9 +62,9 @@ export default async function DocumentsPage() {
  // Transform to match DocumentItemData type (uploaded_by is an array from Supabase)
  const documents = (rawDocuments?.map((doc: any) => ({
   ...doc,
-  uploaded_by: Array.isArray(doc.uploaded_by) && doc.uploaded_by.length > 0
-   ? doc.uploaded_by[0]
-   : undefined,
+  uploaded_by: Array.isArray(doc.uploaded_by)
+   ? (doc.uploaded_by.length > 0 ? doc.uploaded_by[0] : undefined)
+   : (doc.uploaded_by || undefined),
  })) || []) as DocumentItemData[]
 
  if (documentsError) {

@@ -30,6 +30,9 @@ export function DocumentsPageClient({
  const handleDownload = async (document: DocumentItemData) => {
   try {
    const response = await fetch(document.file_url)
+   if (!response.ok) {
+    throw new Error(`HTTP ${response.status}: ${response.statusText}`)
+   }
    const blob = await response.blob()
    const url = window.URL.createObjectURL(blob)
    const a = window.document.createElement('a')

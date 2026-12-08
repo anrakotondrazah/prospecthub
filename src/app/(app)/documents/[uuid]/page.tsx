@@ -73,9 +73,9 @@ export default async function DocumentDetailPage({ params }: DocumentDetailPageP
  // Transform uploaded_by from array to single object
  const document = {
   ...rawDocument,
-  uploaded_by: Array.isArray(rawDocument.uploaded_by) && rawDocument.uploaded_by.length > 0
-   ? rawDocument.uploaded_by[0]
-   : undefined,
+  uploaded_by: Array.isArray(rawDocument.uploaded_by)
+   ? (rawDocument.uploaded_by.length > 0 ? rawDocument.uploaded_by[0] : undefined)
+   : (rawDocument.uploaded_by || undefined),
  }
 
  return <DocumentDetailClient document={document as never} />

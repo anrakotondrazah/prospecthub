@@ -250,7 +250,7 @@ export function TicketControls({
     </button>
 
     {openDropdown === 'status' && (
-     <div className="absolute z-20 mt-1 w-full bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-lg p-1.5">
+     <div className="absolute z-[var(--z-dropdown)] mt-1 w-full bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-lg p-1.5">
       {STATUS_OPTIONS.map((option) => (
        <button
         key={option.value}
@@ -302,7 +302,7 @@ export function TicketControls({
     </button>
 
     {openDropdown === 'priority' && (
-     <div className="absolute z-20 mt-1 w-full bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-lg p-1.5">
+     <div className="absolute z-[var(--z-dropdown)] mt-1 w-full bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-lg p-1.5">
       {PRIORITY_OPTIONS.map((option) => (
        <button
         key={option.value}
@@ -374,7 +374,7 @@ export function TicketControls({
     </button>
 
     {openDropdown === 'assignee' && (
-     <div className="absolute z-20 mt-1 w-full bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-lg p-1.5 max-h-64 overflow-y-auto">
+     <div className="absolute z-[var(--z-dropdown)] mt-1 w-full bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-lg p-1.5 max-h-64 overflow-y-auto">
       {/* Unassign option */}
       <button
        onClick={() => handleAssigneeChange(null)}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import {
@@ -150,9 +151,13 @@ export default function EmailIntegrationPage() {
        }`}
       >
        <div className="flex items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-[10px] bg-black flex items-center justify-center">
-         <span className="text-white font-bold text-sm">R</span>
-        </div>
+        <Image
+         src="/logos/resend.svg"
+         alt="Resend"
+         width={40}
+         height={40}
+         className="rounded-[10px]"
+        />
         <div>
          <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
           Resend
@@ -199,9 +204,13 @@ export default function EmailIntegrationPage() {
        }`}
       >
        <div className="flex items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-[10px] bg-[#1A82E2] flex items-center justify-center">
-         <span className="text-white font-bold text-sm">SG</span>
-        </div>
+        <Image
+         src="/logos/sendgrid.svg"
+         alt="SendGrid"
+         width={40}
+         height={40}
+         className="rounded-[10px]"
+        />
         <div>
          <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
           SendGrid

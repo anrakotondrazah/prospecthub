@@ -9,6 +9,7 @@ import { Loader, ButtonLoader } from '@/components/ui/Loader'
 import { SelectListModal, type ListItem } from '@/components/campaigns'
 import { CampaignPreview } from '@/components/campaigns'
 import { CampaignEditor } from './CampaignEditor'
+import { IOSDateTimePicker } from '@/components/ui/ios-datetime-picker'
 import {
  ArrowLeft,
  Save,
@@ -567,15 +568,12 @@ export function CampaignDetailClient({
       <div className="max-w-xl space-y-6">
        {/* Scheduled Date */}
        <div>
-        <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-         Date et heure d'envoi programmee
-        </label>
-        <input
-         type="datetime-local"
-         value={scheduledAt ? scheduledAt.slice(0, 16) : ''}
-         onChange={(e) => setScheduledAt(e.target.value ? new Date(e.target.value).toISOString() : '')}
+        <IOSDateTimePicker
+         label="Date et heure d'envoi programmee"
+         value={scheduledAt}
+         onChange={setScheduledAt}
          disabled={!canEdit}
-         className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] disabled:opacity-50 disabled:cursor-not-allowed"
+         placeholder="Selectionner une date et heure"
         />
         <p className="mt-1.5 text-xs text-[#4E525A] dark:text-[#8B949E]">
          Laissez vide pour envoyer manuellement
@@ -673,3 +671,4 @@ export function CampaignDetailClient({
   </div>
  )
 }
+

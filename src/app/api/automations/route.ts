@@ -133,7 +133,7 @@ export async function GET() {
       success: true,
       automations: transformedAutomations,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Automations API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -216,7 +216,7 @@ export async function POST(request: NextRequest) {
       success: true,
       automation,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Automations API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

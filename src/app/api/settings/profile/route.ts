@@ -32,7 +32,7 @@ export async function GET() {
       success: true,
       profile,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Profile GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -92,7 +92,7 @@ export async function PATCH(request: NextRequest) {
       message: 'Profil mis a jour',
       profile,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Profile PATCH error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

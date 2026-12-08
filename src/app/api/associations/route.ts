@@ -141,7 +141,7 @@ export async function GET(request: Request) {
       success: true,
       associations,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Association GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -222,7 +222,7 @@ export async function POST(request: Request) {
       success: true,
       association: data,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Association POST error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -293,7 +293,7 @@ export async function DELETE(request: Request) {
     return NextResponse.json({
       success: true,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Association DELETE error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

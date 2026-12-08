@@ -140,7 +140,7 @@ export async function GET(
         has_more: (count || 0) > offset + limit,
       },
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Logs API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -230,7 +230,7 @@ export async function DELETE(
         ? `Logs de plus de ${olderThanDays} jours supprimes`
         : 'Tous les logs supprimes',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Logs API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

@@ -11,6 +11,7 @@ import {
   ListPlus,
   Bell,
   Timer,
+  FileSignature,
   type LucideIcon,
 } from 'lucide-react'
 import type { ActionType, ActionConfig } from './types'
@@ -109,6 +110,16 @@ export const ACTION_DEFINITIONS: Record<ActionType, ActionDefinition> = {
     requiredConfig: [],
     optionalConfig: ['wait_minutes', 'wait_hours', 'wait_days'],
     category: 'workflow',
+  },
+
+  send_for_signature: {
+    type: 'send_for_signature',
+    label: 'Envoyer en signature',
+    description: 'Envoie un document pour signature electronique via OpenSign',
+    icon: FileSignature,
+    requiredConfig: ['signature_template_id', 'signer_field'],
+    optionalConfig: ['signature_message', 'signature_expires_days'],
+    category: 'communication',
   },
 }
 

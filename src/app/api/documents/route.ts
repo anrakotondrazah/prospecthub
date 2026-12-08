@@ -109,7 +109,7 @@ export async function GET(request: NextRequest) {
       success: true,
       documents: documents || [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Documents API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -225,7 +225,7 @@ export async function POST(request: NextRequest) {
       success: true,
       document,
     }, { status: 201 })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Documents API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -309,7 +309,7 @@ export async function DELETE(request: NextRequest) {
       success: true,
       message: 'Document supprime',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Documents API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

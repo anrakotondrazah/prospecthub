@@ -183,7 +183,7 @@ export async function GET(request: NextRequest) {
         'X-Offset': offset.toString(),
       },
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('WFM Export API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

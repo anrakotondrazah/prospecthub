@@ -233,7 +233,7 @@ export function usePropertyValues({
           })
           setValues(valueMap)
         }
-      } catch (err) {
+      } catch (err: unknown) {
         console.error('Error fetching property values:', err)
       } finally {
         setIsLoading(false)

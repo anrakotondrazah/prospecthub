@@ -102,7 +102,7 @@ export async function GET() {
       success: true,
       sequences: transformedSequences,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Sequences API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -183,7 +183,7 @@ export async function POST(request: NextRequest) {
       success: true,
       sequence,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Sequences API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

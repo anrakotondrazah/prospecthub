@@ -54,7 +54,7 @@ export async function GET(
       success: true,
       template,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Template API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -134,7 +134,7 @@ export async function PUT(
       success: true,
       template,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Template API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -192,7 +192,7 @@ export async function DELETE(
       success: true,
       message: 'Template supprime',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Template API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

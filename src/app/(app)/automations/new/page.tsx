@@ -6,5 +6,5 @@ import { redirect } from 'next/navigation'
  * qui ouvre automatiquement le modal de creation.
  */
 export default function NewAutomationPage() {
-  redirect('/automations?create=true')
+ redirect('/automations?create=true')
 }

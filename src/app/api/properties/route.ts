@@ -55,7 +55,7 @@ export async function GET(request: Request) {
       success: true,
       properties: properties || [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Properties API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -164,7 +164,7 @@ export async function POST(request: Request) {
       success: true,
       property,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Properties API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -237,7 +237,7 @@ export async function PUT(request: Request) {
       success: true,
       property,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Properties API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -301,7 +301,7 @@ export async function DELETE(request: Request) {
       success: true,
       message: 'Propriete supprimee',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Properties API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

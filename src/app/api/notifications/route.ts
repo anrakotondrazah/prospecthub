@@ -53,7 +53,7 @@ export async function GET() {
       notifications: notifications || [],
       unread_count: unreadCount,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Notifications API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

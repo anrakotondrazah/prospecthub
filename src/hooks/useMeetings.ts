@@ -101,7 +101,7 @@ export function useMeetings(options: UseMeetingsOptions = {}): UseMeetingsReturn
       }
 
       setMeetings(data.meetings)
-    } catch (err) {
+    } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(errorMessage)
       console.error('Error fetching meetings:', err)
@@ -134,7 +134,7 @@ export function useMeetings(options: UseMeetingsOptions = {}): UseMeetingsReturn
       })
 
       return result.meeting
-    } catch (err) {
+    } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(errorMessage)
       console.error('Error creating meeting:', err)
@@ -167,7 +167,7 @@ export function useMeetings(options: UseMeetingsOptions = {}): UseMeetingsReturn
       )
 
       return result.meeting
-    } catch (err) {
+    } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(errorMessage)
       console.error('Error updating meeting:', err)
@@ -209,7 +209,7 @@ export function useMeetings(options: UseMeetingsOptions = {}): UseMeetingsReturn
       setMeetings((prev) => prev.filter((meeting) => meeting.id !== id))
 
       return true
-    } catch (err) {
+    } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(errorMessage)
       console.error('Error deleting meeting:', err)

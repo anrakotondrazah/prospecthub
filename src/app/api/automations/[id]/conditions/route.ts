@@ -149,7 +149,7 @@ export async function GET(
       success: true,
       conditions: conditions || [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Conditions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -243,7 +243,7 @@ export async function POST(
       success: true,
       condition,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Conditions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -410,7 +410,7 @@ export async function PUT(
       success: true,
       conditions: updatedConditions ?? [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Conditions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -485,7 +485,7 @@ export async function DELETE(
       success: true,
       message: 'Condition supprimee avec succes',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Conditions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

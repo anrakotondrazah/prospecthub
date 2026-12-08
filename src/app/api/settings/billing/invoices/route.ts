@@ -93,7 +93,7 @@ export async function GET(request: Request) {
         offset
       }
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Invoices API error:', error)
     return NextResponse.json({ success: false, error: 'Erreur serveur' }, { status: 500 })
   }

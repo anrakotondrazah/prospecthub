@@ -85,7 +85,7 @@ export async function GET(request: NextRequest) {
       success: true,
       activities: activities || [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Activities API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -188,7 +188,7 @@ export async function POST(request: NextRequest) {
       success: true,
       activity,
     }, { status: 201 })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Activities API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

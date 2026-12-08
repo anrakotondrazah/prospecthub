@@ -53,7 +53,7 @@ export async function GET() {
         vatNumber: address.vat_number
       } : null
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Billing address API error:', error)
     return NextResponse.json({ success: false, error: 'Erreur serveur' }, { status: 500 })
   }
@@ -218,7 +218,7 @@ export async function PUT(request: Request) {
         vatNumber: result.data.vat_number
       }
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Billing address API error:', error)
     return NextResponse.json({ success: false, error: 'Erreur serveur' }, { status: 500 })
   }

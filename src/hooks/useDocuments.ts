@@ -61,7 +61,7 @@ export function useDocuments(options: UseDocumentsOptions = {}): UseDocumentsRet
       }
 
       setDocuments(data.documents)
-    } catch (err) {
+    } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(errorMessage)
       console.error('Error fetching documents:', err)
@@ -140,7 +140,7 @@ export function useDocuments(options: UseDocumentsOptions = {}): UseDocumentsRet
       setDocuments((prev) => [data.document, ...prev])
 
       return data.document
-    } catch (err) {
+    } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(errorMessage)
       console.error('Error uploading document:', err)
@@ -164,7 +164,7 @@ export function useDocuments(options: UseDocumentsOptions = {}): UseDocumentsRet
       setDocuments((prev) => prev.filter((doc) => doc.id !== documentId))
 
       return true
-    } catch (err) {
+    } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(errorMessage)
       console.error('Error deleting document:', err)
@@ -187,7 +187,7 @@ export function useDocuments(options: UseDocumentsOptions = {}): UseDocumentsRet
         user_id: user.id,
         action,
       })
-    } catch (err) {
+    } catch (err: unknown) {
       console.error('Error logging document access:', err)
     }
   }, [])

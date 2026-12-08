@@ -70,7 +70,7 @@ export async function GET() {
       success: true,
       teams: transformedTeams,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Teams API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -181,7 +181,7 @@ export async function POST(request: NextRequest) {
       success: true,
       team,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Teams API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

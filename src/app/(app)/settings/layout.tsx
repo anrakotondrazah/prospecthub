@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { SettingsLayout, SettingsSidebar } from '@/components/settings'
 
 export const metadata: Metadata = {
-  title: 'Parametres | urcrm',
+ title: 'Parametres | urcrm',
 }
 
 /**
@@ -10,13 +10,13 @@ export const metadata: Metadata = {
  * Wrap toutes les pages avec SettingsLayout + SettingsSidebar
  */
 export default function SettingsRootLayout({
-  children,
+ children,
 }: {
-  children: React.ReactNode
+ children: React.ReactNode
 }) {
-  return (
-    <SettingsLayout sidebar={<SettingsSidebar />}>
-      {children}
-    </SettingsLayout>
-  )
+ return (
+  <SettingsLayout sidebar={<SettingsSidebar />}>
+   {children}
+  </SettingsLayout>
+ )
 }

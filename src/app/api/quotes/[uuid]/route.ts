@@ -57,7 +57,7 @@ export async function GET(request: NextRequest, { params }: Props) {
       success: true,
       quote,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Get quote API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -197,7 +197,7 @@ export async function PUT(request: NextRequest, { params }: Props) {
       success: true,
       quote,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Update quote API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -253,7 +253,7 @@ export async function DELETE(request: NextRequest, { params }: Props) {
       success: true,
       message: 'Devis supprime',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Delete quote API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

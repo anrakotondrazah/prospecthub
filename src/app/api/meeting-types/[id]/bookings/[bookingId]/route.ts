@@ -74,7 +74,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
       success: true,
       booking,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Confirm booking API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

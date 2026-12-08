@@ -50,7 +50,7 @@ export async function GET() {
       success: true,
       templates: templates || [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Templates API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -125,7 +125,7 @@ export async function POST(request: NextRequest) {
       success: true,
       template,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Templates API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

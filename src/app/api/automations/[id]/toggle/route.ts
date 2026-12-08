@@ -114,7 +114,7 @@ export async function POST(
       automation: updatedAutomation,
       message: `Automation ${newStatus === 'active' ? 'activee' : 'mise en pause'}`,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Automation toggle API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

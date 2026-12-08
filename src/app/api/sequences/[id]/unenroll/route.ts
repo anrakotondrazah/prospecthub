@@ -126,7 +126,7 @@ export async function POST(
       unenrolled: unenrolledLeads,
       message: `${unenrolledLeads?.length || 0} lead(s) desinscrit(s) avec succes`,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Unenroll API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

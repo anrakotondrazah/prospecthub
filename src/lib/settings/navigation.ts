@@ -303,13 +303,6 @@ const integrationsSection: SettingsNavSection = {
   description: 'Connectez vos outils et applications',
   items: [
     {
-      id: 'connected-apps',
-      label: 'Applications connectees',
-      href: href('integrations', 'connected-apps'),
-      description: 'Voir et gerer les integrations actives',
-      icon: 'Boxes',
-    },
-    {
       id: 'email',
       label: 'Email',
       href: href('integrations', 'email'),

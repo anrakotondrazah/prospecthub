@@ -175,7 +175,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       success: true,
       bookings: bookings || [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Meeting bookings API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -313,7 +313,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       success: true,
       booking: bookingResult.booking,
     }, { status: 201 })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Meeting bookings API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

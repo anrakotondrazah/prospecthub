@@ -183,7 +183,7 @@ export async function DELETE(request: Request) {
       deleted: count,
       message: `${count} leads supprimes`,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Delete import error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

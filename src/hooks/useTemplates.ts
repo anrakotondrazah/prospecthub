@@ -45,7 +45,7 @@ export function useTemplates(): UseTemplatesReturn {
       }
 
       setTemplates(data.templates)
-    } catch (err) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(message)
       console.error('Error fetching templates:', err)
@@ -73,7 +73,7 @@ export function useTemplates(): UseTemplatesReturn {
 
       setTemplates((prev) => [result.template, ...prev])
       return result.template
-    } catch (err) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(message)
       console.error('Error creating template:', err)
@@ -102,7 +102,7 @@ export function useTemplates(): UseTemplatesReturn {
         prev.map((t) => (t.id === id ? result.template : t))
       )
       return result.template
-    } catch (err) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(message)
       console.error('Error updating template:', err)
@@ -127,7 +127,7 @@ export function useTemplates(): UseTemplatesReturn {
 
       setTemplates((prev) => prev.filter((t) => t.id !== id))
       return true
-    } catch (err) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(message)
       console.error('Error deleting template:', err)
@@ -158,7 +158,7 @@ export function useTemplates(): UseTemplatesReturn {
           )
         )
       }
-    } catch (err) {
+    } catch (err: unknown) {
       console.error('Error recording template usage:', err)
     }
   }, [])

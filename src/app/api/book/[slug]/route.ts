@@ -125,7 +125,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       available_slots: availableSlots,
       slots_load_failed: slotsLoadFailed,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Public booking API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -293,7 +293,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       booking,
       message,
     }, { status: 201 })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Public booking API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

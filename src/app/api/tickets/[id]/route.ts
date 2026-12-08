@@ -79,7 +79,7 @@ export async function GET(
       success: true,
       ticket,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Ticket GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -269,7 +269,7 @@ export async function PUT(
       success: true,
       ticket,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Ticket PUT error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -347,7 +347,7 @@ export async function DELETE(
       success: true,
       message: 'Ticket supprimé',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Ticket DELETE error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

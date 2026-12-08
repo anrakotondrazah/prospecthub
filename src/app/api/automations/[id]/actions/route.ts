@@ -154,7 +154,7 @@ export async function GET(
       success: true,
       actions: actions ?? [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Actions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -259,7 +259,7 @@ export async function POST(
       success: true,
       action,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Actions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -428,7 +428,7 @@ export async function PUT(
       success: true,
       actions: updatedActions ?? [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Actions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
@@ -503,7 +503,7 @@ export async function DELETE(
       success: true,
       message: 'Action supprimee avec succes',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Actions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

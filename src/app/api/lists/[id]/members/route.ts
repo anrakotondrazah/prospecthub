@@ -106,7 +106,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         totalPages: Math.ceil((count || 0) / limit),
       },
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Error fetching list members:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -271,7 +271,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       skipped: existingLeadIds.size,
       data: newMembers || [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Error adding list members:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -390,7 +390,7 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
       message: `${count || 0} membre(s) retire(s) de la liste`,
       removed: count || 0,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Error removing list members:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

@@ -314,7 +314,7 @@ export async function POST(request: NextRequest, { params }: Props) {
     // const dataUrl = `data:text/html;charset=utf-8,${encodeURIComponent(html)}`
     // return NextResponse.json({ success: true, url: dataUrl })
 
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('PDF generation API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

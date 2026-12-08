@@ -3,9 +3,9 @@
 import { ReactNode } from 'react'
 
 interface CommunicationsLayoutProps {
-  children: ReactNode
+ children: ReactNode
 }
 
 export default function CommunicationsLayout({ children }: CommunicationsLayoutProps) {
-  return <>{children}</>
+ return <>{children}</>
 }

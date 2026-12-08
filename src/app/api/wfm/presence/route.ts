@@ -163,7 +163,7 @@ export async function GET(request: NextRequest) {
         totalPages: Math.ceil((count ?? 0) / limit),
       },
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('WFM presence GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -303,7 +303,7 @@ export async function POST(request: NextRequest) {
         presence_history_id: newPresence.id, // Alias pour compatibilite
       },
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('WFM presence POST error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

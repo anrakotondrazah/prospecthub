@@ -77,7 +77,7 @@ export async function GET(
       success: true,
       messages: messages || [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Ticket messages GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -296,7 +296,7 @@ export async function POST(
       success: true,
       message: newMessage,
     }, { status: 201 })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Ticket messages POST error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

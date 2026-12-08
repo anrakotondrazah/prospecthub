@@ -5,5 +5,5 @@ import { redirect } from 'next/navigation'
  * Redirige automatiquement vers /settings/account/profile
  */
 export default function SettingsPage() {
-  redirect('/settings/account/profile')
+ redirect('/settings/account/profile')
 }

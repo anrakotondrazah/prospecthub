@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
       { success: false, message: 'Action non reconnue' },
       { status: 400 }
     )
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Security API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }

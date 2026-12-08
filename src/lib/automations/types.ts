@@ -21,6 +21,7 @@ export type ActionType =
   | 'update_deal'
   | 'add_to_sequence'
   | 'send_notification'
+  | 'send_for_signature'
   | 'wait'
 
 // Operateurs de comparaison pour les conditions
@@ -136,6 +137,16 @@ export interface ActionConfig {
   wait_hours?: number
   /** Jours d'attente */
   wait_days?: number
+
+  // Signature electronique
+  /** ID du template de signature */
+  signature_template_id?: string
+  /** Champ email du signataire (lead_email, contact_email) */
+  signer_field?: 'lead_email' | 'contact_email'
+  /** Message accompagnant la demande de signature */
+  signature_message?: string
+  /** Jours avant expiration */
+  signature_expires_days?: number
 }
 
 // Donnees d'une action

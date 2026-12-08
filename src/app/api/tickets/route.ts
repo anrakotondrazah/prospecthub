@@ -127,7 +127,7 @@ export async function GET(request: NextRequest) {
         totalPages: Math.ceil((count || 0) / limit),
       },
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Tickets API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -295,7 +295,7 @@ export async function POST(request: NextRequest) {
       success: true,
       ticket,
     }, { status: 201 })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Tickets POST error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

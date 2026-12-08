@@ -46,7 +46,7 @@ export async function PATCH(
       success: true,
       message: 'Notification marquee comme lue',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Mark as read API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

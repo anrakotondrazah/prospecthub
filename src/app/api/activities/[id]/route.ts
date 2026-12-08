@@ -61,7 +61,7 @@ export async function GET(
       success: true,
       activity,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Activity GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -166,7 +166,7 @@ export async function PATCH(
       success: true,
       activity,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Activity PATCH error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -235,7 +235,7 @@ export async function DELETE(
       success: true,
       message: 'Activite supprimee',
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Activity DELETE error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

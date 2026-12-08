@@ -156,7 +156,7 @@ export async function GET() {
         trialEnd: subscription.trial_end
       } : null
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Billing API error:', { message: error instanceof Error ? error.message : 'Unknown error' })
     return NextResponse.json({ success: false, error: 'Erreur serveur' }, { status: 500 })
   }

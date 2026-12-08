@@ -49,7 +49,7 @@ export async function GET() {
         isDefault: pm.is_default
       })) || []
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Payment methods API error:', error)
     return NextResponse.json({ success: false, error: 'Erreur serveur' }, { status: 500 })
   }

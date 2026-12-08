@@ -93,7 +93,7 @@ export async function GET(request: NextRequest) {
       success: true,
       meeting_types: meetingTypes || [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Meeting types API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -206,7 +206,7 @@ export async function POST(request: NextRequest) {
       success: true,
       meeting_type: meetingType,
     }, { status: 201 })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Meeting types API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

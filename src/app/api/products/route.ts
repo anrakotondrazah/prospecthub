@@ -47,7 +47,7 @@ export async function GET() {
       success: true,
       products: products || [],
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Products API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
@@ -128,7 +128,7 @@ export async function POST(request: NextRequest) {
       success: true,
       product,
     })
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Create product API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },

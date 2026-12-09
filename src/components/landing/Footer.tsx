@@ -6,8 +6,8 @@ export function Footer() {
  return (
   <footer className="py-16 px-6 border-t border-border bg-muted/30">
    <div className="max-w-7xl mx-auto">
-    {/* 4 Columns Grid */}
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+    {/* 6 Columns Grid */}
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-12">
      {/* PRODUIT */}
      <div>
       <h3 className="font-semibold text-foreground mb-4">Produit</h3>
@@ -28,8 +28,13 @@ export function Footer() {
         </Link>
        </li>
        <li>
-        <Link href="/docs" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-         API
+        <Link href="/use-cases" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+         Cas d'usage
+        </Link>
+       </li>
+       <li>
+        <Link href="/demo" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+         Démo
         </Link>
        </li>
        <li>
@@ -50,6 +55,28 @@ export function Footer() {
         </Link>
        </li>
        <li>
+        <Link href="/guides" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+         Guides
+        </Link>
+       </li>
+       <li>
+        <Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+         Blog
+        </Link>
+       </li>
+       <li>
+        <Link href="/webinars" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+         Webinars
+        </Link>
+       </li>
+      </ul>
+     </div>
+
+     {/* SUPPORT */}
+     <div>
+      <h3 className="font-semibold text-foreground mb-4">Support</h3>
+      <ul className="space-y-3">
+       <li>
         <Link href="/help" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
          Centre d'aide
         </Link>
@@ -57,6 +84,11 @@ export function Footer() {
        <li>
         <Link href="/faq" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
          FAQ
+        </Link>
+       </li>
+       <li>
+        <Link href="/support" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+         Support technique
         </Link>
        </li>
        <li>
@@ -77,8 +109,23 @@ export function Footer() {
         </Link>
        </li>
        <li>
+        <Link href="/story" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+         Notre histoire
+        </Link>
+       </li>
+       <li>
         <Link href="/careers" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
          Carrières
+        </Link>
+       </li>
+       <li>
+        <Link href="/partners" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+         Partenaires
+        </Link>
+       </li>
+       <li>
+        <Link href="/press" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+         Presse
         </Link>
        </li>
        <li>
@@ -118,7 +165,31 @@ export function Footer() {
          Sécurité
         </Link>
        </li>
+       <li>
+        <Link href="/accessibility" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+         Accessibilité
+        </Link>
+       </li>
+       <li>
+        <Link href="/vulnerabilities" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+         Vulnérabilités
+        </Link>
+       </li>
       </ul>
+     </div>
+
+     {/* NEWSLETTER */}
+     <div>
+      <h3 className="font-semibold text-foreground mb-4">Newsletter</h3>
+      <p className="text-sm text-muted-foreground mb-4">
+       Recevez nos conseils de prospection
+      </p>
+      <Link
+       href="/newsletter"
+       className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
+      >
+       En savoir plus
+      </Link>
      </div>
     </div>
 

@@ -354,7 +354,7 @@ export default function MarketplacePage() {
        {filteredApps.map((app) => (
         <div
          key={app.id}
-         className={`bg-white dark:bg-[#161B22] rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] p-5 transition-colors ${
+         className={`bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5 transition-colors ${
           app.status !== 'coming_soon'
            ? 'hover:border-[#7C3AED] dark:hover:border-[#58A6FF] cursor-pointer'
            : 'opacity-80'
@@ -382,7 +382,7 @@ export default function MarketplacePage() {
        ))}
       </div>
      ) : (
-      <div className="text-center py-12 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px]">
+      <div className="text-center py-12 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
        <Store className="w-12 h-12 mx-auto text-[#9BA0A6] dark:text-[#6E7681] mb-3" />
        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
         Aucune application trouvee pour cette recherche.
@@ -392,7 +392,7 @@ export default function MarketplacePage() {
     </div>
 
     {/* Request Integration */}
-    <div className="bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[10px] p-6">
+    <div className="bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] p-6">
      <div className="flex items-start gap-4">
       <div className="w-10 h-10 rounded-[10px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
        <Store className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />

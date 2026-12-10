@@ -196,36 +196,36 @@ export default async function CompanyDetailPage({ params }: CompanyPageProps) {
       )}
      </div>
 
-     <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-6">
-      <h2 className="text-sm font-semibold text-[#0D0F14] uppercase tracking-wider mb-4">
+     <div className="bg-card rounded-[14px] border border-border p-6">
+      <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-4">
        Historique des activités
       </h2>
       {(!activities || activities.length === 0) ? (
-       <div className="text-center py-8 bg-[#F5F7F9] rounded-[10px]">
-        <div className="w-10 h-10 mx-auto mb-3 rounded-full bg-white flex items-center justify-center">
-         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9BA0A6" strokeWidth="2" aria-hidden="true">
+       <div className="text-center py-8 bg-muted rounded-[10px]">
+        <div className="w-10 h-10 mx-auto mb-3 rounded-full bg-card flex items-center justify-center">
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
           <polyline points="12 6 12 12 16 14" />
          </svg>
         </div>
-        <p className="text-sm text-[#4E525A]">Aucune activité</p>
+        <p className="text-sm text-muted-foreground">Aucune activité</p>
        </div>
       ) : (
        <div className="space-y-4">
         {activities.map((activity) => (
-         <div key={activity.id} className="flex gap-3 p-3 bg-[#F5F7F9] rounded-[10px]">
-          <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0">
-           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4E525A" strokeWidth="2" aria-hidden="true">
+         <div key={activity.id} className="flex gap-3 p-3 bg-muted rounded-[10px]">
+          <div className="w-8 h-8 rounded-full bg-card flex items-center justify-center flex-shrink-0">
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground" aria-hidden="true">
             <circle cx="12" cy="12" r="10" />
             <polyline points="12 6 12 12 16 14" />
            </svg>
           </div>
           <div className="flex-1 min-w-0">
-           <p className="text-sm font-medium text-[#0D0F14]">{activity.subject || ACTIVITY_TYPE_LABELS[activity.activity_type] || 'Activité'}</p>
+           <p className="text-sm font-medium text-foreground">{activity.subject || ACTIVITY_TYPE_LABELS[activity.activity_type] || 'Activité'}</p>
            {activity.body && (
-            <p className="text-xs text-[#4E525A] mt-1 line-clamp-2">{activity.body}</p>
+            <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{activity.body}</p>
            )}
-           <p className="text-xs text-[#9BA0A6] mt-1">
+           <p className="text-xs text-muted-foreground/70 mt-1">
             {new Date(activity.activity_date).toLocaleDateString('fr-FR', {
              day: 'numeric',
              month: 'short',

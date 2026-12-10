@@ -18,8 +18,10 @@ Unified marketing pages layout and fixed dark mode issues.
 - MarketingNavbar.tsx: unified navbar
 - Migrated: pricing, features, terms
 
-### Phase 3: Official Brand Logos (18 total)
-Pipedrive, n8n, HubSpot, Salesforce, Slack, Gmail, Outlook, Teams, Airtable, Calendly, Zapier, Make, SendGrid, Intercom, Mailchimp, OpenSign, Zoho Mail, Microsoft 365
+### Phase 3: Official Brand Logos (18 files added)
+- Pipedrive (light + dark variants)
+- Symbol variants: HubSpot, n8n, Make, Slack, Zapier, Airtable, Gmail, Google Sheets
+- New logos: Intercom, Mailchimp, OpenSign, SendGrid, Teams, Zoho Mail, Microsoft 365, Salesforce
 
 ## Verification
 - Security: PASS

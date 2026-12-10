@@ -35,7 +35,7 @@ const integrationCategories = [
    {
     name: 'Zoho CRM',
     description: 'Connexion avec Zoho CRM et Zoho One',
-    logo: null,
+    logo: '/logos/zoho-mail.svg',
     status: 'coming',
    },
   ],
@@ -66,7 +66,7 @@ const integrationCategories = [
    {
     name: 'Mailchimp',
     description: 'Export vers vos listes Mailchimp',
-    logo: null,
+    logo: '/logos/mailchimp.svg',
     status: 'coming',
    },
   ],

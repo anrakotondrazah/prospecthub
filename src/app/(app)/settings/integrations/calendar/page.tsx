@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { Clock } from 'lucide-react'
 
@@ -64,10 +65,8 @@ export default function CalendarIntegrationPage() {
     <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
      <div className="flex items-start justify-between gap-4">
       <div className="flex items-start gap-4">
-       <div className="w-12 h-12 rounded-[14px] bg-[#0078D4] flex items-center justify-center">
-        <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-         <path d="M21.5 2.5h-8c-.3 0-.5.2-.5.5v8c0 .3.2.5.5.5h8c.3 0 .5-.2.5-.5V3c0-.3-.2-.5-.5-.5zm-9.5 10h8c.3 0 .5.2.5.5v8c0 .3-.2.5-.5.5h-8c-.3 0-.5-.2-.5-.5v-8c0-.3.2-.5.5-.5zm-10-10h8c.3 0 .5.2.5.5v8c0 .3-.2.5-.5.5h-8c-.3 0-.5-.2-.5-.5V3c0-.3.2-.5.5-.5zm0 10h8c.3 0 .5.2.5.5v8c0 .3-.2.5-.5.5h-8c-.3 0-.5-.2-.5-.5v-8c0-.3.2-.5.5-.5z" />
-        </svg>
+       <div className="w-12 h-12 rounded-[14px] bg-white dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] flex items-center justify-center">
+        <Image src="/logos/outlook.svg" alt="Outlook" width={28} height={28} />
        </div>
        <div>
         <h3 className="text-base font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-1">

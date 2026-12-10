@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Image from 'next/image'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import {
  Store,
@@ -9,12 +10,6 @@ import {
  CheckCircle2,
  Clock,
  ExternalLink,
- MessageSquare,
- Zap,
- Users,
- Mail,
- BarChart3,
- FileSignature,
 } from 'lucide-react'
 
 type AppCategory = 'all' | 'communication' | 'automation' | 'crm' | 'marketing'
@@ -63,8 +58,8 @@ const APPS: App[] = [
   name: 'Zapier',
   description: 'Connectez ProspectHub a plus de 5000 applications',
   logo: (
-   <div className="w-8 h-8 bg-[#FF4A00] rounded-[10px] flex items-center justify-center">
-    <Zap className="w-5 h-5 text-white" />
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white">
+    <Image src="/logos/zapier.svg" alt="Zapier" width={32} height={32} className="object-contain" />
    </div>
   ),
   category: 'automation',
@@ -76,10 +71,8 @@ const APPS: App[] = [
   name: 'Make (Integromat)',
   description: 'Automatisez vos workflows avec des scenarios visuels',
   logo: (
-   <div className="w-8 h-8 bg-[#6D00CC] rounded-[10px] flex items-center justify-center">
-    <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-     <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-    </svg>
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white">
+    <Image src="/logos/make.svg" alt="Make" width={32} height={32} className="object-contain" />
    </div>
   ),
   category: 'automation',
@@ -90,8 +83,9 @@ const APPS: App[] = [
   name: 'n8n',
   description: 'Automatisation open-source avec workflows flexibles',
   logo: (
-   <div className="w-8 h-8 bg-[#EA4B71] rounded-[10px] flex items-center justify-center">
-    <span className="text-white font-bold text-sm">n8n</span>
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white dark:bg-[#0D1117]">
+    <Image src="/logos/n8n.svg" alt="n8n" width={32} height={32} className="object-contain dark:hidden" />
+    <Image src="/logos/n8n-dark.svg" alt="n8n" width={32} height={32} className="object-contain hidden dark:block" />
    </div>
   ),
   category: 'automation',
@@ -102,10 +96,8 @@ const APPS: App[] = [
   name: 'HubSpot',
   description: 'Synchronisez vos contacts et deals avec HubSpot CRM',
   logo: (
-   <div className="w-8 h-8 bg-[#FF7A59] rounded-[10px] flex items-center justify-center">
-    <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-     <path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978 2.198 2.198 0 00-4.395 0c0 .899.54 1.67 1.313 2.01v2.813a5.917 5.917 0 00-2.68 1.456L6.195 4.408a2.634 2.634 0 00.088-.656 2.642 2.642 0 00-2.642-2.643A2.642 2.642 0 001 3.752a2.642 2.642 0 002.642 2.642c.368 0 .714-.08 1.03-.217l7.312 4.959a5.903 5.903 0 00-.653 2.712c0 .969.233 1.883.653 2.69l-2.093 1.42a2.165 2.165 0 00-1.413-.525 2.168 2.168 0 100 4.336 2.168 2.168 0 002.168-2.168c0-.239-.04-.469-.112-.685l2.012-1.365a5.907 5.907 0 003.49 1.138 5.927 5.927 0 005.927-5.927 5.927 5.927 0 00-3.8-5.532z" />
-    </svg>
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white">
+    <Image src="/logos/hubspot.svg" alt="HubSpot" width={32} height={32} className="object-contain" />
    </div>
   ),
   category: 'crm',
@@ -117,10 +109,8 @@ const APPS: App[] = [
   name: 'Salesforce',
   description: 'Integration bidirectionnelle avec Salesforce',
   logo: (
-   <div className="w-8 h-8 bg-[#00A1E0] rounded-[10px] flex items-center justify-center">
-    <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-     <path d="M10.006 5.415a4.195 4.195 0 013.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.16 5.22c-.345 0-.69-.045-1.02-.105-.6 1.83-2.34 3.165-4.38 3.165-1.11 0-2.13-.405-2.925-1.065-.69 1.665-2.34 2.85-4.26 2.85-2.565 0-4.635-2.1-4.635-4.68 0-.405.045-.795.15-1.17-1.635-.81-2.76-2.49-2.76-4.44 0-2.73 2.19-4.935 4.905-4.935 1.26 0 2.4.48 3.27 1.26a4.195 4.195 0 012.82-1.77z" />
-    </svg>
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white">
+    <Image src="/logos/salesforce.svg" alt="Salesforce" width={32} height={32} className="object-contain" />
    </div>
   ),
   category: 'crm',
@@ -131,8 +121,8 @@ const APPS: App[] = [
   name: 'Mailchimp',
   description: 'Synchronisez vos contacts avec vos listes email',
   logo: (
-   <div className="w-8 h-8 bg-[#FFE01B] rounded-[10px] flex items-center justify-center">
-    <Mail className="w-5 h-5 text-[#241C15]" />
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white">
+    <Image src="/logos/mailchimp.svg" alt="Mailchimp" width={32} height={32} className="object-contain" />
    </div>
   ),
   category: 'marketing',
@@ -143,8 +133,8 @@ const APPS: App[] = [
   name: 'Microsoft Teams',
   description: 'Notifications et collaboration dans Teams',
   logo: (
-   <div className="w-8 h-8 bg-[#464EB8] rounded-[10px] flex items-center justify-center">
-    <MessageSquare className="w-5 h-5 text-white" />
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white">
+    <Image src="/logos/teams.svg" alt="Microsoft Teams" width={32} height={32} className="object-contain" />
    </div>
   ),
   category: 'communication',
@@ -155,8 +145,9 @@ const APPS: App[] = [
   name: 'Pipedrive',
   description: 'Synchronisation avec Pipedrive CRM',
   logo: (
-   <div className="w-8 h-8 bg-[#28292C] rounded-[10px] flex items-center justify-center">
-    <BarChart3 className="w-5 h-5 text-[#17D167]" />
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white dark:bg-[#0D1117]">
+    <Image src="/logos/pipedrive.svg" alt="Pipedrive" width={32} height={32} className="object-contain dark:hidden" />
+    <Image src="/logos/pipedrive-dark.svg" alt="Pipedrive" width={32} height={32} className="object-contain hidden dark:block" />
    </div>
   ),
   category: 'crm',
@@ -167,8 +158,8 @@ const APPS: App[] = [
   name: 'Intercom',
   description: 'Synchronisez vos conversations et leads',
   logo: (
-   <div className="w-8 h-8 bg-[#0057FF] rounded-[10px] flex items-center justify-center">
-    <Users className="w-5 h-5 text-white" />
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white">
+    <Image src="/logos/intercom.svg" alt="Intercom" width={32} height={32} className="object-contain" />
    </div>
   ),
   category: 'communication',
@@ -179,8 +170,8 @@ const APPS: App[] = [
   name: 'OpenSign',
   description: 'Signature electronique open-source pour vos documents',
   logo: (
-   <div className="w-8 h-8 bg-[#7C3AED] rounded-[10px] flex items-center justify-center">
-    <FileSignature className="w-5 h-5 text-white" />
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white">
+    <Image src="/logos/opensign.svg" alt="OpenSign" width={32} height={32} className="object-contain" />
    </div>
   ),
   category: 'automation',

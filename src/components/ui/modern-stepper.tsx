@@ -49,34 +49,29 @@ export function ModernStepper({
     onChange(clamp(value - step))
   }, [value, step, onChange, clamp])
 
-  const commitInputValue = useCallback((input: HTMLInputElement) => {
-    const parsedValue = input.value.trim() === '' ? min : Number(input.value)
-    const nextValue = clamp(Number.isFinite(parsedValue) ? parsedValue : min)
-    input.value = String(nextValue)
-    onChange(nextValue)
-  }, [min, clamp, onChange])
-
-  const handleInputBlur = useCallback((e: React.FocusEvent<HTMLInputElement>) => {
-    commitInputValue(e.currentTarget)
-  }, [commitInputValue])
+  const handleInputBlur = useCallback(() => {
+    // Ensure value is clamped on blur (handles edge case of empty input)
+    onChange(clamp(value))
+  }, [value, clamp, onChange])
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault()
-      commitInputValue(e.currentTarget)
+      e.currentTarget.blur()
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
-      handleIncrement()
+      onChange(clamp(value + step))
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
-      handleDecrement()
+      onChange(clamp(value - step))
     }
-  }, [commitInputValue, handleIncrement, handleDecrement])
+  }, [value, step, clamp, onChange])
 
   const handleMouseDown = useCallback((e: React.MouseEvent) => {
+    const inputValue = inputRef.current ? Number(inputRef.current.value) || 0 : value
     dragStartRef.current = {
       x: e.clientX,
-      value,
+      value: inputValue,
       previousCursor: document.body.style.cursor,
     }
     setIsDragging(true)
@@ -177,14 +172,19 @@ export function ModernStepper({
         <input
           ref={inputRef}
           id={inputId}
-          key={value}
           type="number"
           role="spinbutton"
           aria-label={accessibleName || 'Valeur'}
           aria-valuenow={value}
           aria-valuemin={min}
           aria-valuemax={max === Infinity ? undefined : max}
-          defaultValue={value}
+          value={value}
+          onChange={(e) => {
+            const parsed = Number(e.target.value)
+            if (Number.isFinite(parsed)) {
+              onChange(clamp(parsed))
+            }
+          }}
           onKeyDown={handleKeyDown}
           onBlur={handleInputBlur}
           className={cn(

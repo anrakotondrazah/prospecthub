@@ -20,14 +20,14 @@ const accountSection: SettingsNavSection = {
   id: 'account',
   label: 'Compte & Profil',
   icon: 'User',
-  description: 'Gerez votre profil, preferences et securite personnelle',
+  description: 'Gérez votre profil, préférences et sécurité personnelle',
   defaultExpanded: true,
   items: [
     {
       id: 'profile',
       label: 'Profil',
       href: href('account', 'profile'),
-      description: 'Informations personnelles, photo et coordonnees',
+      description: 'Informations personnelles, photo et coordonnées',
       icon: 'UserCircle',
     },
     {
@@ -53,7 +53,7 @@ const accountSection: SettingsNavSection = {
     },
     {
       id: 'security',
-      label: 'Securite du compte',
+      label: 'Sécurité du compte',
       href: href('account', 'security'),
       description: 'Mot de passe, sessions actives et appareils',
       icon: 'Lock',
@@ -70,7 +70,7 @@ const organizationSection: SettingsNavSection = {
   id: 'organization',
   label: 'Organisation',
   icon: 'Building2',
-  description: 'Configurez les parametres globaux de votre entreprise',
+  description: 'Configurez les paramètres globaux de votre entreprise',
   items: [
     {
       id: 'general',
@@ -117,7 +117,7 @@ const organizationSection: SettingsNavSection = {
  */
 const usersSection: SettingsNavSection = {
   id: 'users',
-  label: 'Utilisateurs & Equipes',
+  label: 'Utilisateurs & Équipes',
   icon: 'Users',
   description: 'Gerez les membres, roles et permissions',
   items: [
@@ -138,9 +138,9 @@ const usersSection: SettingsNavSection = {
     },
     {
       id: 'teams',
-      label: 'Equipes',
+      label: 'Équipes',
       href: href('users', 'teams'),
-      description: 'Creer et gerer les equipes',
+      description: 'Créer et gérer les équipes',
       icon: 'UsersRound',
     },
     {
@@ -162,11 +162,11 @@ const dataSection: SettingsNavSection = {
   id: 'data',
   label: 'Objets & Donnees',
   icon: 'Database',
-  description: 'Personnalisez la structure de vos donnees',
+  description: 'Personnalisez la structure de vos données',
   items: [
     {
       id: 'properties',
-      label: 'Proprietes',
+      label: 'Propriétés',
       href: href('data', 'properties'),
       description: 'Champs personnalises pour contacts, entreprises, deals',
       icon: 'Tags',
@@ -188,9 +188,10 @@ const dataSection: SettingsNavSection = {
     {
       id: 'record-layout',
       label: 'Mise en page',
-      href: href('data', 'record-layout'),
+      href: href('data', 'properties'),
       description: 'Disposition des fiches contacts et entreprises',
       icon: 'LayoutDashboard',
+      badge: 'beta',
     },
   ],
 }
@@ -203,7 +204,7 @@ const dataManagementSection: SettingsNavSection = {
   id: 'data-management',
   label: 'Import/Export',
   icon: 'FileOutput',
-  description: 'Importez, exportez et auditez vos donnees',
+  description: 'Importez, exportez et auditez vos données',
   items: [
     {
       id: 'import',
@@ -216,7 +217,7 @@ const dataManagementSection: SettingsNavSection = {
       id: 'export',
       label: 'Export',
       href: href('data-management', 'export'),
-      description: 'Exporter vos donnees en CSV ou Excel',
+      description: 'Exporter vos données en CSV ou Excel',
       icon: 'Download',
     },
     {
@@ -229,7 +230,7 @@ const dataManagementSection: SettingsNavSection = {
     },
     {
       id: 'data-quality',
-      label: 'Qualite des donnees',
+      label: 'Qualité des données',
       href: href('data-management', 'data-quality'),
       description: 'Detection des doublons et nettoyage',
       icon: 'CheckCircle',
@@ -243,9 +244,9 @@ const dataManagementSection: SettingsNavSection = {
  */
 const securitySection: SettingsNavSection = {
   id: 'security',
-  label: 'Securite',
+  label: 'Sécurité',
   icon: 'Shield',
-  description: 'Parametres de securite et conformite',
+  description: 'Paramètres de sécurité et conformité',
   sensitive: true,
   items: [
     {
@@ -283,9 +284,9 @@ const securitySection: SettingsNavSection = {
     },
     {
       id: 'privacy',
-      label: 'Confidentialite',
+      label: 'Confidentialité',
       href: href('security', 'privacy'),
-      description: 'RGPD, consentement et suppression des donnees',
+      description: 'RGPD, consentement et suppression des données',
       icon: 'Eye',
       sensitive: true,
     },
@@ -318,9 +319,9 @@ const integrationsSection: SettingsNavSection = {
     },
     {
       id: 'api-keys',
-      label: 'Cles API',
+      label: 'Clés API',
       href: href('integrations', 'api-keys'),
-      description: 'Generer et gerer les cles d\'acces API',
+      description: 'Générer et gérer les clés d\'accès API',
       icon: 'Key',
       sensitive: true,
     },
@@ -362,7 +363,7 @@ const communicationsSection: SettingsNavSection = {
       id: 'signatures',
       label: 'Signatures',
       href: href('communications', 'signatures'),
-      description: 'Signatures email de l\'equipe',
+      description: 'Signatures email de l\'équipe',
       icon: 'PenLine',
     },
     {
@@ -401,7 +402,7 @@ const automationSection: SettingsNavSection = {
     },
     {
       id: 'triggers',
-      label: 'Declencheurs',
+      label: 'Déclencheurs',
       href: href('automation', 'triggers'),
       description: 'Evenements et conditions de demarrage',
       icon: 'Zap',
@@ -423,7 +424,7 @@ const analyticsSection: SettingsNavSection = {
       id: 'dashboards',
       label: 'Tableaux de bord',
       href: href('analytics', 'dashboards'),
-      description: 'Creer et personnaliser vos dashboards',
+      description: 'Créer et personnaliser vos dashboards',
       icon: 'LayoutDashboard',
     },
     {
@@ -437,7 +438,7 @@ const analyticsSection: SettingsNavSection = {
       id: 'goals',
       label: 'Objectifs',
       href: href('analytics', 'goals'),
-      description: 'Definir et suivre les objectifs de l\'equipe',
+      description: 'Définir et suivre les objectifs de l\'équipe',
       icon: 'Target',
     },
   ],
@@ -472,7 +473,7 @@ const aiSection: SettingsNavSection = {
     },
     {
       id: 'credits',
-      label: 'Credits IA',
+      label: 'Crédits IA',
       href: href('ai', 'credits'),
       description: 'Consommation et achat de credits',
       icon: 'Coins',
@@ -515,9 +516,9 @@ const billingSection: SettingsNavSection = {
     },
     {
       id: 'add-ons',
-      label: 'Modules complementaires',
+      label: 'Modules complémentaires',
       href: href('billing', 'add-ons'),
-      description: 'Acheter des fonctionnalites supplementaires',
+      description: 'Acheter des fonctionnalités supplémentaires',
       icon: 'PlusSquare',
     },
   ],

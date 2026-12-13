@@ -38,6 +38,7 @@ export function ModernSelect({
   const listRef = useRef<HTMLUListElement>(null)
   const generatedId = useId()
   const listboxId = `listbox-${generatedId}`
+  const triggerId = `trigger-${generatedId}`
   const labelId = label ? `${listboxId}-label` : undefined
   const errorId = error ? `${listboxId}-error` : undefined
   const accessibleName = ariaLabel || label || placeholder
@@ -144,12 +145,13 @@ export function ModernSelect({
     <div ref={containerRef} className={cn('relative w-full', className)}>
       {/* Label */}
       {label && (
-        <label id={labelId} className="block mb-1.5 text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
+        <label id={labelId} htmlFor={triggerId} className="block mb-1.5 text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
           {label}
         </label>
       )}
       {/* Trigger */}
       <button
+        id={triggerId}
         type="button"
         role="combobox"
         aria-expanded={isOpen}

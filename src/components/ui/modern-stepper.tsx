@@ -80,20 +80,21 @@ export function ModernStepper({
       e.currentTarget.blur()
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
-      const parsed = Number(e.currentTarget.value)
-      const current = Number.isFinite(parsed) ? parsed : min
+      const text = e.currentTarget.value.trim()
+      const current = text === '' ? min : (Number.isFinite(Number(text)) ? Number(text) : min)
       commitValue(current + step)
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
-      const parsed = Number(e.currentTarget.value)
-      const current = Number.isFinite(parsed) ? parsed : min
+      const text = e.currentTarget.value.trim()
+      const current = text === '' ? min : (Number.isFinite(Number(text)) ? Number(text) : min)
       commitValue(current - step)
     }
   }, [min, step, commitValue])
 
   const handleMouseDown = useCallback((e: React.MouseEvent) => {
-    const parsed = inputRef.current ? Number(inputRef.current.value) : NaN
-    const inputValue = Number.isFinite(parsed) ? parsed : value
+    const text = inputRef.current?.value.trim() ?? ''
+    const parsed = text === '' ? value : Number(text)
+    const inputValue = clamp(Number.isFinite(parsed) ? parsed : value)
     dragStartRef.current = {
       x: e.clientX,
       value: inputValue,
@@ -101,7 +102,7 @@ export function ModernStepper({
     }
     setIsDragging(true)
     document.body.style.cursor = 'ew-resize'
-  }, [value])
+  }, [value, clamp])
 
   useEffect(() => {
     if (!isDragging) return

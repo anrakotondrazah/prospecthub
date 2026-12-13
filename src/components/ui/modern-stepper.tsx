@@ -28,9 +28,9 @@ export function ModernStepper({
 }: ModernStepperProps) {
   const generatedId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
-  const scrubRef = useRef<HTMLSpanElement>(null)
   const [isDragging, setIsDragging] = useState(false)
   const dragStartRef = useRef({ x: 0, value: 0, previousCursor: '' })
+  const lastCommittedRef = useRef(value)
 
   const clamp = useCallback((val: number) => {
     return Math.min(max, Math.max(min, val))
@@ -41,18 +41,38 @@ export function ModernStepper({
     dragConfigRef.current = { currency, step, onChange, clamp }
   }, [currency, step, onChange, clamp])
 
+  // Sync input when value changes externally (not from our own commit)
+  useEffect(() => {
+    if (inputRef.current && value !== lastCommittedRef.current) {
+      inputRef.current.value = String(value)
+      lastCommittedRef.current = value
+    }
+  }, [value])
+
+  const commitValue = useCallback((newValue: number) => {
+    const clamped = clamp(newValue)
+    lastCommittedRef.current = clamped
+    if (inputRef.current) {
+      inputRef.current.value = String(clamped)
+    }
+    onChange(clamped)
+  }, [clamp, onChange])
+
   const handleIncrement = useCallback(() => {
-    onChange(clamp(value + step))
-  }, [value, step, onChange, clamp])
+    commitValue(value + step)
+  }, [value, step, commitValue])
 
   const handleDecrement = useCallback(() => {
-    onChange(clamp(value - step))
-  }, [value, step, onChange, clamp])
+    commitValue(value - step)
+  }, [value, step, commitValue])
 
   const handleInputBlur = useCallback(() => {
-    // Ensure value is clamped on blur (handles edge case of empty input)
-    onChange(clamp(value))
-  }, [value, clamp, onChange])
+    if (!inputRef.current) return
+    const inputText = inputRef.current.value.trim()
+    const parsed = inputText === '' ? min : Number(inputText)
+    const finalValue = Number.isFinite(parsed) ? parsed : min
+    commitValue(finalValue)
+  }, [min, commitValue])
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
@@ -60,15 +80,20 @@ export function ModernStepper({
       e.currentTarget.blur()
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
-      onChange(clamp(value + step))
+      const parsed = Number(e.currentTarget.value)
+      const current = Number.isFinite(parsed) ? parsed : min
+      commitValue(current + step)
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
-      onChange(clamp(value - step))
+      const parsed = Number(e.currentTarget.value)
+      const current = Number.isFinite(parsed) ? parsed : min
+      commitValue(current - step)
     }
-  }, [value, step, clamp, onChange])
+  }, [min, step, commitValue])
 
   const handleMouseDown = useCallback((e: React.MouseEvent) => {
-    const inputValue = inputRef.current ? Number(inputRef.current.value) || 0 : value
+    const parsed = inputRef.current ? Number(inputRef.current.value) : NaN
+    const inputValue = Number.isFinite(parsed) ? parsed : value
     dragStartRef.current = {
       x: e.clientX,
       value: inputValue,
@@ -87,7 +112,12 @@ export function ModernStepper({
       const deltaX = e.clientX - x
       const sensitivity = dragCurrency ? 10 : dragStep
       const newValue = startValue + Math.round(deltaX / 2) * sensitivity
-      updateValue(clampValue(newValue))
+      const clamped = clampValue(newValue)
+      lastCommittedRef.current = clamped
+      if (inputRef.current) {
+        inputRef.current.value = String(clamped)
+      }
+      updateValue(clamped)
     }
 
     const handleMouseUp = () => {
@@ -106,12 +136,12 @@ export function ModernStepper({
   }, [isDragging])
 
   const addAmount = useCallback((amount: number) => {
-    onChange(clamp(value + amount))
-  }, [value, onChange, clamp])
+    commitValue(value + amount)
+  }, [value, commitValue])
 
   const resetValue = useCallback(() => {
-    onChange(min)
-  }, [onChange, min])
+    commitValue(min)
+  }, [min, commitValue])
 
   const inputId = `stepper-${generatedId}`
   const accessibleName = ariaLabel || label
@@ -178,13 +208,7 @@ export function ModernStepper({
           aria-valuenow={value}
           aria-valuemin={min}
           aria-valuemax={max === Infinity ? undefined : max}
-          value={value}
-          onChange={(e) => {
-            const parsed = Number(e.target.value)
-            if (Number.isFinite(parsed)) {
-              onChange(clamp(parsed))
-            }
-          }}
+          defaultValue={value}
           onKeyDown={handleKeyDown}
           onBlur={handleInputBlur}
           className={cn(
@@ -204,7 +228,6 @@ export function ModernStepper({
 
         {currency && (
           <span
-            ref={scrubRef}
             onMouseDown={handleMouseDown}
             className={cn(
               'px-3 py-1.5 mr-1',

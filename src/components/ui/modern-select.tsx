@@ -13,6 +13,8 @@ interface ModernSelectProps {
   onChange: (value: string) => void
   options: ModernSelectOption[]
   placeholder?: string
+  label?: string
+  ariaLabel?: string
   disabled?: boolean
   className?: string
   error?: string
@@ -23,6 +25,8 @@ export function ModernSelect({
   onChange,
   options,
   placeholder = 'Sélectionner...',
+  label,
+  ariaLabel,
   disabled = false,
   className,
   error,
@@ -34,6 +38,9 @@ export function ModernSelect({
   const listRef = useRef<HTMLUListElement>(null)
   const generatedId = useId()
   const listboxId = `listbox-${generatedId}`
+  const labelId = label ? `${listboxId}-label` : undefined
+  const errorId = error ? `${listboxId}-error` : undefined
+  const accessibleName = ariaLabel || label || placeholder
   const activeHighlightedIndex = highlightedIndex < options.length ? highlightedIndex : -1
 
   if (disabledSnapshot !== disabled) {
@@ -135,6 +142,12 @@ export function ModernSelect({
 
   return (
     <div ref={containerRef} className={cn('relative w-full', className)}>
+      {/* Label */}
+      {label && (
+        <label id={labelId} className="block mb-1.5 text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
+          {label}
+        </label>
+      )}
       {/* Trigger */}
       <button
         type="button"
@@ -142,7 +155,10 @@ export function ModernSelect({
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         aria-controls={listboxId}
-        aria-activedescendant={activeHighlightedIndex >= 0 ? getOptionId(activeHighlightedIndex) : undefined}
+        aria-activedescendant={isOpen && activeHighlightedIndex >= 0 ? getOptionId(activeHighlightedIndex) : undefined}
+        aria-label={!label ? accessibleName : undefined}
+        aria-labelledby={labelId}
+        aria-describedby={errorId}
         aria-disabled={disabled}
         disabled={disabled}
         onClick={handleTriggerClick}
@@ -172,10 +188,10 @@ export function ModernSelect({
         </span>
 
         {/* Chevron */}
-        <span className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+        <span className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">
           <svg
             className={cn(
-              'w-5 h-5 text-[#4E525A] dark:text-[#8B949E] transition-transform duration-150',
+              'w-5 h-5 text-[#4E525A] dark:text-[#8B949E] transition-transform duration-150 motion-reduce:transition-none',
               isOpen && 'rotate-180'
             )}
             fill="none"
@@ -222,7 +238,7 @@ export function ModernSelect({
                   onClick={() => handleOptionClick(option.value)}
                   onMouseEnter={() => setHighlightedIndex(index)}
                   className={cn(
-                    'px-4 py-2.5 text-sm cursor-pointer transition-colors duration-100',
+                    'px-4 py-3 min-h-11 text-sm cursor-pointer transition-colors duration-100',
                     'text-[#0D0F14] dark:text-[#E6EDF3]',
                     isSelected && 'bg-[#7C3AED]/10 text-[#7C3AED] dark:text-[#A78BFA] font-medium',
                     !isSelected && isHighlighted && 'bg-[#F3F4F6] dark:bg-[#21262D]',
@@ -257,7 +273,7 @@ export function ModernSelect({
       )}
 
       {/* Error Message */}
-      {error && <p className="mt-1.5 text-sm text-[#B42318]">{error}</p>}
+      {error && <p id={`${listboxId}-error`} className="mt-1.5 text-sm text-[#B42318]" role="alert">{error}</p>}
     </div>
   )
 }

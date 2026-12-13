@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, useCallback, useEffect } from 'react'
+import { useRef, useState, useCallback, useEffect, useId } from 'react'
 import { cn } from '@/lib/utils/cn'
 
 interface ModernStepperProps {
@@ -11,6 +11,7 @@ interface ModernStepperProps {
   step?: number
   currency?: boolean
   label?: string
+  ariaLabel?: string
   className?: string
 }
 
@@ -22,17 +23,23 @@ export function ModernStepper({
   step = 1,
   currency = false,
   label,
+  ariaLabel,
   className,
 }: ModernStepperProps) {
+  const generatedId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
   const scrubRef = useRef<HTMLSpanElement>(null)
   const [isDragging, setIsDragging] = useState(false)
-  const [startX, setStartX] = useState(0)
-  const [startValue, setStartValue] = useState(0)
+  const dragStartRef = useRef({ x: 0, value: 0, previousCursor: '' })
 
   const clamp = useCallback((val: number) => {
     return Math.min(max, Math.max(min, val))
   }, [min, max])
+
+  const dragConfigRef = useRef({ currency, step, onChange, clamp })
+  useEffect(() => {
+    dragConfigRef.current = { currency, step, onChange, clamp }
+  }, [currency, step, onChange, clamp])
 
   const handleIncrement = useCallback(() => {
     onChange(clamp(value + step))
@@ -42,53 +49,66 @@ export function ModernStepper({
     onChange(clamp(value - step))
   }, [value, step, onChange, clamp])
 
-  const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const newValue = parseFloat(e.target.value) || 0
-    onChange(clamp(newValue))
-  }, [onChange, clamp])
+  const commitInputValue = useCallback((input: HTMLInputElement) => {
+    const parsedValue = input.value.trim() === '' ? min : Number(input.value)
+    const nextValue = clamp(Number.isFinite(parsedValue) ? parsedValue : min)
+    input.value = String(nextValue)
+    onChange(nextValue)
+  }, [min, clamp, onChange])
+
+  const handleInputBlur = useCallback((e: React.FocusEvent<HTMLInputElement>) => {
+    commitInputValue(e.currentTarget)
+  }, [commitInputValue])
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'ArrowUp') {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      commitInputValue(e.currentTarget)
+    } else if (e.key === 'ArrowUp') {
       e.preventDefault()
       handleIncrement()
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
       handleDecrement()
     }
-  }, [handleIncrement, handleDecrement])
+  }, [commitInputValue, handleIncrement, handleDecrement])
 
   const handleMouseDown = useCallback((e: React.MouseEvent) => {
+    dragStartRef.current = {
+      x: e.clientX,
+      value,
+      previousCursor: document.body.style.cursor,
+    }
     setIsDragging(true)
-    setStartX(e.clientX)
-    setStartValue(value)
     document.body.style.cursor = 'ew-resize'
   }, [value])
 
   useEffect(() => {
+    if (!isDragging) return
+
     const handleMouseMove = (e: MouseEvent) => {
-      if (!isDragging) return
-      const deltaX = e.clientX - startX
-      const sensitivity = currency ? 10 : step
+      const { x, value: startValue } = dragStartRef.current
+      const { currency: dragCurrency, step: dragStep, onChange: updateValue, clamp: clampValue } = dragConfigRef.current
+      const deltaX = e.clientX - x
+      const sensitivity = dragCurrency ? 10 : dragStep
       const newValue = startValue + Math.round(deltaX / 2) * sensitivity
-      onChange(clamp(newValue))
+      updateValue(clampValue(newValue))
     }
 
     const handleMouseUp = () => {
-      if (!isDragging) return
       setIsDragging(false)
-      document.body.style.cursor = ''
+      document.body.style.cursor = dragStartRef.current.previousCursor
     }
 
-    if (isDragging) {
-      window.addEventListener('mousemove', handleMouseMove)
-      window.addEventListener('mouseup', handleMouseUp)
-    }
+    window.addEventListener('mousemove', handleMouseMove)
+    window.addEventListener('mouseup', handleMouseUp)
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove)
       window.removeEventListener('mouseup', handleMouseUp)
+      document.body.style.cursor = dragStartRef.current.previousCursor
     }
-  }, [isDragging, startX, startValue, currency, step, onChange, clamp])
+  }, [isDragging])
 
   const addAmount = useCallback((amount: number) => {
     onChange(clamp(value + amount))
@@ -98,16 +118,18 @@ export function ModernStepper({
     onChange(min)
   }, [onChange, min])
 
-  const inputId = `stepper-${label?.replace(/\s+/g, '-').toLowerCase() || 'value'}`
+  const inputId = `stepper-${generatedId}`
+  const accessibleName = ariaLabel || label
 
   const quickPillClasses = cn(
-    'px-3 py-1.5',
+    'px-3 py-1.5 min-h-11 min-w-11',
+    'flex items-center justify-center',
     'bg-white dark:bg-[#1e2128]',
     'border border-[#E2E4E6] dark:border-[#30363D]',
     'rounded-[6px]',
     'text-xs font-medium',
     'text-[#4E525A] dark:text-[#9ca3af]',
-    'transition-all duration-150',
+    'transition-colors transition-shadow duration-150',
     'hover:bg-[#F3F4F6] dark:hover:bg-[#282c36]',
     'hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]',
     'hover:border-[#4E525A] dark:hover:border-[#4b5563]',
@@ -155,14 +177,16 @@ export function ModernStepper({
         <input
           ref={inputRef}
           id={inputId}
+          key={value}
           type="number"
           role="spinbutton"
+          aria-label={accessibleName || 'Valeur'}
           aria-valuenow={value}
           aria-valuemin={min}
           aria-valuemax={max === Infinity ? undefined : max}
-          value={value}
-          onChange={handleInputChange}
+          defaultValue={value}
           onKeyDown={handleKeyDown}
+          onBlur={handleInputBlur}
           className={cn(
             'flex-1 h-10 px-2 text-center',
             'bg-transparent',
@@ -236,13 +260,14 @@ export function ModernStepper({
             type="button"
             onClick={resetValue}
             className={cn(
-              'px-3 py-1.5 ml-auto',
+              'px-3 py-1.5 min-h-11 min-w-11 ml-auto',
+              'flex items-center justify-center',
               'bg-transparent',
               'border border-transparent',
               'rounded-[6px]',
               'text-xs font-medium',
               'text-[#4E525A] dark:text-[#9ca3af]',
-              'transition-all duration-150',
+              'transition-colors transition-shadow duration-150',
               'hover:text-[#B42318]',
               'active:scale-[0.96] motion-reduce:transform-none'
             )}

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect, useCallback, useId } from 'react'
 import { cn } from '@/lib/utils/cn'
 
 interface ModernSelectOption {
@@ -29,9 +29,20 @@ export function ModernSelect({
 }: ModernSelectProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [highlightedIndex, setHighlightedIndex] = useState(-1)
+  const [disabledSnapshot, setDisabledSnapshot] = useState(disabled)
   const containerRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
-  const listboxId = useRef(`listbox-${Math.random().toString(36).slice(2, 9)}`).current
+  const generatedId = useId()
+  const listboxId = `listbox-${generatedId}`
+  const activeHighlightedIndex = highlightedIndex < options.length ? highlightedIndex : -1
+
+  if (disabledSnapshot !== disabled) {
+    setDisabledSnapshot(disabled)
+    if (disabled) {
+      setIsOpen(false)
+      setHighlightedIndex(-1)
+    }
+  }
 
   const selectedOption = options.find((opt) => opt.value === value)
   const getOptionId = (index: number) => `${listboxId}-option-${index}`
@@ -59,11 +70,11 @@ export function ModernSelect({
       case 'Enter':
       case ' ':
         event.preventDefault()
-        if (isOpen && highlightedIndex >= 0) {
+        if (isOpen && options[highlightedIndex]) {
           onChange(options[highlightedIndex].value)
           setIsOpen(false)
           setHighlightedIndex(-1)
-        } else {
+        } else if (!isOpen) {
           setIsOpen(true)
         }
         break
@@ -75,16 +86,22 @@ export function ModernSelect({
         event.preventDefault()
         if (!isOpen) {
           setIsOpen(true)
-        } else {
-          setHighlightedIndex((prev) => (prev < options.length - 1 ? prev + 1 : 0))
+        } else if (options.length > 0) {
+          setHighlightedIndex((prev) => {
+            const currentIndex = prev >= 0 && prev < options.length ? prev : -1
+            return currentIndex < options.length - 1 ? currentIndex + 1 : 0
+          })
         }
         break
       case 'ArrowUp':
         event.preventDefault()
         if (!isOpen) {
           setIsOpen(true)
-        } else {
-          setHighlightedIndex((prev) => (prev > 0 ? prev - 1 : options.length - 1))
+        } else if (options.length > 0) {
+          setHighlightedIndex((prev) => {
+            const currentIndex = prev >= 0 && prev < options.length ? prev : -1
+            return currentIndex > 0 ? currentIndex - 1 : options.length - 1
+          })
         }
         break
       case 'Tab':
@@ -95,10 +112,20 @@ export function ModernSelect({
   }
 
   const handleOptionClick = (optionValue: string) => {
+    if (disabled) return
     onChange(optionValue)
     setIsOpen(false)
     setHighlightedIndex(-1)
   }
+
+  useEffect(() => {
+    if (isOpen && activeHighlightedIndex >= 0 && listRef.current) {
+      const option = listRef.current.children.item(activeHighlightedIndex)
+      if (option instanceof HTMLElement) {
+        option.scrollIntoView({ block: 'nearest' })
+      }
+    }
+  }, [activeHighlightedIndex, isOpen])
 
   const handleTriggerClick = () => {
     if (!disabled) {
@@ -115,7 +142,7 @@ export function ModernSelect({
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         aria-controls={listboxId}
-        aria-activedescendant={highlightedIndex >= 0 ? getOptionId(highlightedIndex) : undefined}
+        aria-activedescendant={activeHighlightedIndex >= 0 ? getOptionId(activeHighlightedIndex) : undefined}
         aria-disabled={disabled}
         disabled={disabled}
         onClick={handleTriggerClick}
@@ -184,7 +211,7 @@ export function ModernSelect({
           ) : (
             options.map((option, index) => {
               const isSelected = option.value === value
-              const isHighlighted = index === highlightedIndex
+              const isHighlighted = index === activeHighlightedIndex
 
               return (
                 <li

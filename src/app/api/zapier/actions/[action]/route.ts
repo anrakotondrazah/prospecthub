@@ -228,7 +228,6 @@ export async function POST(
       data: result,
     })
   } catch (error: unknown) {
-    console.error('[Zapier Action] Erreur:', error)
     return NextResponse.json(
       {
         success: false,

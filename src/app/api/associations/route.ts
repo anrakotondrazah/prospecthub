@@ -64,7 +64,6 @@ export async function GET(request: Request) {
       })
 
     if (assocError) {
-      console.error('Association fetch error:', assocError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation' },
         { status: 500 }
@@ -142,7 +141,6 @@ export async function GET(request: Request) {
       associations,
     })
   } catch (error: unknown) {
-    console.error('Association GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -211,7 +209,6 @@ export async function POST(request: Request) {
       .single()
 
     if (insertError) {
-      console.error('Association insert error:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation' },
         { status: 500 }
@@ -223,7 +220,6 @@ export async function POST(request: Request) {
       association: data,
     })
   } catch (error: unknown) {
-    console.error('Association POST error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -283,7 +279,6 @@ export async function DELETE(request: Request) {
       .eq('organization_id', orgId)
 
     if (deleteError) {
-      console.error('Association delete error:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression' },
         { status: 500 }
@@ -294,7 +289,6 @@ export async function DELETE(request: Request) {
       success: true,
     })
   } catch (error: unknown) {
-    console.error('Association DELETE error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

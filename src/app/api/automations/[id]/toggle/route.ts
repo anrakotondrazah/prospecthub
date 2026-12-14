@@ -68,10 +68,9 @@ export async function POST(
       .single()
 
     if (fetchError) {
-      console.error('Error fetching automation:', fetchError)
       const isNotFound = fetchError.code === 'PGRST116' || fetchError.message?.includes('no rows')
       return NextResponse.json(
-        { success: false, message: isNotFound ? 'Automation non trouvee' : 'Erreur base de donnees' },
+        { success: false, message: isNotFound ? 'Automation non trouvée' : 'Erreur base de données' },
         { status: isNotFound ? 404 : 500 }
       )
     }
@@ -102,7 +101,6 @@ export async function POST(
       .single()
 
     if (updateError) {
-      console.error('Error toggling automation:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors du basculement de l\'automation' },
         { status: 500 }
@@ -112,10 +110,9 @@ export async function POST(
     return NextResponse.json({
       success: true,
       automation: updatedAutomation,
-      message: `Automation ${newStatus === 'active' ? 'activee' : 'mise en pause'}`,
+      message: `Automation ${newStatus === 'active' ? 'activée' : 'mise en pause'}`,
     })
   } catch (error: unknown) {
-    console.error('Automation toggle API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

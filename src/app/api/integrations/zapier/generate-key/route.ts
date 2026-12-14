@@ -22,7 +22,6 @@ export async function POST() {
       apiKey,
     })
   } catch (error: unknown) {
-    console.error('[Zapier Generate Key] Erreur:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur interne' },
       { status: 500 }

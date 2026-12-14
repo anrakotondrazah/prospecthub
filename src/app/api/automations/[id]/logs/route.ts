@@ -123,7 +123,6 @@ export async function GET(
     const { data: logs, error: fetchError, count } = await query
 
     if (fetchError) {
-      console.error('Error fetching logs:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des logs' },
         { status: 500 }
@@ -141,7 +140,6 @@ export async function GET(
       },
     })
   } catch (error: unknown) {
-    console.error('Logs API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -217,7 +215,6 @@ export async function DELETE(
     const { error: deleteError } = await query
 
     if (deleteError) {
-      console.error('Error clearing logs:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression des logs' },
         { status: 500 }
@@ -231,7 +228,6 @@ export async function DELETE(
         : 'Tous les logs supprimes',
     })
   } catch (error: unknown) {
-    console.error('Logs API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

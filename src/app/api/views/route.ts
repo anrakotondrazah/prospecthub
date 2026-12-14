@@ -45,7 +45,6 @@ export async function GET(request: Request) {
     const { data: views, error: fetchError } = await query
 
     if (fetchError) {
-      console.error('Error fetching views:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des vues' },
         { status: 500 }
@@ -57,7 +56,6 @@ export async function GET(request: Request) {
       views: views || [],
     })
   } catch (error: unknown) {
-    console.error('Views API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -129,7 +127,6 @@ export async function POST(request: Request) {
       .single()
 
     if (insertError) {
-      console.error('Error creating view:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de la vue' },
         { status: 500 }
@@ -141,7 +138,6 @@ export async function POST(request: Request) {
       view,
     })
   } catch (error: unknown) {
-    console.error('Views API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -199,7 +195,6 @@ export async function DELETE(request: Request) {
       .eq('id', viewId)
 
     if (deleteError) {
-      console.error('Error deleting view:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression de la vue' },
         { status: 500 }
@@ -211,7 +206,6 @@ export async function DELETE(request: Request) {
       message: 'Vue supprimee',
     })
   } catch (error: unknown) {
-    console.error('Views API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

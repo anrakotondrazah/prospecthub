@@ -138,7 +138,6 @@ export async function GET(
       .order('display_order', { ascending: true })
 
     if (fetchError) {
-      console.error('Error fetching conditions:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des conditions' },
         { status: 500 }
@@ -150,7 +149,6 @@ export async function GET(
       conditions: conditions || [],
     })
   } catch (error: unknown) {
-    console.error('Conditions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -232,7 +230,6 @@ export async function POST(
       .single()
 
     if (insertError) {
-      console.error('Error creating condition:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de la condition' },
         { status: 500 }
@@ -244,7 +241,6 @@ export async function POST(
       condition,
     })
   } catch (error: unknown) {
-    console.error('Conditions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -354,7 +350,6 @@ export async function PUT(
         .eq('automation_id', id)
 
       if (updateError) {
-        console.error('Error updating condition:', updateError)
         return NextResponse.json(
           { success: false, message: 'Erreur lors de la mise a jour des conditions' },
           { status: 500 }
@@ -369,7 +364,6 @@ export async function PUT(
         .insert(conditionsToInsert)
 
       if (insertError) {
-        console.error('Error inserting conditions:', insertError)
         return NextResponse.json(
           { success: false, message: 'Erreur lors de la creation des conditions' },
           { status: 500 }
@@ -386,7 +380,6 @@ export async function PUT(
         .in('id', idsToDelete)
 
       if (deleteError) {
-        console.error('Error deleting old conditions:', deleteError)
       }
     }
 
@@ -399,7 +392,6 @@ export async function PUT(
       .order('display_order', { ascending: true })
 
     if (readbackError) {
-      console.error('Error reading back conditions:', readbackError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la relecture des conditions' },
         { status: 500 }
@@ -411,7 +403,6 @@ export async function PUT(
       conditions: updatedConditions ?? [],
     })
   } catch (error: unknown) {
-    console.error('Conditions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -474,7 +465,6 @@ export async function DELETE(
       .eq('automation_id', id)
 
     if (deleteError) {
-      console.error('Error deleting condition:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression de la condition' },
         { status: 500 }
@@ -486,7 +476,6 @@ export async function DELETE(
       message: 'Condition supprimee avec succes',
     })
   } catch (error: unknown) {
-    console.error('Conditions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

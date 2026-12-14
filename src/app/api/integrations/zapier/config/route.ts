@@ -46,7 +46,6 @@ export async function GET() {
       hasApiKey,
     })
   } catch (error: unknown) {
-    console.error('[Zapier Config GET] Erreur:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur interne' },
       { status: 500 }
@@ -146,7 +145,6 @@ export async function POST(request: Request) {
       hasApiKey,
     })
   } catch (error: unknown) {
-    console.error('[Zapier Config POST] Erreur:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur interne' },
       { status: 500 }

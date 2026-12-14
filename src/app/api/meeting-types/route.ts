@@ -82,7 +82,6 @@ export async function GET(request: NextRequest) {
     const { data: meetingTypes, error: fetchError } = await query
 
     if (fetchError) {
-      console.error('Error fetching meeting types:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des types de rendez-vous' },
         { status: 500 }
@@ -94,7 +93,6 @@ export async function GET(request: NextRequest) {
       meeting_types: meetingTypes || [],
     })
   } catch (error: unknown) {
-    console.error('Meeting types API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -188,7 +186,6 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error creating meeting type:', insertError)
       // Handle unique constraint violation (slug must be globally unique)
       if (insertError.code === '23505') {
         return NextResponse.json(
@@ -207,7 +204,6 @@ export async function POST(request: NextRequest) {
       meeting_type: meetingType,
     }, { status: 201 })
   } catch (error: unknown) {
-    console.error('Meeting types API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

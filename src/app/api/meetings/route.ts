@@ -116,7 +116,6 @@ export async function GET(request: NextRequest) {
     const { data: meetings, error: fetchError } = await query
 
     if (fetchError) {
-      console.error('Error fetching meetings:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des rendez-vous' },
         { status: 500 }
@@ -143,7 +142,6 @@ export async function GET(request: NextRequest) {
       meetings: meetingsWithAttendees,
     })
   } catch (error: unknown) {
-    console.error('Meetings API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -259,7 +257,6 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error creating meeting:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation du rendez-vous' },
         { status: 500 }
@@ -292,7 +289,6 @@ export async function POST(request: NextRequest) {
       meeting,
     }, { status: 201 })
   } catch (error: unknown) {
-    console.error('Meetings API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -369,7 +365,6 @@ export async function PATCH(request: NextRequest) {
       .single()
 
     if (updateError) {
-      console.error('Error updating meeting:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la mise a jour du rendez-vous' },
         { status: 500 }
@@ -381,7 +376,6 @@ export async function PATCH(request: NextRequest) {
       meeting,
     })
   } catch (error: unknown) {
-    console.error('Meetings API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -434,7 +428,6 @@ export async function DELETE(request: NextRequest) {
       .eq('organization_id', profile.organization_id)
 
     if (deleteError) {
-      console.error('Error deleting meeting:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression du rendez-vous' },
         { status: 500 }
@@ -446,7 +439,6 @@ export async function DELETE(request: NextRequest) {
       message: 'Rendez-vous supprime',
     })
   } catch (error: unknown) {
-    console.error('Meetings API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

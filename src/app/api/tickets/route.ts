@@ -110,7 +110,6 @@ export async function GET(request: NextRequest) {
     const { data: tickets, error: fetchError, count } = await query
 
     if (fetchError) {
-      console.error('Error fetching tickets:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des tickets' },
         { status: 500 }
@@ -128,7 +127,6 @@ export async function GET(request: NextRequest) {
       },
     })
   } catch (error: unknown) {
-    console.error('Tickets API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -284,7 +282,6 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error creating ticket:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation du ticket' },
         { status: 500 }
@@ -296,7 +293,6 @@ export async function POST(request: NextRequest) {
       ticket,
     }, { status: 201 })
   } catch (error: unknown) {
-    console.error('Tickets POST error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

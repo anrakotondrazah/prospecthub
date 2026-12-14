@@ -77,7 +77,6 @@ export async function POST() {
       .single()
 
     if (orgError) {
-      console.error('Organization fetch error:', orgError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation de la configuration' },
         { status: 500 }
@@ -96,7 +95,7 @@ export async function POST() {
 
     if (!hubspotConfig.enabled) {
       return NextResponse.json(
-        { success: false, message: 'Integration HubSpot desactivee' },
+        { success: false, message: 'Integration HubSpot desactivée' },
         { status: 400 }
       )
     }
@@ -201,7 +200,6 @@ export async function POST() {
             .eq('id', existingLead.id)
 
           if (updateError) {
-            console.error(`Error updating lead ${existingLead.id}:`, updateError)
             errors.push(`Erreur MAJ lead ${contact.email}: ${updateError.message}`)
           } else {
             updated++
@@ -213,7 +211,6 @@ export async function POST() {
             .insert(leadData)
 
           if (insertError) {
-            console.error(`Error inserting lead for ${contact.email}:`, insertError)
             errors.push(`Erreur creation lead ${contact.email}: ${insertError.message}`)
           } else {
             created++
@@ -221,7 +218,6 @@ export async function POST() {
         }
       } catch (error: unknown) {
         const errorMsg = error instanceof Error ? error.message : String(error)
-        console.error(`Error processing contact ${contact.id}:`, error)
         errors.push(`Contact ${contact.id}: ${errorMsg}`)
       }
     }
@@ -238,7 +234,6 @@ export async function POST() {
       errors: errors.length > 0 ? errors.slice(0, 20) : undefined,
     })
   } catch (error: unknown) {
-    console.error('HubSpot sync error:', error)
 
     // Erreur de validation Zod (token invalide)
     if (error instanceof Error && error.message.includes('Access token')) {

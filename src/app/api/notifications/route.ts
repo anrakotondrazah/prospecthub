@@ -38,7 +38,6 @@ export async function GET() {
       .limit(50)
 
     if (fetchError) {
-      console.error('Error fetching notifications:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des notifications' },
         { status: 500 }
@@ -54,7 +53,6 @@ export async function GET() {
       unread_count: unreadCount,
     })
   } catch (error: unknown) {
-    console.error('Notifications API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

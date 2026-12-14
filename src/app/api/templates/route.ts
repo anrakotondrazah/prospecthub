@@ -39,7 +39,6 @@ export async function GET() {
       .order('created_at', { ascending: false })
 
     if (fetchError) {
-      console.error('Error fetching templates:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des templates' },
         { status: 500 }
@@ -51,7 +50,6 @@ export async function GET() {
       templates: templates || [],
     })
   } catch (error: unknown) {
-    console.error('Templates API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -114,7 +112,6 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error creating template:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation du template' },
         { status: 500 }
@@ -126,7 +123,6 @@ export async function POST(request: NextRequest) {
       template,
     })
   } catch (error: unknown) {
-    console.error('Templates API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

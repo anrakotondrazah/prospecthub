@@ -33,7 +33,6 @@ export async function GET() {
       .order('is_default', { ascending: false })
 
     if (error) {
-      console.error('Payment methods query error:', error)
       return NextResponse.json({ success: false, error: error.message }, { status: 500 })
     }
 
@@ -50,7 +49,6 @@ export async function GET() {
       })) || []
     })
   } catch (error: unknown) {
-    console.error('Payment methods API error:', error)
     return NextResponse.json({ success: false, error: 'Erreur serveur' }, { status: 500 })
   }
 }

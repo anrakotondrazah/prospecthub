@@ -103,7 +103,6 @@ export async function GET(request: NextRequest) {
     const { data: sessions, error: sessionsError, count } = await query
 
     if (sessionsError) {
-      console.error('WFM sessions GET error:', sessionsError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des sessions' },
         { status: 500 }
@@ -121,7 +120,6 @@ export async function GET(request: NextRequest) {
       },
     })
   } catch (error: unknown) {
-    console.error('WFM sessions GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -178,7 +176,6 @@ export async function POST(request: NextRequest) {
       .eq('is_active', true)
 
     if (closeError) {
-      console.error('WFM sessions close error:', closeError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la fermeture de la session precedente' },
         { status: 500 }
@@ -201,7 +198,6 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (createError) {
-      console.error('WFM sessions create error:', createError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de la session' },
         { status: 500 }
@@ -217,7 +213,6 @@ export async function POST(request: NextRequest) {
       },
     })
   } catch (error: unknown) {
-    console.error('WFM sessions POST error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -300,7 +295,6 @@ export async function PATCH(request: NextRequest) {
             message: 'Session non trouvee ou deja fermee',
           })
         }
-        console.error('WFM sessions PATCH error:', updateError)
         return NextResponse.json(
           { success: false, message: 'Erreur lors de la fermeture de la session' },
           { status: 500 }
@@ -313,7 +307,6 @@ export async function PATCH(request: NextRequest) {
         .select('id, started_at, ended_at, is_active')
 
       if (updateError) {
-        console.error('WFM sessions PATCH error:', updateError)
         return NextResponse.json(
           { success: false, message: 'Erreur lors de la fermeture de la session' },
           { status: 500 }
@@ -329,7 +322,6 @@ export async function PATCH(request: NextRequest) {
 
       if (sessions.length > 1) {
         // Multiple sessions closed - log but continue
-        console.warn(`WFM: Closed ${sessions.length} active sessions for user ${user.id}`)
       }
 
       session = sessions[0]
@@ -345,7 +337,6 @@ export async function PATCH(request: NextRequest) {
       .is('ended_at', null)
 
     if (presenceCloseError) {
-      console.error('WFM presence_history close error:', presenceCloseError)
       // Log but don't fail the request - session was already closed
     }
 
@@ -355,7 +346,6 @@ export async function PATCH(request: NextRequest) {
       session,
     })
   } catch (error: unknown) {
-    console.error('WFM sessions PATCH error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

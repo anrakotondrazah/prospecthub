@@ -86,7 +86,7 @@ export async function GET(
     const { organizationId } = validation
     const supabase = await createClient()
 
-    // Parametres de pagination avec limite max anti-DoS (P0-2 FIX)
+    // Paramètres de pagination avec limite max anti-DoS (P0-2 FIX)
     const url = new URL(request.url)
     const MAX_LIMIT = 100
     const requestedLimit = parseInt(url.searchParams.get('limit') || '10')
@@ -217,7 +217,6 @@ export async function GET(
       count: data.length,
     })
   } catch (error: unknown) {
-    console.error('[Zapier Trigger] Erreur:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur interne' },
       { status: 500 }

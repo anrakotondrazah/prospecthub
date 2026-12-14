@@ -64,7 +64,6 @@ export async function GET() {
       .single()
 
     if (orgError) {
-      console.error('Organization fetch error:', orgError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation de la configuration' },
         { status: 500 }
@@ -95,7 +94,6 @@ export async function GET() {
       hasAccessToken: !!config.accessToken,
     })
   } catch (error: unknown) {
-    console.error('HubSpot config GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -172,7 +170,6 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (fetchError) {
-      console.error('Organization fetch error:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation de la configuration' },
         { status: 500 }
@@ -219,7 +216,6 @@ export async function POST(request: NextRequest) {
       .eq('id', profile.organization_id)
 
     if (updateError) {
-      console.error('Error updating HubSpot config:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la sauvegarde de la configuration' },
         { status: 500 }
@@ -238,7 +234,6 @@ export async function POST(request: NextRequest) {
       hasAccessToken: !!newConfig.accessToken,
     })
   } catch (error: unknown) {
-    console.error('HubSpot config POST error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

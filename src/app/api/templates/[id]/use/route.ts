@@ -61,7 +61,6 @@ export async function POST(
       .single()
 
     if (updateError) {
-      console.error('Error updating template usage:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la mise a jour' },
         { status: 500 }
@@ -73,7 +72,6 @@ export async function POST(
       template,
     })
   } catch (error: unknown) {
-    console.error('Template use API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

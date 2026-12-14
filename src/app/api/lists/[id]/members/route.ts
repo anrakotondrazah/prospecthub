@@ -107,7 +107,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       },
     })
   } catch (error: unknown) {
-    console.error('Error fetching list members:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -272,7 +271,6 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       data: newMembers || [],
     })
   } catch (error: unknown) {
-    console.error('Error adding list members:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -391,7 +389,6 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
       removed: count || 0,
     })
   } catch (error: unknown) {
-    console.error('Error removing list members:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

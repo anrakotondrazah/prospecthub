@@ -56,7 +56,6 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
       .single()
 
     if (updateError) {
-      console.error('Error confirming booking:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la confirmation' },
         { status: 500 }
@@ -75,7 +74,6 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
       booking,
     })
   } catch (error: unknown) {
-    console.error('Confirm booking API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

@@ -58,7 +58,6 @@ export async function GET(request: NextRequest, { params }: Props) {
       quote,
     })
   } catch (error: unknown) {
-    console.error('Get quote API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -127,7 +126,6 @@ export async function PUT(request: NextRequest, { params }: Props) {
       .single()
 
     if (updateError) {
-      console.error('Error updating quote:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la mise a jour du devis' },
         { status: 500 }
@@ -143,7 +141,6 @@ export async function PUT(request: NextRequest, { params }: Props) {
         .eq('quote_id', quote.id)
 
       if (deleteError) {
-        console.error('Error deleting quote lines:', deleteError)
         return NextResponse.json(
           { success: false, message: 'Erreur lors de la suppression des lignes du devis' },
           { status: 500 }
@@ -184,7 +181,6 @@ export async function PUT(request: NextRequest, { params }: Props) {
           .insert(linesToInsert)
 
         if (insertError) {
-          console.error('Error inserting quote lines:', insertError)
           return NextResponse.json(
             { success: false, message: 'Erreur lors de l\'insertion des lignes du devis' },
             { status: 500 }
@@ -198,7 +194,6 @@ export async function PUT(request: NextRequest, { params }: Props) {
       quote,
     })
   } catch (error: unknown) {
-    console.error('Update quote API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -242,7 +237,6 @@ export async function DELETE(request: NextRequest, { params }: Props) {
       .eq('organization_id', profile.organization_id)
 
     if (deleteError) {
-      console.error('Error deleting quote:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression du devis' },
         { status: 500 }
@@ -254,7 +248,6 @@ export async function DELETE(request: NextRequest, { params }: Props) {
       message: 'Devis supprime',
     })
   } catch (error: unknown) {
-    console.error('Delete quote API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

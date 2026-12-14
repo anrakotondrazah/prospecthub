@@ -44,7 +44,6 @@ export async function GET() {
       .maybeSingle()
 
     if (subscriptionError) {
-      console.error('Subscription query error:', { message: subscriptionError.message, code: subscriptionError.code })
       return NextResponse.json({ success: false, error: 'Erreur lors du chargement de l\'abonnement' }, { status: 500 })
     }
 
@@ -65,11 +64,7 @@ export async function GET() {
     ])
 
     if (usersResult.error || contactsResult.error || emailsResult.error) {
-      console.error('Usage query errors:', {
-        users: usersResult.error?.message,
-        contacts: contactsResult.error?.message,
-        emails: emailsResult.error?.message
-      })
+      return NextResponse.json({ error: 'Failed to fetch usage data' }, { status: 500 })
     }
 
     // Storage: 0 until real Supabase storage API is integrated
@@ -157,7 +152,6 @@ export async function GET() {
       } : null
     })
   } catch (error: unknown) {
-    console.error('Billing API error:', { message: error instanceof Error ? error.message : 'Unknown error' })
     return NextResponse.json({ success: false, error: 'Erreur serveur' }, { status: 500 })
   }
 }

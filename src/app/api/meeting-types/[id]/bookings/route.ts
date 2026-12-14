@@ -164,7 +164,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     const { data: bookings, error: fetchError } = await query
 
     if (fetchError) {
-      console.error('Error fetching bookings:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des reservations' },
         { status: 500 }
@@ -176,7 +175,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       bookings: bookings || [],
     })
   } catch (error: unknown) {
-    console.error('Meeting bookings API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -264,7 +262,6 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       })
 
     if (rpcError) {
-      console.error('Error calling create_public_booking:', rpcError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de la reservation' },
         { status: 500 }
@@ -274,7 +271,6 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     // Validate SQL function return format
     const parseResult = bookingResultSchema.safeParse(result)
     if (!parseResult.success) {
-      console.error('Unexpected create_public_booking response format:', result)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de la reservation' },
         { status: 500 }
@@ -314,7 +310,6 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       booking: bookingResult.booking,
     }, { status: 201 })
   } catch (error: unknown) {
-    console.error('Meeting bookings API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

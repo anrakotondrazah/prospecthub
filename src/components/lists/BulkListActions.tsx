@@ -64,7 +64,6 @@ export function BulkListActions({
    setShowConfirmRemove(false)
    onClearSelection()
   } catch (error: unknown) {
-   console.error('Error removing members:', error)
   } finally {
    setIsRemoving(false)
   }
@@ -267,7 +266,7 @@ export function downloadAsFile(data: string, filename: string, type: string) {
 }
 
 export function exportMembersToCSV(members: Member[]): string {
- const headers = ['Prenom', 'Nom', 'Email', 'Téléphone', 'Entreprise', 'Poste', 'Statut', 'Ajoute le']
+ const headers = ['Prénom', 'Nom', 'Email', 'Téléphone', 'Entreprise', 'Poste', 'Statut', 'Ajoute le']
  const rows = members.map(m => [
   m.leads.first_name || '',
   m.leads.last_name || '',

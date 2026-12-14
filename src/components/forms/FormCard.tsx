@@ -83,10 +83,11 @@ export function FormCard({ form, onEdit, onDuplicate, onArchive }: FormCardProps
    </div>
 
    {form.slug && (
-    <div className="mb-3">
-     <code className="text-xs text-[#4E525A] dark:text-[#8B949E] bg-[#F5F7F9] dark:bg-[#21262D] px-2 py-1 rounded">
-      /f/{form.slug}
-     </code>
+    <div className="mb-3 flex items-center gap-2">
+     <span className="text-xs text-[#9BA0A6]">Lien public:</span>
+     <span className="text-xs font-medium text-[#7C3AED] dark:text-[#A78BFA]">
+      {form.slug}
+     </span>
     </div>
    )}
 

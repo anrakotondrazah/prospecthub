@@ -189,7 +189,6 @@ export function UploadDocumentModal({
    onDocumentUploaded(data as Document)
    onClose()
   } catch (err: unknown) {
-   console.error('Error uploading document:', err)
    const errorMessage = err instanceof Error ? err.message : 'Erreur lors du telechargement'
    setError(errorMessage)
   } finally {

@@ -3,19 +3,10 @@
 import { useState, useMemo } from 'react'
 import { usePathname } from 'next/navigation'
 import { settingsNavigation } from '@/lib/settings/navigation'
+import { normalizeSearchText } from '@/lib/utils/normalize-search'
 import { SettingsNavSection } from './SettingsNavSection'
 import { SettingsSearch } from './SettingsSearch'
 import type { SettingsNavSection as NavSectionType, SettingsNavItem } from '@/lib/settings/types'
-
-/**
- * Normalise une chaine pour la recherche (lowercase + suppression accents)
- */
-function normalizeForSearch(str: string): string {
- return str
-  .toLowerCase()
-  .normalize('NFD')
-  .replace(/[̀-ͯ]/g, '')
-}
 
 /**
  * Sidebar de navigation Settings
@@ -71,14 +62,14 @@ export function SettingsSidebar() {
  >(() => {
   if (!searchQuery.trim()) return []
 
-  const query = normalizeForSearch(searchQuery)
+  const query = normalizeSearchText(searchQuery)
   const results: Array<{ section: NavSectionType; items: SettingsNavItem[] }> = []
 
   for (const section of settingsNavigation.sections) {
    const matchingItems = section.items.filter(
     (item) =>
-     normalizeForSearch(item.label).includes(query) ||
-     (item.description && normalizeForSearch(item.description).includes(query))
+     normalizeSearchText(item.label).includes(query) ||
+     normalizeSearchText(item.description ?? '').includes(query)
    )
    if (matchingItems.length > 0) {
     results.push({ section, items: matchingItems })
@@ -106,11 +97,11 @@ export function SettingsSidebar() {
    {/* Navigation */}
    <nav
     className="flex-1 overflow-y-auto py-2"
-    aria-label="Navigation Parametres"
+    aria-label="Navigation Paramètres"
    >
     {sectionsToRender.length === 0 && isSearching && (
      <div className="px-4 py-8 text-center">
-      <svg 
+      <svg
        width="40"
        height="40"
        viewBox="0 0 24 24"
@@ -123,7 +114,7 @@ export function SettingsSidebar() {
        <line x1="21" y1="21" x2="16.65" y2="16.65" />
       </svg>
       <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-       Aucun resultat pour "{searchQuery}"
+       Aucun resultat pour &quot;{searchQuery}&quot;
       </p>
      </div>
     )}

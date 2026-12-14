@@ -102,7 +102,6 @@ export function ProfileImageUpload({
 
    onUploadComplete(publicUrl)
   } catch (err: unknown) {
-   console.error('Upload error:', err)
    setError(err instanceof Error ? err.message : 'Erreur lors du telechargement')
 
    // Clear pending blob on error - falls back to currentAvatarUrl
@@ -142,7 +141,6 @@ export function ProfileImageUpload({
    }
    onUploadComplete('')
   } catch (err: unknown) {
-   console.error('Remove error:', err)
    setError(err instanceof Error ? err.message : 'Erreur lors de la suppression')
   } finally {
    setIsUploading(false)

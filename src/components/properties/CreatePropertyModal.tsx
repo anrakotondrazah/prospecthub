@@ -122,7 +122,6 @@ export function CreatePropertyModal({
 
    onPropertyCreated(data)
   } catch (error: unknown) {
-   console.error('Error creating property:', error)
    const message = error instanceof Error ? error.message : 'Erreur lors de la creation du champ'
    setError(message)
   } finally {

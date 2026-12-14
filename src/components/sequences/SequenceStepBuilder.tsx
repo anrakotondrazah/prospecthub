@@ -323,7 +323,6 @@ export function SequenceStepBuilder({
    // Refresh the full list to ensure consistency
    onStepsReordered()
   } catch (error: unknown) {
-   console.error('Error reordering steps:', error)
    // Revert on error
    setLocalSteps(steps)
   } finally {

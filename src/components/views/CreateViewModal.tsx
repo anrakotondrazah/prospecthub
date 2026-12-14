@@ -93,7 +93,6 @@ export function CreateViewModal({
 
    onViewCreated(data)
   } catch (error: unknown) {
-   console.error('Error creating view:', error)
    const message = error instanceof Error ? error.message : 'Erreur lors de la creation de la vue'
    setError(message)
   } finally {

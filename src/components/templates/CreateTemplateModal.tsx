@@ -6,6 +6,7 @@ import { FillButton } from '@/components/ui/buttons'
 import { TemplateEditor } from './TemplateEditor'
 import { validateTemplate, extractTokensFromText } from '@/lib/utils/tokens'
 import { X, Mail, MessageSquare, Loader2 } from 'lucide-react'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 type TemplateType = 'email' | 'sms' | 'whatsapp' | 'linkedin'
 
@@ -163,7 +164,6 @@ export function CreateTemplateModal({
    onTemplateCreated(result)
    onClose()
   } catch (err: unknown) {
-   console.error('Error saving template:', err)
    const errorMessage = err instanceof Error ? err.message : 'Erreur lors de la sauvegarde du template'
    setError(errorMessage)
   } finally {
@@ -274,20 +274,18 @@ export function CreateTemplateModal({
         Catégorie (optionnel)
        </label>
        {categories.length > 0 ? (
-        <select
-         id="template-category"
+        <ModernSelect
          value={category}
-         onChange={(e) => setCategory(e.target.value)}
-         className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200"
+         onChange={setCategory}
+         options={[
+          { value: '', label: 'Aucune catégorie' },
+          ...categories.map((cat) => ({
+           value: cat.name,
+           label: cat.name,
+          })),
+         ]}
          disabled={isLoading}
-        >
-         <option value="">Aucune catégorie</option>
-         {categories.map((cat) => (
-          <option key={cat.id} value={cat.name}>
-           {cat.name}
-          </option>
-         ))}
-        </select>
+        />
        ) : (
         <input
          id="template-category"

@@ -164,7 +164,6 @@ export function ScheduleMeetingModal({
    onMeetingCreated(data as Meeting)
    onClose()
   } catch (err: unknown) {
-   console.error('Error creating meeting:', err)
    const errorMessage = err instanceof Error ? err.message : 'Erreur lors de la creation'
    setError(errorMessage)
   } finally {

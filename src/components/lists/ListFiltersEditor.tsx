@@ -2,6 +2,8 @@
 
 import { useState, useCallback } from 'react'
 import { IOSDatePicker } from '@/components/ui/ios-date-picker'
+import { ModernSelect } from '@/components/ui/modern-select'
+import { ModernStepper } from '@/components/ui/modern-stepper'
 
 export type FilterOperator = 'equals' | 'not_equals' | 'contains' | 'not_contains' | 'greater_than' | 'less_than' | 'is_empty' | 'is_not_empty'
 
@@ -38,7 +40,7 @@ const FIELD_OPTIONS = [
  { value: 'address_city', label: 'Ville', type: 'text' },
  { value: 'address_postal_code', label: 'Code postal', type: 'text' },
  { value: 'email', label: 'Email', type: 'text' },
- { value: 'created_at', label: 'Date de creation', type: 'date' },
+ { value: 'created_at', label: 'Date de création', type: 'date' },
  { value: 'last_contacted_at', label: 'Dernier contact', type: 'date' },
 ]
 
@@ -54,18 +56,18 @@ const STATUS_OPTIONS = [
 
 const OPERATOR_OPTIONS: Record<string, { value: FilterOperator; label: string }[]> = {
  text: [
-  { value: 'equals', label: 'Est egal a' },
-  { value: 'not_equals', label: 'N\'est pas egal a' },
+  { value: 'equals', label: 'Est égal à' },
+  { value: 'not_equals', label: 'N\'est pas égal à' },
   { value: 'contains', label: 'Contient' },
   { value: 'not_contains', label: 'Ne contient pas' },
   { value: 'is_empty', label: 'Est vide' },
   { value: 'is_not_empty', label: 'N\'est pas vide' },
  ],
  number: [
-  { value: 'equals', label: 'Est egal a' },
-  { value: 'not_equals', label: 'N\'est pas egal a' },
-  { value: 'greater_than', label: 'Superieur a' },
-  { value: 'less_than', label: 'Inferieur a' },
+  { value: 'equals', label: 'Est égal à' },
+  { value: 'not_equals', label: 'N\'est pas égal à' },
+  { value: 'greater_than', label: 'Supérieur à' },
+  { value: 'less_than', label: 'Inférieur à' },
  ],
  select: [
   { value: 'equals', label: 'Est' },
@@ -76,10 +78,10 @@ const OPERATOR_OPTIONS: Record<string, { value: FilterOperator; label: string }[
  ],
  date: [
   { value: 'equals', label: 'Est le' },
-  { value: 'greater_than', label: 'Apres le' },
+  { value: 'greater_than', label: 'Après le' },
   { value: 'less_than', label: 'Avant le' },
-  { value: 'is_empty', label: 'Non defini' },
-  { value: 'is_not_empty', label: 'Defini' },
+  { value: 'is_empty', label: 'Non défini' },
+  { value: 'is_not_empty', label: 'Défini' },
  ],
 }
 
@@ -191,42 +193,40 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
 
   if (condition.field === 'status') {
    return (
-    <select
+    <ModernSelect
      value={condition.value}
-     onChange={(e) => handleUpdateCondition(groupId, condition.id, { value: e.target.value })}
+     onChange={(v) => handleUpdateCondition(groupId, condition.id, { value: v })}
+     options={STATUS_OPTIONS}
      disabled={disabled}
-     className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
-    >
-     {STATUS_OPTIONS.map(opt => (
-      <option key={opt.value} value={opt.value}>{opt.label}</option>
-     ))}
-    </select>
+     className="flex-1"
+    />
    )
   }
 
   if (condition.field === 'is_hot') {
    return (
-    <select
+    <ModernSelect
      value={condition.value}
-     onChange={(e) => handleUpdateCondition(groupId, condition.id, { value: e.target.value })}
+     onChange={(v) => handleUpdateCondition(groupId, condition.id, { value: v })}
+     options={[
+      { value: 'true', label: 'Oui' },
+      { value: 'false', label: 'Non' },
+     ]}
      disabled={disabled}
-     className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
-    >
-     <option value="true">Oui</option>
-     <option value="false">Non</option>
-    </select>
+     className="flex-1"
+    />
    )
   }
 
   if (fieldType === 'number') {
    return (
-    <input
-     type="number"
-     value={condition.value}
-     onChange={(e) => handleUpdateCondition(groupId, condition.id, { value: e.target.value })}
+    <ModernStepper
+     value={parseInt(condition.value, 10) || 0}
+     onChange={(v) => handleUpdateCondition(groupId, condition.id, { value: String(v) })}
+     min={0}
+     max={1000}
      disabled={disabled}
-     placeholder="Valeur"
-     className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
+     className="flex-1"
     />
    )
   }
@@ -289,7 +289,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
       </div>
      )}
 
-     <div className="border border-[#E2E4E6] rounded-[14px] p-4 bg-white">
+     <div className="border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] p-4 bg-white dark:bg-[#161B22]">
       <div className="space-y-3">
        {group.conditions.map((condition, conditionIndex) => {
         const fieldType = getFieldType(condition.field)
@@ -326,27 +326,21 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
            </div>
           )}
 
-          <select
+          <ModernSelect
            value={condition.field}
-           onChange={(e) => handleUpdateCondition(group.id, condition.id, { field: e.target.value })}
+           onChange={(v) => handleUpdateCondition(group.id, condition.id, { field: v })}
+           options={FIELD_OPTIONS.map(opt => ({ value: opt.value, label: opt.label }))}
            disabled={disabled}
-           className="w-36 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
-          >
-           {FIELD_OPTIONS.map(opt => (
-            <option key={opt.value} value={opt.value}>{opt.label}</option>
-           ))}
-          </select>
+           className="w-36"
+          />
 
-          <select
+          <ModernSelect
            value={condition.operator}
-           onChange={(e) => handleUpdateCondition(group.id, condition.id, { operator: e.target.value as FilterOperator })}
+           onChange={(v) => handleUpdateCondition(group.id, condition.id, { operator: v as FilterOperator })}
+           options={operators}
            disabled={disabled}
-           className="w-40 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
-          >
-           {operators.map(opt => (
-            <option key={opt.value} value={opt.value}>{opt.label}</option>
-           ))}
-          </select>
+           className="w-40"
+          />
 
           {renderValueInput(condition, group.id)}
 

@@ -41,10 +41,10 @@ export function TokenPreview({ subject, body, showToggle = true }: TokenPreviewP
  return (
   <div className="border border-black/[0.08] rounded-[14px] overflow-hidden">
    {/* Header */}
-   <div className="flex items-center justify-between px-4 py-3 bg-[#FAFBFC] border-b border-black/[0.06]">
+   <div className="flex items-center justify-between px-4 py-3 bg-[#FAFBFC] dark:bg-[#161B22] border-b border-black/[0.06] dark:border-[#30363D]">
     <div className="flex items-center gap-2">
-     <Eye className="w-4 h-4 text-[#4E525A]" />
-     <span className="text-sm font-medium text-[#0D0F14]">Aperçu</span>
+     <Eye className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" aria-hidden="true" />
+     <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Aperçu</span>
      {invalidTokens.length > 0 && (
       <span className="flex items-center gap-1 text-xs text-[#B42318] bg-[#FDE8E5] px-2 py-0.5 rounded-full">
        <AlertCircle className="w-3 h-3" />
@@ -61,7 +61,7 @@ export function TokenPreview({ subject, body, showToggle = true }: TokenPreviewP
     {showToggle && (
      <button
       onClick={() => setShowPreview(!showPreview)}
-      className="flex items-center gap-1.5 text-xs text-[#4E525A] hover:text-[#0D0F14] transition-colors"
+      className="flex items-center gap-1.5 text-xs text-[#4E525A] dark:text-[#8B949E] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors"
      >
       {showPreview ? (
        <>
@@ -98,21 +98,21 @@ export function TokenPreview({ subject, body, showToggle = true }: TokenPreviewP
      )}
 
      {/* Email preview mock */}
-     <div className="bg-white border border-black/[0.08] rounded-[10px] overflow-hidden">
+     <div className="bg-white dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] overflow-hidden">
       {/* Email header */}
       {previewSubject && (
-       <div className="px-4 py-3 border-b border-black/[0.06] bg-[#FAFBFC]">
-        <div className="flex items-center gap-2 text-xs text-[#9BA0A6] mb-1">
+       <div className="px-4 py-3 border-b border-black/[0.06] dark:border-[#30363D] bg-[#FAFBFC] dark:bg-[#161B22]">
+        <div className="flex items-center gap-2 text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">
          <span>Objet:</span>
         </div>
-        <p className="text-sm font-medium text-[#0D0F14]">{previewSubject}</p>
+        <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">{previewSubject}</p>
        </div>
       )}
 
       {/* Email body */}
       <div className="p-4">
        <div
-        className="text-sm text-[#0D0F14] whitespace-pre-wrap leading-relaxed"
+        className="text-sm text-[#0D0F14] dark:text-[#E6EDF3] whitespace-pre-wrap leading-relaxed"
         dangerouslySetInnerHTML={{
          __html: DOMPurify.sanitize(
           previewBody
@@ -131,18 +131,18 @@ export function TokenPreview({ subject, body, showToggle = true }: TokenPreviewP
 
      {/* Token legend */}
      {validTokens.length > 0 && (
-      <div className="mt-4 pt-4 border-t border-black/[0.06]">
-       <p className="text-xs font-medium text-[#4E525A] mb-2">Tokens utilisés:</p>
+      <div className="mt-4 pt-4 border-t border-black/[0.06] dark:border-[#30363D]">
+       <p className="text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-2">Tokens utilisés:</p>
        <div className="flex flex-wrap gap-1.5">
         {validTokens.map((token) => (
          <div
           key={token.id}
-          className="flex items-center gap-1 text-xs bg-[#F5F7F9] px-2 py-1 rounded"
+          className="flex items-center gap-1 text-xs bg-[#F5F7F9] dark:bg-[#21262D] px-2 py-1 rounded"
           title={token.description}
          >
           <span className="text-[#7C3AED] font-medium">[{token.label}]</span>
-          <span className="text-[#9BA0A6]">=</span>
-          <span className="text-[#4E525A]">{token.example}</span>
+          <span className="text-[#9BA0A6] dark:text-[#8B949E]">=</span>
+          <span className="text-[#4E525A] dark:text-[#8B949E]">{token.example}</span>
          </div>
         ))}
        </div>

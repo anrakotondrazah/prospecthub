@@ -95,7 +95,6 @@ export function CreateQuoteModal({
 
    onQuoteCreated(data)
   } catch (err: unknown) {
-   console.error('Error creating quote:', err)
    const errorMessage = err instanceof Error ? err.message : 'Erreur lors de la creation du devis'
    setError(errorMessage)
   } finally {

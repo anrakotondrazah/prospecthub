@@ -61,7 +61,6 @@ export async function GET(
       .maybeSingle()
 
     if (fetchError) {
-      console.error('Error fetching ticket:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la récupération du ticket' },
         { status: 500 }
@@ -80,7 +79,6 @@ export async function GET(
       ticket,
     })
   } catch (error: unknown) {
-    console.error('Ticket GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -251,7 +249,6 @@ export async function PUT(
       .maybeSingle()
 
     if (updateError) {
-      console.error('Error updating ticket:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la mise à jour' },
         { status: 500 }
@@ -270,7 +267,6 @@ export async function PUT(
       ticket,
     })
   } catch (error: unknown) {
-    console.error('Ticket PUT error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -329,7 +325,6 @@ export async function DELETE(
       .select('id')
 
     if (deleteError) {
-      console.error('Error deleting ticket:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression' },
         { status: 500 }
@@ -348,7 +343,6 @@ export async function DELETE(
       message: 'Ticket supprimé',
     })
   } catch (error: unknown) {
-    console.error('Ticket DELETE error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

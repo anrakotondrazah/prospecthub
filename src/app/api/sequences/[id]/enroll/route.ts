@@ -85,7 +85,6 @@ export async function POST(
       .maybeSingle()
 
     if (firstStepError) {
-      console.error('Error fetching first step:', firstStepError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des etapes' },
         { status: 500 }
@@ -118,7 +117,6 @@ export async function POST(
       .eq('organization_id', profile.organization_id)
 
     if (leadsError) {
-      console.error('Error verifying leads:', leadsError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la verification des leads' },
         { status: 500 }
@@ -134,7 +132,6 @@ export async function POST(
     }
 
     if (validLeadIds.length !== uniqueLeadIds.length) {
-      console.warn(`Some leads not found in org: requested ${uniqueLeadIds.length}, found ${validLeadIds.length}`)
     }
 
     // Prepare enrollments (only with validated leads)
@@ -156,7 +153,6 @@ export async function POST(
       .select('*')
 
     if (insertError) {
-      console.error('Error enrolling leads:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de l\'inscription des leads' },
         { status: 500 }
@@ -169,7 +165,6 @@ export async function POST(
       message: `${insertedEnrollments?.length || 0} lead(s) inscrit(s) avec succes`,
     })
   } catch (error: unknown) {
-    console.error('Enroll API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

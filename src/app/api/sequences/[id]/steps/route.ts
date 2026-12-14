@@ -57,7 +57,6 @@ export async function GET(
       .order('step_order', { ascending: true })
 
     if (fetchError) {
-      console.error('Error fetching steps:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des etapes' },
         { status: 500 }
@@ -69,7 +68,6 @@ export async function GET(
       steps: steps || [],
     })
   } catch (error: unknown) {
-    console.error('Steps API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -180,7 +178,6 @@ export async function POST(
         .maybeSingle()
 
       if (maxStepError) {
-        console.error('Error getting max step order:', maxStepError)
         return NextResponse.json(
           { success: false, message: 'Erreur lors de la recuperation de l\'ordre' },
           { status: 500 }
@@ -230,7 +227,6 @@ export async function POST(
     }
 
     if (insertError || !step) {
-      console.error('Error creating step:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de l\'etape' },
         { status: 500 }
@@ -242,7 +238,6 @@ export async function POST(
       step,
     })
   } catch (error: unknown) {
-    console.error('Steps API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -331,7 +326,6 @@ export async function PUT(
       .eq('sequence_id', parseInt(id))
 
     if (existingError) {
-      console.error('Error fetching existing steps:', existingError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la verification' },
         { status: 500 }
@@ -356,7 +350,6 @@ export async function PUT(
     })
 
     if (reorderError) {
-      console.error('Error reordering steps:', reorderError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors du reordonnancement' },
         { status: 500 }
@@ -371,7 +364,6 @@ export async function PUT(
       .order('step_order', { ascending: true })
 
     if (fetchError) {
-      console.error('Error fetching updated steps:', fetchError)
       // Reorder succeeded but read failed - report success without steps
       return NextResponse.json({
         success: true,
@@ -385,7 +377,6 @@ export async function PUT(
       steps,
     })
   } catch (error: unknown) {
-    console.error('Steps reorder API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

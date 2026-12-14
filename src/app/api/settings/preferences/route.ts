@@ -60,7 +60,6 @@ export async function GET() {
       settings,
     })
   } catch (error: unknown) {
-    console.error('Settings API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -95,7 +94,6 @@ export async function PATCH(request: NextRequest) {
       .single()
 
     if (fetchError) {
-      console.error('Settings fetch error:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des preferences' },
         { status: 500 }
@@ -165,7 +163,6 @@ export async function PATCH(request: NextRequest) {
       .eq('id', user.id)
 
     if (updateError) {
-      console.error('Error updating settings:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la sauvegarde des preferences' },
         { status: 500 }
@@ -177,7 +174,6 @@ export async function PATCH(request: NextRequest) {
       settings: updatedSettings,
     })
   } catch (error: unknown) {
-    console.error('Settings API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

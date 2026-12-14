@@ -45,7 +45,6 @@ export async function POST(request: NextRequest) {
 
       // Verify user has email
       if (!user.email) {
-        console.error('User has no email:', user.id)
         return NextResponse.json(
           { success: false, message: 'Email utilisateur introuvable' },
           { status: 500 }
@@ -71,7 +70,6 @@ export async function POST(request: NextRequest) {
       })
 
       if (updateError) {
-        console.error('Password update error:', updateError)
         return NextResponse.json(
           { success: false, message: 'Erreur lors du changement de mot de passe' },
           { status: 500 }
@@ -105,7 +103,6 @@ export async function POST(request: NextRequest) {
       { status: 400 }
     )
   } catch (error: unknown) {
-    console.error('Security API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

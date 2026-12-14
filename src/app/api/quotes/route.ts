@@ -42,7 +42,6 @@ export async function GET() {
       .order('created_at', { ascending: false })
 
     if (fetchError) {
-      console.error('Error fetching quotes:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des devis' },
         { status: 500 }
@@ -54,7 +53,6 @@ export async function GET() {
       quotes: quotes || [],
     })
   } catch (error: unknown) {
-    console.error('Quotes API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -130,7 +128,6 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error creating quote:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation du devis' },
         { status: 500 }
@@ -142,7 +139,6 @@ export async function POST(request: NextRequest) {
       quote,
     })
   } catch (error: unknown) {
-    console.error('Create quote API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

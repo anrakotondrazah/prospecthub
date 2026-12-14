@@ -86,7 +86,6 @@ export async function PUT(
       .maybeSingle()
 
     if (userError) {
-      console.error('Error looking up assignee:', userError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recherche de l\'utilisateur' },
         { status: 500 }
@@ -117,7 +116,6 @@ export async function PUT(
       .maybeSingle()
 
     if (updateError) {
-      console.error('Error assigning ticket:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de l\'assignation' },
         { status: 500 }
@@ -136,7 +134,6 @@ export async function PUT(
       ticket,
     })
   } catch (error: unknown) {
-    console.error('Ticket assign error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

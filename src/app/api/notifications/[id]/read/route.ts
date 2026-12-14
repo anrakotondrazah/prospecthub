@@ -35,7 +35,6 @@ export async function PATCH(
       .eq('user_id', user.id)
 
     if (updateError) {
-      console.error('Error marking notification as read:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la mise a jour de la notification' },
         { status: 500 }
@@ -47,7 +46,6 @@ export async function PATCH(
       message: 'Notification marquee comme lue',
     })
   } catch (error: unknown) {
-    console.error('Mark as read API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

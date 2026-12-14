@@ -36,7 +36,6 @@ export async function GET() {
       .order('created_at', { ascending: false })
 
     if (fetchError) {
-      console.error('Error fetching products:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des produits' },
         { status: 500 }
@@ -48,7 +47,6 @@ export async function GET() {
       products: products || [],
     })
   } catch (error: unknown) {
-    console.error('Products API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -117,7 +115,6 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error creating product:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation du produit' },
         { status: 500 }
@@ -129,7 +126,6 @@ export async function POST(request: NextRequest) {
       product,
     })
   } catch (error: unknown) {
-    console.error('Create product API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

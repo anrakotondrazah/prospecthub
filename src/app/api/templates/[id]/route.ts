@@ -43,7 +43,6 @@ export async function GET(
       .single()
 
     if (fetchError) {
-      console.error('Error fetching template:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Template non trouve' },
         { status: 404 }
@@ -55,7 +54,6 @@ export async function GET(
       template,
     })
   } catch (error: unknown) {
-    console.error('Template API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -123,7 +121,6 @@ export async function PUT(
       .single()
 
     if (updateError) {
-      console.error('Error updating template:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la mise a jour du template' },
         { status: 500 }
@@ -135,7 +132,6 @@ export async function PUT(
       template,
     })
   } catch (error: unknown) {
-    console.error('Template API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -181,7 +177,6 @@ export async function DELETE(
       .eq('organization_id', profile.organization_id)
 
     if (deleteError) {
-      console.error('Error deleting template:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression du template' },
         { status: 500 }
@@ -193,7 +188,6 @@ export async function DELETE(
       message: 'Template supprime',
     })
   } catch (error: unknown) {
-    console.error('Template API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

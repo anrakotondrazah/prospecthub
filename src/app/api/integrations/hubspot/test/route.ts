@@ -57,7 +57,6 @@ export async function POST() {
       .single()
 
     if (orgError) {
-      console.error('Organization fetch error:', orgError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation de la configuration' },
         { status: 500 }
@@ -90,7 +89,6 @@ export async function POST() {
       message: 'Connexion HubSpot reussie',
     })
   } catch (error: unknown) {
-    console.error('HubSpot test error:', error)
 
     // Erreur de validation Zod (token invalide)
     if (error instanceof Error && error.message.includes('Access token')) {

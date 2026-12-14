@@ -102,7 +102,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       .order('start_time', { ascending: true })
 
     if (fetchError) {
-      console.error('Error fetching slots:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des creneaux' },
         { status: 500 }
@@ -114,7 +113,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       slots: slots || [],
     })
   } catch (error: unknown) {
-    console.error('Meeting slots API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -219,7 +217,6 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       .single()
 
     if (insertError) {
-      console.error('Error creating slot:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation du creneau' },
         { status: 500 }
@@ -231,7 +228,6 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       slot,
     }, { status: 201 })
   } catch (error: unknown) {
-    console.error('Meeting slots API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -320,7 +316,6 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
       .eq('id', slotId)
 
     if (deleteError) {
-      console.error('Error deleting slot:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression du creneau' },
         { status: 500 }
@@ -332,7 +327,6 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
       message: 'Creneau supprime',
     })
   } catch (error: unknown) {
-    console.error('Meeting slots API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

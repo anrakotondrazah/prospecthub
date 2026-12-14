@@ -47,7 +47,6 @@ export async function GET() {
       .order('created_at', { ascending: true })
 
     if (fetchError) {
-      console.error('Error fetching members:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des membres' },
         { status: 500 }
@@ -63,7 +62,6 @@ export async function GET() {
       currentUserIsOwner: profile.is_owner,
     })
   } catch (error: unknown) {
-    console.error('Members API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -143,7 +141,6 @@ export async function POST(request: NextRequest) {
       },
     })
   } catch (error: unknown) {
-    console.error('Members API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

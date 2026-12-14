@@ -84,7 +84,6 @@ export async function GET() {
       .order('created_at', { ascending: false })
 
     if (fetchError) {
-      console.error('Error fetching sequences:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des sequences' },
         { status: 500 }
@@ -103,7 +102,6 @@ export async function GET() {
       sequences: transformedSequences,
     })
   } catch (error: unknown) {
-    console.error('Sequences API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -172,7 +170,6 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error creating sequence:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de la sequence' },
         { status: 500 }
@@ -184,7 +181,6 @@ export async function POST(request: NextRequest) {
       sequence,
     })
   } catch (error: unknown) {
-    console.error('Sequences API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

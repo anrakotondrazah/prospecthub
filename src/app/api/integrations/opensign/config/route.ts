@@ -65,7 +65,6 @@ export async function GET() {
       .single()
 
     if (orgError) {
-      console.error('Organization fetch error:', orgError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation de la configuration' },
         { status: 500 }
@@ -99,7 +98,6 @@ export async function GET() {
       hasWebhookSecret: !!config.webhookSecret,
     })
   } catch (error: unknown) {
-    console.error('OpenSign config GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -183,7 +181,6 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (fetchError) {
-      console.error('Organization fetch error:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation de la configuration' },
         { status: 500 }
@@ -237,7 +234,6 @@ export async function POST(request: NextRequest) {
       .eq('id', profile.organization_id)
 
     if (updateError) {
-      console.error('Error updating OpenSign config:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la sauvegarde de la configuration' },
         { status: 500 }
@@ -260,7 +256,6 @@ export async function POST(request: NextRequest) {
       hasWebhookSecret: !!newConfig.webhookSecret,
     })
   } catch (error: unknown) {
-    console.error('OpenSign config POST error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

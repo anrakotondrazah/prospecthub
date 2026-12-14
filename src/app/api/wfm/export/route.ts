@@ -184,7 +184,6 @@ export async function GET(request: NextRequest) {
       },
     })
   } catch (error: unknown) {
-    console.error('WFM Export API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -223,7 +222,6 @@ async function exportSessions(
   const { data: sessions, error } = await query
 
   if (error) {
-    console.error('Error fetching sessions for export:', error)
     throw new Error('Erreur lors de la recuperation des sessions')
   }
 
@@ -290,7 +288,6 @@ async function exportPresence(
   const { data: presence, error } = await query
 
   if (error) {
-    console.error('Error fetching presence for export:', error)
     throw new Error('Erreur lors de la recuperation des presences')
   }
 
@@ -363,7 +360,6 @@ async function exportSummary(
   const { data: sessions, error: sessionsError } = await sessionsQuery
 
   if (sessionsError) {
-    console.error('Error fetching sessions for summary:', sessionsError)
     throw new Error('Erreur lors de la recuperation des sessions')
   }
 
@@ -387,7 +383,6 @@ async function exportSummary(
   const { data: presence, error: presenceError } = await presenceQuery
 
   if (presenceError) {
-    console.error('Error fetching presence for summary:', presenceError)
     throw new Error('Erreur lors de la recuperation des presences')
   }
 

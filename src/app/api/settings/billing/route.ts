@@ -44,7 +44,6 @@ export async function GET() {
       .maybeSingle()
 
     if (subscriptionError) {
-      console.error('Subscription query error:', { message: subscriptionError.message, code: subscriptionError.code })
       return NextResponse.json({ success: false, error: 'Erreur lors du chargement de l\'abonnement' }, { status: 500 })
     }
 
@@ -64,13 +63,7 @@ export async function GET() {
         .gte('created_at', monthStart.toISOString()) // Only current month emails
     ])
 
-    if (usersResult.error || contactsResult.error || emailsResult.error) {
-      console.error('Usage query errors:', {
-        users: usersResult.error?.message,
-        contacts: contactsResult.error?.message,
-        emails: emailsResult.error?.message
-      })
-    }
+    const usageError = usersResult.error || contactsResult.error || emailsResult.error
 
     // Storage: 0 until real Supabase storage API is integrated
     const storageUsedGb = 0
@@ -110,6 +103,7 @@ export async function GET() {
 
     return NextResponse.json({
       success: true,
+      usagePartialError: usageError ? 'Certaines donnees d\'utilisation sont indisponibles' : undefined,
       plan: {
         name: plan.name,
         price: plan.price_monthly,
@@ -157,7 +151,6 @@ export async function GET() {
       } : null
     })
   } catch (error: unknown) {
-    console.error('Billing API error:', { message: error instanceof Error ? error.message : 'Unknown error' })
     return NextResponse.json({ success: false, error: 'Erreur serveur' }, { status: 500 })
   }
 }

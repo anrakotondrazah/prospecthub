@@ -86,7 +86,6 @@ export async function POST(
       .eq('organization_id', profile.organization_id)
 
     if (leadsError) {
-      console.error('Error verifying leads:', leadsError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la verification des leads' },
         { status: 500 }
@@ -114,7 +113,6 @@ export async function POST(
       .select('*')
 
     if (updateError) {
-      console.error('Error unenrolling leads:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la desinscription des leads' },
         { status: 500 }
@@ -127,7 +125,6 @@ export async function POST(
       message: `${unenrolledLeads?.length || 0} lead(s) desinscrit(s) avec succes`,
     })
   } catch (error: unknown) {
-    console.error('Unenroll API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

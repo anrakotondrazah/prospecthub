@@ -124,6 +124,13 @@ export function Loader({ size = 'md', color = '#5D3FD3', className = '' }: Loade
       opacity: 0.8;
      }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+     .three-body,
+     .three-body__dot::after {
+      animation: none !important;
+     }
+    }
    `}</style>
   </div>
  )

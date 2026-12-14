@@ -68,7 +68,6 @@ export function ProductPicker({
     minimumFractionDigits: 2,
    }).format(value)
   } catch (err: unknown) {
-   console.error('Erreur format currency:', err)
    // Fallback if currency is still invalid
    return `${value.toFixed(2)} EUR`
   }

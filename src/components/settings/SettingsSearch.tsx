@@ -17,7 +17,7 @@ interface SettingsSearchProps {
 export function SettingsSearch({
  value,
  onChange,
- placeholder = 'Rechercher dans les parametres...',
+ placeholder = 'Rechercher...',
 }: SettingsSearchProps) {
  const inputRef = useRef<HTMLInputElement>(null)
 

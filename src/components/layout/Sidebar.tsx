@@ -226,7 +226,7 @@ export function Sidebar({ user, organizationId, organizationName, plan = 'Free' 
      })}
     </ul>
 
-    {!isCollapsed && (
+    {!isCollapsed && comingSoonItems.length > 0 && (
      <>
       <div className="px-3 pt-4 pb-2">
        <p className="text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase tracking-wider">Bientôt disponible</p>
@@ -241,7 +241,7 @@ export function Sidebar({ user, organizationId, organizationName, plan = 'Free' 
           aria-label={item.label}
           title={`${item.label} - Bientôt disponible`}
          >
-          <svg 
+          <svg
            width="20"
            height="20"
            viewBox="0 0 24 24"

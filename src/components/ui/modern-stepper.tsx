@@ -10,6 +10,7 @@ interface ModernStepperProps {
   max?: number
   step?: number
   currency?: boolean
+  disabled?: boolean
   label?: string
   ariaLabel?: string
   className?: string
@@ -22,6 +23,7 @@ export function ModernStepper({
   max = Infinity,
   step = 1,
   currency = false,
+  disabled = false,
   label,
   ariaLabel,
   className,
@@ -183,7 +185,7 @@ export function ModernStepper({
         <button
           type="button"
           onClick={handleDecrement}
-          disabled={value <= min}
+          disabled={disabled || value <= min}
           aria-label="Diminuer"
           className={cn(
             'w-11 h-11 flex items-center justify-center',
@@ -210,6 +212,7 @@ export function ModernStepper({
           aria-valuemin={min}
           aria-valuemax={max === Infinity ? undefined : max}
           defaultValue={value}
+          disabled={disabled}
           onKeyDown={handleKeyDown}
           onBlur={handleInputBlur}
           className={cn(
@@ -220,7 +223,8 @@ export function ModernStepper({
             'border-none outline-none',
             '[appearance:textfield]',
             '[&::-webkit-outer-spin-button]:appearance-none',
-            '[&::-webkit-inner-spin-button]:appearance-none'
+            '[&::-webkit-inner-spin-button]:appearance-none',
+            'disabled:opacity-50 disabled:cursor-not-allowed'
           )}
           min={min}
           max={max === Infinity ? undefined : max}
@@ -250,7 +254,7 @@ export function ModernStepper({
         <button
           type="button"
           onClick={handleIncrement}
-          disabled={value >= max}
+          disabled={disabled || value >= max}
           aria-label="Augmenter"
           className={cn(
             'w-11 h-11 flex items-center justify-center',
@@ -271,18 +275,19 @@ export function ModernStepper({
 
       {currency && (
         <div className="flex gap-2 flex-wrap">
-          <button type="button" onClick={() => addAmount(100)} className={quickPillClasses}>
+          <button type="button" onClick={() => addAmount(100)} disabled={disabled} className={quickPillClasses}>
             +100 EUR
           </button>
-          <button type="button" onClick={() => addAmount(500)} className={quickPillClasses}>
+          <button type="button" onClick={() => addAmount(500)} disabled={disabled} className={quickPillClasses}>
             +500 EUR
           </button>
-          <button type="button" onClick={() => addAmount(1000)} className={quickPillClasses}>
+          <button type="button" onClick={() => addAmount(1000)} disabled={disabled} className={quickPillClasses}>
             +1 000 EUR
           </button>
           <button
             type="button"
             onClick={resetValue}
+            disabled={disabled}
             className={cn(
               'px-3 py-1.5 min-h-11 min-w-11 ml-auto',
               'flex items-center justify-center',
@@ -293,7 +298,8 @@ export function ModernStepper({
               'text-[#4E525A] dark:text-[#9ca3af]',
               'transition-colors transition-shadow duration-150',
               'hover:text-[#B42318]',
-              'active:scale-[0.96] motion-reduce:transform-none'
+              'active:scale-[0.96] motion-reduce:transform-none',
+              'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:text-[#4E525A]'
             )}
           >
             Effacer

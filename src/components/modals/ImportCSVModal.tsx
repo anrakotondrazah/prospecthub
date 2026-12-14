@@ -16,7 +16,7 @@ interface ImportCSVModalProps {
 type Step = 'upload' | 'mapping' | 'preview' | 'importing' | 'done'
 
 const DEFAULT_LEAD_FIELDS: Record<string, string> = {
- first_name: 'Prenom',
+ first_name: 'Prénom',
  last_name: 'Nom',
  email: 'Email',
  phone: 'Téléphone',
@@ -136,7 +136,6 @@ export function ImportCSVModal({ isOpen, onClose, onImport, fieldLabels, title =
    setImportResult({ success: successCount, errors: errorCount })
    setStep('done')
   } catch (err: unknown) {
-   console.error('Erreur import CSV:', err)
    setImportResult({ success: 0, errors: rows.length })
    setStep('done')
   }

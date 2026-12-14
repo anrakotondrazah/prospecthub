@@ -90,8 +90,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
    // Call parent callback
    onListCreated(data)
   } catch (err: unknown) {
-   console.error('Error creating list:', err)
-   const message = err instanceof Error ? err.message : 'Erreur lors de la creation de la liste'
+   const message = err instanceof Error ? err.message : 'Erreur lors de la création de la liste'
    setError(message)
   } finally {
    setIsLoading(false)
@@ -167,7 +166,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
        id="list-description"
        value={description}
        onChange={(e) => setDescription(e.target.value)}
-       placeholder="Decrivez lobjectif de cette liste..."
+       placeholder="Décrivez l'objectif de cette liste..."
        rows={3}
        className="w-full px-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D] resize-none"
        disabled={isLoading}
@@ -226,7 +225,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
          <span className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Dynamique</span>
         </div>
         <p className="text-xs text-[#4E525A] dark:text-[#8B949E] text-left">
-         Mise a jour automatique par filtres
+         Mise à jour automatique par filtres
         </p>
        </button>
       </div>
@@ -239,7 +238,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
         Filtres de la liste
        </label>
        <p className="text-xs text-[#4E525A] dark:text-[#8B949E] mb-4">
-        Les leads correspondant a ces criteres seront automatiquement ajoutes a la liste.
+        Les leads correspondant à ces critères seront automatiquement ajoutés à la liste.
        </p>
        <ListFiltersEditor
         filters={filters}

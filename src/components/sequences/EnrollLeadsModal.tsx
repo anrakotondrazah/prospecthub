@@ -65,7 +65,6 @@ export function EnrollLeadsModal({
     const availableLeads = (allLeads || []).filter(lead => !enrolledIds.has(lead.id))
     setLeads(availableLeads)
    } catch (err: unknown) {
-    console.error('Error fetching leads:', err)
     setError('Erreur lors du chargement des leads')
    } finally {
     setIsLoading(false)
@@ -148,7 +147,6 @@ export function EnrollLeadsModal({
    onLeadsEnrolled()
    handleClose()
   } catch (err: unknown) {
-   console.error('Error enrolling leads:', err)
    setError(err instanceof Error ? err.message : 'Erreur lors de l\'inscription des leads')
   } finally {
    setIsSubmitting(false)

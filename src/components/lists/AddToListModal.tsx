@@ -66,7 +66,6 @@ export function AddToListModal({
     if (fetchError) throw fetchError
     setLists(data || [])
    } catch (err: unknown) {
-    console.error('Error fetching lists:', err)
     setError('Erreur lors du chargement des listes')
    } finally {
     setIsLoading(false)
@@ -98,7 +97,7 @@ export function AddToListModal({
    const leadsToAdd = leads.filter(l => !existingLeadIds.has(l.id))
 
    if (leadsToAdd.length === 0) {
-    setError('Tous les leads sont deja dans cette liste')
+    setError('Tous les leads sont déjà dans cette liste')
     setIsAdding(false)
     return
    }
@@ -118,8 +117,7 @@ export function AddToListModal({
    onSuccess?.(leadsToAdd.length)
    onClose()
   } catch (err: unknown) {
-   console.error('Error adding to list:', err)
-   setError('Erreur lors de l\'ajout a la liste')
+   setError('Erreur lors de l\'ajout à la liste')
   } finally {
    setIsAdding(false)
   }
@@ -142,15 +140,15 @@ export function AddToListModal({
   <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
    <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
    <div
-    className="relative bg-white rounded-[20px] shadow-2xl max-w-lg w-full max-h-[80vh] flex flex-col"
+    className="relative bg-white dark:bg-[#161B22] rounded-[20px] shadow-2xl max-w-lg w-full max-h-[80vh] flex flex-col"
     onClick={(e) => e.stopPropagation()}
    >
     {/* Header */}
-    <div className="flex items-center justify-between p-6 border-b border-[#EFF1F3]">
+    <div className="flex items-center justify-between p-6 border-b border-[#EFF1F3] dark:border-[#30363D]">
      <div>
-      <h2 className="text-xl font-semibold text-[#0D0F14]">Ajouter a une liste</h2>
-      <p className="text-sm text-[#4E525A] mt-1">
-       {leads.length} lead{leads.length > 1 ? 's' : ''} selectionne{leads.length > 1 ? 's' : ''}
+      <h2 className="text-xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">Ajouter à une liste</h2>
+      <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mt-1">
+       {leads.length} lead{leads.length > 1 ? 's' : ''} sélectionné{leads.length > 1 ? 's' : ''}
       </p>
      </div>
      <button
@@ -177,10 +175,10 @@ export function AddToListModal({
     )}
 
     {/* Search */}
-    <div className="p-6 pb-4 border-b border-[#EFF1F3]">
+    <div className="p-6 pb-4 border-b border-[#EFF1F3] dark:border-[#30363D]">
      <div className="relative">
-      <svg 
-       className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9BA0A6]"
+      <svg
+       className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9BA0A6] dark:text-[#8B949E]"
        width="16"
        height="16"
        viewBox="0 0 24 24"
@@ -196,7 +194,7 @@ export function AddToListModal({
        placeholder="Rechercher une liste..."
        value={searchQuery}
        onChange={(e) => setSearchQuery(e.target.value)}
-       className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors"
+       className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] transition-colors"
       />
      </div>
     </div>
@@ -209,12 +207,12 @@ export function AddToListModal({
       </div>
      ) : filteredLists.length === 0 ? (
       <div className="text-center py-8">
-       <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-[#F5F7F9] flex items-center justify-center">
+       <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-[#F5F7F9] dark:bg-[#21262D] flex items-center justify-center">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E525A" strokeWidth="1.5" aria-hidden="true">
          <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
         </svg>
        </div>
-       <p className="text-[#4E525A]">
+       <p className="text-[#4E525A] dark:text-[#8B949E]">
         {searchQuery ? 'Aucune liste trouvée' : 'Aucune liste statique disponible'}
        </p>
       </div>
@@ -226,8 +224,8 @@ export function AddToListModal({
          onClick={() => setSelectedListId(list.id)}
          className={`w-full flex items-center justify-between p-4 rounded-[14px] border-2 transition-all ${
           selectedListId === list.id
-           ? 'border-[#17191F] bg-[#F5F7F9]'
-           : 'border-[#E2E4E6] hover:border-[#C5C9CE]'
+           ? 'border-[#17191F] dark:border-[#58A6FF] bg-[#F5F7F9] dark:bg-[#21262D]'
+           : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#C5C9CE] dark:hover:border-[#484F58]'
          }`}
         >
          <div className="flex items-center gap-3">
@@ -242,9 +240,9 @@ export function AddToListModal({
             </svg>
            )}
           </div>
-          <span className="font-medium text-[#0D0F14]">{list.name}</span>
+          <span className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">{list.name}</span>
          </div>
-         <span className="text-sm text-[#4E525A]">
+         <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">
           {list.member_count} membre{list.member_count > 1 ? 's' : ''}
          </span>
         </button>
@@ -255,13 +253,13 @@ export function AddToListModal({
 
     {/* Selected leads preview */}
     {leads.length <= 5 && leads.length > 0 && (
-     <div className="px-6 py-3 border-t border-[#EFF1F3] bg-[#F5F7F9]">
-      <p className="text-xs text-[#4E525A] mb-2">Leads a ajouter:</p>
+     <div className="px-6 py-3 border-t border-[#EFF1F3] dark:border-[#30363D] bg-[#F5F7F9] dark:bg-[#21262D]">
+      <p className="text-xs text-[#4E525A] dark:text-[#8B949E] mb-2">Leads à ajouter:</p>
       <div className="flex flex-wrap gap-1.5">
        {leads.map((lead) => (
         <span
          key={lead.id}
-         className="px-2 py-1 bg-white border border-[#E2E4E6] rounded-full text-xs text-[#0D0F14]"
+         className="px-2 py-1 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-full text-xs text-[#0D0F14] dark:text-[#E6EDF3]"
         >
          {getLeadName(lead)}
         </span>
@@ -271,10 +269,10 @@ export function AddToListModal({
     )}
 
     {/* Actions */}
-    <div className="flex items-center gap-3 p-6 border-t border-[#EFF1F3]">
+    <div className="flex items-center gap-3 p-6 border-t border-[#EFF1F3] dark:border-[#30363D]">
      <button
       onClick={onClose}
-      className="flex-1 px-4 py-2.5 bg-white border border-[#E2E4E6] text-[#0D0F14] rounded-[10px] font-medium hover:bg-[#F5F7F9] transition-colors"
+      className="flex-1 px-4 py-2.5 bg-white dark:bg-[#21262D] border border-[#E2E4E6] dark:border-[#30363D] text-[#0D0F14] dark:text-[#E6EDF3] rounded-[10px] font-medium hover:bg-[#F5F7F9] dark:hover:bg-[#30363D] transition-colors"
      >
       Annuler
      </button>
@@ -291,7 +289,7 @@ export function AddToListModal({
         Ajout...
        </span>
       ) : (
-       'Ajouter a la liste'
+       'Ajouter à la liste'
       )}
      </FillButton>
     </div>

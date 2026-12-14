@@ -53,6 +53,12 @@ export function SettingsNavItem({ item, active }: SettingsNavItemProps) {
    {/* Label */}
    <span className="flex-1 truncate">{item.label}</span>
 
+   {item.disabled && (
+    <span className="shrink-0 text-xs text-[#9BA0A6] dark:text-[#6E7681]">
+     Bientôt
+    </span>
+   )}
+
    {/* Badges & indicators */}
    <div className="flex items-center gap-1.5 shrink-0">
     {/* Feature badge */}
@@ -90,7 +96,7 @@ export function SettingsNavItem({ item, active }: SettingsNavItemProps) {
  // Render as span for disabled items, Link for active items
  if (isDisabled) {
   return (
-   <span className={baseClassName} aria-disabled="true">
+   <span className={baseClassName} aria-disabled="true" title={item.description}>
     {content}
    </span>
   )

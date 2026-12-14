@@ -37,7 +37,6 @@ export function NotificationBell({ userId, organizationId }: NotificationBellPro
     setUnreadCount(data.unread_count || 0)
    }
   } catch (error: unknown) {
-   console.error('Error fetching notifications:', error)
   } finally {
    setIsLoading(false)
   }
@@ -57,7 +56,6 @@ export function NotificationBell({ userId, organizationId }: NotificationBellPro
     setUnreadCount(prev => Math.max(0, prev - 1))
    }
   } catch (error: unknown) {
-   console.error('Error marking notification as read:', error)
   }
  }
 
@@ -73,7 +71,6 @@ export function NotificationBell({ userId, organizationId }: NotificationBellPro
     setUnreadCount(0)
    }
   } catch (error: unknown) {
-   console.error('Error marking all notifications as read:', error)
   }
  }
 

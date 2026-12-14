@@ -225,6 +225,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
      onChange={(v) => handleUpdateCondition(groupId, condition.id, { value: String(v) })}
      min={0}
      max={1000}
+     disabled={disabled}
      className="flex-1"
     />
    )

@@ -189,15 +189,13 @@ export default function SubscriptionsPage() {
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
          Centre de preferences
         </p>
-        <a
-         href="/settings/account/preferences"
-         target="_blank"
-         rel="noopener noreferrer"
-         className="inline-flex items-center gap-1 text-sm text-[#7C3AED] dark:text-[#58A6FF] hover:underline"
+        <span
+         className="inline-flex items-center gap-1 text-sm text-[#9BA0A6] dark:text-[#6E7681] cursor-not-allowed"
+         title="Centre de preferences bientot disponible"
         >
          Voir la page publique
          <ExternalLink className="w-3.5 h-3.5" />
-        </a>
+        </span>
        </div>
       </div>
      </div>
@@ -306,15 +304,13 @@ export default function SubscriptionsPage() {
       <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
        Apercu du centre de preferences
       </h2>
-      <a
-       href="/settings/account/preferences"
-       target="_blank"
-       rel="noopener noreferrer"
-       className="inline-flex items-center gap-1 text-sm text-[#7C3AED] dark:text-[#58A6FF] hover:underline"
+      <span
+       className="inline-flex items-center gap-1 text-sm text-[#9BA0A6] dark:text-[#6E7681] cursor-not-allowed"
+       title="Centre de preferences bientot disponible"
       >
        Ouvrir
        <ExternalLink className="w-3.5 h-3.5" />
-      </a>
+      </span>
      </div>
 
      <div className="bg-[#F5F6F8] dark:bg-[#0D1117] rounded-[10px] p-6 border border-[#E2E4E6] dark:border-[#30363D]">

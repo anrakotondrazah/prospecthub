@@ -140,7 +140,7 @@ export default function AddOnsPage() {
            <p className="text-xs text-[#4E525A] dark:text-[#8B949E] mt-0.5">
             {addOn.description}
            </p>
-           <div className="flex items-center justify-between mt-3">
+           <div className="flex flex-wrap items-center justify-between gap-2 mt-3">
             <div className="whitespace-nowrap">
              <span className="text-lg font-bold text-[#0D0F14] dark:text-[#E6EDF3]">
               {addOn.price} EUR

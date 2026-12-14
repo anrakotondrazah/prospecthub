@@ -105,7 +105,6 @@ export function SettingsClient({
      setPreferencesError('Erreur lors du chargement des preferences')
     }
    } catch (error: unknown) {
-    console.error('Failed to load preferences:', error)
     setPreferencesError('Erreur de connexion')
    } finally {
     setIsLoadingPreferences(false)
@@ -160,7 +159,6 @@ export function SettingsClient({
      }
     }
    } catch (error: unknown) {
-    console.error('Failed to load team data:', error)
    } finally {
     setIsLoadingTeam(false)
    }
@@ -191,7 +189,7 @@ export function SettingsClient({
   },
   {
    id: 'security',
-   label: 'Securite',
+   label: 'Sécurité',
    icon: (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -256,7 +254,6 @@ export function SettingsClient({
     setSaveMessage({ type: 'error', text: data.message || 'Erreur lors de la sauvegarde' })
    }
   } catch (error: unknown) {
-   console.error('Save error:', error)
    setSaveMessage({ type: 'error', text: 'Erreur de connexion' })
   } finally {
    setIsSaving(false)
@@ -294,7 +291,6 @@ export function SettingsClient({
     setPasswordMessage({ type: 'error', text: data.message || 'Erreur lors du changement' })
    }
   } catch (error: unknown) {
-   console.error('Password change error:', error)
    setPasswordMessage({ type: 'error', text: 'Erreur de connexion' })
   } finally {
    setIsChangingPassword(false)
@@ -405,7 +401,7 @@ export function SettingsClient({
          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7m0-18H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7m0-18v18" />
          </svg>
-         <span>Proprietes personnalisées</span>
+         <span>Propriétés personnalisées</span>
          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="ml-auto" aria-hidden="true">
           <path d="M9 18l6-6-6-6" />
          </svg>
@@ -419,7 +415,7 @@ export function SettingsClient({
          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
          </svg>
-         <span>Integrations</span>
+         <span>Intégrations</span>
          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="ml-auto" aria-hidden="true">
           <path d="M9 18l6-6-6-6" />
          </svg>

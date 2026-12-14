@@ -68,7 +68,6 @@ export default function CurrencyPage() {
    await new Promise((resolve) => setTimeout(resolve, 500))
    setSaveMessage({ type: 'success', text: 'Devises enregistrées' })
   } catch (err: unknown) {
-   console.error('Save error:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de connexion' })
   } finally {
    setIsSaving(false)

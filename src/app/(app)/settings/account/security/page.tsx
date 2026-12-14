@@ -70,7 +70,6 @@ export default function SecurityPage() {
      ])
     }
    } catch (err: unknown) {
-    console.error('Failed to load security data:', err)
     // Use default values on error
     setSessionsLoadFailed(true)
     setSessions([
@@ -123,7 +122,6 @@ export default function SecurityPage() {
     setPasswordMessage({ type: 'error', text: data.message || 'Erreur lors du changement' })
    }
   } catch (err: unknown) {
-   console.error('Password change error:', err)
    setPasswordMessage({ type: 'error', text: 'Erreur de connexion' })
   } finally {
    setIsChangingPassword(false)
@@ -146,7 +144,6 @@ export default function SecurityPage() {
     window.location.href = '/auth/login'
    }
   } catch (err: unknown) {
-   console.error('Logout error:', err)
   } finally {
    setIsLoggingOutAll(false)
   }
@@ -323,7 +320,7 @@ export default function SecurityPage() {
        <button
         className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-not-allowed"
         disabled
-        title="Bientot disponible"
+        title="Bientôt disponible"
        >
         Configurer
        </button>

@@ -111,7 +111,7 @@ export default function AuditLogsPage() {
    <SettingsHeader
     title="Logs d'audit"
     description="Consultez l'historique des actions effectuees dans votre CRM"
-    breadcrumbs={[{ label: 'Gestion des donnees', href: '/settings/data-management/audit-logs' }]}
+    breadcrumbs={[{ label: 'Gestion des données', href: '/settings/data-management/audit-logs' }]}
    />
 
    <div className="space-y-6">

@@ -73,7 +73,6 @@ export default function SubscriptionsPage() {
     }
    }
   } catch (err: unknown) {
-   console.error('Failed to load settings:', err)
   }
  }, [])
 
@@ -122,7 +121,6 @@ export default function SubscriptionsPage() {
    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
    setShowEditor(false)
   } catch (err: unknown) {
-   console.error('Failed to save settings:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
   } finally {
    setIsSaving(false)
@@ -138,7 +136,6 @@ export default function SubscriptionsPage() {
    setSubscriptionTypes(updatedTypes)
    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTypes))
   } catch (err: unknown) {
-   console.error('Failed to delete subscription type:', err)
   }
  }
 
@@ -193,7 +190,7 @@ export default function SubscriptionsPage() {
          Centre de preferences
         </p>
         <a
-         href="/preferences"
+         href="/settings/account/preferences"
          target="_blank"
          rel="noopener noreferrer"
          className="inline-flex items-center gap-1 text-sm text-[#7C3AED] dark:text-[#58A6FF] hover:underline"
@@ -310,7 +307,7 @@ export default function SubscriptionsPage() {
        Apercu du centre de preferences
       </h2>
       <a
-       href="/preferences"
+       href="/settings/account/preferences"
        target="_blank"
        rel="noopener noreferrer"
        className="inline-flex items-center gap-1 text-sm text-[#7C3AED] dark:text-[#58A6FF] hover:underline"

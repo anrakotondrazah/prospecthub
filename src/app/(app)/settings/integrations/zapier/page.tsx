@@ -47,9 +47,9 @@ const TRIGGERS: TriggerInfo[] = [
 ]
 
 const ACTIONS: ActionInfo[] = [
- { id: 'create_lead', name: 'Creer un Lead', description: 'Cree un nouveau lead dans ProspectHub' },
+ { id: 'create_lead', name: 'Créer un Lead', description: 'Cree un nouveau lead dans ProspectHub' },
  { id: 'update_lead', name: 'Modifier un Lead', description: 'Met a jour un lead existant' },
- { id: 'create_deal', name: 'Creer un Deal', description: 'Cree un nouveau deal dans ProspectHub' },
+ { id: 'create_deal', name: 'Créer un Deal', description: 'Cree un nouveau deal dans ProspectHub' },
 ]
 
 export default function ZapierIntegrationPage() {
@@ -86,7 +86,6 @@ export default function ZapierIntegrationPage() {
      setHasApiKey(data.hasApiKey || false)
     }
    } catch (error: unknown) {
-    console.error('Error loading Zapier config:', error)
    } finally {
     setIsLoading(false)
    }
@@ -125,7 +124,6 @@ export default function ZapierIntegrationPage() {
     setSaveMessage(data.message || 'Erreur lors de la sauvegarde')
    }
   } catch (error: unknown) {
-   console.error('Error saving Zapier config:', error)
    setSaveMessage('Erreur lors de la sauvegarde')
   } finally {
    setIsSaving(false)
@@ -150,7 +148,6 @@ export default function ZapierIntegrationPage() {
     setSaveMessage('Nouvelle cle API generee - Copiez-la maintenant et sauvegardez!')
    }
   } catch (error: unknown) {
-   console.error('Error generating API key:', error)
    setSaveMessage('Erreur lors de la generation')
   } finally {
    setIsGenerating(false)
@@ -231,7 +228,7 @@ export default function ZapierIntegrationPage() {
         Activer l'integration Zapier
        </p>
        <p className="text-xs text-[#4E525A] dark:text-[#8B949E] mt-1">
-        Les webhooks Zapier ne fonctionneront que si l'integration est activee
+        Les webhooks Zapier ne fonctionneront que si l'integration est activée
        </p>
       </div>
       <button

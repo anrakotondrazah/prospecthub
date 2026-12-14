@@ -63,12 +63,11 @@ export default function PrivacyPage() {
 
    const data = await response.json()
    if (data.success) {
-    setSaveMessage({ type: 'success', text: 'Parametres de confidentialite enregistres' })
+    setSaveMessage({ type: 'success', text: 'Paramètres de confidentialite enregistres' })
    } else {
     setSaveMessage({ type: 'error', text: data.message || 'Erreur lors de la sauvegarde' })
    }
   } catch (err: unknown) {
-   console.error('Save error:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de connexion' })
   } finally {
    setIsSaving(false)
@@ -79,9 +78,9 @@ export default function PrivacyPage() {
  return (
   <>
    <SettingsHeader
-    title="Confidentialite et RGPD"
-    description="Configurez les parametres de protection des donnees et de conformite RGPD"
-    breadcrumbs={[{ label: 'Securite', href: '/settings/security/login' }]}
+    title="Confidentialité et RGPD"
+    description="Configurez les parametres de protection des données et de conformite RGPD"
+    breadcrumbs={[{ label: 'Sécurité', href: '/settings/security/login' }]}
    />
 
    <div className="space-y-6">
@@ -213,7 +212,7 @@ export default function PrivacyPage() {
        />
       </div>
 
-      {/* Export donnees */}
+      {/* Export données */}
       <div className="flex items-center justify-between p-4 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
        <div className="flex items-center gap-3">
         <div className="w-10 h-10 rounded-[10px] bg-white dark:bg-[#21262D] flex items-center justify-center shadow-sm">
@@ -221,10 +220,10 @@ export default function PrivacyPage() {
         </div>
         <div>
          <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
-          Export des donnees
+          Export des données
          </p>
          <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">
-          Permettre aux utilisateurs d&apos;exporter leurs donnees (RGPD Art. 20)
+          Permettre aux utilisateurs d&apos;exporter leurs données (RGPD Art. 20)
          </p>
         </div>
        </div>
@@ -232,13 +231,13 @@ export default function PrivacyPage() {
         id="data-export"
         checked={settings.allowDataExport}
         onChange={(checked) => setSettings((prev) => ({ ...prev, allowDataExport: checked }))}
-        aria-label="Activer export de donnees"
+        aria-label="Activer export de données"
        />
       </div>
      </div>
     </div>
 
-    {/* Retention des donnees */}
+    {/* Retention des données */}
     <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
      <div className="flex items-center gap-3 mb-4">
       <div className="w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 dark:bg-[#58A6FF]/10 flex items-center justify-center">
@@ -246,10 +245,10 @@ export default function PrivacyPage() {
       </div>
       <div>
        <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-        Retention des donnees
+        Retention des données
        </h2>
        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-        Duree de conservation des donnees inactives
+        Duree de conservation des données inactives
        </p>
       </div>
      </div>
@@ -271,7 +270,7 @@ export default function PrivacyPage() {
        <div className="flex items-start gap-2">
         <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
         <p className="text-sm text-amber-700 dark:text-amber-300">
-         La conservation illimitee peut ne pas etre conforme au principe de minimisation des donnees (RGPD Art. 5)
+         La conservation illimitee peut ne pas etre conforme au principe de minimisation des données (RGPD Art. 5)
         </p>
        </div>
       </div>
@@ -315,7 +314,7 @@ export default function PrivacyPage() {
          Registre des traitements
         </h2>
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-         Documentation obligatoire des traitements de donnees (RGPD Art. 30)
+         Documentation obligatoire des traitements de données (RGPD Art. 30)
         </p>
        </div>
       </div>

@@ -54,7 +54,6 @@ export default function SSOPage() {
     setSaveMessage({ type: 'error', text: data.message || 'Erreur lors de la sauvegarde' })
    }
   } catch (err: unknown) {
-   console.error('Save error:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de connexion' })
   } finally {
    setIsSaving(false)
@@ -83,7 +82,6 @@ export default function SSOPage() {
     message: data.message || (data.success ? 'Connexion SSO réussie' : 'Échec du test SSO'),
    })
   } catch (err: unknown) {
-   console.error('Test error:', err)
    setTestResult({ success: false, message: 'Erreur lors du test de connexion' })
   } finally {
    setIsTesting(false)
@@ -137,7 +135,7 @@ export default function SSOPage() {
    <SettingsHeader
     title="SSO / SAML"
     description="Configurez l'authentification unique pour votre organisation"
-    breadcrumbs={[{ label: 'Securite', href: '/settings/security/login' }]}
+    breadcrumbs={[{ label: 'Sécurité', href: '/settings/security/login' }]}
    />
 
    <div className="space-y-6">

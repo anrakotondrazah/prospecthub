@@ -55,7 +55,7 @@ const mockDuplicates: DuplicateGroup[] = [
 ]
 
 const mockEmptyFields: EmptyField[] = [
- { field: 'Telephone', object: 'Contacts', emptyCount: 145, totalCount: 523, percentage: 72.3 },
+ { field: 'Téléphone', object: 'Contacts', emptyCount: 145, totalCount: 523, percentage: 72.3 },
  { field: 'Secteur', object: 'Entreprises', emptyCount: 67, totalCount: 189, percentage: 64.6 },
  { field: 'Poste', object: 'Contacts', emptyCount: 89, totalCount: 523, percentage: 83.0 },
  { field: 'Site web', object: 'Entreprises', emptyCount: 98, totalCount: 189, percentage: 48.1 },
@@ -64,7 +64,7 @@ const mockEmptyFields: EmptyField[] = [
 
 const mockInvalidFormats: InvalidFormat[] = [
  { field: 'Email', type: 'email', invalidCount: 23, sample: ['jean.dupont@', 'invalid-email', 'test@.com'] },
- { field: 'Telephone', type: 'phone', invalidCount: 45, sample: ['0612345', 'abc123', '33 6 12'] },
+ { field: 'Téléphone', type: 'phone', invalidCount: 45, sample: ['0612345', 'abc123', '33 6 12'] },
 ]
 
 const mockCleanupHistory: CleanupHistory[] = [
@@ -108,9 +108,9 @@ export default function DataQualityPage() {
  return (
   <>
    <SettingsHeader
-    title="Qualite des donnees"
-    description="Analysez et ameliorez la qualite de vos donnees CRM"
-    breadcrumbs={[{ label: 'Gestion des donnees', href: '/settings/data-management/data-quality' }]}
+    title="Qualité des données"
+    description="Analysez et améliorez la qualité de vos données CRM"
+    breadcrumbs={[{ label: 'Gestion des données', href: '/settings/data-management/data-quality' }]}
    />
 
    <div className="space-y-6">
@@ -123,9 +123,9 @@ export default function DataQualityPage() {
        </div>
        <div>
         <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-         Score de qualite global
+         Score de qualité global
         </h2>
-        <p className="text-sm text-[#9BA0A6]">Base sur completude, doublons et formats</p>
+        <p className="text-sm text-[#9BA0A6]">Basé sur complétude, doublons et formats</p>
        </div>
       </div>
       <div className="flex gap-3">
@@ -178,30 +178,33 @@ export default function DataQualityPage() {
      <div className="flex items-center gap-8">
       {/* Circular Progress */}
       <div className="relative w-32 h-32">
-       <svg className="w-full h-full transform -rotate-90" aria-hidden="true">
+       <svg viewBox="0 0 128 128" className="w-full h-full" aria-hidden="true">
+        {/* Piste de fond 360° */}
         <circle
          cx="64"
          cy="64"
-         r="56"
+         r="52"
          fill="none"
-         stroke="currentColor"
-         strokeWidth="12"
-         className="text-[#E2E4E6] dark:text-[#30363D]"
+         strokeWidth="10"
+         className="stroke-[#E2E4E6] dark:stroke-[#30363D]"
         />
+        {/* Progression */}
         <circle
          cx="64"
          cy="64"
-         r="56"
+         r="52"
          fill="none"
          stroke="url(#scoreGradient)"
-         strokeWidth="12"
+         strokeWidth="10"
          strokeLinecap="round"
-         strokeDasharray={`${(qualityScore / 100) * 352} 352`}
+         strokeDasharray="326.73"
+         strokeDashoffset={326.73 * (1 - qualityScore / 100)}
+         transform="rotate(-90 64 64)"
         />
         <defs>
          <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" className={`${qualityScore >= 80 ? 'stop-green-500' : qualityScore >= 60 ? 'stop-amber-500' : 'stop-red-500'}`} stopColor={qualityScore >= 80 ? '#22c55e' : qualityScore >= 60 ? '#f59e0b' : '#ef4444'} />
-          <stop offset="100%" className={`${qualityScore >= 80 ? 'stop-green-400' : qualityScore >= 60 ? 'stop-amber-400' : 'stop-red-400'}`} stopColor={qualityScore >= 80 ? '#4ade80' : qualityScore >= 60 ? '#fbbf24' : '#f87171'} />
+          <stop offset="0%" stopColor={qualityScore >= 80 ? '#22c55e' : qualityScore >= 60 ? '#f59e0b' : '#ef4444'} />
+          <stop offset="100%" stopColor={qualityScore >= 80 ? '#4ade80' : qualityScore >= 60 ? '#fbbf24' : '#f87171'} />
          </linearGradient>
         </defs>
        </svg>
@@ -216,7 +219,7 @@ export default function DataQualityPage() {
       <div className="flex-1 space-y-3">
        <div>
         <div className="flex items-center justify-between text-sm mb-1">
-         <span className="text-[#4E525A] dark:text-[#8B949E]">Completude</span>
+         <span className="text-[#4E525A] dark:text-[#8B949E]">Complétude</span>
          <span className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">72%</span>
         </div>
         <div className="h-2 bg-[#E2E4E6] dark:bg-[#30363D] rounded-full overflow-hidden">
@@ -251,11 +254,11 @@ export default function DataQualityPage() {
       <div className="flex items-center gap-3">
        <Users className="w-5 h-5 text-amber-500" />
        <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-        Doublons detectes
+        Doublons détectés
        </h2>
       </div>
       <span className="text-sm text-[#9BA0A6]">
-       {mockDuplicates.reduce((acc, d) => acc + d.count, 0)} enregistrements concernes
+       {mockDuplicates.reduce((acc, d) => acc + d.count, 0)} enregistrements concernés
       </span>
      </div>
 

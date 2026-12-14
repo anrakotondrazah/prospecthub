@@ -13,7 +13,7 @@ export interface SettingsNavItem {
   /** Libelle affiche dans la navigation */
   label: string
   /** Chemin URL relatif (ex: "/settings/account/profile") */
-  href: string
+  href?: string
   /** Description courte pour le hover/tooltip */
   description?: string
   /** Nom de l'icone Lucide (ex: "User", "Shield") */
@@ -24,6 +24,8 @@ export interface SettingsNavItem {
   sensitive?: boolean
   /** Acces reserve aux administrateurs */
   adminOnly?: boolean
+  /** Page temporairement indisponible */
+  disabled?: boolean
 }
 
 /** Section de navigation regroupant plusieurs items */

@@ -105,11 +105,9 @@ export default function BrandSettingsPage() {
       if (!signError && signedData?.signedUrl) {
        resolvedLogoUrl = signedData.signedUrl
       } else {
-       console.warn('Could not resolve logo URL:', signError)
        resolvedLogoUrl = null // Show placeholder on sign failure
       }
      } catch (e: unknown) {
-      console.warn('Error resolving logo URL:', e)
       resolvedLogoUrl = null
      }
     }
@@ -123,7 +121,6 @@ export default function BrandSettingsPage() {
     })
    }
   } catch (error: unknown) {
-   console.error('Error loading brand settings:', error)
    setLoadError('Erreur inattendue lors du chargement')
   } finally {
    setIsLoading(false)
@@ -212,7 +209,6 @@ export default function BrandSettingsPage() {
 
     if (signError || !signedData?.signedUrl) {
      // Logo saved but preview generation failed
-     console.warn('Could not generate preview URL:', signError)
      setBrandSettings(prev => ({ ...prev, logo_url: '' })) // Show placeholder
      setHasLogo(true) // Logo exists even if preview failed
      setMessage({ type: 'success', text: 'Logo sauvegarde (apercu indisponible)' })
@@ -225,7 +221,6 @@ export default function BrandSettingsPage() {
    setHasLogo(true)
    setMessage({ type: 'success', text: 'Logo mis a jour' })
   } catch (error: unknown) {
-   console.error('Logo upload error:', error)
    setMessage({ type: 'error', text: 'Erreur lors du telechargement' })
   } finally {
    setIsUploadingLogo(false)
@@ -250,7 +245,6 @@ export default function BrandSettingsPage() {
    setHasLogo(false)
    setMessage({ type: 'success', text: 'Logo supprime' })
   } catch (error: unknown) {
-   console.error('Remove logo error:', error)
    setMessage({ type: 'error', text: 'Erreur lors de la suppression' })
   } finally {
    setIsUploadingLogo(false)
@@ -286,7 +280,6 @@ export default function BrandSettingsPage() {
     .single()
 
    if (readError) {
-    console.error('Error reading settings:', readError)
     setMessage({ type: 'error', text: 'Erreur de lecture des parametres' })
     setIsSaving(false)
     return
@@ -311,7 +304,6 @@ export default function BrandSettingsPage() {
 
    setMessage({ type: 'success', text: 'Paramètres sauvegardés' })
   } catch (error: unknown) {
-   console.error('Save error:', error)
    setMessage({ type: 'error', text: 'Erreur lors de la sauvegarde' })
   } finally {
    setIsSaving(false)
@@ -629,7 +621,7 @@ export default function BrandSettingsPage() {
       <button
        className="w-full px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] cursor-not-allowed"
        disabled
-       title="Bientot disponible"
+       title="Bientôt disponible"
       >
        Generer avec l&apos;IA
       </button>

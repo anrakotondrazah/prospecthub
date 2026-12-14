@@ -64,7 +64,6 @@ export default function OpenSignIntegrationPage() {
      setHasWebhookSecret(data.hasWebhookSecret || false)
     }
    } catch (error: unknown) {
-    console.error('Error loading OpenSign config:', error)
    } finally {
     setIsLoading(false)
    }
@@ -101,7 +100,6 @@ export default function OpenSignIntegrationPage() {
     setSaveMessage(data.message || 'Erreur lors de la sauvegarde')
    }
   } catch (error: unknown) {
-   console.error('Error saving OpenSign config:', error)
    setSaveMessage('Erreur lors de la sauvegarde')
   } finally {
    setIsSaving(false)
@@ -192,7 +190,7 @@ export default function OpenSignIntegrationPage() {
         Integration OpenSign
        </p>
        <p className="text-sm text-gray-500 dark:text-gray-400">
-        {config.enabled ? 'Active' : 'Desactivee'}
+        {config.enabled ? 'Active' : 'Desactivée'}
        </p>
       </div>
      </div>

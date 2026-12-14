@@ -102,7 +102,6 @@ export default function RegionalPage() {
      }
     }
    } catch (err: unknown) {
-    console.error('Failed to load settings:', err)
     setError('Erreur de connexion')
    } finally {
     setIsLoading(false)
@@ -150,7 +149,6 @@ export default function RegionalPage() {
     setSaveMessage({ type: 'success', text: 'Paramètres enregistrés (local uniquement)' })
    }
   } catch (err: unknown) {
-   console.error('Save error:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de connexion' })
   } finally {
    setIsSaving(false)

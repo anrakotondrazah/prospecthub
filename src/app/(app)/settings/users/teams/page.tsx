@@ -241,7 +241,6 @@ function CreateTeamModal({ onClose, onSuccess }: CreateTeamModalProps) {
     setError(data.message || 'Erreur lors de la création')
    }
   } catch (err: unknown) {
-   console.error('Create team error:', err)
    setError('Erreur de connexion. Veuillez réessayer.')
   } finally {
    setIsSubmitting(false)

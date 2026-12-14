@@ -21,7 +21,7 @@ const TYPE_BADGES: Record<PropertyType, { label: string; className: string }> = 
  text: { label: 'Texte', className: 'bg-[#F5F6F8] dark:bg-[#0D1117] text-[#9BA0A6] dark:text-[#8B949E]' },
  number: { label: 'Nombre', className: 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' },
  email: { label: 'Email', className: 'bg-cyan-100 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400' },
- phone: { label: 'Telephone', className: 'bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400' },
+ phone: { label: 'Téléphone', className: 'bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400' },
  date: { label: 'Date', className: 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400' },
  select: { label: 'Selection', className: 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400' },
  multiselect: { label: 'Multi-selection', className: 'bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400' },
@@ -66,11 +66,11 @@ export default function CompanyPropertiesPage() {
  return (
   <>
    <SettingsHeader
-    title="Proprietes Entreprise"
+    title="Propriétés Entreprise"
     description="Configurez les champs disponibles pour vos fiches entreprises"
     breadcrumbs={[
      { label: 'Data', href: '/settings/data/properties' },
-     { label: 'Proprietes', href: '/settings/data/properties' },
+     { label: 'Propriétés', href: '/settings/data/properties' },
     ]}
    />
 

@@ -57,7 +57,6 @@ export default function SlackIntegrationPage() {
      setHasWebhookUrl(data.hasWebhookUrl || false)
     }
    } catch (error: unknown) {
-    console.error('Error loading Slack config:', error)
    } finally {
     setIsLoading(false)
    }
@@ -93,7 +92,6 @@ export default function SlackIntegrationPage() {
     setSaveMessage(data.message || 'Erreur lors de la sauvegarde')
    }
   } catch (error: unknown) {
-   console.error('Error saving Slack config:', error)
    setSaveMessage('Erreur lors de la sauvegarde')
   } finally {
    setIsSaving(false)

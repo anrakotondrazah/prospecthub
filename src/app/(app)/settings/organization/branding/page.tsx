@@ -73,7 +73,6 @@ export default function BrandingPage() {
      }
     }
    } catch (err: unknown) {
-    console.error('Failed to load branding:', err)
     setApiAvailable(false)
     // Try localStorage fallback
     const cached = localStorage.getItem(STORAGE_KEY)
@@ -139,7 +138,6 @@ export default function BrandingPage() {
     setSaveMessage({ type: 'success', text: 'Sauvegarde locale effectuée' })
    }
   } catch (err: unknown) {
-   console.error('Save error:', err)
    // API unavailable, save to localStorage as fallback
    localStorage.setItem(STORAGE_KEY, JSON.stringify(localData))
    setApiAvailable(false)

@@ -1,0 +1,46 @@
+# CodeRabbit Configuration
+# https://docs.coderabbit.ai/guides/configure-coderabbit
+
+language: "fr"
+
+reviews:
+  # Enable auto reviews for all PRs
+  auto_review:
+    enabled: true
+    # Review drafts as well
+    drafts: false
+    # Base branches to review
+    base_branches:
+      - main
+      - master
+
+  # Review profile
+  profile: "chill"
+
+  # Request changes when issues found
+  request_changes_workflow: true
+
+  # High level summary
+  high_level_summary: true
+
+  # Poem in review (disabled)
+  poem: false
+
+  # Path filters - review all files
+  path_filters: []
+
+  # Path instructions
+  path_instructions: []
+
+# Chat settings
+chat:
+  auto_reply: true
+
+# Early access features
+early_access: false
+
+# Knowledge base
+knowledge_base:
+  opt_out: false
+  learnings:
+    scope: "auto"

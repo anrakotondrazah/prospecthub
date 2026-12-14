@@ -231,7 +231,8 @@ export async function POST() {
         errors: errors.length,
         limitReached,
       },
-      errors: errors.length > 0 ? errors.slice(0, 20) : undefined,
+      errors: errors.length > 0 ? errors : undefined,
+      errorsSummary: errors.length > 20 ? `${errors.length} erreurs au total` : undefined,
     })
   } catch (error: unknown) {
 

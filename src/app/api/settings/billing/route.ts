@@ -63,9 +63,7 @@ export async function GET() {
         .gte('created_at', monthStart.toISOString()) // Only current month emails
     ])
 
-    if (usersResult.error || contactsResult.error || emailsResult.error) {
-      return NextResponse.json({ error: 'Failed to fetch usage data' }, { status: 500 })
-    }
+    const usageError = usersResult.error || contactsResult.error || emailsResult.error
 
     // Storage: 0 until real Supabase storage API is integrated
     const storageUsedGb = 0
@@ -105,6 +103,7 @@ export async function GET() {
 
     return NextResponse.json({
       success: true,
+      usagePartialError: usageError ? 'Certaines donnees d\'utilisation sont indisponibles' : undefined,
       plan: {
         name: plan.name,
         price: plan.price_monthly,

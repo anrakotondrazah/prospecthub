@@ -8,6 +8,16 @@ import { SettingsSearch } from './SettingsSearch'
 import type { SettingsNavSection as NavSectionType, SettingsNavItem } from '@/lib/settings/types'
 
 /**
+ * Normalise une chaine pour la recherche (lowercase + suppression accents)
+ */
+function normalizeForSearch(str: string): string {
+ return str
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[̀-ͯ]/g, '')
+}
+
+/**
  * Sidebar de navigation Settings
  * Sections collapsibles avec recherche
  */
@@ -61,14 +71,14 @@ export function SettingsSidebar() {
  >(() => {
   if (!searchQuery.trim()) return []
 
-  const query = searchQuery.toLowerCase()
+  const query = normalizeForSearch(searchQuery)
   const results: Array<{ section: NavSectionType; items: SettingsNavItem[] }> = []
 
   for (const section of settingsNavigation.sections) {
    const matchingItems = section.items.filter(
     (item) =>
-     item.label.toLowerCase().includes(query) ||
-     item.description?.toLowerCase().includes(query)
+     normalizeForSearch(item.label).includes(query) ||
+     (item.description && normalizeForSearch(item.description).includes(query))
    )
    if (matchingItems.length > 0) {
     results.push({ section, items: matchingItems })

@@ -60,7 +60,6 @@ export default function TwoFactorAuthPage() {
     setSaveMessage({ type: 'error', text: data.message || 'Erreur lors de la sauvegarde' })
    }
   } catch (err: unknown) {
-   console.error('Save error:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de connexion' })
   } finally {
    setIsSaving(false)
@@ -88,7 +87,6 @@ export default function TwoFactorAuthPage() {
     setSaveMessage({ type: 'error', text: 'Erreur serveur lors de l\'envoi des rappels' })
    }
   } catch (err: unknown) {
-   console.error('Reminder error:', err)
    setSaveMessage({ type: 'error', text: 'Erreur lors de l\'envoi des rappels' })
   } finally {
    setIsSendingReminders(false)

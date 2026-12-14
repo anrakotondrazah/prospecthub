@@ -60,7 +60,6 @@ export default function IPRestrictionsPage() {
     setSaveMessage({ type: 'error', text: data.message || 'Erreur lors de la sauvegarde' })
    }
   } catch (err: unknown) {
-   console.error('Save error:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de connexion' })
   } finally {
    setIsSaving(false)
@@ -113,7 +112,7 @@ export default function IPRestrictionsPage() {
    <SettingsHeader
     title="Restrictions IP"
     description="Limitez l'acces a votre organisation depuis des adresses IP specifiques"
-    breadcrumbs={[{ label: 'Securite', href: '/settings/security/login' }]}
+    breadcrumbs={[{ label: 'Sécurité', href: '/settings/security/login' }]}
    />
 
    <div className="space-y-6">

@@ -23,7 +23,7 @@ interface ImportHistory {
 }
 
 const AVAILABLE_PROPERTIES = {
- contacts: ['Prenom', 'Nom', 'Email', 'Telephone', 'Entreprise', 'Poste', 'Adresse', 'Ville', 'Code postal'],
+ contacts: ['Prénom', 'Nom', 'Email', 'Téléphone', 'Entreprise', 'Poste', 'Adresse', 'Ville', 'Code postal'],
  companies: ['Nom', 'Domaine', 'Secteur', 'Effectif', 'Chiffre affaires', 'Adresse', 'Ville', 'Pays'],
  deals: ['Nom', 'Montant', 'Etape', 'Date fermeture', 'Contact', 'Entreprise', 'Proprietaire'],
 }
@@ -117,9 +117,9 @@ export default function ImportPage() {
  return (
   <>
    <SettingsHeader
-    title="Import de donnees"
+    title="Import de données"
     description="Importez vos contacts, entreprises et deals depuis des fichiers CSV ou Excel"
-    breadcrumbs={[{ label: 'Gestion des donnees', href: '/settings/data-management/import' }]}
+    breadcrumbs={[{ label: 'Gestion des données', href: '/settings/data-management/import' }]}
    />
 
    <div className="space-y-6">
@@ -163,7 +163,7 @@ export default function ImportPage() {
       <div className="space-y-6">
        <div>
         <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-         Type de donnees
+         Type de données
         </label>
         <select
          value={importType}
@@ -248,7 +248,7 @@ export default function ImportPage() {
       <div className="space-y-6">
        <div>
         <h3 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-         Apercu des donnees
+         Apercu des données
         </h3>
         <p className="text-sm text-[#9BA0A6] mb-4">5 premieres lignes de votre fichier</p>
         <div className="overflow-x-auto border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px]">

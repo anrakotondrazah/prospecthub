@@ -65,7 +65,6 @@ export default function HubSpotIntegrationPage() {
      setHasAccessToken(data.hasAccessToken || false)
     }
    } catch (error: unknown) {
-    console.error('Erreur lors du chargement de la configuration HubSpot:', error)
    } finally {
     setIsLoading(false)
    }
@@ -100,7 +99,6 @@ export default function HubSpotIntegrationPage() {
     setSaveMessage(data.message || 'Erreur lors de la sauvegarde')
    }
   } catch (error: unknown) {
-   console.error('Erreur lors de la sauvegarde:', error)
    setSaveMessage('Erreur lors de la sauvegarde')
   } finally {
    setIsSaving(false)
@@ -132,7 +130,6 @@ export default function HubSpotIntegrationPage() {
     message: data.message || (data.success ? 'Connexion etablie avec HubSpot' : 'Echec de la connexion'),
    })
   } catch (error: unknown) {
-   console.error('Erreur lors du test de connexion:', error)
    setTestResult({
     success: false,
     message: 'Erreur lors du test de connexion',
@@ -144,7 +141,7 @@ export default function HubSpotIntegrationPage() {
 
  const handleSyncNow = async () => {
   if (!config.enabled) {
-   setTestResult({ success: false, message: 'Integration desactivee' })
+   setTestResult({ success: false, message: 'Integration desactivée' })
    return
   }
 
@@ -182,7 +179,6 @@ export default function HubSpotIntegrationPage() {
     })
    }
   } catch (error: unknown) {
-   console.error('Erreur lors de la synchronisation:', error)
    setTestResult({
     success: false,
     message: 'Erreur lors de la synchronisation',
@@ -253,7 +249,7 @@ export default function HubSpotIntegrationPage() {
         Integration HubSpot
        </p>
        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-        {config.enabled ? 'Active' : 'Desactivee'}
+        {config.enabled ? 'Active' : 'Desactivée'}
        </p>
       </div>
      </div>
@@ -472,7 +468,7 @@ export default function HubSpotIntegrationPage() {
       <p className="font-medium mb-1">Comment configurer HubSpot ?</p>
       <ol className="list-decimal list-inside space-y-1 text-blue-600 dark:text-blue-400">
        <li>Connectez-vous a votre compte HubSpot</li>
-       <li>Allez dans Parametres → Integrations → Private Apps</li>
+       <li>Allez dans Paramètres → Integrations → Private Apps</li>
        <li>Creez une nouvelle Private App avec les scopes necessaires</li>
        <li>Copiez l&apos;Access Token genere</li>
        <li>Trouvez votre Portal ID dans l&apos;URL (app.hubspot.com/contacts/12345678)</li>

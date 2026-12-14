@@ -128,7 +128,6 @@ export default function NotificationsPage() {
      setError('Erreur lors du chargement des notifications')
     }
    } catch (err: unknown) {
-    console.error('Failed to load settings:', err)
     setError('Erreur de connexion')
    } finally {
     setIsLoading(false)
@@ -161,7 +160,6 @@ export default function NotificationsPage() {
     setSaveMessage({ type: 'error', text: data.message || 'Erreur lors de la sauvegarde' })
    }
   } catch (err: unknown) {
-   console.error('Save error:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de connexion' })
   } finally {
    setIsSaving(false)

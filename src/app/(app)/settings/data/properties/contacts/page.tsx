@@ -21,7 +21,7 @@ const TYPE_BADGES: Record<PropertyType, { label: string; className: string }> = 
  text: { label: 'Texte', className: 'bg-[#F5F6F8] dark:bg-[#0D1117] text-[#9BA0A6] dark:text-[#8B949E]' },
  number: { label: 'Nombre', className: 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' },
  email: { label: 'Email', className: 'bg-cyan-100 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400' },
- phone: { label: 'Telephone', className: 'bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400' },
+ phone: { label: 'Téléphone', className: 'bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400' },
  date: { label: 'Date', className: 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400' },
  select: { label: 'Selection', className: 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400' },
  multiselect: { label: 'Multi-selection', className: 'bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400' },
@@ -29,15 +29,15 @@ const TYPE_BADGES: Record<PropertyType, { label: string; className: string }> = 
  url: { label: 'URL', className: 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400' },
 }
 
-const GROUPS = ['Informations', 'Coordonnees', 'Qualification', 'Custom']
+const GROUPS = ['Informations', 'Coordonnées', 'Qualification', 'Custom']
 
 const mockProperties: Property[] = [
- { id: '1', name: 'Prenom', fieldName: 'first_name', type: 'text', group: 'Informations', required: true },
+ { id: '1', name: 'Prénom', fieldName: 'first_name', type: 'text', group: 'Informations', required: true },
  { id: '2', name: 'Nom', fieldName: 'last_name', type: 'text', group: 'Informations', required: true },
  { id: '3', name: 'Poste', fieldName: 'job_title', type: 'text', group: 'Informations', required: false },
- { id: '4', name: 'Email', fieldName: 'email', type: 'email', group: 'Coordonnees', required: true },
- { id: '5', name: 'Telephone', fieldName: 'phone', type: 'phone', group: 'Coordonnees', required: false },
- { id: '6', name: 'LinkedIn', fieldName: 'linkedin_url', type: 'url', group: 'Coordonnees', required: false },
+ { id: '4', name: 'Email', fieldName: 'email', type: 'email', group: 'Coordonnées', required: true },
+ { id: '5', name: 'Téléphone', fieldName: 'phone', type: 'phone', group: 'Coordonnées', required: false },
+ { id: '6', name: 'LinkedIn', fieldName: 'linkedin_url', type: 'url', group: 'Coordonnées', required: false },
  { id: '7', name: 'Score Lead', fieldName: 'lead_score', type: 'number', group: 'Qualification', required: false },
  { id: '8', name: 'Statut', fieldName: 'status', type: 'select', group: 'Qualification', required: true },
  { id: '9', name: 'Date premier contact', fieldName: 'first_contact_date', type: 'date', group: 'Qualification', required: false },
@@ -64,11 +64,11 @@ export default function ContactPropertiesPage() {
  return (
   <>
    <SettingsHeader
-    title="Proprietes Contact"
+    title="Propriétés Contact"
     description="Configurez les champs disponibles pour vos fiches contacts"
     breadcrumbs={[
      { label: 'Data', href: '/settings/data/properties' },
-     { label: 'Proprietes', href: '/settings/data/properties' },
+     { label: 'Propriétés', href: '/settings/data/properties' },
     ]}
    />
 

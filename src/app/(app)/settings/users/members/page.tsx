@@ -370,7 +370,6 @@ function InviteMemberModal({ onClose, onSuccess }: InviteMemberModalProps) {
     setError(data.message || 'Erreur lors de l\'invitation')
    }
   } catch (err: unknown) {
-   console.error('Invite error:', err)
    setError('Erreur de connexion. Veuillez réessayer.')
   } finally {
    setIsSubmitting(false)

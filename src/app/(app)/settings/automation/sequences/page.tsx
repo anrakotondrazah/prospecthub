@@ -116,7 +116,6 @@ export default function SequencesSettingsPage() {
     }
    }
   } catch (err: unknown) {
-   console.error('Failed to load settings:', err)
   }
   return defaultSettings
  })
@@ -136,7 +135,6 @@ export default function SequencesSettingsPage() {
    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
    setSaveMessage({ type: 'success', text: 'Preferences enregistrees (non appliquees au moteur)' })
   } catch (err: unknown) {
-   console.error('Failed to save settings:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
   } finally {
    setIsSaving(false)
@@ -294,7 +292,7 @@ export default function SequencesSettingsPage() {
     <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
      <div className="flex items-center justify-between mb-6">
       <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-       Parametres d&apos;envoi
+       Paramètres d&apos;envoi
       </h2>
       <div className="flex items-center gap-3">
        {saveMessage && (

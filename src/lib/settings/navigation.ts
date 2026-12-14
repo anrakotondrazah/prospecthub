@@ -1,6 +1,6 @@
 /**
  * Configuration de la navigation Settings de ProspectHub
- * 12 sections inspirees de HubSpot avec items detailles
+ * 12 sections inspirées de HubSpot avec items détaillés
  */
 
 import type { SettingsNavSection, SettingsNavigation } from './types'
@@ -14,7 +14,7 @@ const href = (section: string, item: string): string =>
 
 /**
  * Section 1: Compte & Profil
- * Parametres personnels de l'utilisateur
+ * Paramètres personnels de l'utilisateur
  */
 const accountSection: SettingsNavSection = {
   id: 'account',
@@ -32,9 +32,9 @@ const accountSection: SettingsNavSection = {
     },
     {
       id: 'preferences',
-      label: 'Preferences',
+      label: 'Préférences',
       href: href('account', 'preferences'),
-      description: 'Theme, langue et affichage par defaut',
+      description: 'Thème, langue et affichage par défaut',
       icon: 'Settings2',
     },
     {
@@ -48,7 +48,7 @@ const accountSection: SettingsNavSection = {
       id: 'notifications',
       label: 'Notifications',
       href: href('account', 'notifications'),
-      description: 'Emails, push et alertes en temps reel',
+      description: 'Emails, push et alertes en temps réel',
       icon: 'Bell',
     },
     {
@@ -64,7 +64,7 @@ const accountSection: SettingsNavSection = {
 
 /**
  * Section 2: Organisation
- * Parametres globaux de l'entreprise
+ * Paramètres globaux de l'entreprise
  */
 const organizationSection: SettingsNavSection = {
   id: 'organization',
@@ -74,9 +74,9 @@ const organizationSection: SettingsNavSection = {
   items: [
     {
       id: 'general',
-      label: 'Informations generales',
+      label: 'Informations générales',
       href: href('organization', 'general'),
-      description: 'Nom, adresse et informations legales',
+      description: 'Nom, adresse et informations légales',
       icon: 'Info',
     },
     {
@@ -90,7 +90,7 @@ const organizationSection: SettingsNavSection = {
       id: 'domains',
       label: 'Domaines',
       href: href('organization', 'domains'),
-      description: 'Domaines email et web personnalises',
+      description: 'Domaines email et web personnalisés',
       icon: 'Globe2',
       badge: 'enterprise',
     },
@@ -98,28 +98,28 @@ const organizationSection: SettingsNavSection = {
       id: 'tracking',
       label: 'Tracking & Analytics',
       href: href('organization', 'tracking'),
-      description: 'Code de suivi et parametres de tracking',
+      description: 'Code de suivi et paramètres de tracking',
       icon: 'Activity',
     },
     {
       id: 'currency',
-      label: 'Devise & Fiscalite',
+      label: 'Devise & Fiscalité',
       href: href('organization', 'currency'),
-      description: 'Devise par defaut et parametres fiscaux',
+      description: 'Devise par défaut et paramètres fiscaux',
       icon: 'Coins',
     },
   ],
 }
 
 /**
- * Section 3: Utilisateurs & Equipes
- * Gestion des acces et permissions
+ * Section 3: Utilisateurs & Équipes
+ * Gestion des accès et permissions
  */
 const usersSection: SettingsNavSection = {
   id: 'users',
   label: 'Utilisateurs & Équipes',
   icon: 'Users',
-  description: 'Gerez les membres, roles et permissions',
+  description: 'Gérez les membres, rôles et permissions',
   items: [
     {
       id: 'members',
@@ -130,9 +130,9 @@ const usersSection: SettingsNavSection = {
     },
     {
       id: 'roles',
-      label: 'Roles & Permissions',
+      label: 'Rôles & Permissions',
       href: href('users', 'roles'),
-      description: 'Definir les niveaux d\'acces',
+      description: 'Définir les niveaux d\'accès',
       icon: 'Shield',
       adminOnly: true,
     },
@@ -147,7 +147,7 @@ const usersSection: SettingsNavSection = {
       id: 'presets',
       label: 'Presets utilisateur',
       href: href('users', 'presets'),
-      description: 'Configurations predefinies pour les nouveaux membres',
+      description: 'Configurations prédéfinies pour les nouveaux membres',
       icon: 'UserCog',
       badge: 'enterprise',
     },
@@ -155,12 +155,12 @@ const usersSection: SettingsNavSection = {
 }
 
 /**
- * Section 4: Objets & Donnees
- * Configuration du modele de donnees
+ * Section 4: Objets & Données
+ * Configuration du modèle de données
  */
 const dataSection: SettingsNavSection = {
   id: 'data',
-  label: 'Objets & Donnees',
+  label: 'Objets & Données',
   icon: 'Database',
   description: 'Personnalisez la structure de vos données',
   items: [
@@ -168,14 +168,14 @@ const dataSection: SettingsNavSection = {
       id: 'properties',
       label: 'Propriétés',
       href: href('data', 'properties'),
-      description: 'Champs personnalises pour contacts, entreprises, deals',
+      description: 'Champs personnalisés pour contacts, entreprises, deals',
       icon: 'Tags',
     },
     {
       id: 'pipelines',
       label: 'Pipelines',
       href: href('data', 'pipelines'),
-      description: 'Etapes de vente et processus commerciaux',
+      description: 'Étapes de vente et processus commerciaux',
       icon: 'GitBranch',
     },
     {
@@ -188,17 +188,16 @@ const dataSection: SettingsNavSection = {
     {
       id: 'record-layout',
       label: 'Mise en page',
-      href: href('data', 'properties'),
       description: 'Disposition des fiches contacts et entreprises',
       icon: 'LayoutDashboard',
-      badge: 'beta',
+      disabled: true,
     },
   ],
 }
 
 /**
  * Section 5: Import/Export
- * Gestion des donnees en masse
+ * Gestion des données en masse
  */
 const dataManagementSection: SettingsNavSection = {
   id: 'data-management',
@@ -232,15 +231,15 @@ const dataManagementSection: SettingsNavSection = {
       id: 'data-quality',
       label: 'Qualité des données',
       href: href('data-management', 'data-quality'),
-      description: 'Detection des doublons et nettoyage',
+      description: 'Détection des doublons et nettoyage',
       icon: 'CheckCircle',
     },
   ],
 }
 
 /**
- * Section 6: Securite
- * Parametres de securite avances
+ * Section 6: Sécurité
+ * Paramètres de sécurité avancés
  */
 const securitySection: SettingsNavSection = {
   id: 'security',
@@ -278,7 +277,7 @@ const securitySection: SettingsNavSection = {
       id: 'ip-restrictions',
       label: 'Restrictions IP',
       href: href('security', 'ip-restrictions'),
-      description: 'Limiter l\'acces a certaines adresses IP',
+      description: 'Limiter l\'accès à certaines adresses IP',
       icon: 'Network',
       sensitive: true,
     },
@@ -294,12 +293,12 @@ const securitySection: SettingsNavSection = {
 }
 
 /**
- * Section 7: Integrations
- * Applications connectees et API
+ * Section 7: Intégrations
+ * Applications connectées et API
  */
 const integrationsSection: SettingsNavSection = {
   id: 'integrations',
-  label: 'Integrations',
+  label: 'Intégrations',
   icon: 'Puzzle',
   description: 'Connectez vos outils et applications',
   items: [
@@ -329,7 +328,7 @@ const integrationsSection: SettingsNavSection = {
       id: 'marketplace',
       label: 'Marketplace',
       href: href('integrations', 'marketplace'),
-      description: 'Decouvrir de nouvelles integrations',
+      description: 'Découvrir de nouvelles intégrations',
       icon: 'Store',
     },
   ],
@@ -349,14 +348,14 @@ const communicationsSection: SettingsNavSection = {
       id: 'email-sending',
       label: 'Envoi d\'emails',
       href: href('communications', 'email-sending'),
-      description: 'Domaine d\'envoi, SPF, DKIM et delivrabilite',
+      description: 'Domaine d\'envoi, SPF, DKIM et délivrabilité',
       icon: 'Send',
     },
     {
       id: 'templates',
       label: 'Templates',
       href: href('communications', 'templates'),
-      description: 'Modeles d\'emails personnalises',
+      description: 'Modèles d\'emails personnalisés',
       icon: 'FileCode',
     },
     {
@@ -370,7 +369,7 @@ const communicationsSection: SettingsNavSection = {
       id: 'subscriptions',
       label: 'Abonnements',
       href: href('communications', 'subscriptions'),
-      description: 'Gestion des preferences de desabonnement',
+      description: 'Gestion des préférences de désabonnement',
       icon: 'BellRing',
     },
   ],
@@ -378,7 +377,7 @@ const communicationsSection: SettingsNavSection = {
 
 /**
  * Section 9: Automatisations
- * Workflows et sequences
+ * Workflows et séquences
  */
 const automationSection: SettingsNavSection = {
   id: 'automation',
@@ -390,21 +389,21 @@ const automationSection: SettingsNavSection = {
       id: 'workflows',
       label: 'Workflows',
       href: href('automation', 'workflows'),
-      description: 'Automatisations basees sur des evenements',
+      description: 'Automatisations basées sur des événements',
       icon: 'GitMerge',
     },
     {
       id: 'sequences',
-      label: 'Sequences',
+      label: 'Séquences',
       href: href('automation', 'sequences'),
-      description: 'Series d\'emails automatisees',
+      description: 'Séries d\'emails automatisées',
       icon: 'ListOrdered',
     },
     {
       id: 'triggers',
       label: 'Déclencheurs',
       href: href('automation', 'triggers'),
-      description: 'Evenements et conditions de demarrage',
+      description: 'Événements et conditions de démarrage',
       icon: 'Zap',
     },
   ],
@@ -412,7 +411,7 @@ const automationSection: SettingsNavSection = {
 
 /**
  * Section 10: Rapports & Analytics
- * Tableaux de bord et metriques
+ * Tableaux de bord et métriques
  */
 const analyticsSection: SettingsNavSection = {
   id: 'analytics',
@@ -431,7 +430,7 @@ const analyticsSection: SettingsNavSection = {
       id: 'attribution',
       label: 'Attribution',
       href: href('analytics', 'attribution'),
-      description: 'Modeles d\'attribution marketing',
+      description: 'Modèles d\'attribution marketing',
       icon: 'TrendingUp',
     },
     {
@@ -446,13 +445,13 @@ const analyticsSection: SettingsNavSection = {
 
 /**
  * Section 11: IA & Assistance
- * Fonctionnalites IA (beta)
+ * Fonctionnalités IA (beta)
  */
 const aiSection: SettingsNavSection = {
   id: 'ai',
   label: 'IA & Assistance',
   icon: 'Sparkles',
-  description: 'Configurez les fonctionnalites IA',
+  description: 'Configurez les fonctionnalités IA',
   badge: 'beta',
   items: [
     {
@@ -467,7 +466,7 @@ const aiSection: SettingsNavSection = {
       id: 'agents',
       label: 'Agents IA',
       href: href('ai', 'agents'),
-      description: 'Configuration des agents automatises',
+      description: 'Configuration des agents automatisés',
       icon: 'Cpu',
       badge: 'beta',
     },
@@ -475,7 +474,7 @@ const aiSection: SettingsNavSection = {
       id: 'credits',
       label: 'Crédits IA',
       href: href('ai', 'credits'),
-      description: 'Consommation et achat de credits',
+      description: 'Consommation et achat de crédits',
       icon: 'Coins',
     },
   ],
@@ -489,7 +488,7 @@ const billingSection: SettingsNavSection = {
   id: 'billing',
   label: 'Facturation',
   icon: 'CreditCard',
-  description: 'Gerez votre abonnement et paiements',
+  description: 'Gérez votre abonnement et paiements',
   adminOnly: true,
   items: [
     {
@@ -525,8 +524,8 @@ const billingSection: SettingsNavSection = {
 }
 
 /**
- * Configuration complete de la navigation Settings
- * 12 sections ordonnees par importance/frequence d'utilisation
+ * Configuration complète de la navigation Settings
+ * 12 sections ordonnées par importance/fréquence d'utilisation
  */
 export const settingsNavigation: SettingsNavigation = {
   sections: [

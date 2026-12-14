@@ -34,7 +34,6 @@ export default function AgentsPage() {
     }
    }
   } catch (err: unknown) {
-   console.error('Failed to load settings:', err)
   }
  }, [])
 
@@ -63,7 +62,6 @@ export default function AgentsPage() {
    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
   } catch (err: unknown) {
-   console.error('Failed to save settings:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
   } finally {
    setIsSaving(false)
@@ -146,11 +144,11 @@ export default function AgentsPage() {
      </div>
     </div>
 
-    {/* Parametres globaux */}
+    {/* Paramètres globaux */}
     <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
      <div className="flex items-center justify-between mb-6">
       <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-       Parametres globaux
+       Paramètres globaux
       </h2>
       <div className="flex items-center gap-3">
        {saveMessage && (

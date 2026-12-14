@@ -38,7 +38,7 @@ export default function DashboardsSettingsPage() {
   { id: 'contacts', name: 'Nouveaux contacts', enabled: true },
   { id: 'activities', name: 'Activites recentes', enabled: true },
   { id: 'tasks', name: 'Taches a venir', enabled: false },
-  { id: 'leaderboard', name: 'Classement equipe', enabled: false },
+  { id: 'leaderboard', name: 'Classement équipe', enabled: false },
  ])
 
  const handleWidgetToggle = (widgetId: string) => {
@@ -108,11 +108,11 @@ export default function DashboardsSettingsPage() {
      </div>
     </div>
 
-    {/* Parametres par defaut */}
+    {/* Paramètres par defaut */}
     <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
      <div className="flex items-center justify-between mb-6">
       <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-       Parametres par defaut
+       Paramètres par defaut
       </h2>
       <SaveButton onClick={handleSave} disabled={isSaving}>
        {isSaving ? 'Enregistrement...' : 'Enregistrer'}

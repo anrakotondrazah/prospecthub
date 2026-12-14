@@ -28,7 +28,7 @@ const EXPORT_OBJECTS: ObjectConfig[] = [
  {
   key: 'contacts',
   label: 'Contacts',
-  properties: ['Prenom', 'Nom', 'Email', 'Telephone', 'Entreprise', 'Poste', 'Date creation', 'Derniere activite'],
+  properties: ['Prénom', 'Nom', 'Email', 'Téléphone', 'Entreprise', 'Poste', 'Date creation', 'Derniere activite'],
  },
  {
   key: 'companies',
@@ -132,9 +132,9 @@ export default function ExportPage() {
  return (
   <>
    <SettingsHeader
-    title="Export de donnees"
-    description="Exportez vos donnees CRM dans differents formats"
-    breadcrumbs={[{ label: 'Gestion des donnees', href: '/settings/data-management/export' }]}
+    title="Export de données"
+    description="Exportez vos données CRM dans differents formats"
+    breadcrumbs={[{ label: 'Gestion des données', href: '/settings/data-management/export' }]}
    />
 
    <div className="space-y-6">
@@ -282,7 +282,7 @@ export default function ExportPage() {
         className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
        >
         <option value="">Tous</option>
-        <option value="me">Mes donnees</option>
+        <option value="me">Mes données</option>
         <option value="team">Mon equipe</option>
        </select>
       </div>

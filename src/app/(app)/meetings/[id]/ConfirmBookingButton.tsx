@@ -33,7 +33,6 @@ export function ConfirmBookingButton({ meetingTypeId, bookingId, onConfirm }: Co
     setError(data.message || 'Erreur lors de la confirmation')
    }
   } catch (err: unknown) {
-   console.error('Error confirming booking:', err)
    setError('Erreur lors de la confirmation')
   } finally {
    setIsConfirming(false)

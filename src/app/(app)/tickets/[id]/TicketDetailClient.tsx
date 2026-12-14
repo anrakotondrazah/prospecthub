@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { AnimatedCheckbox } from '@/components/ui/buttons'
 
 interface TicketMessage {
  id: string
@@ -199,18 +200,13 @@ export function TicketDetailClient({
      </div>
 
      {/* Internal Note Toggle */}
-     <div className="flex items-center gap-2">
-      <input
-       type="checkbox"
+     <div className={`flex items-center ${isLoading ? 'opacity-50 pointer-events-none' : ''}`}>
+      <AnimatedCheckbox
        id="isInternal"
        checked={isInternal}
-       onChange={(e) => setIsInternal(e.target.checked)}
-       disabled={isLoading}
-       className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#7C3AED] focus:ring-[#7C3AED]/20 disabled:opacity-50"
+       onChange={setIsInternal}
+       label="Note interne (invisible au contact)"
       />
-      <label htmlFor="isInternal" className="text-sm text-[#4E525A] dark:text-[#8B949E] cursor-pointer">
-       Note interne (invisible au contact)
-      </label>
      </div>
 
      {/* Actions */}

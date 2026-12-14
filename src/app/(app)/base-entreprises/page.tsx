@@ -28,9 +28,9 @@ interface UnlockedLead {
 }
 
 const SCORE_BADGES: Record<string, { label: string; bg: string; text: string }> = {
- hot: { label: 'Chaud', bg: 'bg-[#FFEBEE]', text: 'text-[#C62828]' },
- warm: { label: 'Tiede', bg: 'bg-[#FFF3E0]', text: 'text-[#E65100]' },
- cold: { label: 'Froid', bg: 'bg-[#F5F5F5]', text: 'text-[#616161]' },
+ hot: { label: 'Chaud', bg: 'bg-[#FFEBEE] dark:bg-[#C62828]/10', text: 'text-[#C62828]' },
+ warm: { label: 'Tiède', bg: 'bg-[#FFF3E0] dark:bg-[#E65100]/10', text: 'text-[#E65100]' },
+ cold: { label: 'Froid', bg: 'bg-[#F5F5F5] dark:bg-[#616161]/10', text: 'text-[#616161] dark:text-[#9CA3AF]' },
 }
 
 function getScoreTier(score: number): 'hot' | 'warm' | 'cold' {
@@ -167,7 +167,6 @@ export default function BaseEntreprisesPage() {
     alert(result.message || 'Erreur lors du deblocage')
    }
   } catch (err: unknown) {
-   console.error('Erreur deblocage lead:', err)
    alert('Erreur réseau')
   }
 
@@ -226,7 +225,7 @@ export default function BaseEntreprisesPage() {
    </div>
 
    {error && (
-    <div className="bg-[#FDE8E5] text-[#B42318] p-4 rounded-[14px] mb-4">
+    <div className="bg-[#FDE8E5] dark:bg-[#B42318]/10 text-[#B42318] p-4 rounded-[14px] mb-4">
      {error}
     </div>
    )}

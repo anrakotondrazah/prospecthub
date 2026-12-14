@@ -104,7 +104,6 @@ export function useMeetings(options: UseMeetingsOptions = {}): UseMeetingsReturn
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(errorMessage)
-      console.error('Error fetching meetings:', err)
     } finally {
       setIsLoading(false)
     }
@@ -137,7 +136,6 @@ export function useMeetings(options: UseMeetingsOptions = {}): UseMeetingsReturn
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(errorMessage)
-      console.error('Error creating meeting:', err)
       return null
     }
   }, [])
@@ -170,7 +168,6 @@ export function useMeetings(options: UseMeetingsOptions = {}): UseMeetingsReturn
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(errorMessage)
-      console.error('Error updating meeting:', err)
       return null
     }
   }, [])
@@ -212,7 +209,6 @@ export function useMeetings(options: UseMeetingsOptions = {}): UseMeetingsReturn
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(errorMessage)
-      console.error('Error deleting meeting:', err)
       return false
     }
   }, [])

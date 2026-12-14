@@ -145,7 +145,6 @@ export function SequenceDetailClient({
 
    router.refresh()
   } catch (err: unknown) {
-   console.error('Error toggling status:', err)
    alert('Erreur lors de la mise à jour du statut')
   } finally {
    setIsUpdating(false)
@@ -168,7 +167,6 @@ export function SequenceDetailClient({
 
    router.push('/sequences')
   } catch (err: unknown) {
-   console.error('Error deleting sequence:', err)
    alert('Erreur lors de la suppression de la séquence')
   }
  }

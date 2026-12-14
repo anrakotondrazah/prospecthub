@@ -131,7 +131,6 @@ export function ListDetailClient({ list, initialMembers, availableLeads, organiz
    setMemberCount(memberCount + mappedMembers.length)
    setIsAddModalOpen(false)
   } catch (error: unknown) {
-   console.error('Error adding leads:', error)
    alert('Erreur lors de lajout des leads')
   }
  }
@@ -154,7 +153,6 @@ export function ListDetailClient({ list, initialMembers, availableLeads, organiz
    setMembers(members.filter(m => m.id !== memberId))
    setMemberCount(memberCount - 1)
   } catch (error: unknown) {
-   console.error('Error removing member:', error)
    alert('Erreur lors du retrait du lead')
   } finally {
    setDeletingMemberId(null)
@@ -172,7 +170,6 @@ export function ListDetailClient({ list, initialMembers, availableLeads, organiz
    if (error) throw error
    router.push('/lists')
   } catch (error: unknown) {
-   console.error('Error deleting list:', error)
    alert('Erreur lors de la suppression de la liste')
    setIsDeleting(false)
   }

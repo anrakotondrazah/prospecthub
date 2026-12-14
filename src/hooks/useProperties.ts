@@ -40,7 +40,6 @@ export function useProperties({ entityType, autoFetch = true }: UsePropertiesOpt
 
       setProperties(data.properties)
     } catch (err: unknown) {
-      console.error('Error fetching properties:', err)
       setError(err instanceof Error ? err.message : 'Erreur lors du chargement des proprietes')
     } finally {
       setIsLoading(false)
@@ -67,7 +66,6 @@ export function useProperties({ entityType, autoFetch = true }: UsePropertiesOpt
       setProperties(prev => [...prev, data.property])
       return data.property
     } catch (err: unknown) {
-      console.error('Error creating property:', err)
       setError(err instanceof Error ? err.message : 'Erreur lors de la creation de la propriete')
       return null
     }
@@ -92,7 +90,6 @@ export function useProperties({ entityType, autoFetch = true }: UsePropertiesOpt
       )
       return data.property
     } catch (err: unknown) {
-      console.error('Error updating property:', err)
       setError(err instanceof Error ? err.message : 'Erreur lors de la mise a jour de la propriete')
       return null
     }
@@ -113,7 +110,6 @@ export function useProperties({ entityType, autoFetch = true }: UsePropertiesOpt
       setProperties(prev => prev.filter(p => p.id !== propertyId))
       return true
     } catch (err: unknown) {
-      console.error('Error deleting property:', err)
       setError(err instanceof Error ? err.message : 'Erreur lors de la suppression de la propriete')
       return false
     }
@@ -145,7 +141,6 @@ export function useProperties({ entityType, autoFetch = true }: UsePropertiesOpt
 
       return true
     } catch (err: unknown) {
-      console.error('Error reordering properties:', err)
       setError(err instanceof Error ? err.message : 'Erreur lors du reordonnancement')
       // Refetch to restore correct order
       fetchProperties()
@@ -234,7 +229,6 @@ export function usePropertyValues({
           setValues(valueMap)
         }
       } catch (err: unknown) {
-        console.error('Error fetching property values:', err)
       } finally {
         setIsLoading(false)
       }
@@ -283,7 +277,6 @@ export function usePropertyValues({
 
       return true
     } catch (err: unknown) {
-      console.error('Error saving property values:', err)
       setError(err instanceof Error ? err.message : 'Erreur lors de la sauvegarde')
       return false
     } finally {

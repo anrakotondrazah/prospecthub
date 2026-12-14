@@ -94,7 +94,7 @@ export default async function CompanyDetailPage({ params }: CompanyPageProps) {
    <div className="mb-6">
     <Link
      href="/companies"
-     className="inline-flex items-center gap-2 text-sm text-[#4E525A] hover:text-[#0D0F14] transition-colors"
+     className="inline-flex items-center gap-2 text-sm text-[#4E525A] dark:text-[#8B949E] hover:text-[#0D0F14] transition-colors"
     >
      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
       <polyline points="15 18 9 12 15 6" />
@@ -105,15 +105,15 @@ export default async function CompanyDetailPage({ params }: CompanyPageProps) {
 
    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div className="lg:col-span-2 space-y-6">
-     <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-6">
+     <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
       <div className="flex items-start gap-4 mb-6">
        <div className="w-16 h-16 rounded-full bg-[#17191F] flex items-center justify-center text-white text-xl font-semibold flex-shrink-0">
         {initials}
        </div>
        <div className="flex-1 min-w-0">
-        <h1 className="text-xl lg:text-2xl font-semibold text-[#0D0F14]">{company.name}</h1>
+        <h1 className="text-xl lg:text-2xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">{company.name}</h1>
         {company.industry && (
-         <p className="text-[#4E525A] mt-1">{company.industry}</p>
+         <p className="text-[#4E525A] dark:text-[#8B949E] mt-1">{company.industry}</p>
         )}
         {company.website && (
          <a
@@ -129,31 +129,31 @@ export default async function CompanyDetailPage({ params }: CompanyPageProps) {
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-       <div className="p-4 bg-[#F5F7F9] rounded-[10px]">
-        <p className="text-xs text-[#9BA0A6] mb-1">Email</p>
-        <p className="text-sm font-medium text-[#0D0F14]">{company.email || '-'}</p>
+       <div className="p-4 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[10px]">
+        <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">Email</p>
+        <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] dark:text-[#E6EDF3]">{company.email || '-'}</p>
        </div>
-       <div className="p-4 bg-[#F5F7F9] rounded-[10px]">
-        <p className="text-xs text-[#9BA0A6] mb-1">Téléphone</p>
-        <p className="text-sm font-medium text-[#0D0F14]">{company.phone || '-'}</p>
+       <div className="p-4 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[10px]">
+        <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">Téléphone</p>
+        <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] dark:text-[#E6EDF3]">{company.phone || '-'}</p>
        </div>
-       <div className="p-4 bg-[#F5F7F9] rounded-[10px]">
-        <p className="text-xs text-[#9BA0A6] mb-1">Ville</p>
-        <p className="text-sm font-medium text-[#0D0F14]">
+       <div className="p-4 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[10px]">
+        <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">Ville</p>
+        <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] dark:text-[#E6EDF3]">
          {company.address_city || '-'}
          {company.address_postal_code && ` (${company.address_postal_code})`}
         </p>
        </div>
-       <div className="p-4 bg-[#F5F7F9] rounded-[10px]">
-        <p className="text-xs text-[#9BA0A6] mb-1">Taille</p>
-        <p className="text-sm font-medium text-[#0D0F14]">{company.employees_range || '-'}</p>
+       <div className="p-4 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[10px]">
+        <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">Taille</p>
+        <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] dark:text-[#E6EDF3]">{company.employees_range || '-'}</p>
        </div>
       </div>
      </div>
 
-     <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-6">
+     <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
       <div className="flex items-center justify-between mb-4">
-       <h2 className="text-sm font-semibold text-[#0D0F14] uppercase tracking-wider">
+       <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] uppercase tracking-wider">
         Contacts ({leads?.length || 0})
        </h2>
        <Link
@@ -164,8 +164,8 @@ export default async function CompanyDetailPage({ params }: CompanyPageProps) {
        </Link>
       </div>
       {(!leads || leads.length === 0) ? (
-       <div className="text-center py-8 bg-[#F5F7F9] rounded-[10px]">
-        <p className="text-sm text-[#4E525A]">Aucun contact</p>
+       <div className="text-center py-8 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[10px]">
+        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Aucun contact</p>
        </div>
       ) : (
        <div className="space-y-3">
@@ -175,13 +175,13 @@ export default async function CompanyDetailPage({ params }: CompanyPageProps) {
           <Link
            key={lead.id}
            href={`/leads/${lead.id}`}
-           className="flex items-center gap-3 p-3 bg-[#F5F7F9] rounded-[10px] hover:bg-[#EFF1F3] transition-colors"
+           className="flex items-center gap-3 p-3 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[10px] hover:bg-[#EFF1F3] transition-colors"
           >
            <div className="w-8 h-8 rounded-full bg-[#17191F] flex items-center justify-center text-white text-xs font-medium flex-shrink-0">
             {(lead.first_name?.[0] || '') + (lead.last_name?.[0] || '') || '?'}
            </div>
            <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-[#0D0F14] truncate">{fullName}</p>
+            <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] truncate">{fullName}</p>
             <p className="text-xs text-[#9BA0A6] truncate">{lead.email || '-'}</p>
            </div>
            {lead.is_hot && (
@@ -196,36 +196,36 @@ export default async function CompanyDetailPage({ params }: CompanyPageProps) {
       )}
      </div>
 
-     <div className="bg-card rounded-[14px] border border-border p-6">
-      <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-4">
+     <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
+      <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] uppercase tracking-wider mb-4">
        Historique des activités
       </h2>
       {(!activities || activities.length === 0) ? (
-       <div className="text-center py-8 bg-muted rounded-[10px]">
-        <div className="w-10 h-10 mx-auto mb-3 rounded-full bg-card flex items-center justify-center">
-         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground" aria-hidden="true">
+       <div className="text-center py-8 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[10px]">
+        <div className="w-10 h-10 mx-auto mb-3 rounded-full bg-white dark:bg-[#21262D] flex items-center justify-center">
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9BA0A6" strokeWidth="2" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
           <polyline points="12 6 12 12 16 14" />
          </svg>
         </div>
-        <p className="text-sm text-muted-foreground">Aucune activité</p>
+        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Aucune activité</p>
        </div>
       ) : (
        <div className="space-y-4">
         {activities.map((activity) => (
-         <div key={activity.id} className="flex gap-3 p-3 bg-muted rounded-[10px]">
-          <div className="w-8 h-8 rounded-full bg-card flex items-center justify-center flex-shrink-0">
-           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground" aria-hidden="true">
+         <div key={activity.id} className="flex gap-3 p-3 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[10px]">
+          <div className="w-8 h-8 rounded-full bg-white dark:bg-[#21262D] flex items-center justify-center flex-shrink-0">
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4E525A" strokeWidth="2" aria-hidden="true">
             <circle cx="12" cy="12" r="10" />
             <polyline points="12 6 12 12 16 14" />
            </svg>
           </div>
           <div className="flex-1 min-w-0">
-           <p className="text-sm font-medium text-foreground">{activity.subject || ACTIVITY_TYPE_LABELS[activity.activity_type] || 'Activité'}</p>
+           <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">{activity.subject || ACTIVITY_TYPE_LABELS[activity.activity_type] || 'Activité'}</p>
            {activity.body && (
-            <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{activity.body}</p>
+            <p className="text-xs text-[#4E525A] dark:text-[#8B949E] mt-1 line-clamp-2">{activity.body}</p>
            )}
-           <p className="text-xs text-muted-foreground/70 mt-1">
+           <p className="text-xs text-[#9BA0A6] mt-1">
             {new Date(activity.activity_date).toLocaleDateString('fr-FR', {
              day: 'numeric',
              month: 'short',
@@ -242,13 +242,13 @@ export default async function CompanyDetailPage({ params }: CompanyPageProps) {
     </div>
 
     <div className="space-y-6">
-     <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-6">
-      <h2 className="text-sm font-semibold text-[#0D0F14] uppercase tracking-wider mb-4">
+     <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
+      <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] uppercase tracking-wider mb-4">
        Affaires ({deals?.length || 0})
       </h2>
       {(!deals || deals.length === 0) ? (
-       <div className="text-center py-6 bg-[#F5F7F9] rounded-[10px]">
-        <p className="text-sm text-[#4E525A]">Aucune affaire</p>
+       <div className="text-center py-6 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[10px]">
+        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Aucune affaire</p>
        </div>
       ) : (
        <div className="space-y-3">
@@ -256,10 +256,10 @@ export default async function CompanyDetailPage({ params }: CompanyPageProps) {
          <Link
           key={deal.id}
           href="/deals"
-          className="block p-3 bg-[#F5F7F9] rounded-[10px] hover:bg-[#EFF1F3] transition-colors"
+          className="block p-3 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[10px] hover:bg-[#EFF1F3] transition-colors"
          >
-          <p className="text-sm font-medium text-[#0D0F14] truncate">{deal.name}</p>
-          <p className="text-xs text-[#4E525A] mt-1">
+          <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] truncate">{deal.name}</p>
+          <p className="text-xs text-[#4E525A] dark:text-[#8B949E] mt-1">
            {deal.value?.toLocaleString('fr-FR')} {deal.currency}
           </p>
          </Link>
@@ -268,14 +268,14 @@ export default async function CompanyDetailPage({ params }: CompanyPageProps) {
       )}
      </div>
 
-     <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-6">
-      <h2 className="text-sm font-semibold text-[#0D0F14] uppercase tracking-wider mb-4">
+     <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
+      <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] uppercase tracking-wider mb-4">
        Informations
       </h2>
       <div className="space-y-3">
        <div>
         <p className="text-xs text-[#9BA0A6]">Reference</p>
-        <p className="text-sm text-[#4E525A]">{company.uuid.slice(0, 8).toUpperCase()}</p>
+        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">{company.uuid.slice(0, 8).toUpperCase()}</p>
        </div>
        <div>
         <p className="text-xs text-[#9BA0A6]">SIRET</p>
@@ -292,11 +292,11 @@ export default async function CompanyDetailPage({ params }: CompanyPageProps) {
       </div>
      </div>
 
-     <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-6">
-      <h2 className="text-sm font-semibold text-[#0D0F14] uppercase tracking-wider mb-4">
+     <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
+      <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] uppercase tracking-wider mb-4">
        Adresse complete
       </h2>
-      <div className="text-sm text-[#4E525A]">
+      <div className="text-sm text-[#4E525A] dark:text-[#8B949E]">
        {company.address_street && <p>{company.address_street}</p>}
        <p>
         {company.address_postal_code && `${company.address_postal_code} `}

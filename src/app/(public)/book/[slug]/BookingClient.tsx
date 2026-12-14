@@ -162,7 +162,6 @@ export function BookingClient({ meetingType }: BookingClientProps) {
    } catch (err: unknown) {
     // Ignore abort errors (expected when date changes)
     if (err instanceof Error && err.name === 'AbortError') return
-    console.error('Error loading slots:', err)
     setSlotsLoadError(true)
     setAvailableSlots([])
    } finally {

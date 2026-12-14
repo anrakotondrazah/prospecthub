@@ -115,7 +115,6 @@ export function CreateProductModal({
 
    onProductCreated(data)
   } catch (err: unknown) {
-   console.error('Error creating product:', err)
    const errorMessage = err instanceof Error ? err.message : 'Erreur lors de la creation du produit'
    setError(errorMessage)
   } finally {

@@ -81,7 +81,6 @@ export function CreateDealModal({
    onDealCreated(data)
    onClose()
   } catch (error: unknown) {
-   console.error('Error creating deal:', error)
    const message = error instanceof Error ? error.message : 'Erreur lors de la création de l\'affaire'
    setError(message)
   } finally {

@@ -47,7 +47,7 @@ const mockPresets: Preset[] = [
  {
   id: 'sales',
   name: 'Sales',
-  description: 'Configuration optimisee pour les commerciaux',
+  description: 'Configuration optimisée pour les commerciaux',
   icon: <Users className="w-5 h-5" />,
   config: {
    defaultDashboard: 'Pipeline',
@@ -58,7 +58,7 @@ const mockPresets: Preset[] = [
  {
   id: 'marketing',
   name: 'Marketing',
-  description: 'Configuration pour les equipes marketing',
+  description: 'Configuration pour les équipes marketing',
   icon: <Sparkles className="w-5 h-5" />,
   config: {
    defaultDashboard: 'Campagnes',
@@ -84,7 +84,7 @@ const mockOnboardingSteps: OnboardingStep[] = [
  { id: '1', label: 'Completer son profil', completed: true },
  { id: '2', label: 'Configurer les notifications', completed: true },
  { id: '3', label: 'Importer ses premiers contacts', completed: false },
- { id: '4', label: 'Creer son premier deal', completed: false },
+ { id: '4', label: 'Créer son premier deal', completed: false },
  { id: '5', label: 'Envoyer un premier email', completed: false },
 ]
 
@@ -105,7 +105,7 @@ export default function PresetsPage() {
   // Simulate API call
   await new Promise((resolve) => setTimeout(resolve, 500))
 
-  setSaveMessage({ type: 'success', text: 'Parametres enregistres' })
+  setSaveMessage({ type: 'success', text: 'Paramètres enregistres' })
   setIsSaving(false)
   setTimeout(() => setSaveMessage(null), 3000)
  }
@@ -123,8 +123,8 @@ export default function PresetsPage() {
  return (
   <>
    <SettingsHeader
-    title="Configurations par defaut"
-    description="Definissez les presets et l'onboarding pour les nouveaux membres"
+    title="Configurations par défaut"
+    description="Définissez les presets et l'onboarding pour les nouveaux membres"
     breadcrumbs={[{ label: 'Utilisateurs', href: '/settings/users/members' }]}
    />
 
@@ -145,7 +145,7 @@ export default function PresetsPage() {
         Presets par type d'utilisateur
        </h2>
        <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mt-1">
-        Configurations predefinies pour chaque role
+        Configurations prédéfinies pour chaque rôle
        </p>
       </div>
       <div className="flex items-center gap-3">
@@ -201,12 +201,12 @@ export default function PresetsPage() {
        </h3>
 
        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {/* Dashboard par defaut */}
+        {/* Dashboard par défaut */}
         <div className="rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] p-4">
          <div className="flex items-center gap-2 mb-2">
           <LayoutDashboard className="w-4 h-4 text-[#9BA0A6]" />
           <span className="text-xs font-medium text-[#9BA0A6] dark:text-[#6E7681] uppercase tracking-wide">
-           Dashboard par defaut
+           Dashboard par défaut
           </span>
          </div>
          <p className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
@@ -235,18 +235,18 @@ export default function PresetsPage() {
           )}
           {selectedPreset.config.notifications.weekly && (
            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs bg-zinc-100 text-zinc-700 dark:bg-zinc-900/30 dark:text-zinc-400">
-            Resume hebdo
+            Résumé hebdo
            </span>
           )}
          </div>
         </div>
 
-        {/* Vues par defaut */}
+        {/* Vues par défaut */}
         <div className="rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] p-4">
          <div className="flex items-center gap-2 mb-2">
           <Eye className="w-4 h-4 text-[#9BA0A6]" />
           <span className="text-xs font-medium text-[#9BA0A6] dark:text-[#6E7681] uppercase tracking-wide">
-           Vues par defaut
+           Vues par défaut
           </span>
          </div>
          <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">
@@ -273,7 +273,7 @@ export default function PresetsPage() {
          Onboarding nouveaux membres
         </h2>
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-         Checklist affichee aux nouveaux utilisateurs
+         Checklist affichée aux nouveaux utilisateurs
         </p>
        </div>
       </div>

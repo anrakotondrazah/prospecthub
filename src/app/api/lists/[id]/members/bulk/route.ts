@@ -361,7 +361,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
         }
 
         // CSV format
-        const headers = ['Prenom', 'Nom', 'Email', 'Telephone', 'Entreprise', 'Poste', 'Statut', 'Score', 'Hot', 'Ajoute le']
+        const headers = ['Prénom', 'Nom', 'Email', 'Téléphone', 'Entreprise', 'Poste', 'Statut', 'Score', 'Hot', 'Ajoute le']
         const rows = exportData.map(d => [
           d.first_name,
           d.last_name,
@@ -397,7 +397,6 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
         )
     }
   } catch (error: unknown) {
-    console.error('Error in bulk operation:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

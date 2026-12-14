@@ -5,6 +5,7 @@ import {
  LeadFunnelChart,
  PipelineChart,
  ReportDateFilter,
+ ReportDownloadButton,
  LeadsOverTimeChart,
  ActivitiesOverviewChart,
  RevenueOverTimeChart,
@@ -18,7 +19,6 @@ import type {
  TasksTimeSeriesPoint,
  CampaignAggregateStats,
 } from '@/components/reports/types'
-import { DownloadButton } from '@/components/ui/buttons'
 
 export const instant = false
 
@@ -394,7 +394,7 @@ export default async function ReportsPage({
     </div>
     <div className="flex items-center gap-3">
      <ReportDateFilter currentRange={range} />
-     <DownloadButton tooltip="Exporter PDF" disabled />
+     <ReportDownloadButton />
     </div>
    </div>
 

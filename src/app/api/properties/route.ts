@@ -44,7 +44,6 @@ export async function GET(request: Request) {
     const { data: properties, error: fetchError } = await query
 
     if (fetchError) {
-      console.error('Error fetching properties:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des proprietes' },
         { status: 500 }
@@ -56,7 +55,6 @@ export async function GET(request: Request) {
       properties: properties || [],
     })
   } catch (error: unknown) {
-    console.error('Properties API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -153,7 +151,6 @@ export async function POST(request: Request) {
           { status: 400 }
         )
       }
-      console.error('Error creating property:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de la propriete' },
         { status: 500 }
@@ -165,7 +162,6 @@ export async function POST(request: Request) {
       property,
     })
   } catch (error: unknown) {
-    console.error('Properties API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -226,7 +222,6 @@ export async function PUT(request: Request) {
       .single()
 
     if (updateError) {
-      console.error('Error updating property:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la mise a jour de la propriete' },
         { status: 500 }
@@ -238,7 +233,6 @@ export async function PUT(request: Request) {
       property,
     })
   } catch (error: unknown) {
-    console.error('Properties API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -290,7 +284,6 @@ export async function DELETE(request: Request) {
       .eq('organization_id', profile.organization_id)
 
     if (deleteError) {
-      console.error('Error deleting property:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression de la propriete' },
         { status: 500 }
@@ -302,7 +295,6 @@ export async function DELETE(request: Request) {
       message: 'Propriete supprimee',
     })
   } catch (error: unknown) {
-    console.error('Properties API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

@@ -71,7 +71,6 @@ export default function ProfilePage() {
      setError('Erreur lors du chargement du profil')
     }
    } catch (err: unknown) {
-    console.error('Failed to load profile:', err)
     setError('Erreur de connexion')
    } finally {
     setIsLoading(false)
@@ -118,7 +117,6 @@ export default function ProfilePage() {
     setSaveMessage({ type: 'error', text: data.message || 'Erreur lors de la sauvegarde' })
    }
   } catch (err: unknown) {
-   console.error('Save error:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de connexion' })
   } finally {
    setIsSaving(false)

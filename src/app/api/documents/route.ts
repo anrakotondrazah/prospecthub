@@ -98,7 +98,6 @@ export async function GET(request: NextRequest) {
     const { data: documents, error: fetchError } = await query
 
     if (fetchError) {
-      console.error('Error fetching documents:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des documents' },
         { status: 500 }
@@ -110,7 +109,6 @@ export async function GET(request: NextRequest) {
       documents: documents || [],
     })
   } catch (error: unknown) {
-    console.error('Documents API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -214,7 +212,6 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error creating document:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation du document' },
         { status: 500 }
@@ -226,7 +223,6 @@ export async function POST(request: NextRequest) {
       document,
     }, { status: 201 })
   } catch (error: unknown) {
-    console.error('Documents API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -293,7 +289,6 @@ export async function DELETE(request: NextRequest) {
       .eq('id', document.id)
 
     if (deleteError) {
-      console.error('Error deleting document:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression du document' },
         { status: 500 }
@@ -310,7 +305,6 @@ export async function DELETE(request: NextRequest) {
       message: 'Document supprime',
     })
   } catch (error: unknown) {
-    console.error('Documents API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

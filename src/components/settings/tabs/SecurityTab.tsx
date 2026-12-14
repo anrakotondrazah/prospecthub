@@ -106,7 +106,7 @@ export function SecurityTab({
      <button
       className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-not-allowed"
       disabled
-      title="Bientot disponible"
+      title="Bientôt disponible"
      >
       Configurer
      </button>

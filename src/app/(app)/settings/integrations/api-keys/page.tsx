@@ -94,7 +94,6 @@ export default function ApiKeysPage() {
      }
     }
    } catch (err: unknown) {
-    console.error('Failed to load API keys:', err)
     // Keep default empty arrays on error
    } finally {
     setIsLoading(false)
@@ -129,7 +128,6 @@ export default function ApiKeysPage() {
    // API returned non-ok response
    setModalError('Impossible de generer la cle API. Veuillez reessayer.')
   } catch (err: unknown) {
-   console.error('Failed to create API key via API:', err)
    setModalError('Erreur de connexion au serveur. Veuillez reessayer.')
   }
  }
@@ -151,7 +149,6 @@ export default function ApiKeysPage() {
    }
    setErrorMessage('Impossible de revoquer la cle API. Veuillez reessayer.')
   } catch (err: unknown) {
-   console.error('Failed to revoke key via API:', err)
    setErrorMessage('Erreur de connexion au serveur. Veuillez reessayer.')
   }
  }
@@ -186,7 +183,6 @@ export default function ApiKeysPage() {
    }
    setErrorMessage('Impossible d\'ajouter le webhook. Veuillez reessayer.')
   } catch (err: unknown) {
-   console.error('Failed to create webhook via API:', err)
    setErrorMessage('Erreur de connexion au serveur. Veuillez reessayer.')
   }
  }
@@ -208,7 +204,6 @@ export default function ApiKeysPage() {
    }
    setErrorMessage('Impossible de supprimer le webhook. Veuillez reessayer.')
   } catch (err: unknown) {
-   console.error('Failed to delete webhook via API:', err)
    setErrorMessage('Erreur de connexion au serveur. Veuillez reessayer.')
   }
  }

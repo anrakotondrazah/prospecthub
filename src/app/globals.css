@@ -764,6 +764,27 @@ body {
 }
 
 /* ============================================
+   CHECKBOX & RADIO - Remove default focus rings
+   ============================================ */
+
+input[type="checkbox"],
+input[type="radio"] {
+  outline: none;
+}
+
+input[type="checkbox"]:focus,
+input[type="radio"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ============================================
    TRANSITION DEFAULTS
    ============================================ */
 

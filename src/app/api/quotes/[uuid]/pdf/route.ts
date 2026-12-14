@@ -315,7 +315,6 @@ export async function POST(request: NextRequest, { params }: Props) {
     // return NextResponse.json({ success: true, url: dataUrl })
 
   } catch (error: unknown) {
-    console.error('PDF generation API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

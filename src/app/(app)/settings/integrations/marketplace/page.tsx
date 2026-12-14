@@ -28,7 +28,7 @@ const APPS: App[] = [
  {
   id: 'slack',
   name: 'Slack',
-  description: 'Recevez des notifications et collaborez avec votre equipe',
+  description: 'Recevez des notifications et collaborez avec votre équipe',
   logo: (
    <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path

@@ -17,7 +17,7 @@ const values = [
  {
   icon: Eye,
   title: 'Transparence',
-  description: 'Pas de politique interne. Les decisions sont expliquees, les chiffres partages avec l\'equipe.',
+  description: 'Pas de politique interne. Les decisions sont expliquees, les chiffres partages avec l\'équipe.',
  },
  {
   icon: Target,
@@ -236,7 +236,7 @@ export default function CareersPage() {
        </h1>
 
        <p className="text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
-        Une equipe reduite ou chaque membre a un impact direct. Pas de hierarchie lourde, que des gens passionnes qui construisent ensemble.
+        Une équipe reduite ou chaque membre a un impact direct. Pas de hierarchie lourde, que des gens passionnes qui construisent ensemble.
        </p>
       </div>
      </div>

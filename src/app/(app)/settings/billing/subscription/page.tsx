@@ -63,7 +63,6 @@ export default function SubscriptionPage() {
      }
     }
    } catch (err: unknown) {
-    console.error('Failed to load billing:', err)
     // Keep default values on error
    } finally {
     setIsLoading(false)

@@ -208,18 +208,18 @@ export function QuoteEditor({
    </div>
 
    {/* Tabs */}
-   <div className="flex gap-1 mb-6 bg-[#F5F7F9] p-1 rounded-[14px] w-fit">
+   <div className="flex gap-1 mb-6 bg-[#F5F7F9] dark:bg-[#21262D] p-1 rounded-[14px] w-fit">
     {(['details', 'content', 'preview'] as const).map((tab) => (
      <button
       key={tab}
       onClick={() => setActiveTab(tab)}
       className={`px-4 py-2 rounded-[10px] text-sm font-medium transition-colors ${
        activeTab === tab
-        ? 'bg-white text-[#0D0F14] shadow-sm'
-        : 'text-[#4E525A] hover:text-[#0D0F14]'
+        ? 'bg-white dark:bg-[#161B22] text-[#0D0F14] dark:text-[#E6EDF3] shadow-sm'
+        : 'text-[#4E525A] dark:text-[#8B949E] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]'
       }`}
      >
-      {tab === 'details' ? 'Details' : tab === 'content' ? 'Contenu' : 'Apercu'}
+      {tab === 'details' ? 'Détails' : tab === 'content' ? 'Contenu' : 'Aperçu'}
      </button>
     ))}
    </div>
@@ -229,8 +229,8 @@ export function QuoteEditor({
     <div className="grid grid-cols-2 gap-6">
      {/* Left column */}
      <div className="space-y-6">
-      <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-5">
-       <h3 className="text-sm font-semibold text-[#0D0F14] mb-4">Informations</h3>
+      <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5">
+       <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">Informations</h3>
        <div className="space-y-4">
         <div>
          <label className="block text-xs font-medium text-[#4E525A] mb-1.5">Date du devis</label>
@@ -250,7 +250,7 @@ export function QuoteEditor({
         </div>
         {deals.length > 0 && (
          <div>
-          <label className="block text-xs font-medium text-[#4E525A] mb-1.5">Associer a un deal</label>
+          <label className="block text-xs font-medium text-[#4E525A] mb-1.5">Associer à un deal</label>
           <select
            value={quote.deal_id || ''}
            onChange={(e) => updateQuote({ deal_id: e.target.value ? parseInt(e.target.value) : null })}
@@ -270,8 +270,8 @@ export function QuoteEditor({
 
      {/* Right column */}
      <div className="space-y-6">
-      <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-5">
-       <h3 className="text-sm font-semibold text-[#0D0F14] mb-4">Destinataire</h3>
+      <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5">
+       <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">Destinataire</h3>
        <div className="space-y-4">
         {companies.length > 0 && (
          <div>
@@ -341,7 +341,7 @@ export function QuoteEditor({
      {/* Lines */}
      <div className="col-span-2 space-y-4">
       {/* Introduction */}
-      <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-5">
+      <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5">
        <label className="block text-sm font-semibold text-[#0D0F14] mb-3">Introduction</label>
        <textarea
         value={quote.introduction}
@@ -371,7 +371,7 @@ export function QuoteEditor({
        </div>
 
        {quote.lines.length === 0 ? (
-        <div className="bg-white rounded-[14px] border border-dashed border-[#E2E4E6] p-8 text-center">
+        <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-dashed border-[#E2E4E6] dark:border-[#30363D] p-8 text-center">
          <div className="w-12 h-12 mx-auto mb-3 rounded-[14px] bg-[#F5F7F9] flex items-center justify-center">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9BA0A6" strokeWidth="1.5" aria-hidden="true">
            <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -409,7 +409,7 @@ export function QuoteEditor({
       </div>
 
       {/* Terms */}
-      <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-5">
+      <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5">
        <label className="block text-sm font-semibold text-[#0D0F14] mb-3">Conditions</label>
        <textarea
         value={quote.terms}
@@ -444,7 +444,7 @@ export function QuoteEditor({
 
    {/* Preview Tab */}
    {activeTab === 'preview' && (
-    <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-8">
+    <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-8">
      <div className="max-w-2xl mx-auto">
       {/* Header */}
       <div className="flex justify-between items-start mb-8 pb-6 border-b border-[#E2E4E6]">

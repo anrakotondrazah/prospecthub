@@ -64,7 +64,6 @@ export default function LoginMethodsPage() {
     setSaveMessage({ type: 'error', text: data.message || 'Erreur lors de la sauvegarde' })
    }
   } catch (err: unknown) {
-   console.error('Save error:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de connexion' })
   } finally {
    setIsSaving(false)

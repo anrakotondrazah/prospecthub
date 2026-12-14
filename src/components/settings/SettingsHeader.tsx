@@ -29,9 +29,9 @@ export function SettingsHeader({
  helpLink,
  breadcrumbs = [],
 }: SettingsHeaderProps) {
- // Default breadcrumbs start with "Parametres"
+ // Default breadcrumbs start with "Paramètres"
  const fullBreadcrumbs: Breadcrumb[] = [
-  { label: 'Parametres', href: '/settings' },
+  { label: 'Paramètres', href: '/settings' },
   ...breadcrumbs,
   { label: title }, // Current page (no href)
  ]

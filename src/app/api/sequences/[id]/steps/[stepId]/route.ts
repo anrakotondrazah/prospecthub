@@ -92,7 +92,6 @@ export async function PATCH(
       .single()
 
     if (updateError) {
-      console.error('Error updating step:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la mise a jour de l\'etape' },
         { status: 500 }
@@ -104,7 +103,6 @@ export async function PATCH(
       step,
     })
   } catch (error: unknown) {
-    console.error('Step API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -165,7 +163,6 @@ export async function DELETE(
       .eq('sequence_id', id)
 
     if (deleteError) {
-      console.error('Error deleting step:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression de l\'etape' },
         { status: 500 }
@@ -177,7 +174,6 @@ export async function DELETE(
       message: 'Etape supprimee avec succes',
     })
   } catch (error: unknown) {
-    console.error('Step API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

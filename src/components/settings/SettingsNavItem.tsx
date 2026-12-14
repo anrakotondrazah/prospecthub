@@ -21,19 +21,19 @@ export function SettingsNavItem({ item, active }: SettingsNavItemProps) {
   ? (LucideIcons[item.icon as keyof typeof LucideIcons] as LucideIcon) || LucideIcons.Circle
   : null
 
- return (
-  <Link
-   href={item.href}
-   className={cn(
-    'group flex items-center gap-2.5 px-3 py-2 rounded-[10px]',
-    'text-sm transition-all duration-200',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-inset',
-    active
-     ? 'bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#58A6FF]/15 dark:text-[#58A6FF]'
-     : 'text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F6F8] dark:hover:bg-[#21262D] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]'
-   )}
-   aria-current={active ? 'page' : undefined}
-  >
+ const className = cn(
+  'group flex items-center gap-2.5 px-3 py-2 rounded-[10px]',
+  'text-sm transition-all duration-200',
+  item.disabled
+   ? 'cursor-not-allowed text-[#9BA0A6] dark:text-[#6E7681]'
+   : 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-inset',
+  active
+   ? 'bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#58A6FF]/15 dark:text-[#58A6FF]'
+   : !item.disabled && 'text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F6F8] dark:hover:bg-[#21262D] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]'
+ )
+
+ const content = (
+  <>
    {/* Icon */}
    {IconComponent && (
     <IconComponent
@@ -48,6 +48,12 @@ export function SettingsNavItem({ item, active }: SettingsNavItemProps) {
 
    {/* Label */}
    <span className="flex-1 truncate">{item.label}</span>
+
+   {item.disabled && (
+    <span className="shrink-0 text-xs text-[#9BA0A6] dark:text-[#6E7681]">
+     Bientôt
+    </span>
+   )}
 
    {/* Badges & indicators */}
    <div className="flex items-center gap-1.5 shrink-0">
@@ -80,6 +86,20 @@ export function SettingsNavItem({ item, active }: SettingsNavItemProps) {
      />
     )}
    </div>
+  </>
+ )
+
+ if (item.disabled || !item.href) {
+  return (
+   <div className={className} aria-disabled="true" title={item.description}>
+    {content}
+   </div>
+  )
+ }
+
+ return (
+  <Link href={item.href} className={className} aria-current={active ? 'page' : undefined}>
+   {content}
   </Link>
  )
 }

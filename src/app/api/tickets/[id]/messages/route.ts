@@ -66,7 +66,6 @@ export async function GET(
       .order('created_at', { ascending: true })
 
     if (fetchError) {
-      console.error('Error fetching ticket messages:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des messages' },
         { status: 500 }
@@ -78,7 +77,6 @@ export async function GET(
       messages: messages || [],
     })
   } catch (error: unknown) {
-    console.error('Ticket messages GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -268,11 +266,9 @@ export async function POST(
         }
 
         if (queryError) {
-          console.error('Error re-querying message after race condition:', queryError)
         }
       }
 
-      console.error('Error creating ticket message:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation du message' },
         { status: 500 }
@@ -288,7 +284,6 @@ export async function POST(
         .is('first_response_at', null)
 
       if (updateError) {
-        console.error('Error updating first_response_at:', updateError)
       }
     }
 
@@ -297,7 +292,6 @@ export async function POST(
       message: newMessage,
     }, { status: 201 })
   } catch (error: unknown) {
-    console.error('Ticket messages POST error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

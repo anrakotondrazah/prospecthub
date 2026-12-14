@@ -69,7 +69,7 @@ const plans = [
  {
   name: 'Pro',
   price: '29',
-  description: 'Pour les equipes',
+  description: 'Pour les équipes',
   features: ['50 signatures/mois', 'Suivi en temps reel', 'Rappels automatiques', 'Support prioritaire'],
   cta: 'Essai gratuit 14 jours',
   highlighted: true,

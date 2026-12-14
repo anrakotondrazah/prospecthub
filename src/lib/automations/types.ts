@@ -161,7 +161,7 @@ export interface ActionData {
   delay_minutes: number
   /** Ordre d'execution */
   display_order: number
-  /** Action activee */
+  /** Action activée */
   is_enabled: boolean
 }
 

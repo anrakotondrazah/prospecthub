@@ -118,11 +118,10 @@ export async function GET(
       .single()
 
     if (fetchError) {
-      console.error('Error fetching automation:', fetchError)
       // Distinguish between not found (PGRST116) and DB errors
       const isNotFound = fetchError.code === 'PGRST116' || fetchError.message?.includes('no rows')
       return NextResponse.json(
-        { success: false, message: isNotFound ? 'Automation non trouvee' : 'Erreur base de donnees' },
+        { success: false, message: isNotFound ? 'Automation non trouvée' : 'Erreur base de données' },
         { status: isNotFound ? 404 : 500 }
       )
     }
@@ -139,7 +138,6 @@ export async function GET(
       automation,
     })
   } catch (error: unknown) {
-    console.error('Automation API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -228,7 +226,6 @@ export async function PATCH(
       .single()
 
     if (updateError) {
-      console.error('Error updating automation:', updateError)
       // Distinguish between not found (PGRST116) and DB errors
       const isNotFound = updateError.code === 'PGRST116' || updateError.message?.includes('no rows')
       return NextResponse.json(
@@ -242,7 +239,6 @@ export async function PATCH(
       automation,
     })
   } catch (error: unknown) {
-    console.error('Automation API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -297,7 +293,6 @@ export async function DELETE(
       .eq('organization_id', profile.organization_id)
 
     if (deleteError) {
-      console.error('Error deleting automation:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression de l\'automation' },
         { status: 500 }
@@ -309,7 +304,6 @@ export async function DELETE(
       message: 'Automation supprimee avec succes',
     })
   } catch (error: unknown) {
-    console.error('Automation API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

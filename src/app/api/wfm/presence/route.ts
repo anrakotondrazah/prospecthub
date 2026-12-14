@@ -81,7 +81,6 @@ export async function GET(request: NextRequest) {
       const { data: presenceData, error: summaryError } = await summaryQuery
 
       if (summaryError) {
-        console.error('WFM presence summary error:', summaryError)
         return NextResponse.json(
           { success: false, message: 'Erreur lors du calcul du resume' },
           { status: 500 }
@@ -146,7 +145,6 @@ export async function GET(request: NextRequest) {
     const { data: presence, error: presenceError, count } = await query
 
     if (presenceError) {
-      console.error('WFM presence GET error:', presenceError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation de l\'historique' },
         { status: 500 }
@@ -164,7 +162,6 @@ export async function GET(request: NextRequest) {
       },
     })
   } catch (error: unknown) {
-    console.error('WFM presence GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -228,7 +225,6 @@ export async function POST(request: NextRequest) {
       .maybeSingle()
 
     if (sessionError) {
-      console.error('Session lookup error:', sessionError)
     }
 
     const sessionId = activeSession?.id ?? null
@@ -267,7 +263,6 @@ export async function POST(request: NextRequest) {
       .is('ended_at', null)
 
     if (closeError) {
-      console.error('WFM presence close error:', closeError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la fermeture du statut precedent' },
         { status: 500 }
@@ -288,7 +283,6 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (createError) {
-      console.error('WFM presence create error:', createError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation du statut' },
         { status: 500 }
@@ -304,7 +298,6 @@ export async function POST(request: NextRequest) {
       },
     })
   } catch (error: unknown) {
-    console.error('WFM presence POST error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

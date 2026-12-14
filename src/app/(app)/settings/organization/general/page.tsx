@@ -95,7 +95,6 @@ export default function GeneralPage() {
      }
     }
    } catch (err: unknown) {
-    console.error('Failed to load organization:', err)
     setApiAvailable(false)
     // Try localStorage fallback
     const cached = localStorage.getItem(STORAGE_KEY)
@@ -138,7 +137,6 @@ export default function GeneralPage() {
     setSaveMessage({ type: 'success', text: 'Sauvegarde locale effectuée' })
    }
   } catch (err: unknown) {
-   console.error('Save error:', err)
    // API unavailable, save to localStorage as fallback
    localStorage.setItem(STORAGE_KEY, JSON.stringify(form))
    setApiAvailable(false)

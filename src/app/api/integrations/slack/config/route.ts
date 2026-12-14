@@ -48,7 +48,6 @@ export async function GET() {
       hasWebhookUrl,
     })
   } catch (error: unknown) {
-    console.error('[Slack Config GET] Erreur:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur interne' },
       { status: 500 }
@@ -116,7 +115,6 @@ export async function POST(request: Request) {
         .eq('id', existing.id)
 
       if (error) {
-        console.error('[Slack Config POST] Erreur update:', error)
         return NextResponse.json(
           { success: false, message: 'Erreur lors de la mise a jour' },
           { status: 500 }
@@ -132,7 +130,6 @@ export async function POST(request: Request) {
       })
 
       if (error) {
-        console.error('[Slack Config POST] Erreur insert:', error)
         return NextResponse.json(
           { success: false, message: 'Erreur lors de la creation' },
           { status: 500 }
@@ -152,7 +149,6 @@ export async function POST(request: Request) {
       hasWebhookUrl,
     })
   } catch (error: unknown) {
-    console.error('[Slack Config POST] Erreur:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur interne' },
       { status: 500 }

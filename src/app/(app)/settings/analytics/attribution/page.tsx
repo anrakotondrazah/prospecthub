@@ -75,7 +75,7 @@ export default function AttributionPage() {
   },
   {
    id: '3',
-   name: 'Formation equipe ventes',
+   name: 'Formation équipe ventes',
    amount: 8500,
    attribution: {
     'first-touch': 100,

@@ -116,7 +116,7 @@ const integrationCategories = [
    },
    {
     name: 'Airtable',
-    description: 'Base de donnees collaborative',
+    description: 'Base de données collaborative',
     logo: '/logos/airtable.svg',
     status: 'available',
    },
@@ -215,7 +215,7 @@ export default function IntegrationsPage() {
       </h1>
       <p className="text-lg text-muted-foreground mt-6 max-w-2xl mx-auto">
        urcrm s'integre avec les outils que vous utilisez deja.
-       Synchronisez vos donnees, automatisez vos workflows et gagnez du temps.
+       Synchronisez vos données, automatisez vos workflows et gagnez du temps.
       </p>
      </div>
     </section>
@@ -257,7 +257,7 @@ export default function IntegrationsPage() {
         <Code2 className="w-8 h-8 text-[#7C3AED] mb-4" />
         <h3 className="text-xl font-semibold text-foreground mb-2">API REST</h3>
         <p className="text-muted-foreground mb-4">
-         API complete pour acceder a toutes vos donnees : leads, entreprises, activites, utilisateurs.
+         API complete pour acceder a toutes vos données : leads, entreprises, activites, utilisateurs.
          Documentation OpenAPI disponible.
         </p>
         <Link

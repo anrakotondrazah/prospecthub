@@ -55,7 +55,6 @@ export async function POST() {
       message: 'Message de test envoye avec succes',
     })
   } catch (error: unknown) {
-    console.error('[Slack Test] Erreur:', error)
     return NextResponse.json(
       {
         success: false,

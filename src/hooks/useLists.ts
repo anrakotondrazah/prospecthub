@@ -99,7 +99,6 @@ export function useLists({ organizationId, userId }: UseListsOptions): UseListsR
     } catch (err: unknown) {
       if (currentOrgIdRef.current === fetchOrgId) {
         const message = err instanceof Error ? err.message : 'Erreur inconnue'
-        console.error('Error fetching lists:', err)
         setError(message)
       }
     } finally {
@@ -131,7 +130,6 @@ export function useLists({ organizationId, userId }: UseListsOptions): UseListsR
       return newList
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
-      console.error('Error creating list:', err)
       setError(message)
       return null
     }
@@ -160,7 +158,6 @@ export function useLists({ organizationId, userId }: UseListsOptions): UseListsR
       return updatedList
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
-      console.error('Error updating list:', err)
       setError(message)
       return null
     }
@@ -180,7 +177,6 @@ export function useLists({ organizationId, userId }: UseListsOptions): UseListsR
       return true
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
-      console.error('Error deleting list:', err)
       setError(message)
       return false
     }
@@ -249,7 +245,6 @@ export function useLists({ organizationId, userId }: UseListsOptions): UseListsR
       return newMembers || []
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
-      console.error('Error adding members:', err)
       setError(message)
       return []
     }
@@ -276,7 +271,6 @@ export function useLists({ organizationId, userId }: UseListsOptions): UseListsR
       return true
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
-      console.error('Error removing members:', err)
       setError(message)
       return false
     }
@@ -303,7 +297,6 @@ export function useLists({ organizationId, userId }: UseListsOptions): UseListsR
       return true
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
-      console.error('Error removing members by lead ids:', err)
       setError(message)
       return false
     }
@@ -403,7 +396,6 @@ export function useListDetail({ listId, organizationId, userId }: UseListDetailO
       setMembers(membersData || [])
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
-      console.error('Error fetching list:', err)
       setError(message)
     } finally {
       setIsLoading(false)
@@ -460,7 +452,6 @@ export function useListDetail({ listId, organizationId, userId }: UseListDetailO
       return newMembers || []
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
-      console.error('Error adding members:', err)
       setError(message)
       return []
     }
@@ -482,7 +473,6 @@ export function useListDetail({ listId, organizationId, userId }: UseListDetailO
       return true
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
-      console.error('Error removing member:', err)
       setError(message)
       return false
     }
@@ -505,7 +495,6 @@ export function useListDetail({ listId, organizationId, userId }: UseListDetailO
       return true
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
-      console.error('Error removing members:', err)
       setError(message)
       return false
     }
@@ -534,7 +523,6 @@ export function useListDetail({ listId, organizationId, userId }: UseListDetailO
       return updatedList
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
-      console.error('Error updating list:', err)
       setError(message)
       return null
     }
@@ -553,7 +541,6 @@ export function useListDetail({ listId, organizationId, userId }: UseListDetailO
       return true
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
-      console.error('Error deleting list:', err)
       setError(message)
       return false
     }

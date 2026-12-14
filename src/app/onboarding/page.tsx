@@ -201,7 +201,6 @@ export default function OnboardingPage() {
    saveOnboardingData()
    router.push('/dashboard')
   } catch (err: unknown) {
-   console.error('Erreur onboarding completion:', err)
    setError('Une erreur inattendue s\'est produite. Veuillez réessayer.')
   } finally {
    setIsLoading(false)

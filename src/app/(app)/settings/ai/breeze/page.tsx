@@ -24,7 +24,7 @@ export default function BreezePage() {
   { id: 'summary', name: 'Resume automatique des conversations', description: 'Genere un resume des echanges avec les contacts', enabled: true },
   { id: 'suggestions', name: 'Suggestions de reponses', description: 'Propose des reponses pertinentes aux emails', enabled: true },
   { id: 'scoring', name: 'Scoring predictif', description: 'Evalue la probabilite de conversion des leads', enabled: false },
-  { id: 'enrichment', name: 'Enrichissement des donnees', description: 'Complete automatiquement les informations manquantes', enabled: true },
+  { id: 'enrichment', name: 'Enrichissement des données', description: 'Complete automatiquement les informations manquantes', enabled: true },
  ])
 
  const [roleAccess, setRoleAccess] = useState<RoleAccess[]>([
@@ -181,11 +181,11 @@ export default function BreezePage() {
       {/* Disclaimer */}
       <div className="rounded-[14px] border border-[#B88217]/30 bg-[#B88217]/5 dark:bg-[#B88217]/10 p-6">
        <h3 className="text-sm font-semibold text-[#B88217] dark:text-[#D29922] mb-2">
-        Information sur l'utilisation des donnees
+        Information sur l'utilisation des données
        </h3>
        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-        Les fonctionnalites IA utilisent vos donnees CRM pour generer des insights et des suggestions.
-        Vos donnees sont traitees de maniere securisee et ne sont jamais partagees avec des tiers.
+        Les fonctionnalites IA utilisent vos données CRM pour generer des insights et des suggestions.
+        Vos données sont traitees de maniere securisee et ne sont jamais partagees avec des tiers.
         Vous pouvez desactiver ces fonctionnalites a tout moment.
        </p>
       </div>

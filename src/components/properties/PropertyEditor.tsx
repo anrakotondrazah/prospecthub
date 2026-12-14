@@ -67,7 +67,6 @@ export function PropertyEditor({
    setEditLabel('')
    setError(null)
   } catch (error: unknown) {
-   console.error('Error updating property:', error)
    const message = error instanceof Error ? error.message : 'Erreur lors de la mise a jour'
    setError(message)
   }
@@ -86,7 +85,6 @@ export function PropertyEditor({
 
    onPropertiesChange(properties.filter(p => p.id !== propertyId))
   } catch (error: unknown) {
-   console.error('Error deleting property:', error)
    const message = error instanceof Error ? error.message : 'Erreur lors de la suppression'
    setError(message)
   } finally {
@@ -115,7 +113,6 @@ export function PropertyEditor({
     )
    )
   } catch (err: unknown) {
-   console.error('Error reordering properties:', err)
   }
  }
 

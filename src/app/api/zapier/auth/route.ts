@@ -61,7 +61,6 @@ export async function POST(request: NextRequest) {
       user_id: integration.user_id,
     })
   } catch (error: unknown) {
-    console.error('[Zapier Auth] Erreur:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur interne' },
       { status: 500 }

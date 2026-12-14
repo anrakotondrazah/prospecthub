@@ -81,7 +81,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       .single()
 
     if (fetchError) {
-      console.error('Error fetching meeting type:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Type de rendez-vous non trouve' },
         { status: 404 }
@@ -93,7 +92,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       meeting_type: meetingType,
     })
   } catch (error: unknown) {
-    console.error('Meeting type API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -178,7 +176,6 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
       .single()
 
     if (updateError) {
-      console.error('Error updating meeting type:', updateError)
       // Handle unique constraint violation (slug must be globally unique)
       if (updateError.code === '23505') {
         return NextResponse.json(
@@ -204,7 +201,6 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
       meeting_type: meetingType,
     })
   } catch (error: unknown) {
-    console.error('Meeting type API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -248,7 +244,6 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
       })
 
     if (rpcError) {
-      console.error('Error calling delete_meeting_type_safe:', rpcError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression du type de rendez-vous' },
         { status: 500 }
@@ -258,7 +253,6 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
     // Validate SQL function return format
     const parseResult = deleteResultSchema.safeParse(result)
     if (!parseResult.success) {
-      console.error('Unexpected delete_meeting_type_safe response format:', result)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression' },
         { status: 500 }
@@ -293,7 +287,6 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
       message: 'Type de rendez-vous supprime',
     })
   } catch (error: unknown) {
-    console.error('Meeting type API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

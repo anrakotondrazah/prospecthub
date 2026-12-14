@@ -47,7 +47,6 @@ export function useViews({ entityType, autoFetch = true }: UseViewsOptions): Use
         setCurrentView(defaultView)
       }
     } catch (err: unknown) {
-      console.error('Error fetching views:', err)
       setError(err instanceof Error ? err.message : 'Erreur lors du chargement des vues')
     } finally {
       setIsLoading(false)
@@ -74,7 +73,6 @@ export function useViews({ entityType, autoFetch = true }: UseViewsOptions): Use
       setViews(prev => [data.view, ...prev])
       return data.view
     } catch (err: unknown) {
-      console.error('Error creating view:', err)
       setError(err instanceof Error ? err.message : 'Erreur lors de la creation de la vue')
       return null
     }
@@ -101,7 +99,6 @@ export function useViews({ entityType, autoFetch = true }: UseViewsOptions): Use
 
       return true
     } catch (err: unknown) {
-      console.error('Error deleting view:', err)
       setError(err instanceof Error ? err.message : 'Erreur lors de la suppression de la vue')
       return false
     }

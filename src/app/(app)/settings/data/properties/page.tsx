@@ -55,7 +55,6 @@ export default function PropertiesOverviewPage() {
      }
     }
    } catch (err: unknown) {
-    console.error('Failed to load property stats:', err)
     // Keep default values on error
    } finally {
     setIsLoading(false)
@@ -68,7 +67,7 @@ export default function PropertiesOverviewPage() {
   {
    id: 'contacts',
    title: 'Contacts',
-   description: 'Proprietes des fiches contacts',
+   description: 'Propriétés des fiches contacts',
    count: stats.contacts.count,
    customCount: stats.contacts.customCount,
    href: '/settings/data/properties/contacts',
@@ -78,7 +77,7 @@ export default function PropertiesOverviewPage() {
   {
    id: 'companies',
    title: 'Entreprises',
-   description: 'Proprietes des fiches entreprises',
+   description: 'Propriétés des fiches entreprises',
    count: stats.companies.count,
    customCount: stats.companies.customCount,
    href: '/settings/data/properties/companies',
@@ -88,7 +87,7 @@ export default function PropertiesOverviewPage() {
   {
    id: 'deals',
    title: 'Transactions',
-   description: 'Proprietes des transactions',
+   description: 'Propriétés des transactions',
    count: stats.deals.count,
    customCount: stats.deals.customCount,
    href: '/settings/data/properties/deals',
@@ -114,7 +113,7 @@ export default function PropertiesOverviewPage() {
   return (
    <>
     <SettingsHeader
-     title="Proprietes"
+     title="Propriétés"
      description="Gerez les proprietes de vos objets CRM: contacts, entreprises et transactions"
      breadcrumbs={[{ label: 'Data', href: '/settings/data/properties' }]}
     />
@@ -132,7 +131,7 @@ export default function PropertiesOverviewPage() {
  return (
   <>
    <SettingsHeader
-    title="Proprietes"
+    title="Propriétés"
     description="Gerez les proprietes de vos objets CRM: contacts, entreprises et transactions"
     breadcrumbs={[{ label: 'Data', href: '/settings/data/properties' }]}
    />
@@ -145,7 +144,7 @@ export default function PropertiesOverviewPage() {
       <p className="text-2xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">{totalProperties}</p>
      </div>
      <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-4">
-      <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-1">Proprietes custom</p>
+      <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-1">Propriétés custom</p>
       <p className="text-2xl font-semibold text-[#7C3AED]">{totalCustom}</p>
      </div>
      <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-4">

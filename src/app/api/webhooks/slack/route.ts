@@ -10,7 +10,6 @@ function verifySlackSignature(
   signature: string
 ): boolean {
   if (!SLACK_SIGNING_SECRET) {
-    console.error('SLACK_SIGNING_SECRET non configure')
     return false
   }
 
@@ -112,7 +111,6 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true, received: true })
   } catch (error: unknown) {
-    console.error('[Slack Webhook] Erreur:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur interne' },
       { status: 500 }

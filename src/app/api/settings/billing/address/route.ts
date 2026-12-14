@@ -35,7 +35,6 @@ export async function GET() {
       .single()
 
     if (error && error.code !== 'PGRST116') {
-      console.error('Billing address query error:', error)
       return NextResponse.json({ success: false, error: error.message }, { status: 500 })
     }
 
@@ -54,7 +53,6 @@ export async function GET() {
       } : null
     })
   } catch (error: unknown) {
-    console.error('Billing address API error:', error)
     return NextResponse.json({ success: false, error: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -180,7 +178,6 @@ export async function PUT(request: Request) {
           .single()
 
         if (retryResult.error) {
-          console.error('Billing address retry error:', { message: retryResult.error.message, code: retryResult.error.code })
           return NextResponse.json({ success: false, error: 'Erreur lors de la mise a jour' }, { status: 500 })
         }
 
@@ -200,7 +197,6 @@ export async function PUT(request: Request) {
         })
       }
 
-      console.error('Billing address update error:', { message: result.error.message, code: result.error.code })
       return NextResponse.json({ success: false, error: 'Erreur lors de la sauvegarde' }, { status: 500 })
     }
 
@@ -219,7 +215,6 @@ export async function PUT(request: Request) {
       }
     })
   } catch (error: unknown) {
-    console.error('Billing address API error:', error)
     return NextResponse.json({ success: false, error: 'Erreur serveur' }, { status: 500 })
   }
 }

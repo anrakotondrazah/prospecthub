@@ -52,7 +52,7 @@ export function SettingsLayout({ children, sidebar }: SettingsLayoutProps) {
        </>
       )}
      </svg>
-     <span>Menu Parametres</span>
+     <span>Menu Paramètres</span>
     </button>
    </div>
 

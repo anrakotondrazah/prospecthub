@@ -84,7 +84,6 @@ export function CreateTicketModal({
    onTicketCreated(data as TicketData)
    onClose()
   } catch (error: unknown) {
-   console.error('Error creating ticket:', error)
    const message = error instanceof Error ? error.message : 'Erreur lors de la creation du ticket'
    setError(message)
   } finally {

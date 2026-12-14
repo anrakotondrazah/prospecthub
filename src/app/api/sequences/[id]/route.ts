@@ -83,11 +83,10 @@ export async function GET(
       .single()
 
     if (fetchError) {
-      console.error('Error fetching sequence:', fetchError)
       // Distinguish between not found (PGRST116) and DB errors
       const isNotFound = fetchError.code === 'PGRST116' || fetchError.message?.includes('no rows')
       return NextResponse.json(
-        { success: false, message: isNotFound ? 'Sequence non trouvee' : 'Erreur base de donnees' },
+        { success: false, message: isNotFound ? 'Séquence non trouvée' : 'Erreur base de données' },
         { status: isNotFound ? 404 : 500 }
       )
     }
@@ -97,7 +96,6 @@ export async function GET(
       sequence,
     })
   } catch (error: unknown) {
-    console.error('Sequence API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -173,7 +171,6 @@ export async function PATCH(
       .single()
 
     if (updateError) {
-      console.error('Error updating sequence:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la mise a jour de la sequence' },
         { status: 500 }
@@ -185,7 +182,6 @@ export async function PATCH(
       sequence,
     })
   } catch (error: unknown) {
-    console.error('Sequence API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -231,7 +227,6 @@ export async function DELETE(
       .eq('organization_id', profile.organization_id)
 
     if (deleteError) {
-      console.error('Error deleting sequence:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression de la sequence' },
         { status: 500 }
@@ -243,7 +238,6 @@ export async function DELETE(
       message: 'Sequence supprimee avec succes',
     })
   } catch (error: unknown) {
-    console.error('Sequence API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

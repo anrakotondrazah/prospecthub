@@ -487,7 +487,7 @@ export function ActionConfigModal({
           <option value="default">Template par defaut</option>
          </select>
          <p className="mt-1 text-xs text-[#9BA0A6]">
-          Configurez vos templates dans Parametres &gt; Integrations &gt; OpenSign
+          Configurez vos templates dans Paramètres &gt; Integrations &gt; OpenSign
          </p>
         </div>
         <div>

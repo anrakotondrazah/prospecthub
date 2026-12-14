@@ -97,7 +97,6 @@ export function TeamPresence({
      setMembers(membersWithStatus)
     }
    } catch (error: unknown) {
-    console.error('Error fetching team members:', error)
    } finally {
     if (isCurrent) {
      setIsLoading(false)

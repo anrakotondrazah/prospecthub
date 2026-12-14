@@ -48,9 +48,9 @@ const mockSignatures: Signature[] = [
 
 const availableVariables = [
  { key: '{{nom}}', label: 'Nom complet' },
- { key: '{{prenom}}', label: 'Prenom' },
+ { key: '{{prenom}}', label: 'Prénom' },
  { key: '{{fonction}}', label: 'Fonction' },
- { key: '{{tel}}', label: 'Telephone' },
+ { key: '{{tel}}', label: 'Téléphone' },
  { key: '{{email}}', label: 'Email' },
  { key: '{{entreprise}}', label: 'Entreprise' },
 ]
@@ -70,7 +70,6 @@ export default function SignaturesPage() {
     }
    }
   } catch (err: unknown) {
-   console.error('Failed to load signatures from localStorage:', err)
   }
  }, [])
 
@@ -123,7 +122,6 @@ export default function SignaturesPage() {
    setSaveMessage({ type: 'success', text: 'Preferences enregistrees (non appliquees au moteur)' })
    setShowEditor(false)
   } catch (err: unknown) {
-   console.error('Failed to save settings:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
   } finally {
    setIsSaving(false)
@@ -137,7 +135,6 @@ export default function SignaturesPage() {
    setSignatures(updatedSignatures)
    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
   } catch (err: unknown) {
-   console.error('Failed to delete signature:', err)
   }
  }
 
@@ -150,7 +147,6 @@ export default function SignaturesPage() {
    setSignatures(updatedSignatures)
    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
   } catch (err: unknown) {
-   console.error('Failed to set default signature:', err)
   }
  }
 

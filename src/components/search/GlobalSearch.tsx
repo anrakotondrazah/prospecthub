@@ -112,7 +112,6 @@ export function GlobalSearch({ organizationId }: GlobalSearchProps) {
    setResults(searchResults)
    setSelectedIndex(0)
   } catch (err: unknown) {
-   console.error('Erreur recherche globale:', err)
    setResults([])
   }
 

@@ -113,7 +113,6 @@ export function CreateSequenceModal({
    onSequenceCreated(data as CreatedSequence)
    handleClose()
   } catch (err: unknown) {
-   console.error('Error creating sequence:', err)
    setError('Erreur lors de la creation de la sequence')
   } finally {
    setIsSubmitting(false)

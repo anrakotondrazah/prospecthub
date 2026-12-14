@@ -23,18 +23,18 @@ export default function CreditsPage() {
  const usagePercentage = (creditsUsed / creditsTotal) * 100
 
  const [monthlyUsage] = useState([
-  { label: 'Resume conversations', value: 2800 },
-  { label: 'Suggestions reponses', value: 2100 },
-  { label: 'Enrichissement donnees', value: 1850 },
-  { label: 'Scoring predictif', value: 500 },
+  { label: 'Résumé conversations', value: 2800 },
+  { label: 'Suggestions réponses', value: 2100 },
+  { label: 'Enrichissement données', value: 1850 },
+  { label: 'Scoring prédictif', value: 500 },
  ])
 
  const [usageHistory] = useState<UsageRecord[]>([
-  { id: '1', date: '2026-11-29', feature: 'Resume conversations', creditsUsed: 125 },
-  { id: '2', date: '2026-11-29', feature: 'Suggestions reponses', creditsUsed: 85 },
-  { id: '3', date: '2026-11-28', feature: 'Enrichissement donnees', creditsUsed: 230 },
-  { id: '4', date: '2026-11-28', feature: 'Resume conversations', creditsUsed: 145 },
-  { id: '5', date: '2026-11-27', feature: 'Scoring predictif', creditsUsed: 50 },
+  { id: '1', date: '2026-11-29', feature: 'Résumé conversations', creditsUsed: 125 },
+  { id: '2', date: '2026-11-29', feature: 'Suggestions réponses', creditsUsed: 85 },
+  { id: '3', date: '2026-11-28', feature: 'Enrichissement données', creditsUsed: 230 },
+  { id: '4', date: '2026-11-28', feature: 'Résumé conversations', creditsUsed: 145 },
+  { id: '5', date: '2026-11-27', feature: 'Scoring prédictif', creditsUsed: 50 },
  ])
 
  const getGaugeColor = () => {
@@ -53,8 +53,8 @@ export default function CreditsPage() {
  return (
   <div>
    <SettingsHeader
-    title="Credits IA"
-    description="Gerez votre consommation de credits IA"
+    title="Crédits IA"
+    description="Gérez votre consommation de crédits IA"
     breadcrumbs={[{ label: 'IA', href: '/settings/ai/breeze' }]}
    />
 
@@ -62,28 +62,31 @@ export default function CreditsPage() {
     {/* Credits restants */}
     <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
      <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-6">
-      Credits restants
+      Crédits restants
      </h2>
      <div className="flex items-center justify-center">
       <div className="relative w-48 h-48">
-       <svg className="w-full h-full transform -rotate-90" aria-hidden="true">
+       <svg viewBox="0 0 192 192" className="w-full h-full" aria-hidden="true">
+        {/* Piste de fond 360° */}
         <circle
          cx="96"
          cy="96"
-         r="80"
+         r="76"
          fill="none"
-         stroke="currentColor"
-         strokeWidth="16"
-         className="text-[#E2E4E6] dark:text-[#30363D]"
+         strokeWidth="14"
+         className="stroke-[#E2E4E6] dark:stroke-[#30363D]"
         />
+        {/* Progression */}
         <circle
          cx="96"
          cy="96"
-         r="80"
+         r="76"
          fill="none"
-         strokeWidth="16"
+         strokeWidth="14"
          strokeLinecap="round"
-         strokeDasharray={`${((creditsRemaining / creditsTotal) * 502.4)} 502.4`}
+         strokeDasharray="477.52"
+         strokeDashoffset={477.52 * (1 - creditsRemaining / creditsTotal)}
+         transform="rotate(-90 96 96)"
          className={getGaugeColor()}
         />
        </svg>
@@ -102,7 +105,7 @@ export default function CreditsPage() {
        href="/settings/billing/add-ons"
        className="inline-flex h-10 px-6 items-center justify-center text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
       >
-       Acheter des credits
+       Acheter des crédits
       </Link>
      </div>
     </div>
@@ -120,7 +123,7 @@ export default function CreditsPage() {
          <div className="flex items-center justify-between mb-1">
           <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{item.label}</span>
           <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
-           {item.value.toLocaleString('fr-FR')} credits
+           {item.value.toLocaleString('fr-FR')} crédits
           </span>
          </div>
          <div className="h-2 bg-[#E2E4E6] dark:bg-[#30363D] rounded-full overflow-hidden">
@@ -145,8 +148,8 @@ export default function CreditsPage() {
        <thead>
         <tr className="border-b border-[#E2E4E6] dark:border-[#30363D]">
          <th className="text-left py-3 px-2 font-medium text-[#4E525A] dark:text-[#8B949E]">Date</th>
-         <th className="text-left py-3 px-2 font-medium text-[#4E525A] dark:text-[#8B949E]">Fonctionnalite</th>
-         <th className="text-right py-3 px-2 font-medium text-[#4E525A] dark:text-[#8B949E]">Credits utilises</th>
+         <th className="text-left py-3 px-2 font-medium text-[#4E525A] dark:text-[#8B949E]">Fonctionnalité</th>
+         <th className="text-right py-3 px-2 font-medium text-[#4E525A] dark:text-[#8B949E]">Crédits utilisés</th>
         </tr>
        </thead>
        <tbody>
@@ -178,8 +181,8 @@ export default function CreditsPage() {
      <div className="space-y-4">
       <div className="flex items-center justify-between py-3">
        <div>
-        <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Alerte credits bas</p>
-        <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">Recevoir une notification quand les credits sont bas</p>
+        <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Alerte crédits bas</p>
+        <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">Recevoir une notification quand les crédits sont bas</p>
        </div>
        <button
         type="button"
@@ -199,7 +202,7 @@ export default function CreditsPage() {
       {alertEnabled && (
        <div className="pt-2">
         <label htmlFor="alertThreshold" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-         Seuil d'alerte (credits restants)
+         Seuil d'alerte (crédits restants)
         </label>
         <select
          id="alertThreshold"
@@ -207,10 +210,10 @@ export default function CreditsPage() {
          onChange={(e) => setAlertThreshold(e.target.value)}
          className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
         >
-         <option value="500">500 credits</option>
-         <option value="1000">1,000 credits</option>
-         <option value="2000">2,000 credits</option>
-         <option value="5000">5,000 credits</option>
+         <option value="500">500 crédits</option>
+         <option value="1000">1,000 crédits</option>
+         <option value="2000">2,000 crédits</option>
+         <option value="5000">5,000 crédits</option>
         </select>
        </div>
       )}

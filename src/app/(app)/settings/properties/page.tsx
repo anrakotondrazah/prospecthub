@@ -128,7 +128,6 @@ export default function PropertiesSettingsPage() {
 
     setProperties(grouped)
    } catch (error: unknown) {
-    console.error('Error fetching properties:', error)
     const message = error instanceof Error ? error.message : 'Erreur lors du chargement des proprietes'
     setError(message)
    } finally {

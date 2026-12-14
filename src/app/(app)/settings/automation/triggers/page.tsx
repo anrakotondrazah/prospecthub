@@ -148,7 +148,6 @@ export default function TriggersSettingsPage() {
     }
    }
   } catch (err: unknown) {
-   console.error('Failed to load settings:', err)
   }
   return defaultSettings
  })
@@ -168,7 +167,6 @@ export default function TriggersSettingsPage() {
    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
    setSaveMessage({ type: 'success', text: 'Preferences enregistrees (non appliquees au moteur)' })
   } catch (err: unknown) {
-   console.error('Failed to save settings:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
   } finally {
    setIsSaving(false)
@@ -194,7 +192,7 @@ export default function TriggersSettingsPage() {
  return (
   <div>
    <SettingsHeader
-    title="Declencheurs"
+    title="Déclencheurs"
     description="Configurez les evenements qui activent vos workflows"
     breadcrumbs={[{ label: 'Automation', href: '/settings/automation' }]}
    />
@@ -228,7 +226,7 @@ export default function TriggersSettingsPage() {
             <h3 className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
              {trigger.name}
             </h3>
-            <span className="text-xs font-medium text-[#7C3AED] dark:text-[#A78BFA] bg-[#7C3AED]/10 dark:bg-[#A78BFA]/20 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-medium text-[#7C3AED] dark:text-[#A78BFA] bg-[#7C3AED]/10 dark:bg-[#A78BFA]/20 px-2 py-0.5 rounded-full whitespace-nowrap">
              {trigger.activeCount} actifs
             </span>
            </div>
@@ -249,9 +247,9 @@ export default function TriggersSettingsPage() {
       <div className="flex items-center gap-3">
        <Timer className="w-5 h-5 text-[#7C3AED] dark:text-[#A78BFA]" />
        <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-        Declencheurs actifs
+        Déclencheurs actifs
        </h2>
-       <span className="text-xs font-medium text-[#4E525A] dark:text-[#8B949E] bg-[#F5F6F8] dark:bg-[#0D1117] px-2 py-1 rounded-full">
+       <span className="text-xs font-medium text-[#4E525A] dark:text-[#8B949E] bg-[#F5F6F8] dark:bg-[#0D1117] px-2 py-1 rounded-full whitespace-nowrap">
         {activeTriggers.length} total
        </span>
       </div>

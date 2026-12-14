@@ -112,7 +112,6 @@ export function AssociationPicker({
 
    setResults(allResults)
   } catch (error: unknown) {
-   console.error('Search error:', error)
    setResults([])
   } finally {
    setIsLoading(false)

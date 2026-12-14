@@ -33,7 +33,6 @@ export async function GET() {
       profile,
     })
   } catch (error: unknown) {
-    console.error('Profile GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -80,7 +79,6 @@ export async function PATCH(request: NextRequest) {
       .single()
 
     if (updateError) {
-      console.error('Profile update error:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la mise a jour du profil' },
         { status: 500 }
@@ -93,7 +91,6 @@ export async function PATCH(request: NextRequest) {
       profile,
     })
   } catch (error: unknown) {
-    console.error('Profile PATCH error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

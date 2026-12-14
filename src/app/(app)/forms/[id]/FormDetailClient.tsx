@@ -161,7 +161,7 @@ export function FormDetailClient({
     return (
      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#DCFCE7] dark:bg-[#16A34A]/10 text-[#147A3A] dark:text-[#16A34A] text-xs font-medium">
       <CheckCircle2 className="w-3 h-3" />
-      Publie
+      Publié
      </span>
     )
    default:
@@ -241,9 +241,9 @@ export function FormDetailClient({
    <div className="border-b border-[#E2E4E6] dark:border-[#30363D] mb-6">
     <div className="flex gap-6">
      {[
-      { id: 'builder', label: 'Editeur', icon: FileEdit },
+      { id: 'builder', label: 'Éditeur', icon: FileEdit },
       { id: 'submissions', label: 'Soumissions', icon: List },
-      { id: 'settings', label: 'Parametres', icon: Settings },
+      { id: 'settings', label: 'Paramètres', icon: Settings },
      ].map(({ id, label, icon: Icon }) => (
       <button
        key={id}
@@ -287,7 +287,7 @@ export function FormDetailClient({
            <FileEdit className="w-8 h-8 text-[#9BA0A6] dark:text-[#8B949E]" />
           </div>
           <p className="text-[#4E525A] dark:text-[#8B949E] mb-4">
-           Aucun champ ajoute
+           Aucun champ ajouté
           </p>
           <button
            onClick={handleAddField}
@@ -327,10 +327,10 @@ export function FormDetailClient({
               >
                <option value="text">Texte</option>
                <option value="email">Email</option>
-               <option value="tel">Telephone</option>
+               <option value="tel">Téléphone</option>
                <option value="textarea">Zone de texte</option>
-               <option value="select">Liste deroulante</option>
-               <option value="checkbox">Case a cocher</option>
+               <option value="select">Liste déroulante</option>
+               <option value="checkbox">Case à cocher</option>
                <option value="radio">Bouton radio</option>
                <option value="date">Date</option>
                <option value="number">Nombre</option>
@@ -357,7 +357,7 @@ export function FormDetailClient({
         <div className="flex items-center gap-2 mb-6">
          <Eye className="w-5 h-5 text-[#4E525A] dark:text-[#8B949E]" />
          <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-          Apercu
+          Aperçu
          </h2>
         </div>
 
@@ -385,7 +385,7 @@ export function FormDetailClient({
               required={field.required}
               className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
              >
-              <option value="">Selectionner...</option>
+              <option value="">Sélectionner...</option>
               {field.options?.map((opt: string, i: number) => (
                <option key={i} value={opt}>
                 {opt}
@@ -425,7 +425,7 @@ export function FormDetailClient({
         Aucune soumission
        </p>
        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-        Les soumissions apparaitront ici une fois le formulaire publie
+        Les soumissions apparaîtront ici une fois le formulaire publié
        </p>
       </div>
      </div>
@@ -434,7 +434,7 @@ export function FormDetailClient({
     {activeTab === 'settings' && (
      <div className="bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[14px] p-6">
       <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-6">
-       Parametres du formulaire
+       Paramètres du formulaire
       </h2>
       <div className="space-y-4 max-w-2xl">
        <div>

@@ -109,7 +109,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       const { data: presenceData, error: summaryError } = await summaryQuery
 
       if (summaryError) {
-        console.error('WFM presence summary error:', summaryError)
         return NextResponse.json(
           { success: false, message: 'Erreur lors du calcul du resume' },
           { status: 500 }
@@ -171,7 +170,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     const { data: presence, error: presenceError, count } = await query
 
     if (presenceError) {
-      console.error('WFM presence GET error:', presenceError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation de l\'historique' },
         { status: 500 }
@@ -190,7 +188,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       },
     })
   } catch (error: unknown) {
-    console.error('WFM presence GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

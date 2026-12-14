@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react'
 import { FillButton } from '@/components/ui/buttons'
+import { ModernStepper } from '@/components/ui/modern-stepper'
 
 interface AddStepModalProps {
  isOpen: boolean
@@ -116,7 +117,6 @@ export function AddStepModal({
    onStepAdded()
    handleClose()
   } catch (err: unknown) {
-   console.error('Error adding step:', err)
    setError('Erreur lors de l\'ajout de l\'étape')
   } finally {
    setIsSubmitting(false)
@@ -176,7 +176,7 @@ export function AddStepModal({
          Ajouter une étape
         </h2>
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-         Configurez le type et les parametres
+         Configurez le type et les paramètres
         </p>
        </div>
       </div>
@@ -250,28 +250,20 @@ export function AddStepModal({
         Délai avant cette étape
        </label>
        <div className="grid grid-cols-2 gap-3">
-        <div>
-         <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">Jours</label>
-         <input
-          type="number"
-          min="0"
-          max="365"
-          value={delayDays}
-          onChange={(e) => setDelayDays(parseInt(e.target.value, 10) || 0)}
-          className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-         />
-        </div>
-        <div>
-         <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">Heures</label>
-         <input
-          type="number"
-          min="0"
-          max="23"
-          value={delayHours}
-          onChange={(e) => setDelayHours(parseInt(e.target.value, 10) || 0)}
-          className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-         />
-        </div>
+        <ModernStepper
+         value={delayDays}
+         onChange={setDelayDays}
+         min={0}
+         max={365}
+         label="Jours"
+        />
+        <ModernStepper
+         value={delayHours}
+         onChange={setDelayHours}
+         min={0}
+         max={23}
+         label="Heures"
+        />
        </div>
       </div>
 

@@ -94,7 +94,6 @@ export function AutomationsPageClient({
     )
    )
   } catch (err: unknown) {
-   console.error('Toggle error:', err)
    alert('Erreur lors de la mise a jour du statut')
   }
  }, [])
@@ -113,7 +112,6 @@ export function AutomationsPageClient({
 
    setAutomations((prev) => prev.filter((a) => a.id !== automation.id))
   } catch (err: unknown) {
-   console.error('Delete error:', err)
    alert('Erreur lors de la suppression')
   }
  }, [])

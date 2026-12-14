@@ -128,7 +128,6 @@ export function DocumentDetailClient({ document }: DocumentDetailClientProps) {
    window.URL.revokeObjectURL(url)
    window.document.body.removeChild(a)
   } catch (error) {
-   console.error('Error downloading document:', error)
    alert('Erreur lors du telechargement du document')
   }
  }
@@ -152,7 +151,6 @@ export function DocumentDetailClient({ document }: DocumentDetailClientProps) {
    // Redirect to documents list
    router.push('/documents')
   } catch (error) {
-   console.error('Error deleting document:', error)
    alert('Erreur lors de la suppression du document')
    setIsDeleting(false)
   }

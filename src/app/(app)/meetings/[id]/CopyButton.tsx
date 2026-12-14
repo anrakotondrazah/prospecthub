@@ -18,7 +18,6 @@ export function CopyButton({ text, className = '' }: CopyButtonProps) {
    setState('copied')
    setTimeout(() => setState('idle'), 2000)
   } catch (err: unknown) {
-   console.error('Failed to copy:', err)
    setState('error')
    setTimeout(() => setState('idle'), 3000)
   }

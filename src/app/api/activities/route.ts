@@ -74,7 +74,6 @@ export async function GET(request: NextRequest) {
     const { data: activities, error: fetchError } = await query
 
     if (fetchError) {
-      console.error('Error fetching activities:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des activites' },
         { status: 500 }
@@ -86,7 +85,6 @@ export async function GET(request: NextRequest) {
       activities: activities || [],
     })
   } catch (error: unknown) {
-    console.error('Activities API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -168,7 +166,6 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error creating activity:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de l\'activite' },
         { status: 500 }
@@ -189,7 +186,6 @@ export async function POST(request: NextRequest) {
       activity,
     }, { status: 201 })
   } catch (error: unknown) {
-    console.error('Activities API error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { SettingsLayout, SettingsSidebar } from '@/components/settings'
 
 export const metadata: Metadata = {
- title: 'Parametres | urcrm',
+ title: 'Paramètres | urcrm',
 }
 
 /**

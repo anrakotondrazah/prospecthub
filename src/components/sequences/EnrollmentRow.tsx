@@ -107,7 +107,6 @@ export function EnrollmentRow({
 
    onStatusChange()
   } catch (err: unknown) {
-   console.error('Error toggling pause:', err)
    alert('Erreur lors de la mise a jour du statut')
   } finally {
    setIsUpdating(false)
@@ -143,7 +142,6 @@ export function EnrollmentRow({
 
    onStatusChange()
   } catch (err: unknown) {
-   console.error('Error unenrolling:', err)
    alert(err instanceof Error ? err.message : 'Erreur lors de la desinscription')
   } finally {
    setIsUpdating(false)
@@ -195,7 +193,7 @@ export function EnrollmentRow({
      <div className="flex items-center gap-2 w-full">
       <div className="flex-1 h-1.5 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-full overflow-hidden">
        <div
-        className="h-full bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] rounded-full transition-all duration-300"
+        className="h-full bg-[#7C3AED] rounded-full transition-all duration-300"
         style={{ width: `${Math.min(progress, 100)}%` }}
        />
       </div>

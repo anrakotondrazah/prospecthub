@@ -65,7 +65,6 @@ export function CreateAutomationModal({
     onCreated(automationWithCounts)
     handleClose()
    } catch (err: unknown) {
-    console.error('Error creating automation:', err)
     setError(
      err instanceof Error ? err.message : 'Erreur lors de la creation de l\'automatisation'
     )
@@ -190,7 +189,7 @@ export function CreateAutomationModal({
          Creation...
         </span>
        ) : (
-        'Creer l\'automatisation'
+        'Créer l\'automatisation'
        )}
       </button>
      </div>

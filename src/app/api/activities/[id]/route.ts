@@ -62,7 +62,6 @@ export async function GET(
       activity,
     })
   } catch (error: unknown) {
-    console.error('Activity GET error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -148,7 +147,6 @@ export async function PATCH(
       .single()
 
     if (updateError) {
-      console.error('Error updating activity:', updateError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la mise a jour' },
         { status: 500 }
@@ -167,7 +165,6 @@ export async function PATCH(
       activity,
     })
   } catch (error: unknown) {
-    console.error('Activity PATCH error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -224,7 +221,6 @@ export async function DELETE(
       .is('deleted_at', null)
 
     if (deleteError) {
-      console.error('Error deleting activity:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression' },
         { status: 500 }
@@ -236,7 +232,6 @@ export async function DELETE(
       message: 'Activite supprimee',
     })
   } catch (error: unknown) {
-    console.error('Activity DELETE error:', error)
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

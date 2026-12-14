@@ -81,7 +81,6 @@ export default function EmailSendingPage() {
     }
    }
   } catch (err: unknown) {
-   console.error('Failed to load settings:', err)
   }
   return defaultSettings
  })
@@ -117,7 +116,6 @@ export default function EmailSendingPage() {
    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
    setSaveMessage({ type: 'success', text: 'Preferences enregistrees (non appliquees au moteur)' })
   } catch (err: unknown) {
-   console.error('Failed to save settings:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
   } finally {
    setIsSaving(false)
@@ -366,16 +364,17 @@ export default function EmailSendingPage() {
      <div className="flex items-center gap-8">
       {/* Score Gauge */}
       <div className="relative w-32 h-32">
-       <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+       <svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true">
+        {/* Piste de fond 360° */}
         <circle
          cx="50"
          cy="50"
          r="40"
          fill="none"
-         stroke="currentColor"
          strokeWidth="8"
-         className="text-[#E2E4E6] dark:text-[#30363D]"
+         className="stroke-[#E2E4E6] dark:stroke-[#30363D]"
         />
+        {/* Progression */}
         <circle
          cx="50"
          cy="50"
@@ -384,12 +383,14 @@ export default function EmailSendingPage() {
          stroke="url(#scoreGradient)"
          strokeWidth="8"
          strokeLinecap="round"
-         strokeDasharray={`${(deliverabilityScore / 100) * 251.2} 251.2`}
+         strokeDasharray="251.2"
+         strokeDashoffset={251.2 * (1 - deliverabilityScore / 100)}
+         transform="rotate(-90 50 50)"
         />
         <defs>
          <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" className={`${deliverabilityScore >= 90 ? 'stop-color-green-500' : deliverabilityScore >= 70 ? 'stop-color-amber-500' : 'stop-color-red-500'}`} stopColor={deliverabilityScore >= 90 ? '#22c55e' : deliverabilityScore >= 70 ? '#f59e0b' : '#ef4444'} />
-          <stop offset="100%" className={`${deliverabilityScore >= 90 ? 'stop-color-green-600' : deliverabilityScore >= 70 ? 'stop-color-amber-600' : 'stop-color-red-600'}`} stopColor={deliverabilityScore >= 90 ? '#16a34a' : deliverabilityScore >= 70 ? '#d97706' : '#dc2626'} />
+          <stop offset="0%" stopColor={deliverabilityScore >= 90 ? '#22c55e' : deliverabilityScore >= 70 ? '#f59e0b' : '#ef4444'} />
+          <stop offset="100%" stopColor={deliverabilityScore >= 90 ? '#16a34a' : deliverabilityScore >= 70 ? '#d97706' : '#dc2626'} />
          </linearGradient>
         </defs>
        </svg>

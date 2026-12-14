@@ -142,7 +142,6 @@ export async function GET(
       .order('display_order', { ascending: true })
 
     if (fetchError) {
-      console.error('Error fetching actions:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des actions' },
         { status: 500 }
@@ -155,7 +154,6 @@ export async function GET(
       actions: actions ?? [],
     })
   } catch (error: unknown) {
-    console.error('Actions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -248,7 +246,6 @@ export async function POST(
       .single()
 
     if (insertError) {
-      console.error('Error creating action:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de l\'action' },
         { status: 500 }
@@ -260,7 +257,6 @@ export async function POST(
       action,
     })
   } catch (error: unknown) {
-    console.error('Actions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -372,7 +368,6 @@ export async function PUT(
         .eq('automation_id', id)
 
       if (updateError) {
-        console.error('Error updating action:', updateError)
         return NextResponse.json(
           { success: false, message: 'Erreur lors de la mise a jour des actions' },
           { status: 500 }
@@ -387,7 +382,6 @@ export async function PUT(
         .insert(actionsToInsert)
 
       if (insertError) {
-        console.error('Error inserting actions:', insertError)
         return NextResponse.json(
           { success: false, message: 'Erreur lors de la creation des actions' },
           { status: 500 }
@@ -404,7 +398,6 @@ export async function PUT(
         .in('id', idsToDelete)
 
       if (deleteError) {
-        console.error('Error deleting old actions:', deleteError)
         // Non-fatal - log but continue
       }
     }
@@ -417,7 +410,6 @@ export async function PUT(
       .order('display_order', { ascending: true })
 
     if (readbackError) {
-      console.error('Error reading back actions:', readbackError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la relecture des actions' },
         { status: 500 }
@@ -429,7 +421,6 @@ export async function PUT(
       actions: updatedActions ?? [],
     })
   } catch (error: unknown) {
-    console.error('Actions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -492,7 +483,6 @@ export async function DELETE(
       .eq('automation_id', id)
 
     if (deleteError) {
-      console.error('Error deleting action:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression de l\'action' },
         { status: 500 }
@@ -504,7 +494,6 @@ export async function DELETE(
       message: 'Action supprimee avec succes',
     })
   } catch (error: unknown) {
-    console.error('Actions API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

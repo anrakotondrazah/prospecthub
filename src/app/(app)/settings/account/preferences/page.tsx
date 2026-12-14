@@ -55,7 +55,6 @@ export default function PreferencesPage() {
      setError('Erreur lors du chargement des préférences')
     }
    } catch (err: unknown) {
-    console.error('Failed to load preferences:', err)
     setError('Erreur de connexion')
    } finally {
     setIsLoading(false)
@@ -85,7 +84,6 @@ export default function PreferencesPage() {
     setSaveMessage({ type: 'error', text: data.message || 'Erreur lors de la sauvegarde' })
    }
   } catch (err: unknown) {
-   console.error('Save error:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de connexion' })
   } finally {
    setIsSaving(false)

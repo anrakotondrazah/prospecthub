@@ -36,7 +36,7 @@ export async function GET(request: Request) {
     const rawOffset = parseInt(searchParams.get('offset') || '0')
 
     if (isNaN(rawLimit) || isNaN(rawOffset)) {
-      return NextResponse.json({ success: false, error: 'Parametres de pagination invalides' }, { status: 400 })
+      return NextResponse.json({ success: false, error: 'Paramètres de pagination invalides' }, { status: 400 })
     }
 
     const limit = Math.min(Math.max(rawLimit, 1), 100) // 1-100
@@ -63,7 +63,6 @@ export async function GET(request: Request) {
     const { data: invoices, count, error } = await query
 
     if (error) {
-      console.error('Invoices query error:', error)
       return NextResponse.json({ success: false, error: error.message }, { status: 500 })
     }
 
@@ -94,7 +93,6 @@ export async function GET(request: Request) {
       }
     })
   } catch (error: unknown) {
-    console.error('Invoices API error:', error)
     return NextResponse.json({ success: false, error: 'Erreur serveur' }, { status: 500 })
   }
 }

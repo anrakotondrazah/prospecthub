@@ -48,7 +48,7 @@ export const ACTION_DEFINITIONS: Record<ActionType, ActionDefinition> = {
 
   create_task: {
     type: 'create_task',
-    label: 'Creer tache',
+    label: 'Créer tache',
     description: 'Cree une nouvelle tache assignee',
     icon: ListTodo,
     requiredConfig: ['task_title'],

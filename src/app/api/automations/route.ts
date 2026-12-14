@@ -113,7 +113,6 @@ export async function GET() {
       .order('created_at', { ascending: false })
 
     if (fetchError) {
-      console.error('Error fetching automations:', fetchError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des automations' },
         { status: 500 }
@@ -134,7 +133,6 @@ export async function GET() {
       automations: transformedAutomations,
     })
   } catch (error: unknown) {
-    console.error('Automations API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -205,7 +203,6 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error creating automation:', insertError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la creation de l\'automation' },
         { status: 500 }
@@ -217,7 +214,6 @@ export async function POST(request: NextRequest) {
       automation,
     })
   } catch (error: unknown) {
-    console.error('Automations API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

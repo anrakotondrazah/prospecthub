@@ -21,8 +21,8 @@ export default function AddOnsPage() {
  const [addOns] = useState<AddOn[]>([
   {
    id: 'users',
-   name: 'Utilisateurs supplementaires',
-   description: 'Ajoutez des membres a votre equipe',
+   name: 'Utilisateurs supplémentaires',
+   description: 'Ajoutez des membres a votre équipe',
    price: 15,
    unit: 'utilisateur/mois',
    type: 'users',
@@ -31,7 +31,7 @@ export default function AddOnsPage() {
   },
   {
    id: 'contacts-10k',
-   name: 'Contacts supplementaires',
+   name: 'Contacts supplémentaires',
    description: 'Pack de 10,000 contacts additionnels',
    price: 25,
    unit: 'pack/mois',
@@ -40,7 +40,7 @@ export default function AddOnsPage() {
   },
   {
    id: 'ai-credits',
-   name: 'Credits IA',
+   name: 'Crédits IA',
    description: 'Pack de 5,000 credits IA',
    price: 19,
    unit: 'pack',
@@ -133,7 +133,7 @@ export default function AddOnsPage() {
             <h3 className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
              {addOn.name}
             </h3>
-            <span className="inline-flex px-2 py-0.5 text-xs font-medium bg-[#147A3A]/10 text-[#147A3A] dark:text-[#3FB950] rounded-full">
+            <span className="inline-flex px-2 py-0.5 text-xs font-medium bg-[#147A3A]/10 text-[#147A3A] dark:text-[#3FB950] rounded-full whitespace-nowrap">
              Actif
             </span>
            </div>
@@ -141,7 +141,7 @@ export default function AddOnsPage() {
             {addOn.description}
            </p>
            <div className="flex items-center justify-between mt-3">
-            <div>
+            <div className="whitespace-nowrap">
              <span className="text-lg font-bold text-[#0D0F14] dark:text-[#E6EDF3]">
               {addOn.price} EUR
              </span>
@@ -192,7 +192,7 @@ export default function AddOnsPage() {
            {addOn.description}
           </p>
           <div className="flex items-center justify-between mt-3">
-           <div>
+           <div className="whitespace-nowrap">
             <span className="text-lg font-bold text-[#0D0F14] dark:text-[#E6EDF3]">
              {addOn.price} EUR
             </span>

@@ -50,9 +50,8 @@ export async function GET() {
       .order('name', { ascending: true })
 
     if (fetchError) {
-      console.error('Error fetching teams:', fetchError)
       return NextResponse.json(
-        { success: false, message: 'Erreur lors de la recuperation des equipes' },
+        { success: false, message: 'Erreur lors de la recuperation des équipes' },
         { status: 500 }
       )
     }
@@ -71,7 +70,6 @@ export async function GET() {
       teams: transformedTeams,
     })
   } catch (error: unknown) {
-    console.error('Teams API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -127,7 +125,7 @@ export async function POST(request: NextRequest) {
     // Validate name
     if (!name || typeof name !== 'string' || name.trim() === '') {
       return NextResponse.json(
-        { success: false, message: 'Nom de l\'equipe obligatoire' },
+        { success: false, message: 'Nom de l\'équipe obligatoire' },
         { status: 400 }
       )
     }
@@ -170,9 +168,8 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error creating team:', insertError)
       return NextResponse.json(
-        { success: false, message: 'Erreur lors de la creation de l\'equipe' },
+        { success: false, message: 'Erreur lors de la creation de l\'équipe' },
         { status: 500 }
       )
     }
@@ -182,7 +179,6 @@ export async function POST(request: NextRequest) {
       team,
     })
   } catch (error: unknown) {
-    console.error('Teams API error:', error)
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

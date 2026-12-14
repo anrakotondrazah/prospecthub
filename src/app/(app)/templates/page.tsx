@@ -34,7 +34,6 @@ export default async function TemplatesPage() {
   .order('created_at', { ascending: false })
 
  if (templatesError) {
-  console.error('Error fetching templates:', templatesError)
  }
 
  // Fetch categories
@@ -45,7 +44,6 @@ export default async function TemplatesPage() {
   .order('display_order', { ascending: true })
 
  if (categoriesError) {
-  console.error('Error fetching categories:', categoriesError)
  }
 
  return (

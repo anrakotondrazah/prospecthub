@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { AnimatedCheckbox } from '@/components/ui/buttons'
 
 interface MeetingType {
  id: string
@@ -280,17 +281,13 @@ export function MeetingTypeDetailClient({
     </div>
 
     {/* Is Active */}
-    <div className="flex items-center gap-2">
-     <input
-      type="checkbox"
+    <div className="flex items-center">
+     <AnimatedCheckbox
       id="isActive"
       checked={isActive}
-      onChange={(e) => setIsActive(e.target.checked)}
-      className="w-4 h-4 rounded border-[#E2E4E6] dark:border-[#30363D] text-[#7C3AED] focus:ring-[#7C3AED]/20"
+      onChange={setIsActive}
+      label="Actif (visible pour les réservations)"
      />
-     <label htmlFor="isActive" className="text-sm text-[#4E525A] dark:text-[#8B949E] cursor-pointer">
-      Actif (visible pour les réservations)
-     </label>
     </div>
 
     {/* Actions */}

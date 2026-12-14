@@ -89,7 +89,6 @@ export function AutomationDetailClient({
 
    setAutomation((prev) => ({ ...prev, status: newStatus }))
   } catch (err: unknown) {
-   console.error('Toggle error:', err)
    alert('Erreur lors de la mise a jour du statut')
   } finally {
    setIsUpdating(false)
@@ -110,7 +109,6 @@ export function AutomationDetailClient({
 
    router.push('/automations')
   } catch (err: unknown) {
-   console.error('Delete error:', err)
    alert('Erreur lors de la suppression')
   }
  }
@@ -174,7 +172,6 @@ export function AutomationDetailClient({
    })
    router.refresh()
   } catch (err: unknown) {
-   console.error('Save error:', err)
    alert(err instanceof Error ? err.message : 'Erreur lors de la sauvegarde')
   } finally {
    setIsSaving(false)

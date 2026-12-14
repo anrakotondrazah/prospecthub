@@ -116,7 +116,6 @@ export function LeadsPageClient({ initialLeads, organizationId, totalCount, hasC
     downloadCSV(filename, csv)
    }
   } catch (err: unknown) {
-   console.error('Erreur export leads:', err)
    alert('Erreur lors de l\'export')
   }
 

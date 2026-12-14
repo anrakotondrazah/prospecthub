@@ -102,7 +102,6 @@ export function CompaniesPageClient({ initialCompanies, organizationId, totalCou
     .order('created_at', { ascending: false })
 
    if (error) {
-    console.error('Erreur export entreprises:', error)
     alert('Erreur lors de l\'export. Veuillez réessayer.')
     return
    }
@@ -114,7 +113,6 @@ export function CompaniesPageClient({ initialCompanies, organizationId, totalCou
     downloadCSV(filename, csv)
    }
   } catch (err: unknown) {
-   console.error('Erreur export entreprises:', err)
    alert('Erreur lors de l\'export. Veuillez réessayer.')
   } finally {
    setIsExporting(false)

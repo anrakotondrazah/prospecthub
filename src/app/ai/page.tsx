@@ -25,7 +25,7 @@ export const metadata = {
 const aiFeatures = [
  {
   title: 'Enrichissement automatique',
-  description: 'Completion des donnees manquantes via APIs et scraping intelligent',
+  description: 'Completion des données manquantes via APIs et scraping intelligent',
   icon: Sparkles,
  },
  {
@@ -49,7 +49,7 @@ const workflowSteps = [
  {
   number: 1,
   title: 'Importez vos leads',
-  description: 'L\'IA analyse automatiquement vos donnees',
+  description: 'L\'IA analyse automatiquement vos données',
   icon: Upload,
  },
  {
@@ -73,7 +73,7 @@ const aiProviders = [
  },
  {
   name: 'Anthropic Claude',
-  description: 'Raisonnement avance et extraction de donnees',
+  description: 'Raisonnement avance et extraction de données',
  },
  {
   name: 'Mistral AI',
@@ -158,7 +158,7 @@ export default function AIPage() {
        Nos technologies IA
       </h2>
       <p className="text-lg text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl mx-auto">
-       Des algorithmes avances pour transformer vos donnees en opportunites
+       Des algorithmes avances pour transformer vos données en opportunites
       </p>
      </div>
 
@@ -279,7 +279,7 @@ export default function AIPage() {
           Donnees traitees en France
          </h3>
          <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
-          Conformite RGPD totale. Vos donnees restent en Europe et ne sont jamais revendues.
+          Conformite RGPD totale. Vos données restent en Europe et ne sont jamais revendues.
          </p>
         </div>
        </div>
@@ -292,10 +292,10 @@ export default function AIPage() {
         </div>
         <div>
          <h3 className="text-lg font-semibold text-[#0D0F14] dark:text-white mb-2">
-          Pas de revente de donnees
+          Pas de revente de données
          </h3>
          <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
-          Vos donnees vous appartiennent. Elles ne sont jamais utilisees pour entrainer des modeles tiers.
+          Vos données vous appartiennent. Elles ne sont jamais utilisees pour entrainer des modeles tiers.
          </p>
         </div>
        </div>

@@ -109,7 +109,6 @@ export default async function ListDetailPage({ params }: PageProps) {
   .order('added_at', { ascending: false })
 
  if (membersError) {
-  console.error('Error loading members:', membersError)
  }
 
  const members: Member[] = (supabaseMembers as SupabaseMember[] || []).map(member => ({
@@ -126,7 +125,6 @@ export default async function ListDetailPage({ params }: PageProps) {
   .limit(100)
 
  if (leadsError) {
-  console.error('Error loading leads:', leadsError)
  }
 
  return (

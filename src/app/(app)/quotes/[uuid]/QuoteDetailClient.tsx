@@ -180,7 +180,6 @@ export function QuoteDetailClient({
 
    router.refresh()
   } catch (error: unknown) {
-   console.error('Error saving quote:', error)
   } finally {
    setIsSaving(false)
   }
@@ -204,7 +203,6 @@ export function QuoteDetailClient({
 
    router.refresh()
   } catch (error: unknown) {
-   console.error('Error sending quote:', error)
    alert('Erreur lors de l\'envoi du devis')
   }
  }
@@ -230,7 +228,7 @@ export function QuoteDetailClient({
    <div className="mb-4">
     <Link
      href="/quotes"
-     className="inline-flex items-center gap-2 text-sm text-[#4E525A] hover:text-[#0D0F14] transition-colors"
+     className="inline-flex items-center gap-2 text-sm text-[#4E525A] dark:text-[#8B949E] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors"
     >
      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
       <polyline points="15 18 9 12 15 6" />

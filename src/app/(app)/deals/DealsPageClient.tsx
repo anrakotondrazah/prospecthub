@@ -107,14 +107,12 @@ export function DealsPageClient({
     .eq('id', dealId)
 
    if (error) {
-    console.error('Error updating deal stage:', error)
     // Revert on error
     setDeals((prev) =>
      prev.map((d) => (d.id === dealId ? { ...d, stage_id: deal.stage_id } : d))
     )
    }
   } catch (err: unknown) {
-   console.error('Failed to update deal:', err)
    // Revert on error
    setDeals((prev) =>
     prev.map((d) => (d.id === dealId ? { ...d, stage_id: deal.stage_id } : d))

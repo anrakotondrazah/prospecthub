@@ -123,7 +123,6 @@ export function TemplatesPageClient({
 
    setTemplates((prev) => prev.filter((t) => t.id !== template.id))
   } catch (err: unknown) {
-   console.error('Error deleting template:', err)
    alert('Erreur lors de la suppression')
   } finally {
    setIsDeleting(null)
@@ -155,7 +154,6 @@ export function TemplatesPageClient({
 
    setTemplates((prev) => [data, ...prev])
   } catch (err: unknown) {
-   console.error('Error duplicating template:', err)
    alert('Erreur lors de la duplication')
   }
   setActiveDropdown(null)

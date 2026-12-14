@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { FillButton } from '@/components/ui/buttons'
+import { IOSDatePicker } from '@/components/ui/ios-date-picker'
+import { IOSTimePicker } from '@/components/ui/ios-time-picker'
 import { Loader, ButtonLoader } from '@/components/ui/Loader'
 import { SelectListModal, type ListItem } from '@/components/campaigns'
 import { CampaignPreview } from '@/components/campaigns'
@@ -49,7 +51,7 @@ const STATUS_CONFIG = {
   textClass: 'text-[#4E525A] dark:text-[#8B949E]',
  },
  scheduled: {
-  label: 'Programmee',
+  label: 'Programmée',
   icon: Clock,
   bgClass: 'bg-[#FFF3E0] dark:bg-[#E65100]/10',
   textClass: 'text-[#E65100]',
@@ -61,7 +63,7 @@ const STATUS_CONFIG = {
   textClass: 'text-[#1565C0]',
  },
  sent: {
-  label: 'Envoyee',
+  label: 'Envoyée',
   icon: CheckCircle2,
   bgClass: 'bg-[#E8F5E9] dark:bg-[#147A3A]/10',
   textClass: 'text-[#147A3A]',
@@ -73,7 +75,7 @@ const STATUS_CONFIG = {
   textClass: 'text-[#F9A825]',
  },
  cancelled: {
-  label: 'Annulee',
+  label: 'Annulée',
   icon: XCircle,
   bgClass: 'bg-[#FDE8E5] dark:bg-[#B42318]/10',
   textClass: 'text-[#B42318]',
@@ -149,7 +151,7 @@ export function CampaignDetailClient({
 
    if (updateError) throw updateError
 
-   setSuccessMessage('Campagne enregistree')
+   setSuccessMessage('Campagne enregistrée')
    setTimeout(() => setSuccessMessage(null), 3000)
   } catch {
    setError('Erreur lors de la sauvegarde')
@@ -178,7 +180,7 @@ export function CampaignDetailClient({
 
    if (updateError) throw updateError
 
-   setSuccessMessage('Campagne programmee')
+   setSuccessMessage('Campagne programmée')
    router.refresh()
   } catch {
    setError('Erreur lors de la programmation')
@@ -191,7 +193,7 @@ export function CampaignDetailClient({
  const handleSendNow = useCallback(async () => {
   if (campaign.status !== 'draft' && campaign.status !== 'scheduled') return
   if (!listId) {
-   setError('Veuillez selectionner une liste de destinataires')
+   setError('Veuillez sélectionner une liste de destinataires')
    return
   }
 
@@ -259,7 +261,7 @@ export function CampaignDetailClient({
  const tabs: { id: TabId; label: string; icon: typeof FileText }[] = [
   { id: 'content', label: 'Contenu', icon: FileText },
   { id: 'recipients', label: 'Destinataires', icon: Users },
-  { id: 'settings', label: 'Parametres', icon: Settings },
+  { id: 'settings', label: 'Paramètres', icon: Settings },
  ]
 
  return (
@@ -364,7 +366,7 @@ export function CampaignDetailClient({
        {campaign.scheduled_at && (
         <div className="flex items-center gap-1.5">
          <Calendar className="w-4 h-4" />
-         <span>Programme le {new Date(campaign.scheduled_at).toLocaleDateString('fr-FR', {
+         <span>Programmé le {new Date(campaign.scheduled_at).toLocaleDateString('fr-FR', {
           day: 'numeric',
           month: 'long',
           year: 'numeric',
@@ -492,7 +494,7 @@ export function CampaignDetailClient({
        {/* Preview */}
        <div>
         <CampaignPreview
-         htmlContent={body || '<p style="color: #9BA0A6; text-align: center; padding: 40px;">Apercu vide. Ajoutez du contenu dans l\'editeur.</p>'}
+         htmlContent={body || '<p style="color: #9BA0A6; text-align: center; padding: 40px;">Aperçu vide. Ajoutez du contenu dans l\'éditeur.</p>'}
          subject={subject}
         />
        </div>
@@ -508,13 +510,13 @@ export function CampaignDetailClient({
           Liste de destinataires
          </h3>
          <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mt-1">
-          Selectionnez la liste de contacts a qui envoyer cette campagne
+          Sélectionnez la liste de contacts à qui envoyer cette campagne
          </p>
         </div>
         {canEdit && (
          <FillButton onClick={() => setIsListModalOpen(true)}>
           <Users className="w-4 h-4 mr-2" />
-          {selectedList ? 'Changer la liste' : 'Selectionner une liste'}
+          {selectedList ? 'Changer la liste' : 'Sélectionner une liste'}
          </FillButton>
         )}
        </div>
@@ -547,14 +549,14 @@ export function CampaignDetailClient({
           <Users className="w-8 h-8 text-[#9BA0A6]" />
          </div>
          <h4 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-          Aucune liste selectionnee
+          Aucune liste sélectionnée
          </h4>
          <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-4">
-          Selectionnez une liste pour definir les destinataires de cette campagne
+          Sélectionnez une liste pour définir les destinataires de cette campagne
          </p>
          {canEdit && (
           <FillButton onClick={() => setIsListModalOpen(true)}>
-           Selectionner une liste
+           Sélectionner une liste
           </FillButton>
          )}
         </div>
@@ -568,15 +570,35 @@ export function CampaignDetailClient({
        {/* Scheduled Date */}
        <div>
         <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-         Date et heure d'envoi programmee
+         Date et heure d&apos;envoi programmée
         </label>
-        <input
-         type="datetime-local"
-         value={scheduledAt ? scheduledAt.slice(0, 16) : ''}
-         onChange={(e) => setScheduledAt(e.target.value ? new Date(e.target.value).toISOString() : '')}
-         disabled={!canEdit}
-         className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] disabled:opacity-50 disabled:cursor-not-allowed"
-        />
+        <div className="flex gap-3">
+         <IOSDatePicker
+          value={scheduledAt ? scheduledAt.slice(0, 10) : ''}
+          onChange={(date) => {
+           if (!date) {
+            setScheduledAt('')
+            return
+           }
+           const currentTime = scheduledAt ? scheduledAt.slice(11, 16) : '09:00'
+           setScheduledAt(new Date(`${date}T${currentTime}`).toISOString())
+          }}
+          disabled={!canEdit}
+          placeholder="Sélectionner une date"
+          className="flex-1"
+         />
+         <IOSTimePicker
+          value={scheduledAt ? scheduledAt.slice(11, 16) : ''}
+          onChange={(time) => {
+           if (!scheduledAt) return
+           const currentDate = scheduledAt.slice(0, 10)
+           setScheduledAt(new Date(`${currentDate}T${time}`).toISOString())
+          }}
+          disabled={!canEdit || !scheduledAt}
+          placeholder="Heure"
+          className="w-[140px]"
+         />
+        </div>
         <p className="mt-1.5 text-xs text-[#4E525A] dark:text-[#8B949E]">
          Laissez vide pour envoyer manuellement
         </p>
@@ -589,7 +611,7 @@ export function CampaignDetailClient({
         </h4>
         <dl className="space-y-2 text-sm">
          <div className="flex justify-between">
-          <dt className="text-[#4E525A] dark:text-[#8B949E]">Creee le</dt>
+          <dt className="text-[#4E525A] dark:text-[#8B949E]">Créée le</dt>
           <dd className="text-[#0D0F14] dark:text-[#E6EDF3]">
            {new Date(campaign.created_at).toLocaleDateString('fr-FR', {
             day: 'numeric',
@@ -601,7 +623,7 @@ export function CampaignDetailClient({
           </dd>
          </div>
          <div className="flex justify-between">
-          <dt className="text-[#4E525A] dark:text-[#8B949E]">Modifiee le</dt>
+          <dt className="text-[#4E525A] dark:text-[#8B949E]">Modifiée le</dt>
           <dd className="text-[#0D0F14] dark:text-[#E6EDF3]">
            {new Date(campaign.updated_at).toLocaleDateString('fr-FR', {
             day: 'numeric',
@@ -614,7 +636,7 @@ export function CampaignDetailClient({
          </div>
          {campaign.sent_at && (
           <div className="flex justify-between">
-           <dt className="text-[#4E525A] dark:text-[#8B949E]">Envoyee le</dt>
+           <dt className="text-[#4E525A] dark:text-[#8B949E]">Envoyée le</dt>
            <dd className="text-[#0D0F14] dark:text-[#E6EDF3]">
             {new Date(campaign.sent_at).toLocaleDateString('fr-FR', {
              day: 'numeric',

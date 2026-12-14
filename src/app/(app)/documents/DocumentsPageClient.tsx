@@ -43,7 +43,6 @@ export function DocumentsPageClient({
    window.URL.revokeObjectURL(url)
    window.document.body.removeChild(a)
   } catch (error) {
-   console.error('Error downloading document:', error)
    alert('Erreur lors du telechargement du document')
   }
  }
@@ -67,7 +66,6 @@ export function DocumentsPageClient({
    // Remove from local state
    setDocuments((prev) => prev.filter((doc) => doc.id !== document.id))
   } catch (error) {
-   console.error('Error deleting document:', error)
    alert('Erreur lors de la suppression du document')
   } finally {
    setIsDeleting(null)

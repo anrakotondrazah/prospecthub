@@ -85,7 +85,27 @@ export default async function DealsPage() {
   .eq('organization_id', orgId)
   .order('display_order')
 
- const stages: PipelineStage[] = stagesData && stagesData.length > 0 ? stagesData : DEFAULT_STAGES
+ let stages: PipelineStage[] = stagesData || []
+
+ // Create default stages if none exist for this organization
+ if (stages.length === 0) {
+  const stagesToInsert = DEFAULT_STAGES.map(({ id: _id, ...stage }) => ({
+   ...stage,
+   organization_id: orgId,
+  }))
+
+  const { data: insertedStages, error: insertError } = await supabase
+   .from('pipeline_stages')
+   .insert(stagesToInsert)
+   .select('id, name, code, color, probability, is_won, is_lost, display_order')
+
+  if (!insertError && insertedStages) {
+   stages = insertedStages
+  } else {
+   // Fallback: use default stages (will fail on deal creation but shows UI)
+   stages = DEFAULT_STAGES
+  }
+ }
 
  const { data: deals, error: dealsError } = await supabase
   .from('deals')

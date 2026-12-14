@@ -48,7 +48,6 @@ export function useTemplates(): UseTemplatesReturn {
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(message)
-      console.error('Error fetching templates:', err)
     } finally {
       setIsLoading(false)
     }
@@ -76,7 +75,6 @@ export function useTemplates(): UseTemplatesReturn {
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(message)
-      console.error('Error creating template:', err)
       return null
     }
   }, [])
@@ -105,7 +103,6 @@ export function useTemplates(): UseTemplatesReturn {
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(message)
-      console.error('Error updating template:', err)
       return null
     }
   }, [])
@@ -130,7 +127,6 @@ export function useTemplates(): UseTemplatesReturn {
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue'
       setError(message)
-      console.error('Error deleting template:', err)
       return false
     }
   }, [])
@@ -159,7 +155,6 @@ export function useTemplates(): UseTemplatesReturn {
         )
       }
     } catch (err: unknown) {
-      console.error('Error recording template usage:', err)
     }
   }, [])
 

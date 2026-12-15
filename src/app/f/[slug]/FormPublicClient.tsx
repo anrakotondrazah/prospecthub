@@ -3,6 +3,9 @@
 import { useState } from 'react'
 import { Loader2, CheckCircle2 } from 'lucide-react'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
+import { IOSDatePicker } from '@/components/ui/ios-date-picker'
+import { ModernStepper } from '@/components/ui/modern-stepper'
 import type { FormRow, FormField, FormSettings } from '@/types/database'
 
 interface FormPublicClientProps {
@@ -153,25 +156,20 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
    case 'select':
     return (
      <div key={field.name} className="mb-4">
-      <label htmlFor={field.name} className={labelClasses}>
+      <span className={labelClasses}>
        {field.label}
        {field.required && <span className="text-[#B42318] ml-1">*</span>}
-      </label>
-      <select
-       id={field.name}
-       name={field.name}
+      </span>
+      <ModernSelect
        value={(formData[field.name] as string) || ''}
-       onChange={(e) => handleInputChange(field.name, e.target.value)}
-       required={field.required}
-       className={baseInputClasses}
-      >
-       <option value="">Selectionnez une option</option>
-       {field.options?.map((option) => (
-        <option key={option} value={option}>
-         {option}
-        </option>
-       ))}
-      </select>
+       onChange={(value) => handleInputChange(field.name, value)}
+       options={[
+        { value: '', label: 'Selectionnez une option' },
+        ...(field.options?.map((option) => ({ value: option, label: option })) || [])
+       ]}
+       placeholder="Selectionnez une option"
+       ariaLabel={field.label}
+      />
      </div>
     )
 
@@ -214,21 +212,74 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
        {field.required && <span className="text-[#B42318] ml-1">*</span>}
       </legend>
       <div className="space-y-2">
-       {field.options?.map((option) => (
-        <label key={option} className="flex items-center space-x-2 cursor-pointer">
-         <input
-          type="radio"
-          name={field.name}
-          value={option}
-          checked={(formData[field.name] as string) === option}
-          onChange={(e) => handleInputChange(field.name, e.target.value)}
-          className="w-4 h-4 text-[#0066FF] border-[#E2E4E6] focus:ring-[#0066FF]"
-         />
-         <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{option}</span>
-        </label>
-       ))}
+       {field.options?.map((option, optionIndex) => {
+        const fieldIndex = fields.indexOf(field)
+        const radioId = `radio-${fieldIndex}-option-${optionIndex}`
+        const isSelected = (formData[field.name] as string) === option
+        return (
+         <label
+          key={option}
+          htmlFor={radioId}
+          className="flex items-center gap-3 cursor-pointer group"
+         >
+          <div className="relative flex items-center justify-center">
+           <input
+            type="radio"
+            id={radioId}
+            name={field.name}
+            value={option}
+            checked={isSelected}
+            onChange={(e) => handleInputChange(field.name, e.target.value)}
+            className="sr-only peer"
+           />
+           <div
+            className={`
+             w-[18px] h-[18px] rounded-full border-2 transition-all duration-200
+             ${isSelected
+              ? 'border-[#7C3AED] bg-[#7C3AED]'
+              : 'border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] group-hover:border-[#7C3AED]/50'
+             }
+             peer-focus-visible:ring-2 peer-focus-visible:ring-[#7C3AED]/30 peer-focus-visible:ring-offset-2
+            `}
+           >
+            {isSelected && (
+             <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-2 h-2 rounded-full bg-white" />
+             </div>
+            )}
+           </div>
+          </div>
+          <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{option}</span>
+         </label>
+        )
+       })}
       </div>
      </fieldset>
+    )
+
+   case 'date':
+    return (
+     <div key={field.name} className="mb-4">
+      <IOSDatePicker
+       value={(formData[field.name] as string) || ''}
+       onChange={(value) => handleInputChange(field.name, value)}
+       label={`${field.label}${field.required ? ' *' : ''}`}
+       placeholder={field.placeholder || 'Selectionnez une date'}
+      />
+     </div>
+    )
+
+   case 'number':
+    return (
+     <div key={field.name} className="mb-4">
+      <ModernStepper
+       value={parseInt((formData[field.name] as string) || '0', 10)}
+       onChange={(value) => handleInputChange(field.name, String(value))}
+       min={0}
+       label={`${field.label}${field.required ? ' *' : ''}`}
+       ariaLabel={field.label}
+      />
+     </div>
     )
 
    default:

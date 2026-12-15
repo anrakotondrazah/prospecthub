@@ -177,9 +177,60 @@ export async function POST(request: Request) {
       successCount += data?.length || 0
     }
 
+    // Auto-create companies from imported leads (HubSpot pattern)
+    const uniqueCompanies = new Map<string, { name: string; siret?: string; city?: string; postal_code?: string }>()
+    for (const lead of validLeads) {
+      if (lead.company_name) {
+        const key = lead.company_name.toLowerCase().trim()
+        if (!uniqueCompanies.has(key)) {
+          uniqueCompanies.set(key, {
+            name: lead.company_name.trim(),
+            siret: lead.company_siret,
+            city: lead.address_city,
+            postal_code: lead.address_postal_code,
+          })
+        }
+      }
+    }
+
+    let companiesCreated = 0
+    if (uniqueCompanies.size > 0) {
+      const companiesToInsert = Array.from(uniqueCompanies.values()).map(c => ({
+        organization_id: orgId,
+        name: c.name,
+        siret: c.siret || null,
+        address_city: c.city || null,
+        address_postal_code: c.postal_code || null,
+        type: 'prospect' as const,
+        address_country: 'FR',
+      }))
+
+      // Upsert companies (avoid duplicates by name within org)
+      for (const company of companiesToInsert) {
+        const { data: existing } = await supabase
+          .from('companies')
+          .select('id')
+          .eq('organization_id', orgId)
+          .ilike('name', company.name)
+          .limit(1)
+          .single()
+
+        if (!existing) {
+          const { error: companyError } = await supabase
+            .from('companies')
+            .insert(company)
+
+          if (!companyError) {
+            companiesCreated++
+          }
+        }
+      }
+    }
+
     return NextResponse.json({
       success: true,
       imported: successCount,
+      companiesCreated,
       errors: errors.length + insertErrors.length,
       details: {
         validation_errors: errors,

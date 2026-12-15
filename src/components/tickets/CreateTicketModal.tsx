@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { FillButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 import type { TicketData } from './TicketCard'
 
 interface CreateTicketModalProps {
@@ -200,20 +201,17 @@ export function CreateTicketModal({
       <label htmlFor="ticket-category" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
        Catégorie
       </label>
-      <select
-       id="ticket-category"
+      <ModernSelect
        value={category}
-       onChange={(e) => setCategory(e.target.value)}
-       className="w-full px-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+       onChange={(v) => setCategory(v)}
+       options={categories.map((cat) => ({
+        value: cat,
+        label: cat
+       }))}
+       placeholder="Sélectionner une catégorie"
        disabled={isLoading}
-      >
-       <option value="">Selectionner une catégorie</option>
-       {categories.map((cat) => (
-        <option key={cat} value={cat}>
-         {cat}
-        </option>
-       ))}
-      </select>
+       ariaLabel="Catégorie du ticket"
+      />
      </div>
 
      {/* Actions */}

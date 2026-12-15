@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface Dashboard {
  id: string
@@ -124,16 +125,15 @@ export default function DashboardsSettingsPage() {
        <label htmlFor="defaultDashboard" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Dashboard d'accueil
        </label>
-       <select
-        id="defaultDashboard"
-        value={defaultDashboard}
-        onChange={(e) => setDefaultDashboard(e.target.value)}
-        className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-       >
-        {dashboards.map(d => (
-         <option key={d.id} value={d.id}>{d.name}</option>
-        ))}
-       </select>
+       <div className="max-w-xs">
+        <ModernSelect
+         value={defaultDashboard}
+         onChange={(v) => setDefaultDashboard(v)}
+         options={dashboards.map(d => ({ value: d.id, label: d.name }))}
+         placeholder="Choisir un dashboard"
+         ariaLabel="Dashboard d'accueil"
+        />
+       </div>
       </div>
 
       <div className="flex items-center justify-between py-3 border-t border-[#E2E4E6] dark:border-[#30363D]">
@@ -161,17 +161,20 @@ export default function DashboardsSettingsPage() {
         <label htmlFor="refreshInterval" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
          Intervalle de rafraichissement
         </label>
-        <select
-         id="refreshInterval"
-         value={refreshInterval}
-         onChange={(e) => setRefreshInterval(e.target.value)}
-         className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-        >
-         <option value="1">1 minute</option>
-         <option value="5">5 minutes</option>
-         <option value="15">15 minutes</option>
-         <option value="30">30 minutes</option>
-        </select>
+        <div className="max-w-xs">
+         <ModernSelect
+          value={refreshInterval}
+          onChange={(v) => setRefreshInterval(v)}
+          options={[
+           { value: '1', label: '1 minute' },
+           { value: '5', label: '5 minutes' },
+           { value: '15', label: '15 minutes' },
+           { value: '30', label: '30 minutes' },
+          ]}
+          placeholder="Choisir un intervalle"
+          ariaLabel="Intervalle de rafraichissement"
+         />
+        </div>
        </div>
       )}
      </div>

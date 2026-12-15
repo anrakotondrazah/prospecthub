@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import { ModernStepper } from '@/components/ui/modern-stepper'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 export type QuoteLine = {
  id?: number
@@ -136,34 +138,30 @@ export function QuoteLineItem({
     </div>
 
     {/* Quantity */}
-    <div className="w-24">
+    <div className="w-32">
      <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">Quantite</label>
-     <input
-      type="number"
+     <ModernStepper
       value={line.quantity}
-      onChange={(e) => handleChange('quantity', parseFloat(e.target.value) || 0)}
-      min="0"
-      step="0.01"
+      onChange={(v) => handleChange('quantity', v)}
+      min={1}
+      max={9999}
+      step={1}
       disabled={disabled}
-      className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm text-right focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
      />
     </div>
 
     {/* Unit price */}
-    <div className="w-28">
+    <div className="w-36">
      <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">Prix unitaire</label>
-     <div className="relative">
-      <input
-       type="number"
-       value={line.unit_price}
-       onChange={(e) => handleChange('unit_price', parseFloat(e.target.value) || 0)}
-       min="0"
-       step="0.01"
-       disabled={disabled}
-       className="w-full px-3 py-2 pr-7 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm text-right focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
-      />
-      <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#9BA0A6]">EUR</span>
-     </div>
+     <ModernStepper
+      value={line.unit_price}
+      onChange={(v) => handleChange('unit_price', v)}
+      min={0}
+      max={999999}
+      step={10}
+      currency
+      disabled={disabled}
+     />
     </div>
 
     {/* Total */}
@@ -225,57 +223,60 @@ export function QuoteLineItem({
      </div>
      <div>
       <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">Unite</label>
-      <select
+      <ModernSelect
        value={line.unit}
-       onChange={(e) => handleChange('unit', e.target.value)}
+       onChange={(v) => handleChange('unit', v)}
        disabled={disabled}
-       className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
-      >
-       <option value="unit">Unite</option>
-       <option value="hour">Heure</option>
-       <option value="day">Jour</option>
-       <option value="month">Mois</option>
-       <option value="year">Annee</option>
-       <option value="kg">Kg</option>
-       <option value="m2">m2</option>
-      </select>
+       options={[
+        { value: 'unit', label: 'Unite' },
+        { value: 'hour', label: 'Heure' },
+        { value: 'day', label: 'Jour' },
+        { value: 'month', label: 'Mois' },
+        { value: 'year', label: 'Annee' },
+        { value: 'kg', label: 'Kg' },
+        { value: 'm2', label: 'm2' },
+       ]}
+       ariaLabel="Unite"
+      />
      </div>
      <div>
       <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">Remise</label>
-      <div className="flex gap-2">
-       <input
-        type="number"
-        value={line.discount_value}
-        onChange={(e) => handleChange('discount_value', parseFloat(e.target.value) || 0)}
-        min="0"
-        step="0.01"
-        disabled={disabled}
-        className="flex-1 px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm text-right focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
-       />
-       <select
+      <div className="flex gap-2 items-center">
+       <div className="flex-1">
+        <ModernStepper
+         value={line.discount_value}
+         onChange={(v) => handleChange('discount_value', v)}
+         min={0}
+         step={1}
+         disabled={disabled}
+        />
+       </div>
+       <ModernSelect
         value={line.discount_type}
-        onChange={(e) => handleChange('discount_type', e.target.value)}
+        onChange={(v) => handleChange('discount_type', v)}
         disabled={disabled}
-        className="w-16 px-2 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
-       >
-        <option value="percentage">%</option>
-        <option value="fixed">EUR</option>
-       </select>
+        options={[
+         { value: 'percentage', label: '%' },
+         { value: 'fixed', label: 'EUR' },
+        ]}
+        ariaLabel="Type de remise"
+       />
       </div>
      </div>
      <div>
       <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">TVA (%)</label>
-      <select
-       value={line.tax_rate}
-       onChange={(e) => handleChange('tax_rate', parseFloat(e.target.value))}
+      <ModernSelect
+       value={String(line.tax_rate)}
+       onChange={(v) => handleChange('tax_rate', parseFloat(v))}
        disabled={disabled}
-       className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
-      >
-       <option value="0">0%</option>
-       <option value="5.5">5.5%</option>
-       <option value="10">10%</option>
-       <option value="20">20%</option>
-      </select>
+       options={[
+        { value: '0', label: '0%' },
+        { value: '5.5', label: '5.5%' },
+        { value: '10', label: '10%' },
+        { value: '20', label: '20%' },
+       ]}
+       ariaLabel="Taux de TVA"
+      />
      </div>
     </div>
    )}

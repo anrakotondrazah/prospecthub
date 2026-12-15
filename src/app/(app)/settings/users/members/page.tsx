@@ -1,14 +1,14 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { FillButton } from '@/components/ui/buttons'
 import { SmartAvatar } from '@/components/ui/SmartAvatar'
+import { ModernSelect } from '@/components/ui/modern-select'
 import {
  UserPlus,
  MoreHorizontal,
  Search,
- ChevronDown,
  Shield,
  UserX,
  Trash2,
@@ -172,35 +172,27 @@ export default function MembersPage() {
      </div>
 
      {/* Role filter */}
-     <div className="relative">
-      <select
-       value={roleFilter}
-       onChange={(e) => setRoleFilter(e.target.value)}
-       className="h-10 pl-3 pr-8 appearance-none border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] cursor-pointer"
-      >
-       <option value="all">Tous les rôles</option>
-       {uniqueRoles.map((role) => (
-        <option key={role} value={role}>
-         {role}
-        </option>
-       ))}
-      </select>
-      <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9BA0A6] pointer-events-none" aria-hidden="true" />
-     </div>
+     <ModernSelect
+      value={roleFilter}
+      onChange={(v) => setRoleFilter(v)}
+      options={[
+       { value: 'all', label: 'Tous les rôles' },
+       ...uniqueRoles.map((role) => ({ value: role, label: role })),
+      ]}
+      ariaLabel="Filtrer par rôle"
+     />
 
      {/* Status filter */}
-     <div className="relative">
-      <select
-       value={statusFilter}
-       onChange={(e) => setStatusFilter(e.target.value)}
-       className="h-10 pl-3 pr-8 appearance-none border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] cursor-pointer"
-      >
-       <option value="all">Tous les statuts</option>
-       <option value="active">Actif</option>
-       <option value="inactive">Inactif</option>
-      </select>
-      <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9BA0A6] pointer-events-none" aria-hidden="true" />
-     </div>
+     <ModernSelect
+      value={statusFilter}
+      onChange={(v) => setStatusFilter(v)}
+      options={[
+       { value: 'all', label: 'Tous les statuts' },
+       { value: 'active', label: 'Actif' },
+       { value: 'inactive', label: 'Inactif' },
+      ]}
+      ariaLabel="Filtrer par statut"
+     />
     </div>
 
     {/* Members List */}
@@ -435,21 +427,18 @@ function InviteMemberModal({ onClose, onSuccess }: InviteMemberModalProps) {
       >
        Rôle
       </label>
-      <div className="relative">
-       <select
-        id="invite-role"
-        value={role}
-        onChange={(e) => setRole(e.target.value)}
-        disabled={isSubmitting}
-        className="w-full h-10 pl-3 pr-8 appearance-none border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-       >
-        <option value="viewer">Viewer</option>
-        <option value="sales">Sales</option>
-        <option value="manager">Manager</option>
-        <option value="admin">Admin</option>
-       </select>
-       <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9BA0A6] pointer-events-none" aria-hidden="true" />
-      </div>
+      <ModernSelect
+       value={role}
+       onChange={(v) => setRole(v)}
+       disabled={isSubmitting}
+       options={[
+        { value: 'viewer', label: 'Viewer' },
+        { value: 'sales', label: 'Sales' },
+        { value: 'manager', label: 'Manager' },
+        { value: 'admin', label: 'Admin' },
+       ]}
+       ariaLabel="Choisir un rôle"
+      />
      </div>
 
      <div className="flex justify-end gap-3 pt-4">

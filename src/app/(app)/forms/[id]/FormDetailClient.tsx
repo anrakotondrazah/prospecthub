@@ -3,6 +3,7 @@
 import { useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { FillButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 import { ChevronLeft, FileEdit, CheckCircle2, Settings, List, Eye, Save, Trash2, Plus } from 'lucide-react'
 import type { FormRow, FormField, FormSettings } from '@/types/database'
 
@@ -315,26 +316,27 @@ export function FormDetailClient({
                disabled={isSaving}
                className="font-medium text-[#0D0F14] dark:text-[#E6EDF3] bg-transparent border-none focus:outline-none w-full disabled:opacity-50"
               />
-              <select
+              <ModernSelect
                value={field.type}
-               onChange={(e) =>
+               onChange={(v) =>
                 handleUpdateField(field.name, {
-                 type: e.target.value as FormField['type'],
+                 type: v as FormField['type'],
                 })
                }
                disabled={isSaving}
-               className="text-xs text-[#4E525A] dark:text-[#8B949E] bg-transparent border-none focus:outline-none mt-1 disabled:opacity-50"
-              >
-               <option value="text">Texte</option>
-               <option value="email">Email</option>
-               <option value="tel">Téléphone</option>
-               <option value="textarea">Zone de texte</option>
-               <option value="select">Liste déroulante</option>
-               <option value="checkbox">Case à cocher</option>
-               <option value="radio">Bouton radio</option>
-               <option value="date">Date</option>
-               <option value="number">Nombre</option>
-              </select>
+               options={[
+                { value: 'text', label: 'Texte' },
+                { value: 'email', label: 'Email' },
+                { value: 'tel', label: 'Téléphone' },
+                { value: 'textarea', label: 'Zone de texte' },
+                { value: 'select', label: 'Liste déroulante' },
+                { value: 'checkbox', label: 'Case à cocher' },
+                { value: 'radio', label: 'Bouton radio' },
+                { value: 'date', label: 'Date' },
+                { value: 'number', label: 'Nombre' },
+               ]}
+               ariaLabel="Type de champ"
+              />
              </div>
              <button
               onClick={() => handleRemoveField(field.name)}
@@ -381,17 +383,16 @@ export function FormDetailClient({
               className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] resize-none"
              />
             ) : field.type === 'select' ? (
-             <select
-              required={field.required}
-              className="w-full px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
-             >
-              <option value="">Sélectionner...</option>
-              {field.options?.map((opt: string, i: number) => (
-               <option key={i} value={opt}>
-                {opt}
-               </option>
-              ))}
-             </select>
+             <ModernSelect
+              value=""
+              onChange={() => {}}
+              options={[
+               { value: '', label: 'Sélectionner...' },
+               ...(field.options?.map((opt: string) => ({ value: opt, label: opt })) || []),
+              ]}
+              placeholder="Sélectionner..."
+              ariaLabel={field.label}
+             />
             ) : (
              <input
               type={field.type}

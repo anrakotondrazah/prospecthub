@@ -3,11 +3,11 @@
 import { useState, useEffect, useRef } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { FillButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 import {
  Users,
  Plus,
  AlertCircle,
- ChevronDown,
 } from 'lucide-react'
 
 // Types matching API response
@@ -324,28 +324,26 @@ function CreateTeamModal({ onClose, onSuccess }: CreateTeamModalProps) {
       >
        Région (optionnel)
       </label>
-      <div className="relative">
-       <select
-        id="team-region"
-        value={region}
-        onChange={(e) => setRegion(e.target.value)}
-        disabled={isSubmitting}
-        className="w-full h-10 pl-3 pr-8 appearance-none border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-       >
-        <option value="">Toutes régions</option>
-        <option value="ile-de-france">Ile-de-France</option>
-        <option value="auvergne-rhone-alpes">Auvergne-Rhone-Alpes</option>
-        <option value="provence-alpes-cote-azur">Provence-Alpes-Cote d&apos;Azur</option>
-        <option value="occitanie">Occitanie</option>
-        <option value="nouvelle-aquitaine">Nouvelle-Aquitaine</option>
-        <option value="bretagne">Bretagne</option>
-        <option value="hauts-de-france">Hauts-de-France</option>
-        <option value="grand-est">Grand Est</option>
-        <option value="pays-de-la-loire">Pays de la Loire</option>
-        <option value="normandie">Normandie</option>
-       </select>
-       <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9BA0A6] pointer-events-none" aria-hidden="true" />
-      </div>
+      <ModernSelect
+       value={region}
+       onChange={(v) => setRegion(v)}
+       disabled={isSubmitting}
+       placeholder="Toutes régions"
+       options={[
+        { value: '', label: 'Toutes régions' },
+        { value: 'ile-de-france', label: 'Ile-de-France' },
+        { value: 'auvergne-rhone-alpes', label: 'Auvergne-Rhône-Alpes' },
+        { value: 'provence-alpes-cote-azur', label: "Provence-Alpes-Côte d'Azur" },
+        { value: 'occitanie', label: 'Occitanie' },
+        { value: 'nouvelle-aquitaine', label: 'Nouvelle-Aquitaine' },
+        { value: 'bretagne', label: 'Bretagne' },
+        { value: 'hauts-de-france', label: 'Hauts-de-France' },
+        { value: 'grand-est', label: 'Grand Est' },
+        { value: 'pays-de-la-loire', label: 'Pays de la Loire' },
+        { value: 'normandie', label: 'Normandie' },
+       ]}
+       ariaLabel="Choisir une région"
+      />
      </div>
 
      <div className="flex justify-end gap-3 pt-4">

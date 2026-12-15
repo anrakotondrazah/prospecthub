@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import { IOSDatePicker } from '@/components/ui/ios-date-picker'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface TaskData {
  id: number
@@ -273,15 +274,16 @@ export function TaskDetailClient({ task, organizationId, userId }: TaskDetailCli
      <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
       Statut
      </label>
-     <select
+     <ModernSelect
       value={status}
-      onChange={(e) => setStatus(e.target.value as typeof status)}
-      className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF]"
-     >
-      <option value="pending">À faire</option>
-      <option value="in_progress">En cours</option>
-      <option value="completed">Terminé</option>
-     </select>
+      onChange={(v) => setStatus(v as typeof status)}
+      options={[
+       { value: 'pending', label: 'À faire' },
+       { value: 'in_progress', label: 'En cours' },
+       { value: 'completed', label: 'Terminé' },
+      ]}
+      ariaLabel="Statut de la tâche"
+     />
     </div>
 
     {/* Priority */}
@@ -289,15 +291,16 @@ export function TaskDetailClient({ task, organizationId, userId }: TaskDetailCli
      <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
       Priorité
      </label>
-     <select
+     <ModernSelect
       value={priority}
-      onChange={(e) => setPriority(e.target.value as typeof priority)}
-      className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/20 focus:border-[#0066FF]"
-     >
-      <option value="low">Faible</option>
-      <option value="medium">Moyenne</option>
-      <option value="high">Haute</option>
-     </select>
+      onChange={(v) => setPriority(v as typeof priority)}
+      options={[
+       { value: 'low', label: 'Faible' },
+       { value: 'medium', label: 'Moyenne' },
+       { value: 'high', label: 'Haute' },
+      ]}
+      ariaLabel="Priorité de la tâche"
+     />
     </div>
 
     {/* Due Date */}

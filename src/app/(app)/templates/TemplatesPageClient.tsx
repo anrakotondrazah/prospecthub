@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import { createClient } from '@/lib/supabase/client'
 import type { MessageTemplate } from '@/components/templates'
 import { FillButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 // Lazy load heavy modal (345 lines) - only loads when user clicks "Create Template"
 const CreateTemplateModal = dynamic(
@@ -234,21 +235,15 @@ export function TemplatesPageClient({
 
     {/* Category filter */}
     {templateCategories.length > 0 && (
-     <div className="relative">
-      <select
-       value={filterCategory}
-       onChange={(e) => setFilterCategory(e.target.value)}
-       className="appearance-none pl-9 pr-8 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-white/[0.08] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 cursor-pointer"
-      >
-       <option value="all">Toutes categories</option>
-       {templateCategories.map((cat) => (
-        <option key={cat} value={cat as string}>
-         {cat}
-        </option>
-       ))}
-      </select>
-      <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9BA0A6] dark:text-[#8B949E] pointer-events-none" />
-     </div>
+     <ModernSelect
+      value={filterCategory}
+      onChange={(v) => setFilterCategory(v)}
+      options={[
+       { value: 'all', label: 'Toutes categories' },
+       ...templateCategories.map((cat) => ({ value: cat as string, label: cat as string })),
+      ]}
+      ariaLabel="Filtrer par categorie"
+     />
     )}
    </div>
 

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 import { ThemeSettings } from '../../ThemeSettings'
 import { TextSizeSelector, FontPicker } from '@/components/settings'
 
@@ -170,18 +171,13 @@ export default function PreferencesPage() {
        >
         Langue
        </label>
-       <select
-        id="language"
+       <ModernSelect
         value={form.language}
-        onChange={(e) => setForm((prev) => ({ ...prev, language: e.target.value as Language }))}
-        className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors cursor-pointer"
-       >
-        {languageOptions.map((option) => (
-         <option key={option.value} value={option.value}>
-          {option.label}
-         </option>
-        ))}
-       </select>
+        onChange={(v) => setForm((prev) => ({ ...prev, language: v as Language }))}
+        options={languageOptions}
+        placeholder="Sélectionner une langue"
+        ariaLabel="Langue"
+       />
       </div>
 
       <div>
@@ -191,18 +187,13 @@ export default function PreferencesPage() {
        >
         Page d'accueil
        </label>
-       <select
-        id="homePage"
+       <ModernSelect
         value={form.homePage}
-        onChange={(e) => setForm((prev) => ({ ...prev, homePage: e.target.value as HomePage }))}
-        className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors cursor-pointer"
-       >
-        {homePageOptions.map((option) => (
-         <option key={option.value} value={option.value}>
-          {option.label}
-         </option>
-        ))}
-       </select>
+        onChange={(v) => setForm((prev) => ({ ...prev, homePage: v as HomePage }))}
+        options={homePageOptions}
+        placeholder="Sélectionner une page"
+        ariaLabel="Page d'accueil"
+       />
        <p className="mt-1 text-xs text-[#9BA0A6] dark:text-[#8B949E]">
         Page affichée après connexion
        </p>

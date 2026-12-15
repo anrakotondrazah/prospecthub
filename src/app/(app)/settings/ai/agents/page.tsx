@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react'
 const STORAGE_KEY = 'prospecthub_ai_agents_settings'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface Agent {
  id: string
@@ -167,33 +168,39 @@ export default function AgentsPage() {
        <label htmlFor="tone" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Ton de communication
        </label>
-       <select
-        id="tone"
-        value={tone}
-        onChange={(e) => setTone(e.target.value)}
-        className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-       >
-        <option value="formal">Formel</option>
-        <option value="casual">Decontracte</option>
-        <option value="professional">Professionnel</option>
-       </select>
+       <div className="max-w-xs">
+        <ModernSelect
+         value={tone}
+         onChange={(v) => setTone(v)}
+         options={[
+          { value: 'formal', label: 'Formel' },
+          { value: 'casual', label: 'Decontracte' },
+          { value: 'professional', label: 'Professionnel' },
+         ]}
+         placeholder="Choisir un ton"
+         ariaLabel="Ton de communication"
+        />
+       </div>
       </div>
 
       <div>
        <label htmlFor="language" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Langue par defaut
        </label>
-       <select
-        id="language"
-        value={language}
-        onChange={(e) => setLanguage(e.target.value)}
-        className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-       >
-        <option value="fr">Francais</option>
-        <option value="en">Anglais</option>
-        <option value="es">Espagnol</option>
-        <option value="de">Allemand</option>
-       </select>
+       <div className="max-w-xs">
+        <ModernSelect
+         value={language}
+         onChange={(v) => setLanguage(v)}
+         options={[
+          { value: 'fr', label: 'Francais' },
+          { value: 'en', label: 'Anglais' },
+          { value: 'es', label: 'Espagnol' },
+          { value: 'de', label: 'Allemand' },
+         ]}
+         placeholder="Choisir une langue"
+         ariaLabel="Langue par defaut"
+        />
+       </div>
       </div>
 
       <div className="flex items-center justify-between py-3 border-t border-[#E2E4E6] dark:border-[#30363D]">

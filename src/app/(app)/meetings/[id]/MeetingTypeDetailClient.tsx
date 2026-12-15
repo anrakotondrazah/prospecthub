@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
+import { ModernStepper } from '@/components/ui/modern-stepper'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface MeetingType {
  id: string
@@ -217,19 +219,16 @@ export function MeetingTypeDetailClient({
 
     {/* Duration */}
     <div>
-     <label htmlFor="meeting-duration" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
+     <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
       Durée (minutes) *
      </label>
-     <input
-      id="meeting-duration"
-      type="number"
+     <ModernStepper
       value={duration}
-      onChange={(e) => setDuration(parseInt(e.target.value, 10))}
+      onChange={(v) => setDuration(v)}
       min={5}
       max={480}
       step={5}
-      className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
-      required
+      ariaLabel="Duree du meeting"
      />
     </div>
 
@@ -252,17 +251,17 @@ export function MeetingTypeDetailClient({
      <label htmlFor="meeting-location-type" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
       Type de lieu
      </label>
-     <select
-      id="meeting-location-type"
+     <ModernSelect
       value={locationType}
-      onChange={(e) => setLocationType(e.target.value)}
-      className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
-     >
-      <option value="video">Visioconférence</option>
-      <option value="phone">Téléphone</option>
-      <option value="in_person">En personne</option>
-      <option value="custom">Autre</option>
-     </select>
+      onChange={(v) => setLocationType(v)}
+      options={[
+       { value: 'video', label: 'Visioconférence' },
+       { value: 'phone', label: 'Téléphone' },
+       { value: 'in_person', label: 'En personne' },
+       { value: 'custom', label: 'Autre' },
+      ]}
+      ariaLabel="Type de lieu"
+     />
     </div>
 
     {/* Location Details */}

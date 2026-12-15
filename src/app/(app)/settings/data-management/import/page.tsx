@@ -3,6 +3,7 @@
 import { useState, useCallback } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 import { Upload, FileSpreadsheet, ChevronRight, Check, AlertCircle, Clock, X } from 'lucide-react'
 
 type ImportStep = 'upload' | 'mapping' | 'validation' | 'import'
@@ -165,15 +166,16 @@ export default function ImportPage() {
         <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
          Type de données
         </label>
-        <select
+        <ModernSelect
          value={importType}
-         onChange={(e) => setImportType(e.target.value as typeof importType)}
-         className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-        >
-         <option value="contacts">Contacts</option>
-         <option value="companies">Entreprises</option>
-         <option value="deals">Deals</option>
-        </select>
+         onChange={(v) => setImportType(v as typeof importType)}
+         options={[
+          { value: 'contacts', label: 'Contacts' },
+          { value: 'companies', label: 'Entreprises' },
+          { value: 'deals', label: 'Deals' },
+         ]}
+         placeholder="Type de donnees"
+        />
        </div>
 
        <div
@@ -286,16 +288,12 @@ export default function ImportPage() {
             <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{mapping.sourceColumn}</span>
            </div>
            <ChevronRight className="w-4 h-4 text-[#9BA0A6]" />
-           <select
+           <ModernSelect
             value={mapping.targetProperty}
-            onChange={(e) => handleMappingChange(index, e.target.value)}
-            className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-           >
-            <option value="">-- Selectionner --</option>
-            {AVAILABLE_PROPERTIES[importType].map((prop) => (
-             <option key={prop} value={prop}>{prop}</option>
-            ))}
-           </select>
+            onChange={(v) => handleMappingChange(index, v)}
+            options={AVAILABLE_PROPERTIES[importType].map((prop) => ({ value: prop, label: prop }))}
+            placeholder="-- Selectionner --"
+           />
           </div>
          ))}
         </div>

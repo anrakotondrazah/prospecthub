@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import type { ActivityType } from '@/hooks/useActivities'
+import { ModernStepper } from '@/components/ui/modern-stepper'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface ActivityFormProps {
  activityType: ActivityType
@@ -114,37 +116,32 @@ export function ActivityForm({
       <label htmlFor="activity-outcome" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
        Résultat de l'appel
       </label>
-      <select
-       id="activity-outcome"
+      <ModernSelect
        value={outcome}
-       onChange={(e) => setOutcome(e.target.value)}
-       className="w-full px-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+       onChange={(v) => setOutcome(v)}
+       options={CALL_OUTCOMES.map((o) => ({
+        value: o.value,
+        label: o.label
+       }))}
+       placeholder="Sélectionnez un résultat"
        disabled={isLoading}
-      >
-       <option value="">Sélectionnez un résultat</option>
-       {CALL_OUTCOMES.map((o) => (
-        <option key={o.value} value={o.value}>
-         {o.label}
-        </option>
-       ))}
-      </select>
+       ariaLabel="Résultat de l'appel"
+      />
      </div>
 
      {/* Duration */}
      <div>
-      <label htmlFor="activity-duration" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+      <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
        Duree (minutes)
       </label>
-      <input
-       id="activity-duration"
-       type="number"
-       min="1"
-       max="480"
-       value={duration}
-       onChange={(e) => setDuration(e.target.value)}
-       placeholder="5"
-       className="w-full px-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+      <ModernStepper
+       value={duration ? parseInt(duration, 10) : 0}
+       onChange={(v) => setDuration(String(v))}
+       min={1}
+       max={480}
+       step={5}
        disabled={isLoading}
+       ariaLabel="Duree en minutes"
       />
      </div>
     </>

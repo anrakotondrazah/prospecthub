@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Coins, RefreshCw } from 'lucide-react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 const CURRENCIES = [
  { code: 'EUR', name: 'Euro', symbol: 'E' },
@@ -131,25 +132,19 @@ export default function CurrencyPage() {
       >
        Devise par défaut
       </label>
-      <select
-       id="primaryCurrency"
+      <ModernSelect
        value={form.primaryCurrency}
-       onChange={(e) => {
-        const newPrimary = e.target.value
+       onChange={(newPrimary) => {
         setForm((prev) => ({
          ...prev,
          primaryCurrency: newPrimary,
          secondaryCurrencies: prev.secondaryCurrencies.filter((c) => c !== newPrimary),
         }))
        }}
-       className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
-      >
-       {CURRENCIES.map((c) => (
-        <option key={c.code} value={c.code}>
-         {c.code} - {c.name}
-        </option>
-       ))}
-      </select>
+       options={CURRENCIES.map((c) => ({ value: c.code, label: `${c.code} - ${c.name}` }))}
+       placeholder="Sélectionner une devise"
+       ariaLabel="Devise par défaut"
+      />
       <p className="mt-1 text-sm text-[#9BA0A6] dark:text-[#8B949E]">
        Devise utilisée par défaut pour les devis et factures
       </p>
@@ -260,18 +255,13 @@ export default function CurrencyPage() {
       >
        Format des montants
       </label>
-      <select
-       id="displayFormat"
+      <ModernSelect
        value={form.displayFormat}
-       onChange={(e) => setForm((prev) => ({ ...prev, displayFormat: e.target.value }))}
-       className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
-      >
-       {DISPLAY_FORMATS.map((f) => (
-        <option key={f.value} value={f.value}>
-         {f.label}
-        </option>
-       ))}
-      </select>
+       onChange={(v) => setForm((prev) => ({ ...prev, displayFormat: v }))}
+       options={DISPLAY_FORMATS}
+       placeholder="Sélectionner un format"
+       ariaLabel="Format des montants"
+      />
 
       <div className="mt-4 p-4 rounded-[14px] bg-[#F5F6F8] dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D]">
        <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E] mb-2">Apercu:</p>

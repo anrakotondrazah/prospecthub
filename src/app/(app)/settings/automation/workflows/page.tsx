@@ -3,6 +3,7 @@
 // TODO: Scoper STORAGE_KEY par userId pour isolation multi-comptes
 
 import { useState } from 'react'
+import { ModernStepper } from '@/components/ui/modern-stepper'
 
 const STORAGE_KEY = 'prospecthub_workflows_settings'
 
@@ -306,13 +307,13 @@ export default function WorkflowsSettingsPage() {
        <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Limite d&apos;executions par heure
        </label>
-       <input
-        type="number"
+       <ModernStepper
         value={execLimitPerHour}
-        onChange={(e) => updateSetting('execLimitPerHour', Number(e.target.value))}
+        onChange={(v) => updateSetting('execLimitPerHour', v)}
         min={1}
         max={10000}
-        className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+        step={10}
+        ariaLabel="Limite executions par heure"
        />
        <p className="mt-1 text-xs text-[#4E525A] dark:text-[#8B949E]">
         Limite le nombre d&apos;executions pour eviter les surcharges

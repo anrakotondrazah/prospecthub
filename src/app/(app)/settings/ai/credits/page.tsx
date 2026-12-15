@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface UsageRecord {
  id: string
@@ -204,17 +205,20 @@ export default function CreditsPage() {
         <label htmlFor="alertThreshold" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
          Seuil d'alerte (crédits restants)
         </label>
-        <select
-         id="alertThreshold"
-         value={alertThreshold}
-         onChange={(e) => setAlertThreshold(e.target.value)}
-         className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-        >
-         <option value="500">500 crédits</option>
-         <option value="1000">1,000 crédits</option>
-         <option value="2000">2,000 crédits</option>
-         <option value="5000">5,000 crédits</option>
-        </select>
+        <div className="max-w-xs">
+         <ModernSelect
+          value={alertThreshold}
+          onChange={(v) => setAlertThreshold(v)}
+          options={[
+           { value: '500', label: '500 credits' },
+           { value: '1000', label: '1,000 credits' },
+           { value: '2000', label: '2,000 credits' },
+           { value: '5000', label: '5,000 credits' },
+          ]}
+          placeholder="Choisir un seuil"
+          ariaLabel="Seuil d'alerte"
+         />
+        </div>
        </div>
       )}
      </div>

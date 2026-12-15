@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 import { AlertCircle } from 'lucide-react'
 
 // TODO: Prefixer avec userId pour isolation multi-utilisateur: `prospecthub_${userId}_organization_settings`
@@ -251,18 +252,13 @@ export default function GeneralPage() {
        >
         Industrie
        </label>
-       <select
-        id="industry"
+       <ModernSelect
         value={form.industry}
-        onChange={(e) => setForm((prev) => ({ ...prev, industry: e.target.value }))}
-        className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
-       >
-        {INDUSTRIES.map((ind) => (
-         <option key={ind.value} value={ind.value}>
-          {ind.label}
-         </option>
-        ))}
-       </select>
+        onChange={(v) => setForm((prev) => ({ ...prev, industry: v }))}
+        options={INDUSTRIES}
+        placeholder="Sélectionner une industrie"
+        ariaLabel="Industrie"
+       />
       </div>
 
       {/* Taille */}
@@ -273,18 +269,13 @@ export default function GeneralPage() {
        >
         Taille de l&apos;entreprise
        </label>
-       <select
-        id="size"
+       <ModernSelect
         value={form.size}
-        onChange={(e) => setForm((prev) => ({ ...prev, size: e.target.value }))}
-        className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
-       >
-        {COMPANY_SIZES.map((s) => (
-         <option key={s.value} value={s.value}>
-          {s.label}
-         </option>
-        ))}
-       </select>
+        onChange={(v) => setForm((prev) => ({ ...prev, size: v }))}
+        options={COMPANY_SIZES}
+        placeholder="Sélectionner une taille"
+        ariaLabel="Taille de l'entreprise"
+       />
       </div>
 
       {/* Annee fiscale */}
@@ -295,18 +286,13 @@ export default function GeneralPage() {
        >
         Début année fiscale
        </label>
-       <select
-        id="fiscalYearStart"
+       <ModernSelect
         value={form.fiscalYearStart}
-        onChange={(e) => setForm((prev) => ({ ...prev, fiscalYearStart: e.target.value }))}
-        className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
-       >
-        {MONTHS.map((m) => (
-         <option key={m.value} value={m.value}>
-          {m.label}
-         </option>
-        ))}
-       </select>
+        onChange={(v) => setForm((prev) => ({ ...prev, fiscalYearStart: v }))}
+        options={MONTHS}
+        placeholder="Sélectionner un mois"
+        ariaLabel="Début année fiscale"
+       />
       </div>
 
       {/* Description */}

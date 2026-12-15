@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { FillButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 import { IOSDatePicker } from '@/components/ui/ios-date-picker'
 
 type CreateQuoteModalProps = {
@@ -166,18 +167,17 @@ export function CreateQuoteModal({
        <label htmlFor="quote-company" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Entreprise
        </label>
-       <select
-        id="quote-company"
-        value={companyId || ''}
-        onChange={(e) => setCompanyId(e.target.value ? parseInt(e.target.value) : null)}
-        className="w-full px-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+       <ModernSelect
+        value={companyId ? String(companyId) : ''}
+        onChange={(v) => setCompanyId(v ? parseInt(v) : null)}
+        options={companies.map((company) => ({
+         value: String(company.id),
+         label: company.name
+        }))}
+        placeholder="Sélectionnez une entreprise..."
         disabled={isLoading}
-       >
-        <option value="">Sélectionnez une entreprise...</option>
-        {companies.map((company) => (
-         <option key={company.id} value={company.id}>{company.name}</option>
-        ))}
-       </select>
+        ariaLabel="Entreprise"
+       />
       </div>
      )}
 
@@ -187,18 +187,20 @@ export function CreateQuoteModal({
        <label htmlFor="quote-deal" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Associer a un deal
        </label>
-       <select
-        id="quote-deal"
-        value={dealId || ''}
-        onChange={(e) => setDealId(e.target.value ? parseInt(e.target.value) : null)}
-        className="w-full px-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+       <ModernSelect
+        value={dealId ? String(dealId) : ''}
+        onChange={(v) => setDealId(v ? parseInt(v) : null)}
+        options={[
+         { value: '', label: 'Aucun deal' },
+         ...deals.map((deal) => ({
+          value: String(deal.id),
+          label: deal.name
+         }))
+        ]}
+        placeholder="Associer à un deal"
         disabled={isLoading}
-       >
-        <option value="">Aucun deal</option>
-        {deals.map((deal) => (
-         <option key={deal.id} value={deal.id}>{deal.name}</option>
-        ))}
-       </select>
+        ariaLabel="Deal associé"
+       />
       </div>
      )}
 

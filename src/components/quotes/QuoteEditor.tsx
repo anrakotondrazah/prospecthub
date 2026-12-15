@@ -7,6 +7,7 @@ import { QuoteStatusBadge, type QuoteStatus } from './QuoteStatusBadge'
 import { ProductPicker } from '@/components/products/ProductPicker'
 import { PayButton, SaveButton, DownloadButton } from '@/components/ui/buttons'
 import { IOSDatePicker } from '@/components/ui/ios-date-picker'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 export type Quote = {
  id?: number
@@ -177,7 +178,7 @@ export function QuoteEditor({
    <div className="flex items-center justify-between mb-6">
     <div>
      <div className="flex items-center gap-3 mb-1">
-      <h1 className="text-xl font-semibold text-[#0D0F14]">{quote.quote_number || 'Nouveau devis'}</h1>
+      <h1 className="text-xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">{quote.quote_number || 'Nouveau devis'}</h1>
       <QuoteStatusBadge status={quote.status} />
      </div>
      <input
@@ -186,7 +187,7 @@ export function QuoteEditor({
       onChange={(e) => updateQuote({ name: e.target.value })}
       placeholder="Nom du devis"
       disabled={disabled}
-      className="text-sm text-[#4E525A] bg-transparent border-none focus:outline-none"
+      className="text-sm text-[#4E525A] dark:text-[#8B949E] bg-transparent border-none focus:outline-none placeholder:text-[#9BA0A6] dark:placeholder:text-[#6E7681]"
      />
     </div>
     <div className="flex items-center gap-3">
@@ -226,14 +227,14 @@ export function QuoteEditor({
 
    {/* Details Tab */}
    {activeTab === 'details' && (
-    <div className="grid grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
      {/* Left column */}
      <div className="space-y-6">
       <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5">
        <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">Informations</h3>
        <div className="space-y-4">
         <div>
-         <label className="block text-xs font-medium text-[#4E525A] mb-1.5">Date du devis</label>
+         <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">Date du devis</label>
          <IOSDatePicker
           value={quote.quote_date}
           onChange={(value) => updateQuote({ quote_date: value })}
@@ -241,7 +242,7 @@ export function QuoteEditor({
          />
         </div>
         <div>
-         <label className="block text-xs font-medium text-[#4E525A] mb-1.5">Valide jusqu&apos;au</label>
+         <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">Valide jusqu&apos;au</label>
          <IOSDatePicker
           value={quote.valid_until}
           onChange={(value) => updateQuote({ valid_until: value })}
@@ -250,18 +251,17 @@ export function QuoteEditor({
         </div>
         {deals.length > 0 && (
          <div>
-          <label className="block text-xs font-medium text-[#4E525A] mb-1.5">Associer à un deal</label>
-          <select
-           value={quote.deal_id || ''}
-           onChange={(e) => updateQuote({ deal_id: e.target.value ? parseInt(e.target.value) : null })}
+          <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">Associer à un deal</label>
+          <ModernSelect
+           value={quote.deal_id ? String(quote.deal_id) : ''}
+           onChange={(v) => updateQuote({ deal_id: v ? parseInt(v) : null })}
            disabled={disabled}
-           className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
-          >
-           <option value="">Aucun</option>
-           {deals.map((deal) => (
-            <option key={deal.id} value={deal.id}>{deal.name}</option>
-           ))}
-          </select>
+           options={[
+            { value: '', label: 'Aucun' },
+            ...deals.map((deal) => ({ value: String(deal.id), label: deal.name }))
+           ]}
+           ariaLabel="Associer à un deal"
+          />
          </div>
         )}
        </div>
@@ -275,11 +275,11 @@ export function QuoteEditor({
        <div className="space-y-4">
         {companies.length > 0 && (
          <div>
-          <label className="block text-xs font-medium text-[#4E525A] mb-1.5">Entreprise</label>
-          <select
-           value={quote.company_id || ''}
-           onChange={(e) => {
-            const companyId = e.target.value ? parseInt(e.target.value) : null
+          <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">Entreprise</label>
+          <ModernSelect
+           value={quote.company_id ? String(quote.company_id) : ''}
+           onChange={(v) => {
+            const companyId = v ? parseInt(v) : null
             const company = companies.find((c) => c.id === companyId)
             updateQuote({
              company_id: companyId,
@@ -287,46 +287,45 @@ export function QuoteEditor({
             })
            }}
            disabled={disabled}
-           className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
-          >
-           <option value="">Sélectionnez...</option>
-           {companies.map((company) => (
-            <option key={company.id} value={company.id}>{company.name}</option>
-           ))}
-          </select>
+           options={[
+            { value: '', label: 'Sélectionnez...' },
+            ...companies.map((company) => ({ value: String(company.id), label: company.name }))
+           ]}
+           ariaLabel="Entreprise"
+          />
          </div>
         )}
         <div>
-         <label className="block text-xs font-medium text-[#4E525A] mb-1.5">Nom du contact</label>
+         <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">Nom du contact</label>
          <input
           type="text"
           value={quote.recipient_name}
           onChange={(e) => updateQuote({ recipient_name: e.target.value })}
           placeholder="Jean Dupont"
           disabled={disabled}
-          className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+          className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#7C3AED] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
          />
         </div>
         <div>
-         <label className="block text-xs font-medium text-[#4E525A] mb-1.5">Email</label>
+         <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">Email</label>
          <input
           type="email"
           value={quote.recipient_email}
           onChange={(e) => updateQuote({ recipient_email: e.target.value })}
           placeholder="jean@entreprise.fr"
           disabled={disabled}
-          className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+          className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#7C3AED] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
          />
         </div>
         <div>
-         <label className="block text-xs font-medium text-[#4E525A] mb-1.5">Téléphone</label>
+         <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">Téléphone</label>
          <input
           type="tel"
           value={quote.recipient_phone}
           onChange={(e) => updateQuote({ recipient_phone: e.target.value })}
           placeholder="+33 1 23 45 67 89"
           disabled={disabled}
-          className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+          className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#7C3AED] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
          />
         </div>
        </div>
@@ -342,25 +341,25 @@ export function QuoteEditor({
      <div className="col-span-2 space-y-4">
       {/* Introduction */}
       <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5">
-       <label className="block text-sm font-semibold text-[#0D0F14] mb-3">Introduction</label>
+       <label className="block text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-3">Introduction</label>
        <textarea
         value={quote.introduction}
         onChange={(e) => updateQuote({ introduction: e.target.value })}
         placeholder="Message d'introduction du devis..."
         rows={3}
         disabled={disabled}
-        className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors resize-none disabled:opacity-50"
+        className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#7C3AED] focus:bg-white dark:focus:bg-[#161B22] transition-colors resize-none disabled:opacity-50"
        />
       </div>
 
       {/* Quote lines */}
       <div className="space-y-3">
        <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-[#0D0F14]">Lignes du devis</h3>
+        <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">Lignes du devis</h3>
         <button
          onClick={() => setIsProductPickerOpen(true)}
          disabled={disabled}
-         className="px-3 py-1.5 bg-[#17191F] text-white rounded-[10px] text-sm font-medium hover:bg-[#2A2D35] transition-colors flex items-center gap-1.5 disabled:opacity-50"
+         className="px-3 py-1.5 bg-[#17191F] dark:bg-[#E6EDF3] text-white dark:text-[#0D1117] rounded-[10px] text-sm font-medium hover:bg-[#2A2D35] dark:hover:bg-[#C9D1D9] transition-colors flex items-center gap-1.5 disabled:opacity-50"
         >
          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
           <line x1="12" y1="5" x2="12" y2="19" />
@@ -372,18 +371,18 @@ export function QuoteEditor({
 
        {quote.lines.length === 0 ? (
         <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-dashed border-[#E2E4E6] dark:border-[#30363D] p-8 text-center">
-         <div className="w-12 h-12 mx-auto mb-3 rounded-[14px] bg-[#F5F7F9] flex items-center justify-center">
+         <div className="w-12 h-12 mx-auto mb-3 rounded-[14px] bg-[#F5F7F9] dark:bg-[#21262D] flex items-center justify-center">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9BA0A6" strokeWidth="1.5" aria-hidden="true">
            <rect x="3" y="3" width="18" height="18" rx="2" />
            <line x1="12" y1="8" x2="12" y2="16" />
            <line x1="8" y1="12" x2="16" y2="12" />
           </svg>
          </div>
-         <p className="text-sm text-[#4E525A] mb-3">Aucune ligne dans ce devis</p>
+         <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-3">Aucune ligne dans ce devis</p>
          <button
           onClick={() => setIsProductPickerOpen(true)}
           disabled={disabled}
-          className="text-sm text-[#17191F] font-medium hover:underline disabled:opacity-50"
+          className="text-sm text-[#17191F] dark:text-[#E6EDF3] font-medium hover:underline disabled:opacity-50"
          >
           Ajouter un produit
          </button>
@@ -410,14 +409,14 @@ export function QuoteEditor({
 
       {/* Terms */}
       <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5">
-       <label className="block text-sm font-semibold text-[#0D0F14] mb-3">Conditions</label>
+       <label className="block text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-3">Conditions</label>
        <textarea
         value={quote.terms}
         onChange={(e) => updateQuote({ terms: e.target.value })}
         placeholder="Conditions de vente, modalites de paiement..."
         rows={3}
         disabled={disabled}
-        className="w-full px-3 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors resize-none disabled:opacity-50"
+        className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#7C3AED] focus:bg-white dark:focus:bg-[#161B22] transition-colors resize-none disabled:opacity-50"
        />
       </div>
      </div>
@@ -447,15 +446,15 @@ export function QuoteEditor({
     <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-8">
      <div className="max-w-2xl mx-auto">
       {/* Header */}
-      <div className="flex justify-between items-start mb-8 pb-6 border-b border-[#E2E4E6]">
+      <div className="flex justify-between items-start mb-8 pb-6 border-b border-[#E2E4E6] dark:border-[#30363D]">
        <div>
-        <h2 className="text-2xl font-bold text-[#0D0F14] mb-1">{quote.name || 'Devis'}</h2>
-        <p className="text-sm text-[#4E525A]">{quote.quote_number}</p>
+        <h2 className="text-2xl font-bold text-[#0D0F14] dark:text-[#E6EDF3] mb-1">{quote.name || 'Devis'}</h2>
+        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">{quote.quote_number}</p>
        </div>
        <div className="text-right">
-        <p className="text-sm text-[#4E525A]">Date: {new Date(quote.quote_date).toLocaleDateString('fr-FR')}</p>
+        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Date: {new Date(quote.quote_date).toLocaleDateString('fr-FR')}</p>
         {quote.valid_until && (
-         <p className="text-sm text-[#4E525A]">
+         <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
           Valide jusqu&apos;au: {new Date(quote.valid_until).toLocaleDateString('fr-FR')}
          </p>
         )}
@@ -465,40 +464,40 @@ export function QuoteEditor({
       {/* Recipient */}
       {(quote.recipient_name || quote.recipient_company) && (
        <div className="mb-8">
-        <h3 className="text-xs font-semibold text-[#9BA0A6] uppercase mb-2">Destinataire</h3>
-        <p className="font-medium text-[#0D0F14]">{quote.recipient_name}</p>
-        {quote.recipient_company && <p className="text-sm text-[#4E525A]">{quote.recipient_company}</p>}
-        {quote.recipient_email && <p className="text-sm text-[#4E525A]">{quote.recipient_email}</p>}
+        <h3 className="text-xs font-semibold text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-2">Destinataire</h3>
+        <p className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">{quote.recipient_name}</p>
+        {quote.recipient_company && <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">{quote.recipient_company}</p>}
+        {quote.recipient_email && <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">{quote.recipient_email}</p>}
        </div>
       )}
 
       {/* Introduction */}
       {quote.introduction && (
        <div className="mb-8">
-        <p className="text-sm text-[#4E525A] whitespace-pre-wrap">{quote.introduction}</p>
+        <p className="text-sm text-[#4E525A] dark:text-[#8B949E] whitespace-pre-wrap">{quote.introduction}</p>
        </div>
       )}
 
       {/* Lines table */}
       <table className="w-full mb-8">
        <thead>
-        <tr className="border-b-2 border-[#E2E4E6]">
-         <th className="text-left py-3 text-xs font-semibold text-[#9BA0A6] uppercase">Description</th>
-         <th className="text-right py-3 text-xs font-semibold text-[#9BA0A6] uppercase w-20">Qte</th>
-         <th className="text-right py-3 text-xs font-semibold text-[#9BA0A6] uppercase w-28">Prix unit.</th>
-         <th className="text-right py-3 text-xs font-semibold text-[#9BA0A6] uppercase w-28">Total HT</th>
+        <tr className="border-b-2 border-[#E2E4E6] dark:border-[#30363D]">
+         <th className="text-left py-3 text-xs font-semibold text-[#9BA0A6] dark:text-[#8B949E] uppercase">Description</th>
+         <th className="text-right py-3 text-xs font-semibold text-[#9BA0A6] dark:text-[#8B949E] uppercase w-20">Qte</th>
+         <th className="text-right py-3 text-xs font-semibold text-[#9BA0A6] dark:text-[#8B949E] uppercase w-28">Prix unit.</th>
+         <th className="text-right py-3 text-xs font-semibold text-[#9BA0A6] dark:text-[#8B949E] uppercase w-28">Total HT</th>
         </tr>
        </thead>
        <tbody>
         {quote.lines.map((line, i) => (
-         <tr key={i} className="border-b border-[#EFF1F3]">
+         <tr key={i} className="border-b border-[#EFF1F3] dark:border-[#21262D]">
           <td className="py-3">
-           <p className="font-medium text-[#0D0F14]">{line.name}</p>
-           {line.description && <p className="text-sm text-[#4E525A] mt-0.5">{line.description}</p>}
+           <p className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">{line.name}</p>
+           {line.description && <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mt-0.5">{line.description}</p>}
           </td>
-          <td className="py-3 text-right text-sm text-[#0D0F14]">{line.quantity}</td>
-          <td className="py-3 text-right text-sm text-[#0D0F14]">{line.unit_price.toLocaleString('fr-FR')} EUR</td>
-          <td className="py-3 text-right text-sm font-medium text-[#0D0F14]">{line.subtotal.toLocaleString('fr-FR')} EUR</td>
+          <td className="py-3 text-right text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{line.quantity}</td>
+          <td className="py-3 text-right text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{line.unit_price.toLocaleString('fr-FR')} EUR</td>
+          <td className="py-3 text-right text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">{line.subtotal.toLocaleString('fr-FR')} EUR</td>
          </tr>
         ))}
        </tbody>
@@ -508,31 +507,31 @@ export function QuoteEditor({
       <div className="flex justify-end mb-8">
        <div className="w-64">
         <div className="flex justify-between py-2">
-         <span className="text-sm text-[#4E525A]">Sous-total HT</span>
-         <span className="text-sm text-[#0D0F14]">{quote.subtotal.toLocaleString('fr-FR')} EUR</span>
+         <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Sous-total HT</span>
+         <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{quote.subtotal.toLocaleString('fr-FR')} EUR</span>
         </div>
         {quote.discount_amount > 0 && (
          <div className="flex justify-between py-2">
-          <span className="text-sm text-[#4E525A]">Remise</span>
+          <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Remise</span>
           <span className="text-sm text-[#B42318]">-{quote.discount_amount.toLocaleString('fr-FR')} EUR</span>
          </div>
         )}
         <div className="flex justify-between py-2">
-         <span className="text-sm text-[#4E525A]">TVA</span>
-         <span className="text-sm text-[#0D0F14]">{quote.tax_amount.toLocaleString('fr-FR')} EUR</span>
+         <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">TVA</span>
+         <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{quote.tax_amount.toLocaleString('fr-FR')} EUR</span>
         </div>
-        <div className="flex justify-between py-3 border-t-2 border-[#E2E4E6] mt-2">
-         <span className="font-semibold text-[#0D0F14]">Total TTC</span>
-         <span className="text-lg font-bold text-[#0D0F14]">{quote.total.toLocaleString('fr-FR')} EUR</span>
+        <div className="flex justify-between py-3 border-t-2 border-[#E2E4E6] dark:border-[#30363D] mt-2">
+         <span className="font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">Total TTC</span>
+         <span className="text-lg font-bold text-[#0D0F14] dark:text-[#E6EDF3]">{quote.total.toLocaleString('fr-FR')} EUR</span>
         </div>
        </div>
       </div>
 
       {/* Terms */}
       {quote.terms && (
-       <div className="pt-6 border-t border-[#E2E4E6]">
-        <h3 className="text-xs font-semibold text-[#9BA0A6] uppercase mb-2">Conditions</h3>
-        <p className="text-sm text-[#4E525A] whitespace-pre-wrap">{quote.terms}</p>
+       <div className="pt-6 border-t border-[#E2E4E6] dark:border-[#30363D]">
+        <h3 className="text-xs font-semibold text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-2">Conditions</h3>
+        <p className="text-sm text-[#4E525A] dark:text-[#8B949E] whitespace-pre-wrap">{quote.terms}</p>
        </div>
       )}
      </div>

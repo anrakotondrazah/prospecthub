@@ -130,6 +130,7 @@ export default async function ReportsPage({
  }
 
  if (orgId) {
+  try {
   const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).toISOString()
   const startDateISO = startDate.toISOString()
 
@@ -377,6 +378,9 @@ export default async function ReportsPage({
     openRate: totalDelivered > 0 ? Math.round((totalOpened / totalDelivered) * 100) : 0,
     clickRate: totalOpened > 0 ? Math.round((totalClicked / totalOpened) * 100) : 0,
    }
+  }
+  } catch {
+   hasError = true
   }
  }
 

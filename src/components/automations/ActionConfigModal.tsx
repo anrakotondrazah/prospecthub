@@ -3,6 +3,8 @@
 import { useState, useCallback, useEffect } from 'react'
 import { X, Plus, Trash2 } from 'lucide-react'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
+import { ModernStepper } from '@/components/ui/modern-stepper'
+import { ModernSelect } from '@/components/ui/modern-select'
 import type { ActionData, ActionType, ActionConfig } from '@/lib/automations/types'
 import { ACTION_DEFINITIONS, getAvailableActions, validateActionConfig } from '@/lib/automations/actions'
 
@@ -236,23 +238,19 @@ export function ActionConfigModal({
          <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
           Template email *
          </label>
-         <select
-          value={currentAction.action_config.template_id ?? ''}
-          onChange={(e) =>
-           handleConfigChange(
-            'template_id',
-            e.target.value ? Number(e.target.value) : undefined
-           )
-          }
-          className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-         >
-          <option value="">Selectionnez un template</option>
-          {emailTemplates.map((template) => (
-           <option key={template.id} value={template.id}>
-            {template.name}
-           </option>
-          ))}
-         </select>
+         <ModernSelect
+          value={String(currentAction.action_config.template_id ?? '')}
+          onChange={(v) => handleConfigChange('template_id', v ? Number(v) : undefined)}
+          options={[
+           { value: '', label: 'Selectionnez un template' },
+           ...emailTemplates.map((template) => ({
+            value: String(template.id),
+            label: template.name,
+           })),
+          ]}
+          placeholder="Selectionnez un template"
+          ariaLabel="Template email"
+         />
         </div>
        </div>
       )}
@@ -276,47 +274,45 @@ export function ActionConfigModal({
           <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
            Type
           </label>
-          <select
+          <ModernSelect
            value={currentAction.action_config.task_type ?? 'call'}
-           onChange={(e) => handleConfigChange('task_type', e.target.value)}
-           className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-          >
-           <option value="call">Appel</option>
-           <option value="email">Email</option>
-           <option value="meeting">Reunion</option>
-           <option value="other">Autre</option>
-          </select>
+           onChange={(v) => handleConfigChange('task_type', v)}
+           options={[
+            { value: 'call', label: 'Appel' },
+            { value: 'email', label: 'Email' },
+            { value: 'meeting', label: 'Reunion' },
+            { value: 'other', label: 'Autre' },
+           ]}
+           ariaLabel="Type de tache"
+          />
          </div>
          <div>
           <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
            Priorite
           </label>
-          <select
+          <ModernSelect
            value={currentAction.action_config.task_priority ?? 'medium'}
-           onChange={(e) => handleConfigChange('task_priority', e.target.value)}
-           className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-          >
-           <option value="low">Basse</option>
-           <option value="medium">Moyenne</option>
-           <option value="high">Haute</option>
-           <option value="urgent">Urgente</option>
-          </select>
+           onChange={(v) => handleConfigChange('task_priority', v)}
+           options={[
+            { value: 'low', label: 'Basse' },
+            { value: 'medium', label: 'Moyenne' },
+            { value: 'high', label: 'Haute' },
+            { value: 'urgent', label: 'Urgente' },
+           ]}
+           ariaLabel="Priorite de tache"
+          />
          </div>
         </div>
         <div>
          <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
           Echeance (jours)
          </label>
-         <input
-          type="number"
-          min="0"
-          max="365"
+         <ModernStepper
           value={currentAction.action_config.due_days ?? 1}
-          onChange={(e) => {
-           const val = parseInt(e.target.value, 10)
-           handleConfigChange('due_days', Number.isNaN(val) ? 1 : val)
-          }}
-          className="w-32 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
+          onChange={(v) => handleConfigChange('due_days', v)}
+          min={0}
+          max={365}
+          ariaLabel="Echeance en jours"
          />
         </div>
         {users.length > 0 && (
@@ -324,20 +320,19 @@ export function ActionConfigModal({
           <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
            Assigner a
           </label>
-          <select
+          <ModernSelect
            value={currentAction.action_config.assigned_to ?? ''}
-           onChange={(e) =>
-            handleConfigChange('assigned_to', e.target.value || undefined)
-           }
-           className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-          >
-           <option value="">Proprietaire de l&apos;entite</option>
-           {users.map((user) => (
-            <option key={user.id} value={user.id}>
-             {user.name}
-            </option>
-           ))}
-          </select>
+           onChange={(v) => handleConfigChange('assigned_to', v || undefined)}
+           options={[
+            { value: '', label: "Proprietaire de l'entite" },
+            ...users.map((user) => ({
+             value: user.id,
+             label: user.name,
+            })),
+           ]}
+           placeholder="Proprietaire de l'entite"
+           ariaLabel="Assigner a"
+          />
          </div>
         )}
        </div>
@@ -353,45 +348,36 @@ export function ActionConfigModal({
           <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">
            Jours
           </label>
-          <input
-           type="number"
-           min="0"
-           max="365"
+          <ModernStepper
            value={currentAction.action_config.wait_days ?? 0}
-           onChange={(e) =>
-            handleConfigChange('wait_days', parseInt(e.target.value, 10) || 0)
-           }
-           className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
+           onChange={(v) => handleConfigChange('wait_days', v)}
+           min={0}
+           max={365}
+           ariaLabel="Jours d'attente"
           />
          </div>
          <div>
           <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">
            Heures
           </label>
-          <input
-           type="number"
-           min="0"
-           max="23"
+          <ModernStepper
            value={currentAction.action_config.wait_hours ?? 0}
-           onChange={(e) =>
-            handleConfigChange('wait_hours', parseInt(e.target.value, 10) || 0)
-           }
-           className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
+           onChange={(v) => handleConfigChange('wait_hours', v)}
+           min={0}
+           max={23}
+           ariaLabel="Heures d'attente"
           />
          </div>
          <div>
           <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">
            Minutes
           </label>
-          <input
-           type="number"
-           min="0"
-           max="59"
+          <ModernStepper
            value={currentAction.action_config.wait_minutes ?? 0}
-           onChange={(e) =>
-            handleConfigChange('wait_minutes', parseInt(e.target.value, 10) || 0)
-           }
-           className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
+           onChange={(v) => handleConfigChange('wait_minutes', v)}
+           min={0}
+           max={59}
+           ariaLabel="Minutes d'attente"
           />
          </div>
         </div>
@@ -403,23 +389,19 @@ export function ActionConfigModal({
         <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
          Sequence *
         </label>
-        <select
-         value={currentAction.action_config.sequence_id ?? ''}
-         onChange={(e) =>
-          handleConfigChange(
-           'sequence_id',
-           e.target.value ? Number(e.target.value) : undefined
-          )
-         }
-         className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-        >
-         <option value="">Selectionnez une sequence</option>
-         {sequences.map((seq) => (
-          <option key={seq.id} value={seq.id}>
-           {seq.name}
-          </option>
-         ))}
-        </select>
+        <ModernSelect
+         value={String(currentAction.action_config.sequence_id ?? '')}
+         onChange={(v) => handleConfigChange('sequence_id', v ? Number(v) : undefined)}
+         options={[
+          { value: '', label: 'Selectionnez une sequence' },
+          ...sequences.map((seq) => ({
+           value: String(seq.id),
+           label: seq.name,
+          })),
+         ]}
+         placeholder="Selectionnez une sequence"
+         ariaLabel="Sequence"
+        />
        </div>
       )}
 
@@ -478,14 +460,16 @@ export function ActionConfigModal({
          <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
           Template de signature *
          </label>
-         <select
+         <ModernSelect
           value={currentAction.action_config.signature_template_id ?? ''}
-          onChange={(e) => handleConfigChange('signature_template_id', e.target.value || undefined)}
-          className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-         >
-          <option value="">Selectionnez un template</option>
-          <option value="default">Template par defaut</option>
-         </select>
+          onChange={(v) => handleConfigChange('signature_template_id', v || undefined)}
+          options={[
+           { value: '', label: 'Selectionnez un template' },
+           { value: 'default', label: 'Template par defaut' },
+          ]}
+          placeholder="Selectionnez un template"
+          ariaLabel="Template de signature"
+         />
          <p className="mt-1 text-xs text-[#9BA0A6]">
           Configurez vos templates dans Paramètres &gt; Integrations &gt; OpenSign
          </p>
@@ -494,14 +478,15 @@ export function ActionConfigModal({
          <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
           Email du signataire *
          </label>
-         <select
+         <ModernSelect
           value={currentAction.action_config.signer_field ?? 'lead_email'}
-          onChange={(e) => handleConfigChange('signer_field', e.target.value as 'lead_email' | 'contact_email')}
-          className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-         >
-          <option value="lead_email">Email du lead</option>
-          <option value="contact_email">Email du contact</option>
-         </select>
+          onChange={(v) => handleConfigChange('signer_field', v as 'lead_email' | 'contact_email')}
+          options={[
+           { value: 'lead_email', label: 'Email du lead' },
+           { value: 'contact_email', label: 'Email du contact' },
+          ]}
+          ariaLabel="Email du signataire"
+         />
         </div>
         <div>
          <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
@@ -519,16 +504,12 @@ export function ActionConfigModal({
          <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
           Expiration (jours)
          </label>
-         <input
-          type="number"
-          min="1"
-          max="90"
+         <ModernStepper
           value={currentAction.action_config.signature_expires_days ?? 7}
-          onChange={(e) => {
-           const val = parseInt(e.target.value, 10)
-           handleConfigChange('signature_expires_days', Number.isNaN(val) ? 7 : val)
-          }}
-          className="w-32 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
+          onChange={(v) => handleConfigChange('signature_expires_days', v)}
+          min={1}
+          max={90}
+          ariaLabel="Jours d'expiration signature"
          />
          <p className="mt-1 text-xs text-[#9BA0A6]">
           Le destinataire aura ce nombre de jours pour signer
@@ -621,13 +602,12 @@ export function ActionConfigModal({
        <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Delai avant execution (minutes)
        </label>
-       <input
-        type="number"
-        min="0"
-        max="10080"
+       <ModernStepper
         value={currentAction.delay_minutes}
-        onChange={(e) => handleDelayChange(parseInt(e.target.value, 10) || 0)}
-        className="w-32 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
+        onChange={(v) => handleDelayChange(v)}
+        min={0}
+        max={10080}
+        ariaLabel="Delai en minutes"
        />
        <p className="mt-1 text-xs text-[#9BA0A6] dark:text-[#8B949E]">
         0 = execution immediate apres l&apos;action precedente

@@ -2,19 +2,16 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import {
- Plug,
- Mail,
- Calendar,
  Key,
  Store,
- MessageSquare,
- Zap,
- Webhook,
  ArrowRight,
  CheckCircle2,
  Clock,
+ Mail,
+ Calendar,
 } from 'lucide-react'
 
 type IntegrationStatus = 'connected' | 'disconnected' | 'coming_soon'
@@ -35,7 +32,7 @@ const INTEGRATIONS: Integration[] = [
   id: 'resend',
   name: 'Resend',
   description: 'Envoyez des emails transactionnels',
-  icon: <Mail className="w-6 h-6" />,
+  icon: <Image src="/logos/sendgrid.svg" alt="Resend" width={24} height={24} className="w-6 h-6" />,
   status: 'disconnected',
   category: 'email',
   href: '/settings/integrations/email',
@@ -44,7 +41,7 @@ const INTEGRATIONS: Integration[] = [
   id: 'smtp',
   name: 'Serveur SMTP',
   description: 'Configurez votre propre serveur email',
-  icon: <Mail className="w-6 h-6" />,
+  icon: <Image src="/logos/gmail-symbol.svg" alt="SMTP" width={24} height={24} className="w-6 h-6" />,
   status: 'coming_soon',
   category: 'email',
   href: '/settings/integrations/email',
@@ -52,8 +49,8 @@ const INTEGRATIONS: Integration[] = [
  {
   id: 'google_calendar',
   name: 'Google Calendar',
-  description: 'Synchronisez vos réunions et disponibilités',
-  icon: <Calendar className="w-6 h-6" />,
+  description: 'Synchronisez vos reunions et disponibilites',
+  icon: <Image src="/logos/calendly.svg" alt="Google Calendar" width={24} height={24} className="w-6 h-6" />,
   status: 'disconnected',
   category: 'calendar',
   href: '/settings/integrations/calendar',
@@ -61,8 +58,8 @@ const INTEGRATIONS: Integration[] = [
  {
   id: 'outlook_calendar',
   name: 'Outlook Calendar',
-  description: 'Intégrez votre calendrier Microsoft',
-  icon: <Calendar className="w-6 h-6" />,
+  description: 'Integrez votre calendrier Microsoft',
+  icon: <Image src="/logos/outlook.svg" alt="Outlook" width={24} height={24} className="w-6 h-6" />,
   status: 'coming_soon',
   category: 'calendar',
   href: '/settings/integrations/calendar',
@@ -71,15 +68,21 @@ const INTEGRATIONS: Integration[] = [
   id: 'slack',
   name: 'Slack',
   description: 'Recevez des notifications dans vos canaux',
-  icon: <MessageSquare className="w-6 h-6" />,
+  icon: <Image src="/logos/slack-symbol.svg" alt="Slack" width={24} height={24} className="w-6 h-6" />,
   status: 'coming_soon',
   category: 'communication',
  },
  {
   id: 'webhooks',
   name: 'Webhooks',
-  description: 'Envoyez des données vers vos applications',
-  icon: <Webhook className="w-6 h-6" />,
+  description: 'Envoyez des donnees vers vos applications',
+  icon: (
+   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2" />
+    <path d="m6 17 3.13-5.78c.53-.97.43-2.21-.26-3.1a4 4 0 0 1 6.42-4.73" />
+    <path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8H12" />
+   </svg>
+  ),
   status: 'disconnected',
   category: 'automation',
   href: '/settings/integrations/api-keys',
@@ -87,8 +90,8 @@ const INTEGRATIONS: Integration[] = [
  {
   id: 'zapier',
   name: 'Zapier',
-  description: 'Connectéz 5000+ applications',
-  icon: <Zap className="w-6 h-6" />,
+  description: 'Connectez 5000+ applications',
+  icon: <Image src="/logos/zapier-symbol.svg" alt="Zapier" width={24} height={24} className="w-6 h-6" />,
   status: 'coming_soon',
   category: 'automation',
   href: '/settings/integrations/marketplace',

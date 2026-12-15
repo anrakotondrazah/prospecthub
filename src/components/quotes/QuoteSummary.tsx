@@ -1,5 +1,8 @@
 'use client'
 
+import { ModernStepper } from '@/components/ui/modern-stepper'
+import { ModernSelect } from '@/components/ui/modern-select'
+
 interface QuoteSummaryProps {
  subtotal: number
  discountType: 'percentage' | 'fixed'
@@ -48,22 +51,23 @@ export function QuoteSummary({
      <span className="text-sm text-[#4E525A]">Remise globale</span>
      {editable ? (
       <div className="flex items-center gap-2">
-       <input
-        type="number"
-        value={discountValue}
-        onChange={(e) => onDiscountValueChange?.(parseFloat(e.target.value) || 0)}
-        min="0"
-        step="0.01"
-        className="w-20 px-2 py-1.5 bg-white border border-[#E2E4E6] rounded-[10px] text-sm text-right focus:outline-none focus:border-[#17191F] transition-colors"
-       />
-       <select
+       <div className="w-24">
+        <ModernStepper
+         value={discountValue}
+         onChange={(v) => onDiscountValueChange?.(v)}
+         min={0}
+         step={1}
+        />
+       </div>
+       <ModernSelect
         value={discountType}
-        onChange={(e) => onDiscountTypeChange?.(e.target.value as 'percentage' | 'fixed')}
-        className="w-16 px-2 py-1.5 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors"
-       >
-        <option value="percentage">%</option>
-        <option value="fixed">{currency}</option>
-       </select>
+        onChange={(v) => onDiscountTypeChange?.(v as 'percentage' | 'fixed')}
+        options={[
+         { value: 'percentage', label: '%' },
+         { value: 'fixed', label: currency || 'EUR' },
+        ]}
+        ariaLabel="Type de remise"
+       />
       </div>
      ) : (
       <span className="text-sm text-[#B42318]">

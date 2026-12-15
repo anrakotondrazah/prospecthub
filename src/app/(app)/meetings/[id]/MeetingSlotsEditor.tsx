@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { IOSTimePicker } from '@/components/ui/ios-time-picker'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface MeetingSlot {
  id: string
@@ -214,18 +215,12 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
        <label htmlFor="slot-day" className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">
         Jour
        </label>
-       <select
-        id="slot-day"
-        value={formData.day_of_week}
-        onChange={(e) => setFormData((prev) => ({ ...prev, day_of_week: parseInt(e.target.value, 10) }))}
-        className="w-full px-3 py-2 text-sm bg-white dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
-       >
-        {DAY_LABELS.map((label, index) => (
-         <option key={index} value={index}>
-          {label}
-         </option>
-        ))}
-       </select>
+       <ModernSelect
+        value={String(formData.day_of_week)}
+        onChange={(v) => setFormData((prev) => ({ ...prev, day_of_week: parseInt(v, 10) }))}
+        options={DAY_LABELS.map((label, index) => ({ value: String(index), label }))}
+        ariaLabel="Jour de la semaine"
+       />
       </div>
 
       {/* Timezone */}
@@ -233,18 +228,12 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
        <label htmlFor="slot-timezone" className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">
         Fuseau horaire
        </label>
-       <select
-        id="slot-timezone"
+       <ModernSelect
         value={formData.timezone}
-        onChange={(e) => setFormData((prev) => ({ ...prev, timezone: e.target.value }))}
-        className="w-full px-3 py-2 text-sm bg-white dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
-       >
-        {TIMEZONES.map((tz) => (
-         <option key={tz} value={tz}>
-          {tz}
-         </option>
-        ))}
-       </select>
+        onChange={(v) => setFormData((prev) => ({ ...prev, timezone: v }))}
+        options={TIMEZONES.map((tz) => ({ value: tz, label: tz }))}
+        ariaLabel="Fuseau horaire"
+       />
       </div>
 
       {/* Start Time */}

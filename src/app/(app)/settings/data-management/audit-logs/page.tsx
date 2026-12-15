@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { IOSDatePicker } from '@/components/ui/ios-date-picker'
+import { ModernSelect } from '@/components/ui/modern-select'
 // DownloadButton available if needed
 import {
  FileSearch,
@@ -167,16 +168,15 @@ export default function AuditLogsPage() {
         <User className="w-4 h-4" />
         Utilisateur
        </label>
-       <select
+       <ModernSelect
         value={filterUser}
-        onChange={(e) => setFilterUser(e.target.value)}
-        className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-       >
-        <option value="">Tous les utilisateurs</option>
-        {uniqueUsers.map(user => (
-         <option key={user} value={user}>{user}</option>
-        ))}
-       </select>
+        onChange={(v) => setFilterUser(v)}
+        options={[
+         { value: '', label: 'Tous les utilisateurs' },
+         ...uniqueUsers.map(user => ({ value: user, label: user }))
+        ]}
+        placeholder="Utilisateur"
+       />
       </div>
 
       {/* Action Filter */}
@@ -185,19 +185,20 @@ export default function AuditLogsPage() {
         <FileSearch className="w-4 h-4" />
         Type d action
        </label>
-       <select
+       <ModernSelect
         value={filterAction}
-        onChange={(e) => setFilterAction(e.target.value as ActionType | '')}
-        className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-       >
-        <option value="">Toutes les actions</option>
-        <option value="CREATE">Creation</option>
-        <option value="UPDATE">Modification</option>
-        <option value="DELETE">Suppression</option>
-        <option value="LOGIN">Connexion</option>
-        <option value="LOGOUT">Deconnexion</option>
-        <option value="EXPORT">Export</option>
-       </select>
+        onChange={(v) => setFilterAction(v as ActionType | '')}
+        options={[
+         { value: '', label: 'Toutes les actions' },
+         { value: 'CREATE', label: 'Creation' },
+         { value: 'UPDATE', label: 'Modification' },
+         { value: 'DELETE', label: 'Suppression' },
+         { value: 'LOGIN', label: 'Connexion' },
+         { value: 'LOGOUT', label: 'Deconnexion' },
+         { value: 'EXPORT', label: 'Export' },
+        ]}
+        placeholder="Type d action"
+       />
       </div>
 
       {/* Date Range - Start */}

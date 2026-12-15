@@ -1,8 +1,9 @@
 'use client'
 
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useMemo } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { FillButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 import { CreateAutomationModal } from '@/components/automations/CreateAutomationModal'
 import { AutomationCard } from '@/components/automations/AutomationCard'
 import type { AutomationData } from '@/lib/automations/types'
@@ -264,18 +265,18 @@ export function AutomationsPageClient({
 
     {/* Trigger Type Filter - visible si plusieurs triggers OU si filtre actif */}
     {(triggerTypes.length > 1 || triggerFilter !== 'all') && (
-     <select
+     <ModernSelect
       value={triggerFilter}
-      onChange={(e) => setTriggerFilter(e.target.value)}
-      className="px-4 py-2 rounded-[10px] text-sm font-medium bg-[#F5F7F9] dark:bg-[#21262D] text-[#4E525A] dark:text-[#8B949E] border-0 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-     >
-      <option value="all">Tous les declencheurs</option>
-      {triggerTypes.map((type) => (
-       <option key={type} value={type}>
-        {TRIGGER_TYPE_LABELS[type] || type}
-       </option>
-      ))}
-     </select>
+      onChange={setTriggerFilter}
+      options={[
+       { value: 'all', label: 'Tous les declencheurs' },
+       ...triggerTypes.map((type) => ({
+        value: type,
+        label: TRIGGER_TYPE_LABELS[type] || type,
+       })),
+      ]}
+      ariaLabel="Filtrer par declencheur"
+     />
     )}
    </div>
 

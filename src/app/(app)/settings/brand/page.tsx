@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface BrandSettings {
  logo_url: string | null
@@ -543,16 +544,15 @@ export default function BrandSettingsPage() {
        <label htmlFor="font-family-select" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Police de caracteres
        </label>
-       <select
-        id="font-family-select"
-        value={brandSettings.font_family}
-        onChange={(e) => setBrandSettings(prev => ({ ...prev, font_family: e.target.value }))}
-        className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3]"
-       >
-        {FONT_OPTIONS.map(font => (
-         <option key={font.value} value={font.value}>{font.label}</option>
-        ))}
-       </select>
+       <div className="max-w-xs">
+        <ModernSelect
+         value={brandSettings.font_family}
+         onChange={(v) => setBrandSettings(prev => ({ ...prev, font_family: v }))}
+         options={FONT_OPTIONS}
+         placeholder="Choisir une police"
+         ariaLabel="Police de caracteres"
+        />
+       </div>
       </div>
      </div>
 

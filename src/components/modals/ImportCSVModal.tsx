@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef } from 'react'
 import { FillButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 import { parseCSV, autoMapColumns, LEAD_FIELD_MAPPINGS } from '@/lib/utils/csv'
 import { LogoProgress } from '@/components/ui/LogoProgress'
 
@@ -228,16 +229,15 @@ export function ImportCSVModal({ isOpen, onClose, onImport, fieldLabels, title =
            <label className="w-32 text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">
             {FIELD_LABELS[field]}
            </label>
-           <select
+           <ModernSelect
             value={mapping[field] || ''}
-            onChange={(e) => handleMappingChange(field, e.target.value)}
-            className="flex-1 px-3 py-2 text-sm border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] text-[#0D0F14] dark:text-[#E6EDF3] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#17191F]/10 dark:focus:ring-white/10"
-           >
-            <option value="">-- Ne pas importer --</option>
-            {headers.map((h) => (
-             <option key={h} value={h}>{h}</option>
-            ))}
-           </select>
+            onChange={(v) => handleMappingChange(field, v)}
+            options={[
+             { value: '', label: '-- Ne pas importer --' },
+             ...headers.map((h) => ({ value: h, label: h })),
+            ]}
+            ariaLabel={`Mapper ${FIELD_LABELS[field]}`}
+           />
           </div>
          ))}
         </div>

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { IOSDatePicker } from '@/components/ui/ios-date-picker'
+import { ModernSelect } from '@/components/ui/modern-select'
 import { DownloadButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import { Download, FileDown, Check, Clock, Calendar, User } from 'lucide-react'
 
@@ -233,15 +234,16 @@ export default function ExportPage() {
         <FileDown className="w-4 h-4" />
         Format
        </label>
-       <select
+       <ModernSelect
         value={format}
-        onChange={(e) => setFormat(e.target.value as ExportFormat)}
-        className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-       >
-        <option value="csv">CSV</option>
-        <option value="excel">Excel (.xlsx)</option>
-        <option value="json">JSON</option>
-       </select>
+        onChange={(v) => setFormat(v as ExportFormat)}
+        options={[
+         { value: 'csv', label: 'CSV' },
+         { value: 'excel', label: 'Excel (.xlsx)' },
+         { value: 'json', label: 'JSON' },
+        ]}
+        placeholder="Format"
+       />
       </div>
 
       {/* Date Range - Start */}
@@ -276,15 +278,16 @@ export default function ExportPage() {
         <User className="w-4 h-4" />
         Proprietaire
        </label>
-       <select
+       <ModernSelect
         value={owner}
-        onChange={(e) => setOwner(e.target.value)}
-        className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-       >
-        <option value="">Tous</option>
-        <option value="me">Mes données</option>
-        <option value="team">Mon equipe</option>
-       </select>
+        onChange={(v) => setOwner(v)}
+        options={[
+         { value: '', label: 'Tous' },
+         { value: 'me', label: 'Mes donnees' },
+         { value: 'team', label: 'Mon equipe' },
+        ]}
+        placeholder="Proprietaire"
+       />
       </div>
      </div>
     </div>

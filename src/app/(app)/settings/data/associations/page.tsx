@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernStepper } from '@/components/ui/modern-stepper'
 import { Users, Building2, DollarSign, ArrowLeftRight, Info } from 'lucide-react'
 
 interface Association {
@@ -232,13 +233,12 @@ export default function AssociationsPage() {
              <Info className="w-3 h-3" />
             </span>
            </label>
-           <input
-            type="number"
-            min="1"
-            value={assoc.limit ?? ''}
-            onChange={(e) => handleLimitChange(assoc.id, e.target.value)}
-            placeholder="Illimite"
-            className="w-full h-9 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
+           <ModernStepper
+            value={assoc.limit ?? 0}
+            onChange={(v) => handleLimitChange(assoc.id, String(v || ''))}
+            min={0}
+            max={100}
+            ariaLabel="Limite par association (0 = illimite)"
            />
           </div>
          </div>

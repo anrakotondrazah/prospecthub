@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface AttributionModel {
  id: string
@@ -151,16 +152,20 @@ export default function AttributionPage() {
      <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-4">
       Periode pendant laquelle les interactions sont prises en compte pour l'attribution.
      </p>
-     <select
-      value={attributionWindow}
-      onChange={(e) => setAttributionWindow(e.target.value)}
-      className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-     >
-      <option value="7">7 jours</option>
-      <option value="30">30 jours</option>
-      <option value="60">60 jours</option>
-      <option value="90">90 jours</option>
-     </select>
+     <div className="max-w-xs">
+      <ModernSelect
+       value={attributionWindow}
+       onChange={(v) => setAttributionWindow(v)}
+       options={[
+        { value: '7', label: '7 jours' },
+        { value: '30', label: '30 jours' },
+        { value: '60', label: '60 jours' },
+        { value: '90', label: '90 jours' },
+       ]}
+       placeholder="Choisir une periode"
+       ariaLabel="Fenetre d'attribution"
+      />
+     </div>
     </div>
 
     {/* Preview impact */}

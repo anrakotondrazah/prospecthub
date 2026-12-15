@@ -247,12 +247,17 @@ export const AnimatedCheckbox = forwardRef<HTMLInputElement, {
    />
    <label
     htmlFor={id}
-    className="check cursor-pointer relative w-[18px] h-[18px] flex-shrink-0 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2"
+    className="check cursor-pointer relative w-[18px] h-[18px] flex-shrink-0 rounded-[4px] peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2"
    >
     <svg viewBox="0 0 18 18" className="w-[18px] h-[18px]" aria-hidden="true">
-     <path
+     <rect
       className="check-path"
-      d="M1 9a8 8 0 1 0 16 0A8 8 0 0 0 1 9z"
+      x="1"
+      y="1"
+      width="16"
+      height="16"
+      rx="3"
+      ry="3"
      />
      <polyline
       className="check-mark"

@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import { IOSTimePicker } from '@/components/ui/ios-time-picker'
 import { IOSDatePicker } from '@/components/ui/ios-date-picker'
 import { FillButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 type ScheduleMeetingModalProps = {
  isOpen: boolean
@@ -367,20 +368,20 @@ export function ScheduleMeetingModal({
       <label htmlFor="meeting-reminder" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
        Rappel
       </label>
-      <select
-       id="meeting-reminder"
-       value={reminderMinutes}
-       onChange={(e) => setReminderMinutes(parseInt(e.target.value))}
-       className="w-full px-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+      <ModernSelect
+       value={String(reminderMinutes)}
+       onChange={(v) => setReminderMinutes(parseInt(v))}
+       options={[
+        { value: '0', label: 'Pas de rappel' },
+        { value: '5', label: '5 minutes avant' },
+        { value: '15', label: '15 minutes avant' },
+        { value: '30', label: '30 minutes avant' },
+        { value: '60', label: '1 heure avant' },
+        { value: '1440', label: '1 jour avant' },
+       ]}
        disabled={isLoading}
-      >
-       <option value={0}>Pas de rappel</option>
-       <option value={5}>5 minutes avant</option>
-       <option value={15}>15 minutes avant</option>
-       <option value={30}>30 minutes avant</option>
-       <option value={60}>1 heure avant</option>
-       <option value={1440}>1 jour avant</option>
-      </select>
+       ariaLabel="Rappel"
+      />
      </div>
 
      {/* Actions */}

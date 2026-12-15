@@ -4,6 +4,7 @@
 
 import { useState } from 'react'
 import { IOSTimePicker } from '@/components/ui/ios-time-picker'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 const STORAGE_KEY = 'prospecthub_sequences_settings'
 
@@ -364,17 +365,21 @@ export default function SequencesSettingsPage() {
          Fuseau horaire de reference
         </div>
        </label>
-       <select
-        value={timezone}
-        onChange={(e) => updateSetting('timezone', e.target.value)}
-        className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-       >
-        <option value="Europe/Paris">Europe/Paris (UTC+1)</option>
-        <option value="Europe/London">Europe/London (UTC+0)</option>
-        <option value="America/New_York">America/New_York (UTC-5)</option>
-        <option value="America/Los_Angeles">America/Los_Angeles (UTC-8)</option>
-        <option value="Asia/Tokyo">Asia/Tokyo (UTC+9)</option>
-       </select>
+       <div className="max-w-xs">
+        <ModernSelect
+         value={timezone}
+         onChange={(v) => updateSetting('timezone', v)}
+         options={[
+          { value: 'Europe/Paris', label: 'Europe/Paris (UTC+1)' },
+          { value: 'Europe/London', label: 'Europe/London (UTC+0)' },
+          { value: 'America/New_York', label: 'America/New_York (UTC-5)' },
+          { value: 'America/Los_Angeles', label: 'America/Los_Angeles (UTC-8)' },
+          { value: 'Asia/Tokyo', label: 'Asia/Tokyo (UTC+9)' },
+         ]}
+         placeholder="Choisir un fuseau"
+         ariaLabel="Fuseau horaire"
+        />
+       </div>
       </div>
 
       {/* Pause Weekend */}

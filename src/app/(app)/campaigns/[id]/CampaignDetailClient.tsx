@@ -382,17 +382,19 @@ export function CampaignDetailClient({
      {canEdit && (
       <div className="flex items-center gap-2 ml-4">
        <FillButton onClick={handleSave} disabled={isSaving}>
-        {isSaving ? (
-         <>
-          <ButtonLoader className="mr-2" />
-          Sauvegarde...
-         </>
-        ) : (
-         <>
-          <Save className="w-4 h-4 mr-2" />
-          Enregistrer
-         </>
-        )}
+        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+         {isSaving ? (
+          <>
+           <ButtonLoader />
+           Sauvegarde...
+          </>
+         ) : (
+          <>
+           <Save className="w-4 h-4" />
+           Enregistrer
+          </>
+         )}
+        </span>
        </FillButton>
 
        {campaign.status === 'draft' && scheduledAt && (
@@ -401,17 +403,19 @@ export function CampaignDetailClient({
          disabled={isScheduling}
          variant="success"
         >
-         {isScheduling ? (
-          <>
-           <ButtonLoader className="mr-2" />
-           Programmation...
-          </>
-         ) : (
-          <>
-           <Clock className="w-4 h-4 mr-2" />
-           Programmer
-          </>
-         )}
+         <span className="inline-flex items-center gap-2 whitespace-nowrap">
+          {isScheduling ? (
+           <>
+            <ButtonLoader />
+            Programmation...
+           </>
+          ) : (
+           <>
+            <Clock className="w-4 h-4" />
+            Programmer
+           </>
+          )}
+         </span>
         </FillButton>
        )}
 
@@ -420,17 +424,19 @@ export function CampaignDetailClient({
         disabled={isSending || !listId}
         variant="success"
        >
-        {isSending ? (
-         <>
-          <ButtonLoader className="mr-2" />
-          Envoi...
-         </>
-        ) : (
-         <>
-          <Send className="w-4 h-4 mr-2" />
-          Envoyer
-         </>
-        )}
+        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+         {isSending ? (
+          <>
+           <ButtonLoader />
+           Envoi...
+          </>
+         ) : (
+          <>
+           <Send className="w-4 h-4" />
+           Envoyer
+          </>
+         )}
+        </span>
        </FillButton>
       </div>
      )}

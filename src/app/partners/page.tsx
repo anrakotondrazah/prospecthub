@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Logo, LogoText } from '@/components/ui/Logo'
 import { Mascot } from '@/components/ui/Mascot'
 import { Users, Handshake, Zap } from 'lucide-react'
+import { PartnerForm } from '@/components/forms/PartnerForm'
 
 export const metadata = {
  title: 'Programme Partenaires | urcrm',
@@ -183,38 +184,7 @@ export default function PartnersPage() {
       <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
        Remplissez le formulaire ci-dessous et notre équipe partenariats vous recontactera sous 48h pour étudier votre candidature.
       </p>
-      <div className="max-w-md mx-auto space-y-4">
-       <input
-        type="text"
-        placeholder="Nom de votre entreprise"
-        className="w-full px-4 py-3 rounded-[10px] border border-border bg-background focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50"
-       />
-       <input
-        type="email"
-        placeholder="Email professionnel"
-        className="w-full px-4 py-3 rounded-[10px] border border-border bg-background focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50"
-       />
-       <select
-        aria-label="Type de partenariat"
-        className="w-full px-4 py-3 rounded-[10px] border border-border bg-background focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50"
-       >
-        <option value="">Type de partenariat souhaité</option>
-        <option value="revendeur">Revendeur</option>
-        <option value="integrateur">Intégrateur</option>
-        <option value="technologique">Technologique</option>
-       </select>
-       <textarea
-        placeholder="Présentez votre projet en quelques lignes..."
-        rows={4}
-        className="w-full px-4 py-3 rounded-[10px] border border-border bg-background focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 resize-none"
-       />
-       <button type="button" disabled className="w-full px-6 py-3 rounded-[10px] bg-primary/50 text-white/70 font-medium cursor-not-allowed">
-        Bientôt disponible
-       </button>
-       <p className="text-xs text-muted-foreground">
-        Ou contactez-nous directement : <a href="mailto:partners@urcrm.fr" className="text-[#7C3AED] hover:underline">partners@urcrm.fr</a>
-       </p>
-      </div>
+      <PartnerForm />
      </div>
     </div>
    </section>

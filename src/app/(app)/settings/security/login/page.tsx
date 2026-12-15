@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 import { LogIn, Mail, KeyRound, Globe, Clock, AlertTriangle } from 'lucide-react'
 
 type SessionTimeout = '15' | '30' | '60' | '240' | '480' | '1440'
@@ -199,18 +200,13 @@ export default function LoginMethodsPage() {
        >
         Duree de session
        </label>
-       <select
-        id="sessionTimeout"
+       <ModernSelect
         value={settings.sessionTimeout}
-        onChange={(e) => setSettings((prev) => ({ ...prev, sessionTimeout: e.target.value as SessionTimeout }))}
-        className="w-full max-w-xs h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
-       >
-        {SESSION_TIMEOUTS.map((opt) => (
-         <option key={opt.value} value={opt.value}>
-          {opt.label}
-         </option>
-        ))}
-       </select>
+        onChange={(v) => setSettings((prev) => ({ ...prev, sessionTimeout: v as SessionTimeout }))}
+        options={SESSION_TIMEOUTS}
+        ariaLabel="Durée de session"
+        className="max-w-xs"
+       />
       </div>
      </div>
     </div>
@@ -247,18 +243,13 @@ export default function LoginMethodsPage() {
        >
         Duree d&apos;inactivite avant deconnexion
        </label>
-       <select
-        id="inactivityTimeout"
+       <ModernSelect
         value={settings.inactivityTimeout}
-        onChange={(e) => setSettings((prev) => ({ ...prev, inactivityTimeout: e.target.value as InactivityTimeout }))}
-        className="w-full max-w-xs h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
-       >
-        {INACTIVITY_TIMEOUTS.map((opt) => (
-         <option key={opt.value} value={opt.value}>
-          {opt.label}
-         </option>
-        ))}
-       </select>
+        onChange={(v) => setSettings((prev) => ({ ...prev, inactivityTimeout: v as InactivityTimeout }))}
+        options={INACTIVITY_TIMEOUTS}
+        ariaLabel="Durée d'inactivité"
+        className="max-w-xs"
+       />
        <p className="mt-2 text-xs text-[#9BA0A6] dark:text-[#8B949E]">
         L&apos;utilisateur sera averti 1 minute avant la deconnexion
        </p>

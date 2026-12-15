@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
+import { ModernSelect } from '@/components/ui/modern-select'
 import {
  Mail,
  MessageSquare,
@@ -170,20 +171,16 @@ export default function TemplatesPage() {
       </div>
 
       {/* Category filter */}
-      <label htmlFor="category-filter" className="sr-only">Filtrer par categorie</label>
-      <select
-       id="category-filter"
+      <ModernSelect
        value={selectedCategory}
-       onChange={(e) => setSelectedCategory(e.target.value as Category | 'all')}
-       className="h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-      >
-       <option value="all">Toutes les categories</option>
-       {categories.map((cat) => (
-        <option key={cat} value={cat}>
-         {cat}
-        </option>
-       ))}
-      </select>
+       onChange={(v) => setSelectedCategory(v as Category | 'all')}
+       options={[
+        { value: 'all', label: 'Toutes les categories' },
+        ...categories.map((cat) => ({ value: cat, label: cat })),
+       ]}
+       placeholder="Filtrer par categorie"
+       ariaLabel="Filtrer par categorie"
+      />
      </div>
 
      {/* Create button */}

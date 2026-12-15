@@ -2,6 +2,8 @@
 
 import type { TriggerType, TriggerConfig as TriggerConfigType } from '@/lib/automations/types'
 import { TRIGGER_DEFINITIONS, triggerRequiresConfig } from '@/lib/automations/triggers'
+import { ModernSelect } from '@/components/ui/modern-select'
+import { ModernStepper } from '@/components/ui/modern-stepper'
 
 interface TriggerConfigProps {
  triggerType: TriggerType
@@ -56,39 +58,37 @@ export function TriggerConfig({
        <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-2">
         Etape source
        </label>
-       <select
-        value={config.from_stage_id ?? ''}
-        onChange={(e) =>
-         handleChange('from_stage_id', e.target.value ? Number(e.target.value) : undefined)
-        }
-        className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-       >
-        <option value="">Toutes les etapes</option>
-        {pipelineStages.map((stage) => (
-         <option key={stage.id} value={stage.id}>
-          {stage.name}
-         </option>
-        ))}
-       </select>
+       <ModernSelect
+        value={String(config.from_stage_id ?? '')}
+        onChange={(v) => handleChange('from_stage_id', v ? Number(v) : undefined)}
+        options={[
+         { value: '', label: 'Toutes les etapes' },
+         ...pipelineStages.map((stage) => ({
+          value: String(stage.id),
+          label: stage.name,
+         })),
+        ]}
+        placeholder="Toutes les etapes"
+        ariaLabel="Etape source"
+       />
       </div>
       <div>
        <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-2">
         Etape cible *
        </label>
-       <select
-        value={config.to_stage_id ?? ''}
-        onChange={(e) =>
-         handleChange('to_stage_id', e.target.value ? Number(e.target.value) : undefined)
-        }
-        className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-       >
-        <option value="">Selectionnez une etape</option>
-        {pipelineStages.map((stage) => (
-         <option key={stage.id} value={stage.id}>
-          {stage.name}
-         </option>
-        ))}
-       </select>
+       <ModernSelect
+        value={String(config.to_stage_id ?? '')}
+        onChange={(v) => handleChange('to_stage_id', v ? Number(v) : undefined)}
+        options={[
+         { value: '', label: 'Selectionnez une etape' },
+         ...pipelineStages.map((stage) => ({
+          value: String(stage.id),
+          label: stage.name,
+         })),
+        ]}
+        placeholder="Selectionnez une etape"
+        ariaLabel="Etape cible"
+       />
       </div>
      </>
     )}
@@ -99,22 +99,13 @@ export function TriggerConfig({
       <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-2">
        Nombre de jours d&apos;inactivite *
       </label>
-      <div className="flex items-center gap-3">
-       <input
-        type="number"
-        min="1"
-        max="365"
-        value={config.stale_days ?? 7}
-        onChange={(e) => {
-         const val = parseInt(e.target.value, 10)
-         // Clamp entre 1 et 365
-         const clamped = Number.isNaN(val) ? 7 : Math.min(365, Math.max(1, val))
-         handleChange('stale_days', clamped)
-        }}
-        className="w-32 px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-       />
-       <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">jours</span>
-      </div>
+      <ModernStepper
+       value={config.stale_days ?? 7}
+       onChange={(v) => handleChange('stale_days', v)}
+       min={1}
+       max={365}
+       ariaLabel="Jours d'inactivite"
+      />
       <p className="mt-2 text-xs text-[#9BA0A6] dark:text-[#8B949E]">
        L&apos;automatisation se declenchera si le deal n&apos;a pas ete modifie depuis ce nombre de jours.
       </p>
@@ -127,20 +118,19 @@ export function TriggerConfig({
       <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-2">
        Formulaire *
       </label>
-      <select
-       value={config.form_id ?? ''}
-       onChange={(e) =>
-        handleChange('form_id', e.target.value ? Number(e.target.value) : undefined)
-       }
-       className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-      >
-       <option value="">Selectionnez un formulaire</option>
-       {forms.map((form) => (
-        <option key={form.id} value={form.id}>
-         {form.name}
-        </option>
-       ))}
-      </select>
+      <ModernSelect
+       value={String(config.form_id ?? '')}
+       onChange={(v) => handleChange('form_id', v ? Number(v) : undefined)}
+       options={[
+        { value: '', label: 'Selectionnez un formulaire' },
+        ...forms.map((form) => ({
+         value: String(form.id),
+         label: form.name,
+        })),
+       ]}
+       placeholder="Selectionnez un formulaire"
+       ariaLabel="Formulaire"
+      />
      </div>
     )}
 
@@ -150,26 +140,24 @@ export function TriggerConfig({
       <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-2">
        Champ modifie *
       </label>
-      <select
+      <ModernSelect
        value={config.field_changed ?? ''}
-       onChange={(e) => handleChange('field_changed', e.target.value || undefined)}
-       className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-      >
-       <option value="">Tous les champs</option>
-       {availableFields.length > 0 ? (
-        availableFields.map((field) => (
-         <option key={field.value} value={field.value}>
-          {field.label}
-         </option>
-        ))
-       ) : (
-        definition.availableFields.map((field) => (
-         <option key={field} value={field}>
-          {field}
-         </option>
-        ))
-       )}
-      </select>
+       onChange={(v) => handleChange('field_changed', v || undefined)}
+       options={[
+        { value: '', label: 'Tous les champs' },
+        ...(availableFields.length > 0
+         ? availableFields.map((field) => ({
+           value: field.value,
+           label: field.label,
+          }))
+         : definition.availableFields.map((field) => ({
+           value: field,
+           label: field,
+          }))),
+       ]}
+       placeholder="Tous les champs"
+       ariaLabel="Champ modifie"
+      />
       <p className="mt-2 text-xs text-[#9BA0A6] dark:text-[#8B949E]">
        L&apos;automatisation ne se declenchera que si ce champ est modifie.
       </p>

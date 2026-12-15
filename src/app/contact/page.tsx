@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Logo, LogoText } from '@/components/ui/Logo'
 import { Mascot } from '@/components/ui/Mascot'
+import { ContactForm } from '@/components/forms/ContactForm'
 
 export const metadata = {
  title: 'Contact | urcrm',
@@ -59,78 +60,7 @@ export default function ContactPage() {
       <h2 className="text-3xl font-bold text-[#0D0F14] dark:text-white mb-6">
        Envoyez-nous un message
       </h2>
-      <form className="space-y-6">
-       <div className="grid md:grid-cols-2 gap-6">
-        <div>
-         <label htmlFor="name" className="block text-sm font-medium text-[#0D0F14] dark:text-white mb-2">
-          Nom complet
-         </label>
-         <input
-          type="text"
-          id="name"
-          name="name"
-          required
-          className="w-full px-4 py-3 text-[#0D0F14] dark:text-white bg-white dark:bg-[#0D0F14] border border-[#E2E4E6] dark:border-[#2D3039] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all"
-          placeholder="Jean Dupont"
-         />
-        </div>
-        <div>
-         <label htmlFor="email" className="block text-sm font-medium text-[#0D0F14] dark:text-white mb-2">
-          Email professionnel
-         </label>
-         <input
-          type="email"
-          id="email"
-          name="email"
-          required
-          className="w-full px-4 py-3 text-[#0D0F14] dark:text-white bg-white dark:bg-[#0D0F14] border border-[#E2E4E6] dark:border-[#2D3039] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all"
-          placeholder="jean@entreprise.fr"
-         />
-        </div>
-       </div>
-
-       <div>
-        <label htmlFor="subject" className="block text-sm font-medium text-[#0D0F14] dark:text-white mb-2">
-         Sujet
-        </label>
-        <select
-         id="subject"
-         name="subject"
-         required
-         className="w-full px-4 py-3 text-[#0D0F14] dark:text-white bg-white dark:bg-[#0D0F14] border border-[#E2E4E6] dark:border-[#2D3039] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all"
-        >
-         <option value="">Choisissez un sujet</option>
-         <option value="demo">Demande de démonstration</option>
-         <option value="pricing">Question sur les tarifs</option>
-         <option value="support">Support technique</option>
-         <option value="feature">Demande de fonctionnalité</option>
-         <option value="partnership">Partenariat</option>
-         <option value="other">Autre</option>
-        </select>
-       </div>
-
-       <div>
-        <label htmlFor="message" className="block text-sm font-medium text-[#0D0F14] dark:text-white mb-2">
-         Message
-        </label>
-        <textarea
-         id="message"
-         name="message"
-         required
-         rows={6}
-         className="w-full px-4 py-3 text-[#0D0F14] dark:text-white bg-white dark:bg-[#0D0F14] border border-[#E2E4E6] dark:border-[#2D3039] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all resize-none"
-         placeholder="Décrivez votre demande..."
-        />
-       </div>
-
-       <button
-        type="button"
-        disabled
-        className="w-full md:w-auto px-8 py-4 text-base font-semibold text-white/70 bg-primary/50 rounded-[10px] cursor-not-allowed"
-       >
-        Bientôt disponible
-       </button>
-      </form>
+      <ContactForm />
      </div>
     </div>
    </section>

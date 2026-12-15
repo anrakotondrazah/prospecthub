@@ -216,7 +216,7 @@ export function ModernStepper({
           onKeyDown={handleKeyDown}
           onBlur={handleInputBlur}
           className={cn(
-            'flex-1 h-10 px-2 text-center',
+            'flex-1 min-w-0 h-10 px-2 text-center',
             'bg-transparent',
             'text-[#0D0F14] dark:text-[#E6EDF3]',
             'text-sm font-semibold tabular-nums',

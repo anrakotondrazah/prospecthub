@@ -110,6 +110,8 @@ export function PropertyField({
        checked={getCurrentValue() as boolean}
        onChange={(v) => handleChange(v)}
        label={property.field_label}
+       aria-label={property.field_label}
+       id={`checkbox-${property.uuid}`}
       />
      </div>
     )
@@ -169,6 +171,8 @@ export function PropertyField({
           checked={selectedValues.includes(option.value)}
           onChange={() => !disabled && toggleMultiselectOption(option.value)}
           label={option.label}
+          aria-label={option.label}
+          id={`checkbox-${property.uuid}-${option.value}`}
          />
         </div>
        ))}
@@ -181,6 +185,7 @@ export function PropertyField({
      <ModernStepper
       value={typeof getCurrentValue() === 'number' ? getCurrentValue() as number : parseFloat(String(getCurrentValue())) || 0}
       onChange={(v) => handleChange(v)}
+      min={-Infinity}
       disabled={disabled}
       ariaLabel={property.field_label || 'Valeur numerique'}
      />

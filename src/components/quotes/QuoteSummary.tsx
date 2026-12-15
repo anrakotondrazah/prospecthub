@@ -51,7 +51,7 @@ export function QuoteSummary({
      <span className="text-sm text-[#4E525A]">Remise globale</span>
      {editable ? (
       <div className="flex items-center gap-2">
-       <div className="w-24">
+       <div className="w-32">
         <ModernStepper
          value={discountValue}
          onChange={(v) => onDiscountValueChange?.(v)}

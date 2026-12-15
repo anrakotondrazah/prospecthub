@@ -291,7 +291,10 @@ export default function ImportPage() {
            <ModernSelect
             value={mapping.targetProperty}
             onChange={(v) => handleMappingChange(index, v)}
-            options={AVAILABLE_PROPERTIES[importType].map((prop) => ({ value: prop, label: prop }))}
+            options={[
+             { value: '', label: '-- Aucun --' },
+             ...AVAILABLE_PROPERTIES[importType].map((prop) => ({ value: prop, label: prop }))
+            ]}
             placeholder="-- Selectionner --"
            />
           </div>

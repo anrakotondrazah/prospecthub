@@ -240,6 +240,7 @@ export function ViewFilters({
             <ModernStepper
              value={typeof filter.value === 'number' ? filter.value : parseFloat(String(filter.value)) || 0}
              onChange={(v) => updateFilter(filter.id, { value: v })}
+             min={-Infinity}
              ariaLabel="Valeur numerique"
             />
            ) : (

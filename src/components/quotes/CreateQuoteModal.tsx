@@ -170,10 +170,13 @@ export function CreateQuoteModal({
        <ModernSelect
         value={companyId ? String(companyId) : ''}
         onChange={(v) => setCompanyId(v ? parseInt(v) : null)}
-        options={companies.map((company) => ({
-         value: String(company.id),
-         label: company.name
-        }))}
+        options={[
+         { value: '', label: 'Aucune entreprise' },
+         ...companies.map((company) => ({
+          value: String(company.id),
+          label: company.name
+         }))
+        ]}
         placeholder="Sélectionnez une entreprise..."
         disabled={isLoading}
         ariaLabel="Entreprise"

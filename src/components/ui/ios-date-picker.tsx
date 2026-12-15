@@ -120,6 +120,7 @@ export function IOSDatePicker({
        type="button"
        onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}
        className="w-8 h-8 flex items-center justify-center rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
+       aria-label="Mois precedent"
       >
        <ChevronLeft className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />
       </button>
@@ -130,6 +131,7 @@ export function IOSDatePicker({
        type="button"
        onClick={() => setCurrentMonth(addMonths(currentMonth, 1))}
        className="w-8 h-8 flex items-center justify-center rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
+       aria-label="Mois suivant"
       >
        <ChevronRight className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" />
       </button>

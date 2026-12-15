@@ -204,10 +204,13 @@ export function CreateTicketModal({
       <ModernSelect
        value={category}
        onChange={(v) => setCategory(v)}
-       options={categories.map((cat) => ({
-        value: cat,
-        label: cat
-       }))}
+       options={[
+        { value: '', label: 'Aucune categorie' },
+        ...categories.map((cat) => ({
+         value: cat,
+         label: cat
+        }))
+       ]}
        placeholder="Sélectionner une catégorie"
        disabled={isLoading}
        ariaLabel="Catégorie du ticket"

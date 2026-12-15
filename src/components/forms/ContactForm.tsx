@@ -16,7 +16,7 @@ export function ContactForm() {
  const [subject, setSubject] = useState('')
 
  return (
-  <form className="space-y-6">
+  <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
     <div>
      <label htmlFor="name" className="block text-sm font-medium text-[#0D0F14] dark:text-white mb-2">
@@ -75,10 +75,11 @@ export function ContactForm() {
    </div>
 
    <button
-    type="submit"
-    className="w-full px-6 py-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-semibold rounded-[10px] transition-all duration-200 shadow-lg shadow-[#7C3AED]/25 hover:shadow-[#7C3AED]/35"
+    type="button"
+    disabled
+    className="w-full px-6 py-3 bg-[#7C3AED]/50 text-white/70 font-semibold rounded-[10px] cursor-not-allowed"
    >
-    Envoyer le message
+    Envoyer le message (bientot disponible)
    </button>
   </form>
  )

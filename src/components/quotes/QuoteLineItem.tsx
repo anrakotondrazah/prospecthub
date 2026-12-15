@@ -143,9 +143,9 @@ export function QuoteLineItem({
      <ModernStepper
       value={line.quantity}
       onChange={(v) => handleChange('quantity', v)}
-      min={1}
-      max={9999}
-      step={1}
+      min={0}
+      max={99999}
+      step={0.01}
       disabled={disabled}
      />
     </div>
@@ -157,8 +157,8 @@ export function QuoteLineItem({
       value={line.unit_price}
       onChange={(v) => handleChange('unit_price', v)}
       min={0}
-      max={999999}
-      step={10}
+      max={9999999}
+      step={0.01}
       currency
       disabled={disabled}
      />

@@ -166,7 +166,7 @@ export function CreateDealModal({
        value={value ? parseFloat(value) : 0}
        onChange={(v) => setValue(String(v))}
        min={0}
-       step={100}
+       step={0.01}
        currency
        disabled={isLoading}
        ariaLabel="Montant de l'affaire"

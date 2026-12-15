@@ -273,9 +273,8 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
     return (
      <div key={field.name} className="mb-4">
       <ModernStepper
-       value={parseInt((formData[field.name] as string) || '0', 10)}
+       value={parseFloat((formData[field.name] as string) || '0')}
        onChange={(value) => handleInputChange(field.name, String(value))}
-       min={0}
        label={`${field.label}${field.required ? ' *' : ''}`}
        ariaLabel={field.label}
       />

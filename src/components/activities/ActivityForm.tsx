@@ -139,7 +139,7 @@ export function ActivityForm({
        onChange={(v) => setDuration(String(v))}
        min={1}
        max={480}
-       step={5}
+       step={1}
        disabled={isLoading}
        ariaLabel="Duree en minutes"
       />

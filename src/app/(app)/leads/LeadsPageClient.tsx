@@ -58,45 +58,36 @@ export function LeadsPageClient({ initialLeads, organizationId, totalCount, hasC
  const supabase = createClient()
 
  const handleImport = useCallback(async (importedLeads: Record<string, string>[]) => {
-  let success = 0
-  let errors = 0
-
-  for (const lead of importedLeads) {
-   const { error } = await supabase.from('leads').insert({
-    organization_id: organizationId,
-    first_name: lead.first_name || null,
-    last_name: lead.last_name || null,
-    email: lead.email || null,
-    phone: lead.phone || null,
-    company_name: lead.company_name || null,
-    company_siret: lead.company_siret || null,
-    address_city: lead.address_city || null,
-    address_postal_code: lead.address_postal_code || null,
-    source: lead.source || 'import_csv',
-    status: 'new',
+  try {
+   const response = await fetch('/api/leads/import', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ leads: importedLeads }),
    })
 
-   if (error) {
-    errors++
-   } else {
-    success++
+   const result = await response.json()
+
+   if (!response.ok) {
+    return { success: 0, errors: importedLeads.length }
    }
-  }
 
-  if (success > 0) {
-   const { data: newLeads } = await supabase
-    .from('leads')
-    .select('id, uuid, first_name, last_name, email, phone, status, score, is_hot, source, company_name, created_at, owner_id')
-    .eq('organization_id', organizationId)
-    .order('created_at', { ascending: false })
-    .limit(50)
+   if (result.success > 0) {
+    const { data: newLeads } = await supabase
+     .from('leads')
+     .select('id, uuid, first_name, last_name, email, phone, status, score, is_hot, source, company_name, created_at, owner_id')
+     .eq('organization_id', organizationId)
+     .order('created_at', { ascending: false })
+     .limit(50)
 
-   if (newLeads) {
-    setLeads(newLeads)
+    if (newLeads) {
+     setLeads(newLeads)
+    }
    }
-  }
 
-  return { success, errors }
+   return { success: result.success || 0, errors: result.errors || 0 }
+  } catch {
+   return { success: 0, errors: importedLeads.length }
+  }
  }, [organizationId, supabase])
 
  const handleExport = useCallback(async () => {

@@ -166,10 +166,14 @@ export async function DELETE(request: Request) {
 
     if (search) {
       // Escape ILIKE special characters AND PostgREST filter syntax characters
+      // Keep search term if it only contains special chars (e.g. ".")
       const escapedSearch = search
         .replace(/[%_\\]/g, '\\$&')
-        .replace(/[.,()]/g, '')
-      deleteQuery = deleteQuery.or(`first_name.ilike.%${escapedSearch}%,last_name.ilike.%${escapedSearch}%,company_name.ilike.%${escapedSearch}%`)
+        .replace(/[,()]/g, '')
+      // Skip search filter if escaped result is empty or only dots
+      if (escapedSearch && escapedSearch.replace(/\./g, '').length > 0) {
+        deleteQuery = deleteQuery.or(`first_name.ilike.%${escapedSearch}%,last_name.ilike.%${escapedSearch}%,company_name.ilike.%${escapedSearch}%`)
+      }
     }
 
     const { error: deleteError } = await deleteQuery

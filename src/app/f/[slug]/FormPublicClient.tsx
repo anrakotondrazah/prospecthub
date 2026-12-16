@@ -103,20 +103,17 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
     // Redirect if configured (validate URL for security)
     if (settings.redirectUrl) {
      const redirectUrl = settings.redirectUrl as string
-     const isRelative = redirectUrl.startsWith('/') && !redirectUrl.startsWith('//')
-     let isSameDomain = false
-     if (redirectUrl.startsWith('https://')) {
-      try {
-       const parsed = new URL(redirectUrl)
-       isSameDomain = parsed.hostname === window.location.hostname
-      } catch {
-       isSameDomain = false
+     try {
+      // Resolve URL against current origin to handle relative paths
+      const resolved = new URL(redirectUrl, window.location.href)
+      // Only allow same-origin redirects (blocks /\attacker.example/ and other bypasses)
+      if (resolved.origin === window.location.origin) {
+       setTimeout(() => {
+        window.location.href = resolved.href
+       }, 2000)
       }
-     }
-     if (isRelative || isSameDomain) {
-      setTimeout(() => {
-       window.location.href = redirectUrl
-      }, 2000)
+     } catch {
+      // Invalid URL - skip redirect silently
      }
     }
    } else {

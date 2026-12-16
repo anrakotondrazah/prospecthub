@@ -80,15 +80,15 @@ export function MeetingsPageClient({
  }, [])
 
  const handleRescheduleMeeting = useCallback((meeting: MeetingData) => {
-  router.push(`/meetings/${meeting.uuid}`)
+  router.push(`/meetings/detail/${meeting.uuid}`)
  }, [router])
 
  const handleCancelMeeting = useCallback(async (meeting: MeetingData) => {
   try {
-   const response = await fetch(`/api/meetings/${meeting.uuid}`, {
+   const response = await fetch('/api/meetings', {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ status: 'cancelled' }),
+    body: JSON.stringify({ id: meeting.id, status: 'cancelled' }),
    })
    if (!response.ok) throw new Error('Erreur lors de l\'annulation')
    setMeetings((prev) =>
@@ -103,7 +103,7 @@ export function MeetingsPageClient({
  }, [showToast])
 
  const handleViewMeeting = useCallback((meeting: MeetingData) => {
-  router.push(`/meetings/${meeting.uuid}`)
+  router.push(`/meetings/detail/${meeting.uuid}`)
  }, [router])
 
  // Filter upcoming meetings for the list

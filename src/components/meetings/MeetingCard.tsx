@@ -116,7 +116,7 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
    onClick={onClick ? () => onClick(meeting) : undefined}
    role={onClick ? 'button' : undefined}
    tabIndex={onClick ? 0 : undefined}
-   onKeyDown={onClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(meeting) } } : undefined}
+   onKeyDown={onClick ? (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); onClick(meeting) } } : undefined}
   >
    {/* Header */}
    <div className="flex items-start justify-between gap-3">

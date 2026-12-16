@@ -301,18 +301,9 @@ export async function POST(request: NextRequest, { params }: Props) {
     // Generate HTML for PDF
     const html = generatePdfHtml(quote, organization)
 
-    // For now, return HTML that can be printed to PDF
-    // In production, you would use a service like Puppeteer, wkhtmltopdf, or a PDF API
-    return new NextResponse(html, {
-      headers: {
-        'Content-Type': 'text/html; charset=utf-8',
-        'Content-Disposition': `inline; filename="${quote.quote_number}.html"`,
-      },
-    })
-
-    // Alternative: Return data URL for client-side PDF generation
-    // const dataUrl = `data:text/html;charset=utf-8,${encodeURIComponent(html)}`
-    // return NextResponse.json({ success: true, url: dataUrl })
+    // Return data URL for client-side handling (print dialog or PDF generation)
+    const dataUrl = `data:text/html;charset=utf-8,${encodeURIComponent(html)}`
+    return NextResponse.json({ success: true, url: dataUrl })
 
   } catch (error: unknown) {
     return NextResponse.json(

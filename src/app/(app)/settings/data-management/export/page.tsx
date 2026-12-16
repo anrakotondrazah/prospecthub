@@ -29,7 +29,7 @@ const EXPORT_OBJECTS: ObjectConfig[] = [
  {
   key: 'contacts',
   label: 'Contacts',
-  properties: ['Prénom', 'Nom', 'Email', 'Téléphone', 'Entreprise', 'Poste', 'Date creation', 'Derniere activite'],
+  properties: ['Prénom', 'Nom', 'Email', 'Téléphone', 'Entreprise', 'Poste', 'Date création', 'Dernière activité'],
  },
  {
   key: 'companies',

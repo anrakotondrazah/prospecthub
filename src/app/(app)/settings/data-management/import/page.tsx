@@ -252,7 +252,7 @@ export default function ImportPage() {
         <h3 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
          Apercu des données
         </h3>
-        <p className="text-sm text-[#9BA0A6] mb-4">5 premieres lignes de votre fichier</p>
+        <p className="text-sm text-[#9BA0A6] mb-4">5 premières lignes de votre fichier</p>
         <div className="overflow-x-auto border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px]">
          <table className="w-full text-sm">
           <thead className="bg-[#F5F6F8] dark:bg-[#21262D]">

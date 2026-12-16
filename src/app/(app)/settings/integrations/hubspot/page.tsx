@@ -433,14 +433,14 @@ export default function HubSpotIntegrationPage() {
 
     <div className="flex items-center justify-between">
      <div>
-      <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Derniere synchronisation</p>
+      <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Dernière synchronisation</p>
       <p className="text-base font-medium text-[#0D0F14] dark:text-[#E6EDF3] mt-1">
        {config.lastSync
         ? new Date(config.lastSync).toLocaleString('fr-FR', {
           dateStyle: 'medium',
           timeStyle: 'short',
          })
-        : 'Jamais synchronise'}
+        : 'Jamais synchronisé'}
       </p>
      </div>
      <div

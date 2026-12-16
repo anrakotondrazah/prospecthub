@@ -111,7 +111,7 @@ export function TeamTab({ members, teams, isOwner, isLoading }: TeamTabProps) {
        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
       </svg>
-      <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E]">Aucune equipe creee.</p>
+      <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E]">Aucune équipe créée.</p>
       <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mt-1">Les equipes permettent d'organiser vos membres.</p>
      </div>
     ) : (

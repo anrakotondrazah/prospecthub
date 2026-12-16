@@ -424,7 +424,7 @@ export default function ApiKeysPage() {
            Statut
           </th>
           <th className="text-left py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
-           Derniere execution
+           Dernière exécution
           </th>
           <th className="text-right py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
            Actions

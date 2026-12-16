@@ -150,7 +150,7 @@ export default function PropertiesOverviewPage() {
      <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-4">
       <div className="flex items-center gap-2 text-sm text-[#4E525A] dark:text-[#8B949E] mb-1">
        <Clock className="w-4 h-4" />
-       <span>Derniere modification</span>
+       <span>Dernière modification</span>
       </div>
       <p className="text-lg font-medium text-[#0D0F14] dark:text-[#E6EDF3]">{lastModified}</p>
      </div>

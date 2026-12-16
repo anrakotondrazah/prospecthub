@@ -116,7 +116,7 @@ export default function PipelinesPage() {
      {pipelines.map((pipeline) => (
       <div
        key={pipeline.id}
-       className="overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6"
+       className="overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6 min-w-0 max-w-full"
       >
        {/* Header */}
        <div className="flex items-start justify-between mb-4">

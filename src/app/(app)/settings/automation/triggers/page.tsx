@@ -46,8 +46,8 @@ interface TriggerType {
 const triggerTypes: TriggerType[] = [
  {
   id: 'contact_created',
-  name: 'Contact cree',
-  description: 'Se declenche quand un nouveau contact est ajoute au CRM',
+  name: 'Contact créé',
+  description: 'Se déclenche quand un nouveau contact est ajouté au CRM',
   icon: UserPlus,
   color: 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400',
   activeCount: 5,

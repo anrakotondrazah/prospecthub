@@ -41,17 +41,17 @@ const defaultApiKeys: ApiKey[] = []
 const defaultWebhooks: WebhookConfig[] = []
 
 const availableEvents = [
- { value: 'contact.created', label: 'Contact cree' },
- { value: 'contact.updated', label: 'Contact modifie' },
- { value: 'contact.deleted', label: 'Contact supprime' },
- { value: 'deal.created', label: 'Deal cree' },
- { value: 'deal.won', label: 'Deal gagne' },
+ { value: 'contact.created', label: 'Contact créé' },
+ { value: 'contact.updated', label: 'Contact modifié' },
+ { value: 'contact.deleted', label: 'Contact supprimé' },
+ { value: 'deal.created', label: 'Deal créé' },
+ { value: 'deal.won', label: 'Deal gagné' },
  { value: 'deal.lost', label: 'Deal perdu' },
- { value: 'deal.stage_changed', label: 'Deal change de phase' },
- { value: 'task.created', label: 'Tache creee' },
- { value: 'task.completed', label: 'Tache terminee' },
- { value: 'quote.sent', label: 'Devis envoye' },
- { value: 'quote.accepted', label: 'Devis accepte' },
+ { value: 'deal.stage_changed', label: 'Deal changé de phase' },
+ { value: 'task.created', label: 'Tâche créée' },
+ { value: 'task.completed', label: 'Tâche terminée' },
+ { value: 'quote.sent', label: 'Devis envoyé' },
+ { value: 'quote.accepted', label: 'Devis accepté' },
 ]
 
 export default function ApiKeysPage() {

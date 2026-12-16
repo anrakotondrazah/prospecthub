@@ -116,7 +116,7 @@ export default function ExportPage() {
   setIsExporting(true)
   await new Promise(resolve => setTimeout(resolve, 1500))
   setIsExporting(false)
-  alert('Export termine. Fonctionnalite complete a venir.')
+  alert('Export terminé. Fonctionnalité complète à venir.')
  }
 
  const getStatusBadge = (status: ExportHistory['status']) => {

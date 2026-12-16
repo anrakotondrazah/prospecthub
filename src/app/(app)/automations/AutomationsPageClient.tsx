@@ -24,12 +24,12 @@ interface AutomationStats {
 
 const TRIGGER_TYPE_LABELS: Record<string, string> = {
  lead_created: 'Nouveau lead',
- lead_updated: 'Lead modifie',
+ lead_updated: 'Lead modifié',
  deal_created: 'Nouveau deal',
- deal_stage_changed: 'Changement etape',
+ deal_stage_changed: 'Changement étape',
  deal_stale: 'Deal inactif',
  form_submitted: 'Formulaire soumis',
- task_completed: 'Tache terminee',
+ task_completed: 'Tâche terminée',
 }
 
 export function AutomationsPageClient({
@@ -296,14 +296,14 @@ export function AutomationsPageClient({
       </div>
       <p className="text-[#0D0F14] dark:text-[#E6EDF3] font-medium mb-2">
        {statusFilter === 'all' && triggerFilter === 'all'
-        ? 'Aucune automation creee'
+        ? 'Aucune automation créée'
         : 'Aucune automation correspondante'
        }
       </p>
       <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-4">
        {statusFilter === 'all' && triggerFilter === 'all'
-        ? 'Creez votre premiere automation pour automatiser vos taches'
-        : 'Modifiez les filtres ou creez une nouvelle automation'
+        ? 'Créez votre première automation pour automatiser vos tâches'
+        : 'Modifiez les filtres ou créez une nouvelle automation'
        }
       </p>
       {statusFilter === 'all' && triggerFilter === 'all' && (

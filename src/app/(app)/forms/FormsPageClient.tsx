@@ -233,7 +233,7 @@ export function FormsPageClient({
        Module en cours de configuration
       </h2>
       <p className="text-[#4E525A] dark:text-[#8B949E] max-w-md mx-auto">
-       La table des formulaires n&apos;est pas encore creee. Executez les migrations de base de donnees pour activer ce module.
+       La table des formulaires n&apos;est pas encore créée. Exécutez les migrations de base de données pour activer ce module.
       </p>
      </div>
     </div>
@@ -372,11 +372,11 @@ export function FormsPageClient({
        <FileText className="w-8 h-8 text-[#9BA0A6] dark:text-[#8B949E]" />
       </div>
       <p className="text-[#0D0F14] dark:text-[#E6EDF3] font-medium mb-2">
-       {filter === 'all' && !searchQuery ? 'Aucun formulaire cree' : 'Aucun formulaire trouve'}
+       {filter === 'all' && !searchQuery ? 'Aucun formulaire créé' : 'Aucun formulaire trouvé'}
       </p>
       <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-4">
        {filter === 'all' && !searchQuery
-        ? 'Creez votre premier formulaire pour capturer des prospects'
+        ? 'Créez votre premier formulaire pour capturer des prospects'
         : 'Modifiez votre recherche ou vos filtres'
        }
       </p>

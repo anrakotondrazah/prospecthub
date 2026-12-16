@@ -232,7 +232,7 @@ export function CompaniesPageClient({ initialCompanies, organizationId, totalCou
             </svg>
            </div>
            <p className="font-medium text-foreground mb-1">Aucune entreprise</p>
-           <p className="text-sm">Commencez par importer ou creer votre première entreprise.</p>
+           <p className="text-sm">Commencez par importer ou créer votre première entreprise.</p>
           </div>
          </td>
         </tr>

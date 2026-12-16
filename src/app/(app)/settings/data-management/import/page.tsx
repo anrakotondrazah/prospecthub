@@ -347,7 +347,7 @@ export default function ImportPage() {
           />
           <div>
            <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Ignorer les doublons</p>
-           <p className="text-xs text-[#9BA0A6]">Les enregistrements existants ne seront pas modifies</p>
+           <p className="text-xs text-[#9BA0A6]">Les enregistrements existants ne seront pas modifiés</p>
           </div>
          </label>
          <label className="flex items-start gap-3 p-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-pointer hover:bg-[#F5F6F8] dark:hover:bg-[#21262D]">
@@ -360,8 +360,8 @@ export default function ImportPage() {
            className="mt-0.5"
           />
           <div>
-           <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Mettre a jour les existants</p>
-           <p className="text-xs text-[#9BA0A6]">Les enregistrements existants seront mis a jour avec les nouvelles valeurs</p>
+           <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Mettre à jour les existants</p>
+           <p className="text-xs text-[#9BA0A6]">Les enregistrements existants seront mis à jour avec les nouvelles valeurs</p>
           </div>
          </label>
          <label className="flex items-start gap-3 p-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-pointer hover:bg-[#F5F6F8] dark:hover:bg-[#21262D]">
@@ -374,8 +374,8 @@ export default function ImportPage() {
            className="mt-0.5"
           />
           <div>
-           <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Creer uniquement les nouveaux</p>
-           <p className="text-xs text-[#9BA0A6]">Seuls les nouveaux enregistrements seront crees</p>
+           <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Créer uniquement les nouveaux</p>
+           <p className="text-xs text-[#9BA0A6]">Seuls les nouveaux enregistrements seront créés</p>
           </div>
          </label>
         </div>

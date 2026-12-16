@@ -49,7 +49,7 @@ const mockWorkflows: WorkflowItem[] = [
  {
   id: '1',
   name: 'Bienvenue nouveaux leads',
-  trigger: 'Contact cree',
+  trigger: 'Contact créé',
   actions: 3,
   status: 'active',
   lastRun: '2026-11-29 14:32',

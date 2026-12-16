@@ -36,14 +36,14 @@ interface AuditLog {
 }
 
 const mockLogs: AuditLog[] = [
- { id: '1', date: '2026-11-29 14:32', user: 'Jean Dupont', userEmail: 'jean.dupont@email.fr', action: 'UPDATE', object: 'Contact', objectId: 'c-123', details: 'Email modifie', ip: '192.168.1.1' },
- { id: '2', date: '2026-11-29 14:28', user: 'Marie Martin', userEmail: 'marie.martin@company.com', action: 'CREATE', object: 'Deal', objectId: 'd-456', details: 'Deal "Contrat ABC" cree', ip: '192.168.1.2' },
- { id: '3', date: '2026-11-29 14:15', user: 'Pierre Bernard', userEmail: 'p.bernard@test.fr', action: 'DELETE', object: 'Task', objectId: 't-789', details: 'Tache "Appel client" supprimee', ip: '192.168.1.3' },
- { id: '4', date: '2026-11-29 13:45', user: 'Sophie Leroy', userEmail: 'sophie.leroy@demo.com', action: 'LOGIN', object: 'Session', details: 'Connexion reussie', ip: '192.168.1.4' },
+ { id: '1', date: '2026-11-29 14:32', user: 'Jean Dupont', userEmail: 'jean.dupont@email.fr', action: 'UPDATE', object: 'Contact', objectId: 'c-123', details: 'Email modifié', ip: '192.168.1.1' },
+ { id: '2', date: '2026-11-29 14:28', user: 'Marie Martin', userEmail: 'marie.martin@company.com', action: 'CREATE', object: 'Deal', objectId: 'd-456', details: 'Deal "Contrat ABC" créé', ip: '192.168.1.2' },
+ { id: '3', date: '2026-11-29 14:15', user: 'Pierre Bernard', userEmail: 'p.bernard@test.fr', action: 'DELETE', object: 'Task', objectId: 't-789', details: 'Tâche "Appel client" supprimée', ip: '192.168.1.3' },
+ { id: '4', date: '2026-11-29 13:45', user: 'Sophie Leroy', userEmail: 'sophie.leroy@demo.com', action: 'LOGIN', object: 'Session', details: 'Connexion réussie', ip: '192.168.1.4' },
  { id: '5', date: '2026-11-29 12:30', user: 'Thomas Moreau', userEmail: 'thomas.m@example.fr', action: 'EXPORT', object: 'Contacts', details: 'Export CSV de 234 contacts', ip: '192.168.1.5' },
- { id: '6', date: '2026-11-29 11:20', user: 'Jean Dupont', userEmail: 'jean.dupont@email.fr', action: 'UPDATE', object: 'Company', objectId: 'co-321', details: 'Secteur et effectif mis a jour', ip: '192.168.1.1' },
+ { id: '6', date: '2026-11-29 11:20', user: 'Jean Dupont', userEmail: 'jean.dupont@email.fr', action: 'UPDATE', object: 'Company', objectId: 'co-321', details: 'Secteur et effectif mis à jour', ip: '192.168.1.1' },
  { id: '7', date: '2026-11-29 10:00', user: 'Marie Martin', userEmail: 'marie.martin@company.com', action: 'CREATE', object: 'Contact', objectId: 'c-654', details: 'Nouveau contact "Alain Robert"', ip: '192.168.1.2' },
- { id: '8', date: '2026-11-28 18:30', user: 'Admin System', userEmail: 'admin@system.local', action: 'LOGOUT', object: 'Session', details: 'Deconnexion automatique (inactivite)', ip: '127.0.0.1' },
+ { id: '8', date: '2026-11-28 18:30', user: 'Admin System', userEmail: 'admin@system.local', action: 'LOGOUT', object: 'Session', details: 'Déconnexion automatique (inactivité)', ip: '127.0.0.1' },
 ]
 
 const ACTION_ICONS: Record<ActionType, React.ElementType> = {

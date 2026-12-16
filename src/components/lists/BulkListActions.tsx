@@ -111,7 +111,7 @@ export function BulkListActions({
      <div className="relative" ref={dropdownRef}>
       <button
        onClick={() => setIsActionsOpen(!isActionsOpen)}
-       className="px-3 py-2 bg-white border border-[#E2E4E6] text-[#0D0F14] rounded-[10px] text-sm font-medium hover:bg-[#F5F7F9] transition-colors flex items-center gap-2"
+       className="px-3 py-2 bg-white dark:bg-[#21262D] border border-[#E2E4E6] dark:border-[#30363D] text-[#0D0F14] dark:text-[#E6EDF3] rounded-[10px] text-sm font-medium hover:bg-[#F5F7F9] dark:hover:bg-[#30363D] transition-colors flex items-center gap-2"
       >
        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <circle cx="12" cy="12" r="1" />
@@ -133,10 +133,10 @@ export function BulkListActions({
       </button>
 
       {isActionsOpen && (
-       <div className="absolute right-0 top-full mt-1 w-56 bg-white rounded-[14px] border border-[#E2E4E6] shadow-lg z-20 py-1.5">
+       <div className="absolute right-0 top-full mt-1 w-56 bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-lg z-20 py-1.5">
         <button
          onClick={handleExportCSV}
-         className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-[#0D0F14] hover:bg-[#F5F7F9] transition-colors"
+         className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-[#0D0F14] dark:text-[#E6EDF3] hover:bg-[#F5F7F9] dark:hover:bg-[#30363D] transition-colors"
         >
          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
@@ -149,7 +149,7 @@ export function BulkListActions({
 
         <button
          onClick={handleExportJSON}
-         className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-[#0D0F14] hover:bg-[#F5F7F9] transition-colors"
+         className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-[#0D0F14] dark:text-[#E6EDF3] hover:bg-[#F5F7F9] dark:hover:bg-[#30363D] transition-colors"
         >
          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
@@ -165,7 +165,7 @@ export function BulkListActions({
           <div className="border-t border-[#EFF1F3] my-1.5" />
           <button
            onClick={handleAddToList}
-           className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-[#0D0F14] hover:bg-[#F5F7F9] transition-colors"
+           className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-[#0D0F14] dark:text-[#E6EDF3] hover:bg-[#F5F7F9] dark:hover:bg-[#30363D] transition-colors"
           >
            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -198,7 +198,7 @@ export function BulkListActions({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={() => setShowConfirmRemove(false)}>
      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
      <div
-      className="relative bg-white rounded-[20px] shadow-2xl max-w-md w-full p-6"
+      className="relative bg-white dark:bg-[#161B22] rounded-[20px] shadow-2xl max-w-md w-full p-6"
       onClick={(e) => e.stopPropagation()}
      >
       <div className="text-center mb-6">
@@ -224,7 +224,7 @@ export function BulkListActions({
        <button
         onClick={() => setShowConfirmRemove(false)}
         disabled={isRemoving}
-        className="flex-1 px-4 py-2.5 bg-white border border-[#E2E4E6] text-[#0D0F14] rounded-[10px] font-medium hover:bg-[#F5F7F9] transition-colors disabled:opacity-50"
+        className="flex-1 px-4 py-2.5 bg-white dark:bg-[#21262D] border border-[#E2E4E6] dark:border-[#30363D] text-[#0D0F14] dark:text-[#E6EDF3] rounded-[10px] font-medium hover:bg-[#F5F7F9] dark:hover:bg-[#30363D] transition-colors disabled:opacity-50"
        >
         Annuler
        </button>

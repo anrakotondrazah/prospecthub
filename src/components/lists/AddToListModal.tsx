@@ -153,7 +153,7 @@ export function AddToListModal({
      </div>
      <button
       onClick={onClose}
-      className="w-8 h-8 rounded-[10px] hover:bg-[#F5F7F9] flex items-center justify-center transition-colors"
+      className="w-8 h-8 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#30363D] flex items-center justify-center transition-colors"
      >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4E525A" strokeWidth="2" aria-hidden="true">
        <line x1="18" y1="6" x2="6" y2="18" />

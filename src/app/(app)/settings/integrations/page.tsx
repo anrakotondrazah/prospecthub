@@ -32,7 +32,11 @@ const INTEGRATIONS: Integration[] = [
   id: 'resend',
   name: 'Resend',
   description: 'Envoyez des emails transactionnels',
-  icon: <Image src="/logos/sendgrid.svg" alt="Resend" width={24} height={24} className="w-6 h-6" />,
+  icon: (
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white dark:bg-[#0D1117]">
+    <Image src="/logos/sendgrid.svg" alt="Resend" width={32} height={32} className="object-contain" />
+   </div>
+  ),
   status: 'disconnected',
   category: 'email',
   href: '/settings/integrations/email',
@@ -41,7 +45,11 @@ const INTEGRATIONS: Integration[] = [
   id: 'smtp',
   name: 'Serveur SMTP',
   description: 'Configurez votre propre serveur email',
-  icon: <Image src="/logos/gmail-symbol.svg" alt="SMTP" width={24} height={24} className="w-6 h-6" />,
+  icon: (
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white dark:bg-[#0D1117]">
+    <Image src="/logos/gmail-symbol.svg" alt="SMTP" width={32} height={32} className="object-contain" />
+   </div>
+  ),
   status: 'coming_soon',
   category: 'email',
   href: '/settings/integrations/email',
@@ -50,7 +58,11 @@ const INTEGRATIONS: Integration[] = [
   id: 'google_calendar',
   name: 'Google Calendar',
   description: 'Synchronisez vos reunions et disponibilites',
-  icon: <Image src="/logos/calendly.svg" alt="Google Calendar" width={24} height={24} className="w-6 h-6" />,
+  icon: (
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white dark:bg-[#0D1117]">
+    <Image src="/logos/calendly.svg" alt="Google Calendar" width={32} height={32} className="object-contain" />
+   </div>
+  ),
   status: 'disconnected',
   category: 'calendar',
   href: '/settings/integrations/calendar',
@@ -59,7 +71,11 @@ const INTEGRATIONS: Integration[] = [
   id: 'outlook_calendar',
   name: 'Outlook Calendar',
   description: 'Integrez votre calendrier Microsoft',
-  icon: <Image src="/logos/outlook.svg" alt="Outlook" width={24} height={24} className="w-6 h-6" />,
+  icon: (
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white dark:bg-[#0D1117]">
+    <Image src="/logos/outlook.svg" alt="Outlook" width={32} height={32} className="object-contain" />
+   </div>
+  ),
   status: 'coming_soon',
   category: 'calendar',
   href: '/settings/integrations/calendar',
@@ -68,7 +84,11 @@ const INTEGRATIONS: Integration[] = [
   id: 'slack',
   name: 'Slack',
   description: 'Recevez des notifications dans vos canaux',
-  icon: <Image src="/logos/slack-symbol.svg" alt="Slack" width={24} height={24} className="w-6 h-6" />,
+  icon: (
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white dark:bg-[#0D1117]">
+    <Image src="/logos/slack-symbol.svg" alt="Slack" width={32} height={32} className="object-contain" />
+   </div>
+  ),
   status: 'coming_soon',
   category: 'communication',
  },
@@ -91,7 +111,11 @@ const INTEGRATIONS: Integration[] = [
   id: 'zapier',
   name: 'Zapier',
   description: 'Connectez 5000+ applications',
-  icon: <Image src="/logos/zapier-symbol.svg" alt="Zapier" width={24} height={24} className="w-6 h-6" />,
+  icon: (
+   <div className="w-8 h-8 rounded-[10px] flex items-center justify-center overflow-hidden bg-white dark:bg-[#0D1117]">
+    <Image src="/logos/zapier-symbol.svg" alt="Zapier" width={32} height={32} className="object-contain" />
+   </div>
+  ),
   status: 'coming_soon',
   category: 'automation',
   href: '/settings/integrations/marketplace',
@@ -121,7 +145,7 @@ const QUICK_LINKS = [
  },
  {
   title: 'API & Webhooks',
-  description: 'Clés, endpoints',
+  description: 'Cles, endpoints',
   icon: <Key className="w-5 h-5" />,
   href: '/settings/integrations/api-keys',
  },
@@ -147,7 +171,7 @@ export default function IntegrationsPage() {
     return (
      <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-full">
       <CheckCircle2 className="w-3 h-3" />
-      Connecté
+      Connecte
      </span>
     )
    case 'disconnected':
@@ -170,7 +194,7 @@ export default function IntegrationsPage() {
   <div>
    <SettingsHeader
     title="Integrations"
-    description="Connectéz ProspectHub a vos outils favoris"
+    description="Connectez ProspectHub a vos outils favoris"
     helpLink={{
      label: 'Documentation API',
      href: 'https://docs.prospecthub.com/integrations',

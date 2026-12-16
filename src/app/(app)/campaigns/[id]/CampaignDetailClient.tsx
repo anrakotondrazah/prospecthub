@@ -521,9 +521,10 @@ export function CampaignDetailClient({
         </div>
         {canEdit && (
          <FillButton onClick={() => setIsListModalOpen(true)}>
-          <Users className="w-4 h-4 mr-2" />
-          {selectedList ? 'Changer la liste' : 'Sélectionner une liste'}
-         </FillButton>
+          <span className="flex items-center gap-2">
+           <Users className="w-4 h-4" />
+           {selectedList ? 'Changer la liste' : 'Sélectionner une liste'}
+          </span>
         )}
        </div>
 

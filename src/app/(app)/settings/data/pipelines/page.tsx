@@ -116,13 +116,13 @@ export default function PipelinesPage() {
      {pipelines.map((pipeline) => (
       <div
        key={pipeline.id}
-       className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6"
+       className="overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6"
       >
        {/* Header */}
        <div className="flex items-start justify-between mb-4">
         <div>
          <div className="flex items-center gap-2 mb-1">
-          <h3 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
+          <h3 className="truncate text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
            {pipeline.name}
           </h3>
           {pipeline.isDefault && (
@@ -131,7 +131,7 @@ export default function PipelinesPage() {
            </span>
           )}
          </div>
-         <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
+         <p className="line-clamp-2 text-sm text-[#4E525A] dark:text-[#8B949E]">
           {pipeline.description}
          </p>
         </div>
@@ -160,7 +160,7 @@ export default function PipelinesPage() {
        </div>
 
        {/* Stats */}
-       <div className="flex items-center gap-6 mb-6">
+       <div className="flex flex-wrap items-center gap-3 mb-6">
         <div>
          <span className="text-2xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
           {pipeline.dealsCount}

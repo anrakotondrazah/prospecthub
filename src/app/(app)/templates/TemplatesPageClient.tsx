@@ -307,6 +307,7 @@ export function TemplatesPageClient({
         {/* Actions dropdown */}
         <div className="relative">
          <button
+          aria-label="Options du template"
           onClick={(e) => {
            e.stopPropagation()
            setActiveDropdown(activeDropdown === template.id ? null : template.id)
@@ -317,7 +318,7 @@ export function TemplatesPageClient({
          </button>
 
          {activeDropdown === template.id && (
-          <div className="absolute right-0 top-full mt-1 w-40 bg-white dark:bg-[#161B22] rounded-[14px] shadow-lg border border-black/[0.08] dark:border-white/[0.08] py-1 z-10">
+          <div className="absolute right-0 top-full mt-1 w-40 bg-white dark:bg-[#161B22] rounded-[14px] shadow-lg border border-black/[0.08] dark:border-white/[0.08] py-1 z-50">
            <button
             onClick={() => {
              setEditingTemplate(template)

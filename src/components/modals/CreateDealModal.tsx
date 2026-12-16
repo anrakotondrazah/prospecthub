@@ -26,7 +26,7 @@ export function CreateDealModal({
  stages,
 }: CreateDealModalProps) {
  const [name, setName] = useState('')
- const [value, setValue] = useState('')
+ const [value, setValue] = useState(0)
  const [stageId, setStageId] = useState<number>(stages[0]?.id || 1)
  const [priority, setPriority] = useState<'low' | 'medium' | 'high' | 'urgent'>('medium')
  const [expectedCloseDate, setExpectedCloseDate] = useState('')
@@ -42,7 +42,7 @@ export function CreateDealModal({
    return
   }
 
-  if (!value || parseFloat(value) <= 0) {
+  if (value <= 0) {
    setError('La valeur doit être supérieure à 0')
    return
   }
@@ -162,17 +162,14 @@ export function CreateDealModal({
       <label htmlFor="deal-value" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
        Montant (EUR) <span className="text-[#B42318]">*</span>
       </label>
-      <input
-       type="number"
-       id="deal-value"
-       value={value}
-       onChange={(e) => setValue(e.target.value)}
-       placeholder="0.00"
-       min="0"
-       step="0.01"
-       className="w-full px-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D] disabled:opacity-50"
+      <ModernStepper
+       value={value ? parseFloat(value) : 0}
+       onChange={(v) => setValue(String(v))}
+       min={0}
+       step={0.01}
+       currency
        disabled={isLoading}
-       aria-label="Montant de l'affaire"
+       ariaLabel="Montant de l'affaire"
       />
      </div>
 

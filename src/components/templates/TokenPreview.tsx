@@ -39,7 +39,7 @@ export function TokenPreview({ subject, body, showToggle = true }: TokenPreviewP
  const previewBody = generatePreview(body)
 
  return (
-  <div className="border border-black/[0.08] rounded-[14px] overflow-hidden">
+  <div className="border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#161B22] rounded-[14px] overflow-hidden">
    {/* Header */}
    <div className="flex items-center justify-between px-4 py-3 bg-[#FAFBFC] dark:bg-[#161B22] border-b border-black/[0.06] dark:border-[#30363D]">
     <div className="flex items-center gap-2">

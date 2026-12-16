@@ -1,0 +1,257 @@
+import { createClient } from '@/lib/supabase/server'
+import { NextRequest, NextResponse } from 'next/server'
+
+interface DealUpdateInput {
+  name?: string
+  value?: number
+  currency?: string
+  stage_id?: number
+  priority?: 'low' | 'medium' | 'high' | 'urgent'
+  expected_close_date?: string | null
+  company_id?: number | null
+  lead_id?: number | null
+  pipeline_id?: number | null
+}
+
+type RouteContext = { params: Promise<{ id: string }> }
+
+export async function GET(
+  request: NextRequest,
+  context: RouteContext
+) {
+  try {
+    const { id } = await context.params
+    const supabase = await createClient()
+
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (authError || !user) {
+      return NextResponse.json(
+        { success: false, message: 'Non authentifié' },
+        { status: 401 }
+      )
+    }
+
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('organization_id')
+      .eq('id', user.id)
+      .single()
+
+    if (profileError || !profile?.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Organisation non trouvée' },
+        { status: 400 }
+      )
+    }
+
+    const { data: deal, error: fetchError } = await supabase
+      .from('deals')
+      .select(`
+        *,
+        companies:company_id (id, name),
+        leads:lead_id (id, first_name, last_name, email)
+      `)
+      .eq('uuid', id)
+      .eq('organization_id', profile.organization_id)
+      .single()
+
+    if (fetchError || !deal) {
+      return NextResponse.json(
+        { success: false, message: 'Affaire non trouvée' },
+        { status: 404 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      deal,
+    })
+  } catch (error: unknown) {
+    console.error('[API deals/[id] GET] Exception:', error)
+    return NextResponse.json(
+      { success: false, message: 'Erreur serveur' },
+      { status: 500 }
+    )
+  }
+}
+
+export async function PUT(
+  request: NextRequest,
+  context: RouteContext
+) {
+  try {
+    const { id } = await context.params
+    const supabase = await createClient()
+
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (authError || !user) {
+      return NextResponse.json(
+        { success: false, message: 'Non authentifié' },
+        { status: 401 }
+      )
+    }
+
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('organization_id')
+      .eq('id', user.id)
+      .single()
+
+    if (profileError || !profile?.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Organisation non trouvée' },
+        { status: 400 }
+      )
+    }
+
+    const { data: existing, error: existError } = await supabase
+      .from('deals')
+      .select('id')
+      .eq('uuid', id)
+      .eq('organization_id', profile.organization_id)
+      .single()
+
+    if (existError || !existing) {
+      return NextResponse.json(
+        { success: false, message: 'Affaire non trouvée' },
+        { status: 404 }
+      )
+    }
+
+    const body: DealUpdateInput = await request.json()
+
+    if (body.name !== undefined && (typeof body.name !== 'string' || body.name.trim() === '')) {
+      return NextResponse.json(
+        { success: false, message: 'Le nom ne peut pas être vide' },
+        { status: 400 }
+      )
+    }
+
+    if (body.value !== undefined && (typeof body.value !== 'number' || body.value < 0)) {
+      return NextResponse.json(
+        { success: false, message: 'La valeur doit être un nombre positif' },
+        { status: 400 }
+      )
+    }
+
+    const validPriorities = ['low', 'medium', 'high', 'urgent']
+    if (body.priority && !validPriorities.includes(body.priority)) {
+      return NextResponse.json(
+        { success: false, message: 'Priorité invalide' },
+        { status: 400 }
+      )
+    }
+
+    const updateData: Record<string, unknown> = {
+      updated_at: new Date().toISOString(),
+    }
+
+    if (body.name !== undefined) updateData.name = body.name.trim()
+    if (body.value !== undefined) updateData.value = body.value
+    if (body.currency !== undefined) updateData.currency = body.currency
+    if (body.stage_id !== undefined) updateData.stage_id = body.stage_id
+    if (body.priority !== undefined) updateData.priority = body.priority
+    if (body.expected_close_date !== undefined) updateData.expected_close_date = body.expected_close_date
+    if (body.company_id !== undefined) updateData.company_id = body.company_id
+    if (body.lead_id !== undefined) updateData.lead_id = body.lead_id
+    if (body.pipeline_id !== undefined) updateData.pipeline_id = body.pipeline_id
+
+    const { data: deal, error: updateError } = await supabase
+      .from('deals')
+      .update(updateData)
+      .eq('uuid', id)
+      .eq('organization_id', profile.organization_id)
+      .select()
+      .single()
+
+    if (updateError) {
+      console.error('[API deals/[id] PUT] Erreur:', updateError.message)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la mise à jour' },
+        { status: 500 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: 'Affaire mise à jour avec succès',
+      deal,
+    })
+  } catch (error: unknown) {
+    console.error('[API deals/[id] PUT] Exception:', error)
+    return NextResponse.json(
+      { success: false, message: 'Erreur serveur' },
+      { status: 500 }
+    )
+  }
+}
+
+export async function DELETE(
+  request: NextRequest,
+  context: RouteContext
+) {
+  try {
+    const { id } = await context.params
+    const supabase = await createClient()
+
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (authError || !user) {
+      return NextResponse.json(
+        { success: false, message: 'Non authentifié' },
+        { status: 401 }
+      )
+    }
+
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('organization_id')
+      .eq('id', user.id)
+      .single()
+
+    if (profileError || !profile?.organization_id) {
+      return NextResponse.json(
+        { success: false, message: 'Organisation non trouvée' },
+        { status: 400 }
+      )
+    }
+
+    const { data: existing, error: existError } = await supabase
+      .from('deals')
+      .select('id')
+      .eq('uuid', id)
+      .eq('organization_id', profile.organization_id)
+      .single()
+
+    if (existError || !existing) {
+      return NextResponse.json(
+        { success: false, message: 'Affaire non trouvée' },
+        { status: 404 }
+      )
+    }
+
+    const { error: deleteError } = await supabase
+      .from('deals')
+      .delete()
+      .eq('uuid', id)
+      .eq('organization_id', profile.organization_id)
+
+    if (deleteError) {
+      console.error('[API deals/[id] DELETE] Erreur:', deleteError.message)
+      return NextResponse.json(
+        { success: false, message: 'Erreur lors de la suppression' },
+        { status: 500 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: 'Affaire supprimée avec succès',
+    })
+  } catch (error: unknown) {
+    console.error('[API deals/[id] DELETE] Exception:', error)
+    return NextResponse.json(
+      { success: false, message: 'Erreur serveur' },
+      { status: 500 }
+    )
+  }
+}

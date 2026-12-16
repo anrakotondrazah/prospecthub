@@ -106,7 +106,7 @@ export default function AddOnsPage() {
  return (
   <div>
    <SettingsHeader
-    title="Extensions et credits"
+    title="Extensions et crédits"
     description="Ajoutez des fonctionnalites et des ressources a votre abonnement"
     breadcrumbs={[{ label: 'Facturation', href: '/settings/billing/subscription' }]}
    />

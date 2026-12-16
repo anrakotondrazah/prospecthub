@@ -14,6 +14,7 @@ import {
  ExternalLink,
  AlertTriangle
 } from 'lucide-react'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 type RetentionPeriod = '6' | '12' | '24' | '36' | '60' | 'unlimited'
 
@@ -79,7 +80,7 @@ export default function PrivacyPage() {
   <>
    <SettingsHeader
     title="Confidentialité et RGPD"
-    description="Configurez les parametres de protection des données et de conformite RGPD"
+    description="Configurez les paramètres de protection des données et de conformité RGPD"
     breadcrumbs={[{ label: 'Sécurité', href: '/settings/security/login' }]}
    />
 
@@ -253,17 +254,12 @@ export default function PrivacyPage() {
       </div>
      </div>
 
-     <select
+     <ModernSelect
       value={settings.dataRetention}
-      onChange={(e) => setSettings((prev) => ({ ...prev, dataRetention: e.target.value as RetentionPeriod }))}
-      className="w-full max-w-xs h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
-     >
-      {RETENTION_OPTIONS.map((opt) => (
-       <option key={opt.value} value={opt.value}>
-        {opt.label}
-       </option>
-      ))}
-     </select>
+      onChange={(value) => setSettings((prev) => ({ ...prev, dataRetention: value as RetentionPeriod }))}
+      options={RETENTION_OPTIONS}
+      className="w-full max-w-xs"
+     />
 
      {settings.dataRetention === 'unlimited' && (
       <div className="mt-3 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-[14px]">

@@ -211,8 +211,8 @@ export function TemplatesPageClient({
       onClick={() => setFilterType('all')}
       className={`px-4 py-2 rounded-[10px] text-sm font-medium whitespace-nowrap transition-all duration-200 ${
        filterType === 'all'
-        ? 'bg-foreground text-background'
-        : 'bg-muted text-muted-foreground hover:bg-muted/80'
+        ? 'bg-[#0D0F14] text-white dark:bg-[#E6EDF3] dark:text-[#161B22]'
+        : 'bg-transparent text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.04] dark:hover:bg-white/[0.04]'
       }`}
      >
       Tous
@@ -223,8 +223,8 @@ export function TemplatesPageClient({
        onClick={() => setFilterType(type)}
        className={`flex items-center gap-1.5 px-4 py-2 rounded-[10px] text-sm font-medium whitespace-nowrap transition-all duration-200 ${
         filterType === type
-         ? 'bg-foreground text-background'
-         : 'bg-muted text-muted-foreground hover:bg-muted/80'
+         ? 'bg-[#0D0F14] text-white dark:bg-[#E6EDF3] dark:text-[#161B22]'
+         : 'bg-transparent text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.04] dark:hover:bg-white/[0.04]'
        }`}
       >
        {TYPE_ICONS[type]}

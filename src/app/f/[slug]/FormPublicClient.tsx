@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { Loader2, CheckCircle2 } from 'lucide-react'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
+import { IOSDatePicker } from '@/components/ui/ios-date-picker'
+import { ModernSelect } from '@/components/ui/modern-select'
 import type { FormRow, FormField, FormSettings } from '@/types/database'
 
 interface FormPublicClientProps {
@@ -158,25 +160,31 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
    case 'select':
     return (
      <div key={field.name} className="mb-4">
-      <label htmlFor={field.name} className={labelClasses}>
-       {field.label}
-       {field.required && <span className="text-[#B42318] ml-1">*</span>}
-      </label>
-      <select
-       id={field.name}
-       name={field.name}
+      <ModernSelect
        value={(formData[field.name] as string) || ''}
-       onChange={(e) => handleInputChange(field.name, e.target.value)}
-       required={field.required}
-       className={baseInputClasses}
-      >
-       <option value="">Sélectionnez une option</option>
-       {field.options?.map((option) => (
-        <option key={option} value={option}>
-         {option}
-        </option>
-       ))}
-      </select>
+       onChange={(value) => handleInputChange(field.name, value)}
+       options={
+        field.options?.map((option) => ({
+         value: option,
+         label: option,
+        })) || []
+       }
+       label={`${field.label}${field.required ? ' *' : ''}`}
+       placeholder="Selectionnez une option"
+      />
+     </div>
+    )
+
+   case 'date':
+    return (
+     <div key={field.name} className="mb-4">
+      <IOSDatePicker
+       id={field.name}
+       value={(formData[field.name] as string) || ''}
+       onChange={(value) => handleInputChange(field.name, value)}
+       label={`${field.label}${field.required ? ' *' : ''}`}
+       placeholder="Selectionnez une date"
+      />
      </div>
     )
 

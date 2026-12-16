@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { ModernStepper } from '@/components/ui/modern-stepper'
 
 export type QuoteLine = {
  id?: number
@@ -136,34 +137,30 @@ export function QuoteLineItem({
     </div>
 
     {/* Quantity */}
-    <div className="w-24">
-     <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Quantité</label>
-     <input
-      type="number"
+    <div className="w-32">
+     <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Quantite</label>
+     <ModernStepper
       value={line.quantity}
-      onChange={(e) => handleChange('quantity', parseFloat(e.target.value) || 0)}
-      min="0"
-      step="0.01"
+      onChange={(val) => handleChange('quantity', val)}
+      min={0}
+      step={0.1}
       disabled={disabled}
-      className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-right text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
+      ariaLabel="Quantite"
      />
     </div>
 
     {/* Unit price */}
-    <div className="w-28">
+    <div className="w-44">
      <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Prix unitaire</label>
-     <div className="relative">
-      <input
-       type="number"
-       value={line.unit_price}
-       onChange={(e) => handleChange('unit_price', parseFloat(e.target.value) || 0)}
-       min="0"
-       step="0.01"
-       disabled={disabled}
-       className="w-full px-3 py-2 pr-7 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-right text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
-      />
-      <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#9BA0A6] dark:text-[#8B949E]">EUR</span>
-     </div>
+     <ModernStepper
+      value={line.unit_price}
+      onChange={(val) => handleChange('unit_price', val)}
+      min={0}
+      step={0.01}
+      currency
+      disabled={disabled}
+      ariaLabel="Prix unitaire"
+     />
     </div>
 
     {/* Total */}
@@ -242,21 +239,23 @@ export function QuoteLineItem({
      </div>
      <div>
       <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Remise</label>
-      <div className="flex gap-2">
-       <input
-        type="number"
-        value={line.discount_value}
-        onChange={(e) => handleChange('discount_value', parseFloat(e.target.value) || 0)}
-        min="0"
-        step="0.01"
-        disabled={disabled}
-        className="flex-1 px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-right text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
-       />
+      <div className="flex gap-2 items-start">
+       <div className="flex-1">
+        <ModernStepper
+         value={line.discount_value}
+         onChange={(val) => handleChange('discount_value', val)}
+         min={0}
+         step={line.discount_type === 'percentage' ? 1 : 0.01}
+         max={line.discount_type === 'percentage' ? 100 : undefined}
+         disabled={disabled}
+         ariaLabel="Valeur de remise"
+        />
+       </div>
        <select
         value={line.discount_type}
         onChange={(e) => handleChange('discount_type', e.target.value)}
         disabled={disabled}
-        className="w-16 px-2 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
+        className="w-16 h-11 px-2 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20 transition-colors disabled:opacity-50"
        >
         <option value="percentage">%</option>
         <option value="fixed">EUR</option>

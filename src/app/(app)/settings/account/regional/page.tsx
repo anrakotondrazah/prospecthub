@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 type Timezone = 'Europe/Paris' | 'Africa/Nairobi' | 'America/New_York' | 'Asia/Tokyo' | 'UTC'
 type DateFormat = 'DD/MM/YYYY' | 'MM/DD/YYYY' | 'YYYY-MM-DD'
@@ -288,18 +289,12 @@ export default function RegionalPage() {
        >
         Fuseau horaire
        </label>
-       <select
-        id="timezone"
+       <ModernSelect
+        options={timezoneOptions}
         value={form.timezone}
-        onChange={(e) => setForm((prev) => ({ ...prev, timezone: e.target.value as Timezone }))}
-        className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors cursor-pointer"
-       >
-        {timezoneOptions.map((option) => (
-         <option key={option.value} value={option.value}>
-          {option.label}
-         </option>
-        ))}
-       </select>
+        onChange={(value) => setForm((prev) => ({ ...prev, timezone: value as Timezone }))}
+        placeholder="Sélectionner un fuseau horaire"
+       />
       </div>
 
       <div>
@@ -309,18 +304,12 @@ export default function RegionalPage() {
        >
         Format de date
        </label>
-       <select
-        id="dateFormat"
+       <ModernSelect
+        options={dateFormatOptions.map(opt => ({ value: opt.value, label: `${opt.label} (${opt.example})` }))}
         value={form.dateFormat}
-        onChange={(e) => setForm((prev) => ({ ...prev, dateFormat: e.target.value as DateFormat }))}
-        className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors cursor-pointer"
-       >
-        {dateFormatOptions.map((option) => (
-         <option key={option.value} value={option.value}>
-          {option.label} ({option.example})
-         </option>
-        ))}
-       </select>
+        onChange={(value) => setForm((prev) => ({ ...prev, dateFormat: value as DateFormat }))}
+        placeholder="Sélectionner un format"
+       />
       </div>
 
       <div>
@@ -330,18 +319,12 @@ export default function RegionalPage() {
        >
         Format des nombres
        </label>
-       <select
-        id="numberFormat"
+       <ModernSelect
+        options={numberFormatOptions.map(opt => ({ value: opt.value, label: `${opt.label} (${opt.example})` }))}
         value={form.numberFormat}
-        onChange={(e) => setForm((prev) => ({ ...prev, numberFormat: e.target.value as NumberFormat }))}
-        className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors cursor-pointer"
-       >
-        {numberFormatOptions.map((option) => (
-         <option key={option.value} value={option.value}>
-          {option.label} ({option.example})
-         </option>
-        ))}
-       </select>
+        onChange={(value) => setForm((prev) => ({ ...prev, numberFormat: value as NumberFormat }))}
+        placeholder="Sélectionner un format"
+       />
       </div>
 
       <div>
@@ -351,18 +334,12 @@ export default function RegionalPage() {
        >
         Devise
        </label>
-       <select
-        id="currency"
+       <ModernSelect
+        options={currencyOptions.map(opt => ({ value: opt.value, label: `${opt.label} (${opt.symbol})` }))}
         value={form.currency}
-        onChange={(e) => setForm((prev) => ({ ...prev, currency: e.target.value as Currency }))}
-        className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors cursor-pointer"
-       >
-        {currencyOptions.map((option) => (
-         <option key={option.value} value={option.value}>
-          {option.label} ({option.symbol})
-         </option>
-        ))}
-       </select>
+        onChange={(value) => setForm((prev) => ({ ...prev, currency: value as Currency }))}
+        placeholder="Sélectionner une devise"
+       />
       </div>
      </div>
     </div>

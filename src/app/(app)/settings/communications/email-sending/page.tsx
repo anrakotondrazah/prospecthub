@@ -161,7 +161,7 @@ export default function EmailSendingPage() {
   <div>
    <SettingsHeader
     title="Envoi d'emails"
-    description="Configurez votre domaine d'envoi et surveillez votre delivrabilite"
+    description="Configurez votre domaine d'envoi et surveillez votre délivrabilité"
     breadcrumbs={[{ label: 'Communications', href: '/settings/communications' }]}
    />
 
@@ -358,7 +358,7 @@ export default function EmailSendingPage() {
     {/* Deliverability Score */}
     <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
      <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-6">
-      Reputation et delivrabilite
+      Reputation et délivrabilité
      </h2>
 
      <div className="flex items-center gap-8">

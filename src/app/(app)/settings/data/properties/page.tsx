@@ -114,7 +114,7 @@ export default function PropertiesOverviewPage() {
    <>
     <SettingsHeader
      title="Propriétés"
-     description="Gerez les proprietes de vos objets CRM: contacts, entreprises et transactions"
+     description="Gérez les propriétés de vos objets CRM: contacts, entreprises et transactions"
      breadcrumbs={[{ label: 'Data', href: '/settings/data/properties' }]}
     />
     <div className="flex items-center justify-center min-h-[400px]">
@@ -132,7 +132,7 @@ export default function PropertiesOverviewPage() {
   <>
    <SettingsHeader
     title="Propriétés"
-    description="Gerez les proprietes de vos objets CRM: contacts, entreprises et transactions"
+    description="Gérez les propriétés de vos objets CRM: contacts, entreprises et transactions"
     breadcrumbs={[{ label: 'Data', href: '/settings/data/properties' }]}
    />
 

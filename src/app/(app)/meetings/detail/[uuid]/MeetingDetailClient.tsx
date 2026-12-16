@@ -62,9 +62,9 @@ export function MeetingDetailClient({ meeting: initialMeeting, organizationId }:
    })
    if (!response.ok) throw new Error('Erreur')
    setMeeting(prev => ({ ...prev, status: 'completed' }))
-   showToast('Reunion terminee', 'success')
+   showToast('Réunion terminée', 'success')
   } catch {
-   showToast('Erreur lors de la mise a jour', 'error')
+   showToast('Erreur lors de la mise à jour', 'error')
   } finally {
    setIsLoading(false)
   }

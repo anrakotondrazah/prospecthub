@@ -85,11 +85,11 @@ export function AutomationDetailClient({
     body: JSON.stringify({ status: newStatus }),
    })
 
-   if (!res.ok) throw new Error('Erreur lors de la mise a jour')
+   if (!res.ok) throw new Error('Erreur lors de la mise à jour')
 
    setAutomation((prev) => ({ ...prev, status: newStatus }))
   } catch (err: unknown) {
-   alert('Erreur lors de la mise a jour du statut')
+   alert('Erreur lors de la mise à jour du statut')
   } finally {
    setIsUpdating(false)
   }
@@ -380,7 +380,7 @@ export function AutomationDetailClient({
         </p>
        </div>
        <div>
-        <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">Creee le</p>
+        <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">Créée le</p>
         <p className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
          {new Date(automation.created_at).toLocaleDateString('fr-FR', {
           day: 'numeric',

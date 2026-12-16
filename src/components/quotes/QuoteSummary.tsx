@@ -1,5 +1,7 @@
 'use client'
 
+import { ModernStepper } from '@/components/ui/modern-stepper'
+
 interface QuoteSummaryProps {
  subtotal: number
  discountType: 'percentage' | 'fixed'
@@ -44,22 +46,24 @@ export function QuoteSummary({
     </div>
 
     {/* Discount */}
-    <div className="flex items-center justify-between">
-     <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Remise globale</span>
+    <div className="flex items-center justify-between gap-4">
+     <span className="text-sm text-[#4E525A] dark:text-[#8B949E] shrink-0">Remise globale</span>
      {editable ? (
       <div className="flex items-center gap-2">
-       <input
-        type="number"
-        value={discountValue}
-        onChange={(e) => onDiscountValueChange?.(parseFloat(e.target.value) || 0)}
-        min="0"
-        step="0.01"
-        className="w-20 px-2 py-1.5 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-right text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] transition-colors"
-       />
+       <div className="w-32">
+        <ModernStepper
+         value={discountValue}
+         onChange={(val) => onDiscountValueChange?.(val)}
+         min={0}
+         step={discountType === 'percentage' ? 1 : 0.01}
+         max={discountType === 'percentage' ? 100 : undefined}
+         ariaLabel="Valeur de remise globale"
+        />
+       </div>
        <select
         value={discountType}
         onChange={(e) => onDiscountTypeChange?.(e.target.value as 'percentage' | 'fixed')}
-        className="w-16 px-2 py-1.5 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] transition-colors"
+        className="w-16 h-11 px-2 py-1.5 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20 transition-colors"
        >
         <option value="percentage">%</option>
         <option value="fixed">{currency}</option>

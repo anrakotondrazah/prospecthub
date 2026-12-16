@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface Invoice {
  id: string
@@ -76,31 +77,29 @@ export default function InvoicesPage() {
      <div className="flex flex-wrap items-center justify-between gap-4">
       <div className="flex items-center gap-4">
        <div>
-        <label htmlFor="yearFilter" className="sr-only">Annee</label>
-        <select
-         id="yearFilter"
+        <ModernSelect
          value={yearFilter}
-         onChange={(e) => setYearFilter(e.target.value)}
-         className="h-9 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-        >
-         <option value="all">Toutes les annees</option>
-         <option value="2026">2026</option>
-         <option value="2025">2025</option>
-        </select>
+         onChange={setYearFilter}
+         ariaLabel="Année"
+         options={[
+          { value: 'all', label: 'Toutes les années' },
+          { value: '2026', label: '2026' },
+          { value: '2025', label: '2025' },
+         ]}
+        />
        </div>
        <div>
-        <label htmlFor="statusFilter" className="sr-only">Statut</label>
-        <select
-         id="statusFilter"
+        <ModernSelect
          value={statusFilter}
-         onChange={(e) => setStatusFilter(e.target.value)}
-         className="h-9 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-        >
-         <option value="all">Tous les statuts</option>
-         <option value="paid">Payee</option>
-         <option value="pending">En attente</option>
-         <option value="failed">Echouee</option>
-        </select>
+         onChange={setStatusFilter}
+         ariaLabel="Statut"
+         options={[
+          { value: 'all', label: 'Tous les statuts' },
+          { value: 'paid', label: 'Payée' },
+          { value: 'pending', label: 'En attente' },
+          { value: 'failed', label: 'Échouée' },
+         ]}
+        />
        </div>
       </div>
       <button
@@ -130,7 +129,7 @@ export default function InvoicesPage() {
         {filteredInvoices.length === 0 ? (
          <tr>
           <td colSpan={5} className="py-8 text-center text-sm text-[#4E525A] dark:text-[#8B949E]">
-           Aucune facture trouvee
+           Aucune facture trouvée
           </td>
          </tr>
         ) : (

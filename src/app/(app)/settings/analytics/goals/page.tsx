@@ -3,6 +3,15 @@
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
+
+const alertThresholdOptions = [
+ { value: '50', label: '50% de l\'objectif atteint' },
+ { value: '75', label: '75% de l\'objectif atteint' },
+ { value: '80', label: '80% de l\'objectif atteint' },
+ { value: '90', label: '90% de l\'objectif atteint' },
+ { value: '100', label: '100% de l\'objectif atteint' },
+]
 
 interface Goal {
  id: string
@@ -189,18 +198,14 @@ export default function GoalsPage() {
         <label htmlFor="alertThreshold" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
          Seuil d'alerte
         </label>
-        <select
-         id="alertThreshold"
-         value={alertThreshold}
-         onChange={(e) => setAlertThreshold(e.target.value)}
-         className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-        >
-         <option value="50">50% de l'objectif atteint</option>
-         <option value="75">75% de l'objectif atteint</option>
-         <option value="80">80% de l'objectif atteint</option>
-         <option value="90">90% de l'objectif atteint</option>
-         <option value="100">100% de l'objectif atteint</option>
-        </select>
+        <div className="max-w-xs">
+         <ModernSelect
+          options={alertThresholdOptions}
+          value={alertThreshold}
+          onChange={(value) => setAlertThreshold(value)}
+          placeholder="Sélectionner un seuil"
+         />
+        </div>
        </div>
       )}
      </div>

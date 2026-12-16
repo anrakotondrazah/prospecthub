@@ -6,6 +6,7 @@ import { FillButton } from '@/components/ui/buttons'
 import { CreateAutomationModal } from '@/components/automations/CreateAutomationModal'
 import { AutomationCard } from '@/components/automations/AutomationCard'
 import type { AutomationData } from '@/lib/automations/types'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface AutomationsPageClientProps {
  initialAutomations: AutomationData[]
@@ -86,7 +87,7 @@ export function AutomationsPageClient({
     body: JSON.stringify({ status: newStatus }),
    })
 
-   if (!res.ok) throw new Error('Erreur lors de la mise a jour')
+   if (!res.ok) throw new Error('Erreur lors de la mise à jour')
 
    setAutomations((prev) =>
     prev.map((a) =>
@@ -94,7 +95,7 @@ export function AutomationsPageClient({
     )
    )
   } catch (err: unknown) {
-   alert('Erreur lors de la mise a jour du statut')
+   alert('Erreur lors de la mise à jour du statut')
   }
  }, [])
 
@@ -264,18 +265,17 @@ export function AutomationsPageClient({
 
     {/* Trigger Type Filter - visible si plusieurs triggers OU si filtre actif */}
     {(triggerTypes.length > 1 || triggerFilter !== 'all') && (
-     <select
+     <ModernSelect
       value={triggerFilter}
-      onChange={(e) => setTriggerFilter(e.target.value)}
-      className="px-4 py-2 rounded-[10px] text-sm font-medium bg-[#F5F7F9] dark:bg-[#21262D] text-[#4E525A] dark:text-[#8B949E] border-0 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-     >
-      <option value="all">Tous les declencheurs</option>
-      {triggerTypes.map((type) => (
-       <option key={type} value={type}>
-        {TRIGGER_TYPE_LABELS[type] || type}
-       </option>
-      ))}
-     </select>
+      onChange={(value) => setTriggerFilter(value)}
+      options={[
+       { value: 'all', label: 'Tous les déclencheurs' },
+       ...triggerTypes.map((type) => ({
+        value: type,
+        label: TRIGGER_TYPE_LABELS[type] || type
+       }))
+      ]}
+     />
     )}
    </div>
 

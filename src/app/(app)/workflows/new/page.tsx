@@ -8,7 +8,7 @@ export default function NewWorkflowPage() {
     <div className="space-y-6">
       <div>
         <div className="flex items-center gap-2 text-sm text-[#4E525A] dark:text-[#8B949E] mb-2">
-          <Link href="/workflows" className="hover:text-[#7C3AED]">Workflows</Link>
+          <Link href="/automations" className="hover:text-[#7C3AED]">Automations</Link>
           <span>/</span>
           <span>Nouveau</span>
         </div>

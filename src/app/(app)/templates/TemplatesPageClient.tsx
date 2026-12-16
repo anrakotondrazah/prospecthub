@@ -242,6 +242,7 @@ export function TemplatesPageClient({
        { value: 'all', label: 'Toutes catégories' },
        ...templateCategories.map((cat) => ({ value: cat as string, label: cat as string }))
       ]}
+      ariaLabel="Filtrer par categorie"
      />
     )}
    </div>

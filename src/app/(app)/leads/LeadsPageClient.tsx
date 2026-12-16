@@ -71,7 +71,7 @@ export function LeadsPageClient({ initialLeads, organizationId, totalCount, hasC
     return { success: 0, errors: importedLeads.length }
    }
 
-   if (result.success > 0) {
+   if (result.imported > 0) {
     const { data: newLeads } = await supabase
      .from('leads')
      .select('id, uuid, first_name, last_name, email, phone, status, score, is_hot, source, company_name, created_at, owner_id')
@@ -84,7 +84,7 @@ export function LeadsPageClient({ initialLeads, organizationId, totalCount, hasC
     }
    }
 
-   return { success: result.success || 0, errors: result.errors || 0 }
+   return { success: result.imported || 0, errors: result.errors || 0 }
   } catch {
    return { success: 0, errors: importedLeads.length }
   }

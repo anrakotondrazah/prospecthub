@@ -4,13 +4,10 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import {
- Plug,
  Mail,
  Calendar,
  Key,
  Store,
- MessageSquare,
- Zap,
  Webhook,
  ArrowRight,
  CheckCircle2,
@@ -35,7 +32,12 @@ const INTEGRATIONS: Integration[] = [
   id: 'resend',
   name: 'Resend',
   description: 'Envoyez des emails transactionnels',
-  icon: <Mail className="w-6 h-6" />,
+  icon: (
+   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z" stroke="currentColor" strokeWidth="2"/>
+    <path d="M22 6l-10 7L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+   </svg>
+  ),
   status: 'disconnected',
   category: 'email',
   href: '/settings/integrations/email',
@@ -53,7 +55,18 @@ const INTEGRATIONS: Integration[] = [
   id: 'google_calendar',
   name: 'Google Calendar',
   description: 'Synchronisez vos réunions et disponibilités',
-  icon: <Calendar className="w-6 h-6" />,
+  icon: (
+   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect x="3" y="4" width="18" height="18" rx="2" fill="#4285F4"/>
+    <rect x="3" y="4" width="18" height="4" fill="#1967D2"/>
+    <path d="M7 2v4M17 2v4" stroke="#1967D2" strokeWidth="2" strokeLinecap="round"/>
+    <rect x="6" y="11" width="3" height="3" rx="0.5" fill="white"/>
+    <rect x="10.5" y="11" width="3" height="3" rx="0.5" fill="white"/>
+    <rect x="15" y="11" width="3" height="3" rx="0.5" fill="white"/>
+    <rect x="6" y="15.5" width="3" height="3" rx="0.5" fill="white"/>
+    <rect x="10.5" y="15.5" width="3" height="3" rx="0.5" fill="white"/>
+   </svg>
+  ),
   status: 'disconnected',
   category: 'calendar',
   href: '/settings/integrations/calendar',
@@ -62,7 +75,13 @@ const INTEGRATIONS: Integration[] = [
   id: 'outlook_calendar',
   name: 'Outlook Calendar',
   description: 'Intégrez votre calendrier Microsoft',
-  icon: <Calendar className="w-6 h-6" />,
+  icon: (
+   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M22 6v12a2 2 0 0 1-2 2H9V4h11a2 2 0 0 1 2 2z" fill="#0078D4"/>
+    <path d="M9 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5V4z" fill="#0364B8"/>
+    <ellipse cx="6" cy="12" rx="3" ry="4" fill="white"/>
+   </svg>
+  ),
   status: 'coming_soon',
   category: 'calendar',
   href: '/settings/integrations/calendar',
@@ -71,7 +90,14 @@ const INTEGRATIONS: Integration[] = [
   id: 'slack',
   name: 'Slack',
   description: 'Recevez des notifications dans vos canaux',
-  icon: <MessageSquare className="w-6 h-6" />,
+  icon: (
+   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z" fill="#E01E5A"/>
+    <path d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z" fill="#36C5F0"/>
+    <path d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z" fill="#2EB67D"/>
+    <path d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" fill="#ECB22E"/>
+   </svg>
+  ),
   status: 'coming_soon',
   category: 'communication',
  },
@@ -87,8 +113,14 @@ const INTEGRATIONS: Integration[] = [
  {
   id: 'zapier',
   name: 'Zapier',
-  description: 'Connectéz 5000+ applications',
-  icon: <Zap className="w-6 h-6" />,
+  description: 'Connectez 5000+ applications',
+  icon: (
+   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 2L2 7l10 5 10-5-10-5z" fill="#FF4A00"/>
+    <path d="M2 17l10 5 10-5" stroke="#FF4A00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M2 12l10 5 10-5" stroke="#FF4A00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+   </svg>
+  ),
   status: 'coming_soon',
   category: 'automation',
   href: '/settings/integrations/marketplace',

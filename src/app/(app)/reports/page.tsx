@@ -92,7 +92,15 @@ export default async function ReportsPage({
  const supabase = await createClient()
  const { data: { user } } = await supabase.auth.getUser()
 
- if (!user) return null
+ if (!user) {
+  return (
+   <div className="flex items-center justify-center min-h-[400px]">
+    <div className="text-center">
+     <p className="text-[#4E525A] dark:text-[#8B949E]">Veuillez vous connecter pour voir les rapports</p>
+    </div>
+   </div>
+  )
+ }
 
  const { data: profile } = await supabase
   .from('profiles')

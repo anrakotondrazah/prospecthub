@@ -108,6 +108,7 @@ export function TicketControls({
      setMembers(data.members.filter((m: Member) => m.is_active !== false))
     }
    } catch (error: unknown) {
+    console.error('Failed to fetch members:', error)
    } finally {
     setLoadingMembers(false)
    }

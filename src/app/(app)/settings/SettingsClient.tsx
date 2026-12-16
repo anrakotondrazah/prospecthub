@@ -285,7 +285,7 @@ export function SettingsClient({
    })
    const data = await response.json()
    if (data.success) {
-    setPasswordMessage({ type: 'success', text: 'Mot de passe modifie avec succes' })
+    setPasswordMessage({ type: 'success', text: 'Mot de passe modifié avec succès' })
     setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' })
    } else {
     setPasswordMessage({ type: 'error', text: data.message || 'Erreur lors du changement' })

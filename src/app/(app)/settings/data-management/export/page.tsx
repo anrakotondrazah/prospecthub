@@ -38,12 +38,12 @@ const EXPORT_OBJECTS: ObjectConfig[] = [
  {
   key: 'deals',
   label: 'Deals',
-  properties: ['Nom', 'Montant', 'Etape', 'Probabilite', 'Date fermeture', 'Proprietaire', 'Contact', 'Entreprise'],
+  properties: ['Nom', 'Montant', 'Étape', 'Probabilité', 'Date fermeture', 'Propriétaire', 'Contact', 'Entreprise'],
  },
  {
   key: 'tasks',
-  label: 'Taches',
-  properties: ['Titre', 'Type', 'Priorite', 'Statut', 'Date echeance', 'Assigne a', 'Contact associe'],
+  label: 'Tâches',
+  properties: ['Titre', 'Type', 'Priorité', 'Statut', 'Date échéance', 'Assigné à', 'Contact associé'],
  },
 ]
 

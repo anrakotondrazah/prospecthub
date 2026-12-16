@@ -301,7 +301,7 @@ export async function DELETE(
 
     return NextResponse.json({
       success: true,
-      message: 'Automation supprimee avec succes',
+      message: 'Automation supprimee avec succès',
     })
   } catch (error: unknown) {
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })

@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import { createClient } from '@/lib/supabase/client'
 import type { MessageTemplate } from '@/components/templates'
 import { FillButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 // Lazy load heavy modal (345 lines) - only loads when user clicks "Create Template"
 const CreateTemplateModal = dynamic(
@@ -234,21 +235,15 @@ export function TemplatesPageClient({
 
     {/* Category filter */}
     {templateCategories.length > 0 && (
-     <div className="relative">
-      <select
-       value={filterCategory}
-       onChange={(e) => setFilterCategory(e.target.value)}
-       className="appearance-none pl-9 pr-8 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-white/[0.08] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#0066FF] focus:ring-3 focus:ring-[#0066FF]/10 cursor-pointer"
-      >
-       <option value="all">Toutes categories</option>
-       {templateCategories.map((cat) => (
-        <option key={cat} value={cat as string}>
-         {cat}
-        </option>
-       ))}
-      </select>
-      <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9BA0A6] dark:text-[#8B949E] pointer-events-none" />
-     </div>
+     <ModernSelect
+      value={filterCategory}
+      onChange={setFilterCategory}
+      options={[
+       { value: 'all', label: 'Toutes catégories' },
+       ...templateCategories.map((cat) => ({ value: cat as string, label: cat as string }))
+      ]}
+      ariaLabel="Filtrer par categorie"
+     />
     )}
    </div>
 
@@ -262,7 +257,7 @@ export function TemplatesPageClient({
       <>
        <h2 className="text-xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">Aucun template</h2>
        <p className="text-[#4E525A] dark:text-[#8B949E] max-w-md mx-auto mb-6">
-        Creez votre premier template de message pour accelerer vos communications.
+        Créez votre premier template de message pour accélérer vos communications.
        </p>
        <FillButton onClick={() => setShowCreateModal(true)}>
         <span className="flex items-center gap-2">
@@ -275,7 +270,7 @@ export function TemplatesPageClient({
       <>
        <h2 className="text-xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">Aucun résultat</h2>
        <p className="text-[#4E525A] dark:text-[#8B949E] max-w-md mx-auto">
-        Aucun template ne correspond a vos criteres de recherche.
+        Aucun template ne correspond à vos critères de recherche.
        </p>
       </>
      )}
@@ -285,7 +280,11 @@ export function TemplatesPageClient({
      {filteredTemplates.map((template) => (
       <div
        key={template.id}
-       className="bg-white dark:bg-[#161B22] rounded-[14px] border border-black/[0.08] dark:border-white/[0.08] p-5 hover:shadow-md hover:border-black/[0.12] dark:hover:border-white/[0.12] transition-all duration-200 group"
+       onClick={() => {
+        setEditingTemplate(template)
+        setShowCreateModal(true)
+       }}
+       className="bg-white dark:bg-[#161B22] rounded-[14px] border border-black/[0.08] dark:border-white/[0.08] p-5 hover:shadow-md hover:border-black/[0.12] dark:hover:border-white/[0.12] transition-all duration-200 group cursor-pointer"
       >
        {/* Header */}
        <div className="flex items-start justify-between mb-3">

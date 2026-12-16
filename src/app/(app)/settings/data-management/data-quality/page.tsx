@@ -178,7 +178,7 @@ export default function DataQualityPage() {
      <div className="flex items-center gap-8">
       {/* Circular Progress */}
       <div className="relative w-32 h-32">
-       <svg viewBox="0 0 128 128" className="w-full h-full" aria-hidden="true">
+       <svg viewBox="0 0 128 128" className="w-full h-full overflow-visible" aria-hidden="true">
         {/* Piste de fond 360° */}
         <circle
          cx="64"

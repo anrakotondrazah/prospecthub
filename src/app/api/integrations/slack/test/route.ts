@@ -52,7 +52,7 @@ export async function POST() {
 
     return NextResponse.json({
       success: true,
-      message: 'Message de test envoye avec succes',
+      message: 'Message de test envoye avec succès',
     })
   } catch (error: unknown) {
     return NextResponse.json(

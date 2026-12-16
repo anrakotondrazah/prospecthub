@@ -86,7 +86,7 @@ export function SequencesPageClient({
  }, [])
 
  const handleDelete = useCallback(async (sequence: SequenceData) => {
-  if (!confirm(`Supprimer la sequence "${sequence.name}" ? Cette action est irreversible.`)) {
+  if (!confirm(`Supprimer la séquence "${sequence.name}" ? Cette action est irréversible.`)) {
    return
   }
 
@@ -154,7 +154,7 @@ export function SequencesPageClient({
        <line x1="12" y1="5" x2="12" y2="19" />
        <line x1="5" y1="12" x2="19" y2="12" />
       </svg>
-      Créer une sequence
+      Créer une séquence
      </span>
     </FillButton>
    </div>
@@ -244,12 +244,12 @@ export function SequencesPageClient({
        </svg>
       </div>
       <p className="text-[#0D0F14] dark:text-[#E6EDF3] font-medium mb-2">
-       {filter === 'all' ? 'Aucune sequence creee' : `Aucune sequence ${filter === 'active' ? 'active' : filter === 'paused' ? 'en pause' : 'en brouillon'}`}
+       {filter === 'all' ? 'Aucune séquence créée' : `Aucune séquence ${filter === 'active' ? 'active' : filter === 'paused' ? 'en pause' : 'en brouillon'}`}
       </p>
       <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-4">
        {filter === 'all'
-        ? 'Creez votre première sequence pour automatiser vos emails de prospection'
-        : 'Modifiez le filtre ou creez une nouvelle sequence'
+        ? 'Créez votre première séquence pour automatiser vos emails de prospection'
+        : 'Modifiez le filtre ou créez une nouvelle séquence'
        }
       </p>
       {filter === 'all' && (
@@ -261,7 +261,7 @@ export function SequencesPageClient({
          <line x1="12" y1="5" x2="12" y2="19" />
          <line x1="5" y1="12" x2="19" y2="12" />
         </svg>
-        Créer une sequence
+        Créer une séquence
        </button>
       )}
      </div>

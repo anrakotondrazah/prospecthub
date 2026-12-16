@@ -45,16 +45,16 @@ interface TriggerType {
 const triggerTypes: TriggerType[] = [
  {
   id: 'contact_created',
-  name: 'Contact cree',
-  description: 'Se declenche quand un nouveau contact est ajoute au CRM',
+  name: 'Contact créé',
+  description: 'Se déclenche quand un nouveau contact est ajouté au CRM',
   icon: UserPlus,
   color: 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400',
   activeCount: 5,
  },
  {
   id: 'deal_stage_change',
-  name: 'Deal stage change',
-  description: 'Se declenche quand un deal change de stage dans le pipeline',
+  name: 'Changement étape deal',
+  description: 'Se déclenche quand un deal change de stage dans le pipeline',
   icon: GitBranch,
   color: 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400',
   activeCount: 8,
@@ -62,7 +62,7 @@ const triggerTypes: TriggerType[] = [
  {
   id: 'form_submitted',
   name: 'Formulaire soumis',
-  description: 'Se declenche quand un visiteur soumet un formulaire',
+  description: 'Se déclenche quand un visiteur soumet un formulaire',
   icon: FileText,
   color: 'bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400',
   activeCount: 3,
@@ -70,7 +70,7 @@ const triggerTypes: TriggerType[] = [
  {
   id: 'date_anniversary',
   name: 'Date anniversaire',
-  description: 'Se declenche a une date specifique (anniversaire, renouvellement)',
+  description: 'Se déclenche à une date spécifique (anniversaire, renouvellement)',
   icon: Calendar,
   color: 'bg-pink-100 text-pink-600 dark:bg-pink-900/30 dark:text-pink-400',
   activeCount: 2,
@@ -78,15 +78,15 @@ const triggerTypes: TriggerType[] = [
  {
   id: 'score_reached',
   name: 'Score atteint',
-  description: 'Se declenche quand un contact atteint un certain score',
+  description: 'Se déclenche quand un contact atteint un certain score',
   icon: Star,
   color: 'bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400',
   activeCount: 4,
  },
  {
   id: 'tag_added',
-  name: 'Tag ajoute',
-  description: 'Se declenche quand un tag specifique est ajoute a un contact',
+  name: 'Tag ajouté',
+  description: 'Se déclenche quand un tag spécifique est ajouté à un contact',
   icon: Tag,
   color: 'bg-cyan-100 text-cyan-600 dark:bg-cyan-900/30 dark:text-cyan-400',
   activeCount: 6,
@@ -165,7 +165,7 @@ export default function TriggersSettingsPage() {
   try {
    await new Promise((resolve) => setTimeout(resolve, 500))
    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
-   setSaveMessage({ type: 'success', text: 'Preferences enregistrees (non appliquees au moteur)' })
+   setSaveMessage({ type: 'success', text: 'Préférences enregistrées (non appliquées au moteur)' })
   } catch (err: unknown) {
    setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
   } finally {
@@ -193,7 +193,7 @@ export default function TriggersSettingsPage() {
   <div>
    <SettingsHeader
     title="Déclencheurs"
-    description="Configurez les evenements qui activent vos workflows"
+    description="Configurez les événements qui activent vos workflows"
     breadcrumbs={[{ label: 'Automation', href: '/settings/automation' }]}
    />
 
@@ -203,7 +203,7 @@ export default function TriggersSettingsPage() {
      <div className="flex items-center gap-3 mb-6">
       <Zap className="w-5 h-5 text-[#7C3AED] dark:text-[#A78BFA]" />
       <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-       Types de declencheurs
+       Types de déclencheurs
       </h2>
      </div>
 
@@ -393,7 +393,7 @@ export default function TriggersSettingsPage() {
         <option value="Asia/Tokyo">Asia/Tokyo (UTC+9)</option>
        </select>
        <p className="mt-1 text-xs text-[#4E525A] dark:text-[#8B949E]">
-        Utilise pour les declencheurs bases sur la date/heure
+        Utilisé pour les déclencheurs basés sur la date/heure
        </p>
       </div>
      </div>

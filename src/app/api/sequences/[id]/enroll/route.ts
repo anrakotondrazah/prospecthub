@@ -162,7 +162,7 @@ export async function POST(
     return NextResponse.json({
       success: true,
       enrollments: insertedEnrollments,
-      message: `${insertedEnrollments?.length || 0} lead(s) inscrit(s) avec succes`,
+      message: `${insertedEnrollments?.length || 0} lead(s) inscrit(s) avec succès`,
     })
   } catch (error: unknown) {
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })

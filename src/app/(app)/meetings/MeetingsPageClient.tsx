@@ -1,11 +1,13 @@
 'use client'
 
 import { useState, useCallback } from 'react'
+import { useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import { CalendarWidget } from '@/components/meetings/CalendarWidget'
 import { MeetingCard, type MeetingData } from '@/components/meetings/MeetingCard'
 import type { Meeting } from '@/components/meetings/ScheduleMeetingModal'
 import { FillButton } from '@/components/ui/buttons'
+import { useToast } from '@/components/ui/Toast'
 
 // Lazy load heavy modal (417 lines) - only loads when user clicks "New Meeting"
 const ScheduleMeetingModal = dynamic(
@@ -29,6 +31,8 @@ export function MeetingsPageClient({
  userId,
  error,
 }: MeetingsPageClientProps) {
+ const router = useRouter()
+ const { showToast } = useToast()
  const [meetings, setMeetings] = useState<MeetingData[]>(initialMeetings)
  const [isModalOpen, setIsModalOpen] = useState(false)
  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined)
@@ -68,6 +72,39 @@ export function MeetingsPageClient({
   setIsModalOpen(false)
   setSelectedDate(undefined)
  }, [])
+
+ const handleJoinMeeting = useCallback((meeting: MeetingData) => {
+  if (meeting.video_link) {
+   window.open(meeting.video_link, '_blank', 'noopener,noreferrer')
+  }
+ }, [])
+
+ const handleRescheduleMeeting = useCallback((meeting: MeetingData) => {
+  router.push(`/meetings/detail/${meeting.uuid}`)
+ }, [router])
+
+ const handleCancelMeeting = useCallback(async (meeting: MeetingData) => {
+  try {
+   const response = await fetch('/api/meetings', {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: meeting.id, status: 'cancelled' }),
+   })
+   if (!response.ok) throw new Error('Erreur lors de l\'annulation')
+   setMeetings((prev) =>
+    prev.map((m) =>
+     m.id === meeting.id ? { ...m, status: 'cancelled' as const } : m
+    )
+   )
+   showToast('Réunion annulée', 'success')
+  } catch {
+   showToast('Erreur lors de l\'annulation', 'error')
+  }
+ }, [showToast])
+
+ const handleViewMeeting = useCallback((meeting: MeetingData) => {
+  router.push(`/meetings/detail/${meeting.uuid}`)
+ }, [router])
 
  // Filter upcoming meetings for the list
  const upcomingMeetings = meetings.filter(
@@ -183,6 +220,10 @@ export function MeetingsPageClient({
           <MeetingCard
            key={meeting.id}
            meeting={meeting}
+           onJoin={handleJoinMeeting}
+           onReschedule={handleRescheduleMeeting}
+           onCancel={handleCancelMeeting}
+           onClick={handleViewMeeting}
           />
          ))}
         </div>

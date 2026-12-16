@@ -49,13 +49,13 @@ const STATUS_CONFIG: Record<string, { label: string; bg: string; text: string; d
 }
 
 const TRIGGER_TYPE_LABELS: Record<TriggerType, string> = {
- lead_created: 'Nouveau lead cree',
- lead_updated: 'Lead modifie',
- deal_created: 'Nouveau deal cree',
- deal_stage_changed: 'Changement d\'etape deal',
+ lead_created: 'Nouveau lead créé',
+ lead_updated: 'Lead modifié',
+ deal_created: 'Nouveau deal créé',
+ deal_stage_changed: 'Changement d\'étape deal',
  deal_stale: 'Deal inactif',
  form_submitted: 'Formulaire soumis',
- task_completed: 'Tache terminee',
+ task_completed: 'Tâche terminée',
 }
 
 export function AutomationDetailClient({

@@ -122,7 +122,7 @@ export async function POST(
     return NextResponse.json({
       success: true,
       unenrolled: unenrolledLeads,
-      message: `${unenrolledLeads?.length || 0} lead(s) desinscrit(s) avec succes`,
+      message: `${unenrolledLeads?.length || 0} lead(s) desinscrit(s) avec succès`,
     })
   } catch (error: unknown) {
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })

@@ -52,7 +52,7 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
     const email = formData[field.name] as string
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!emailRegex.test(email)) {
-     setErrorMessage(`Le champ "${field.label}" doit etre une adresse email valide`)
+     setErrorMessage(`Le champ "${field.label}" doit être une adresse email valide`)
      return false
     }
    }
@@ -63,7 +63,7 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
     try {
      new URL(url)
     } catch {
-     setErrorMessage(`Le champ "${field.label}" doit etre une URL valide`)
+     setErrorMessage(`Le champ "${field.label}" doit être une URL valide`)
      return false
     }
    }
@@ -100,15 +100,20 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
     setSubmitStatus('success')
     setFormData({})
 
-    // Redirect if configured (validate URL first)
+    // Redirect if configured (validate URL for security)
     if (settings.redirectUrl) {
      const redirectUrl = settings.redirectUrl as string
-     const isRelative = redirectUrl.startsWith('/')
-     const isHttps = redirectUrl.startsWith('https://')
-     if (isRelative || isHttps) {
-      setTimeout(() => {
-       window.location.href = redirectUrl
-      }, 2000)
+     try {
+      // Resolve URL against current origin to handle relative paths
+      const resolved = new URL(redirectUrl, window.location.href)
+      // Only allow same-origin redirects (blocks /\attacker.example/ and other bypasses)
+      if (resolved.origin === window.location.origin) {
+       setTimeout(() => {
+        window.location.href = resolved.href
+       }, 2000)
+      }
+     } catch {
+      // Invalid URL - skip redirect silently
      }
     }
    } else {
@@ -117,7 +122,7 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
    }
   } catch {
    setSubmitStatus('error')
-   setErrorMessage('Impossible de soumettre le formulaire. Veuillez reessayer.')
+   setErrorMessage('Impossible de soumettre le formulaire. Veuillez réessayer.')
   } finally {
    setIsSubmitting(false)
   }
@@ -165,7 +170,7 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
        required={field.required}
        className={baseInputClasses}
       >
-       <option value="">Selectionnez une option</option>
+       <option value="">Sélectionnez une option</option>
        {field.options?.map((option) => (
         <option key={option} value={option}>
          {option}
@@ -261,10 +266,10 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
       <CheckCircle2 className="w-8 h-8 text-[#147A3A]" />
      </div>
      <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-      {settings.successMessage || 'Formulaire soumis avec succes'}
+      {settings.successMessage || 'Formulaire soumis avec succès'}
      </h2>
      <p className="text-[#4E525A] dark:text-[#8B949E]">
-      Merci pour votre soumission. Nous vous contacterons bientot.
+      Merci pour votre soumission. Nous vous contacterons bientôt.
      </p>
     </div>
    </div>
@@ -314,7 +319,7 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
 
    <div className="text-center mt-6">
     <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">
-     Powered by <span className="font-semibold">ProspectHub</span>
+     Propulsé par <span className="font-semibold">ProspectHub</span>
     </p>
    </div>
   </div>

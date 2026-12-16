@@ -2,6 +2,7 @@
 
 import { GlobalSearch } from '@/components/search/GlobalSearch'
 import { NotificationBell } from '@/components/notifications/NotificationBell'
+import { ToastProvider } from '@/components/ui/Toast'
 
 interface AppShellProps {
  children: React.ReactNode
@@ -11,7 +12,7 @@ interface AppShellProps {
 
 export function AppShell({ children, userId, organizationId }: AppShellProps) {
  return (
-  <>
+  <ToastProvider>
    <GlobalSearch organizationId={organizationId} />
    {organizationId && (
     <div className="fixed top-4 right-4 z-30 lg:right-6">
@@ -19,6 +20,6 @@ export function AppShell({ children, userId, organizationId }: AppShellProps) {
     </div>
    )}
    {children}
-  </>
+  </ToastProvider>
  )
 }

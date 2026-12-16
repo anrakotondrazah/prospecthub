@@ -39,7 +39,7 @@ export function TokenPreview({ subject, body, showToggle = true }: TokenPreviewP
  const previewBody = generatePreview(body)
 
  return (
-  <div className="border border-black/[0.08] rounded-[14px] overflow-hidden">
+  <div className="border border-black/[0.08] dark:border-[#30363D] rounded-[14px] overflow-hidden bg-white dark:bg-[#0D1117]">
    {/* Header */}
    <div className="flex items-center justify-between px-4 py-3 bg-[#FAFBFC] dark:bg-[#161B22] border-b border-black/[0.06] dark:border-[#30363D]">
     <div className="flex items-center gap-2">
@@ -79,16 +79,16 @@ export function TokenPreview({ subject, body, showToggle = true }: TokenPreviewP
    </div>
 
    {showPreview && (
-    <div className="p-4">
+    <div className="p-4 bg-white dark:bg-[#0D1117]">
      {/* Invalid tokens warning */}
      {invalidTokens.length > 0 && (
-      <div className="mb-4 p-3 bg-[#FDE8E5] rounded-[14px]">
-       <p className="text-sm text-[#B42318] font-medium mb-1">Tokens non reconnus:</p>
+      <div className="mb-4 p-3 bg-[#FDE8E5] dark:bg-[#B42318]/10 rounded-[14px]">
+       <p className="text-sm text-[#B42318] dark:text-[#F87171] font-medium mb-1">Tokens non reconnus:</p>
        <div className="flex flex-wrap gap-1.5">
         {invalidTokens.map((token) => (
          <span
           key={token}
-          className="text-xs bg-white/80 text-[#B42318] px-2 py-1 rounded font-medium"
+          className="text-xs bg-white/80 dark:bg-[#B42318]/20 text-[#B42318] dark:text-[#F87171] px-2 py-1 rounded font-medium"
          >
           [{token}]
          </span>

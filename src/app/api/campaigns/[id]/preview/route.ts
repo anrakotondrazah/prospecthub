@@ -1,6 +1,15 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;')
+}
+
 // Token placeholders for preview when no contact is provided
 // Format matches CampaignEditor: {token_name}
 const PLACEHOLDER_VALUES: Record<string, string> = {
@@ -155,7 +164,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${previewSubject}</title>
+  <title>${escapeHtml(previewSubject)}</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -182,9 +191,9 @@ export async function POST(request: NextRequest, context: RouteContext) {
 </head>
 <body>
   <div class="email-header">
-    <div class="subject">${previewSubject}</div>
+    <div class="subject">${escapeHtml(previewSubject)}</div>
   </div>
-  <div class="email-body">${previewBody}</div>
+  <div class="email-body">${escapeHtml(previewBody)}</div>
 </body>
 </html>
     `.trim()

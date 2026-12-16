@@ -550,9 +550,9 @@ export function LeadsTable({ leads }: LeadsTableProps) {
                className="fixed inset-0 z-10"
                onClick={() => setOpenMenuId(null)}
               />
-              <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-[#161B22] rounded-[14px] shadow-lg border border-[#E2E4E6] dark:border-[#30363D] py-1 z-20">
+              <div className="absolute right-0 bottom-full mb-1 w-48 bg-white dark:bg-[#161B22] rounded-[14px] shadow-lg border border-[#E2E4E6] dark:border-[#30363D] py-1 z-20 max-h-[calc(100vh-100px)] overflow-y-auto">
                <Link
-                href={`/leads/${lead.uuid}`}
+                href={`/leads/${lead.id}`}
                 className="flex items-center gap-2 px-4 py-2 text-sm text-[#0D0F14] dark:text-[#E6EDF3] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
                 onClick={() => setOpenMenuId(null)}
                >
@@ -560,7 +560,7 @@ export function LeadsTable({ leads }: LeadsTableProps) {
                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                  <circle cx="12" cy="12" r="3" />
                 </svg>
-                Voir detail
+                Voir détail
                </Link>
                <button
                 onClick={() => {

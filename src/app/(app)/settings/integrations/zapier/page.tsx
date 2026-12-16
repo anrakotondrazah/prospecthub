@@ -40,16 +40,16 @@ interface ActionInfo {
 }
 
 const TRIGGERS: TriggerInfo[] = [
- { id: 'new_lead', name: 'Nouveau Lead', description: 'Declenche quand un nouveau lead est cree' },
- { id: 'new_deal', name: 'Nouveau Deal', description: 'Declenche quand un nouveau deal est cree' },
- { id: 'deal_won', name: 'Deal Gagne', description: 'Declenche quand un deal est marque comme gagne' },
- { id: 'deal_lost', name: 'Deal Perdu', description: 'Declenche quand un deal est marque comme perdu' },
+ { id: 'new_lead', name: 'Nouveau Lead', description: 'Déclenche quand un nouveau lead est créé' },
+ { id: 'new_deal', name: 'Nouveau Deal', description: 'Déclenche quand un nouveau deal est créé' },
+ { id: 'deal_won', name: 'Deal Gagné', description: 'Déclenche quand un deal est marqué comme gagné' },
+ { id: 'deal_lost', name: 'Deal Perdu', description: 'Déclenche quand un deal est marqué comme perdu' },
 ]
 
 const ACTIONS: ActionInfo[] = [
- { id: 'create_lead', name: 'Créer un Lead', description: 'Cree un nouveau lead dans ProspectHub' },
- { id: 'update_lead', name: 'Modifier un Lead', description: 'Met a jour un lead existant' },
- { id: 'create_deal', name: 'Créer un Deal', description: 'Cree un nouveau deal dans ProspectHub' },
+ { id: 'create_lead', name: 'Créer un Lead', description: 'Crée un nouveau lead dans ProspectHub' },
+ { id: 'update_lead', name: 'Modifier un Lead', description: 'Met à jour un lead existant' },
+ { id: 'create_deal', name: 'Créer un Deal', description: 'Crée un nouveau deal dans ProspectHub' },
 ]
 
 export default function ZapierIntegrationPage() {

@@ -85,18 +85,18 @@ export function QuoteLineItem({
  }
 
  return (
-  <div className="bg-white border border-[#E2E4E6] rounded-[14px] p-4 hover:border-[#17191F]/20 transition-colors">
+  <div className="bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] p-4 hover:border-[#17191F]/20 dark:hover:border-[#8B949E]/30 transition-colors">
    {/* Main row */}
    <div className="flex items-start gap-4">
     {/* Drag handle & order */}
     <div className="flex flex-col items-center gap-1 pt-2">
-     <span className="text-xs text-[#9BA0A6] font-medium">{index + 1}</span>
+     <span className="text-xs text-[#9BA0A6] dark:text-[#8B949E] font-medium">{index + 1}</span>
      <div className="flex flex-col gap-0.5">
       <button
        type="button"
        onClick={() => onMoveUp?.(index)}
        disabled={disabled || isFirst}
-       className="w-6 h-5 rounded flex items-center justify-center hover:bg-[#F5F7F9] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+       className="w-6 h-5 rounded flex items-center justify-center hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
       >
        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <polyline points="18 15 12 9 6 15" />
@@ -106,7 +106,7 @@ export function QuoteLineItem({
        type="button"
        onClick={() => onMoveDown?.(index)}
        disabled={disabled || isLast}
-       className="w-6 h-5 rounded flex items-center justify-center hover:bg-[#F5F7F9] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+       className="w-6 h-5 rounded flex items-center justify-center hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
       >
        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <polyline points="6 9 12 15 18 9" />
@@ -123,7 +123,7 @@ export function QuoteLineItem({
       onChange={(e) => handleChange('name', e.target.value)}
       placeholder="Nom du produit"
       disabled={disabled}
-      className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm font-medium focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+      className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#8B949E] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
      />
      {isExpanded && (
       <textarea
@@ -132,14 +132,14 @@ export function QuoteLineItem({
        placeholder="Description (optionnel)"
        disabled={disabled}
        rows={2}
-       className="w-full mt-2 px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors resize-none disabled:opacity-50"
+       className="w-full mt-2 px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#8B949E] focus:bg-white dark:focus:bg-[#161B22] transition-colors resize-none disabled:opacity-50"
       />
      )}
     </div>
 
     {/* Quantity */}
     <div className="w-32">
-     <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">Quantite</label>
+     <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Quantite</label>
      <ModernStepper
       value={line.quantity}
       onChange={(v) => handleChange('quantity', v)}
@@ -152,7 +152,7 @@ export function QuoteLineItem({
 
     {/* Unit price */}
     <div className="w-36">
-     <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">Prix unitaire</label>
+     <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Prix unitaire</label>
      <ModernStepper
       value={line.unit_price}
       onChange={(v) => handleChange('unit_price', v)}
@@ -166,9 +166,9 @@ export function QuoteLineItem({
 
     {/* Total */}
     <div className="w-28 text-right pt-5">
-     <p className="text-sm font-semibold text-[#0D0F14]">{formatCurrency(line.subtotal)} EUR</p>
+     <p className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">{formatCurrency(line.subtotal)} EUR</p>
      {line.tax_amount > 0 && (
-      <p className="text-xs text-[#9BA0A6]">+{formatCurrency(line.tax_amount)} TVA</p>
+      <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">+{formatCurrency(line.tax_amount)} TVA</p>
      )}
     </div>
 
@@ -177,7 +177,7 @@ export function QuoteLineItem({
      <button
       type="button"
       onClick={() => setIsExpanded(!isExpanded)}
-      className="w-8 h-8 rounded-[10px] flex items-center justify-center hover:bg-[#F5F7F9] transition-colors"
+      className="w-8 h-8 rounded-[10px] flex items-center justify-center hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
       title={isExpanded ? 'Réduire' : 'Etendre'}
      >
       <svg 
@@ -196,7 +196,7 @@ export function QuoteLineItem({
       type="button"
       onClick={() => onRemove(index)}
       disabled={disabled}
-      className="w-8 h-8 rounded-[10px] flex items-center justify-center hover:bg-[#FDE8E5] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      className="w-8 h-8 rounded-[10px] flex items-center justify-center hover:bg-[#FDE8E5] dark:hover:bg-[#3D1F1F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       title="Supprimer"
      >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2" aria-hidden="true">
@@ -209,20 +209,20 @@ export function QuoteLineItem({
 
    {/* Expanded details */}
    {isExpanded && (
-    <div className="mt-4 pt-4 border-t border-[#EFF1F3] grid grid-cols-4 gap-4">
+    <div className="mt-4 pt-4 border-t border-[#EFF1F3] dark:border-[#30363D] grid grid-cols-4 gap-4">
      <div>
-      <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">Reference/SKU</label>
+      <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Reference/SKU</label>
       <input
        type="text"
        value={line.sku || ''}
        onChange={(e) => handleChange('sku', e.target.value)}
        placeholder="REF-001"
        disabled={disabled}
-       className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+       className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#8B949E] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
       />
      </div>
      <div>
-      <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">Unite</label>
+      <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Unite</label>
       <ModernSelect
        value={line.unit}
        onChange={(v) => handleChange('unit', v)}
@@ -240,7 +240,7 @@ export function QuoteLineItem({
       />
      </div>
      <div>
-      <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">Remise</label>
+      <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Remise</label>
       <div className="flex gap-2 items-center">
        <div className="flex-1">
         <ModernStepper
@@ -264,7 +264,7 @@ export function QuoteLineItem({
       </div>
      </div>
      <div>
-      <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">TVA (%)</label>
+      <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">TVA (%)</label>
       <ModernSelect
        value={String(line.tax_rate)}
        onChange={(v) => handleChange('tax_rate', parseFloat(v))}

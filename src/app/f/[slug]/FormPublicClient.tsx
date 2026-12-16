@@ -13,7 +13,7 @@ interface FormPublicClientProps {
 }
 
 export function FormPublicClient({ form }: FormPublicClientProps) {
- const [formData, setFormData] = useState<Record<string, string | string[]>>({})
+ const [formData, setFormData] = useState<Record<string, string | string[] | number>>({})
  const [isSubmitting, setIsSubmitting] = useState(false)
  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
  const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -21,7 +21,7 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
  const fields = (form.fields as unknown as FormField[]) || []
  const settings = (form.settings as unknown as FormSettings) || {}
 
- const handleInputChange = (name: string, value: string | string[]) => {
+ const handleInputChange = (name: string, value: string | string[] | number) => {
   setFormData((prev) => ({ ...prev, [name]: value }))
  }
 
@@ -273,10 +273,11 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
     return (
      <div key={field.name} className="mb-4">
       <ModernStepper
-       value={parseFloat((formData[field.name] as string) || '0')}
-       onChange={(value) => handleInputChange(field.name, String(value))}
+       value={typeof formData[field.name] === 'number' ? formData[field.name] as number : parseFloat((formData[field.name] as string) || '0')}
+       onChange={(value) => handleInputChange(field.name, value)}
        label={`${field.label}${field.required ? ' *' : ''}`}
        ariaLabel={field.label}
+       step={0.01}
       />
      </div>
     )

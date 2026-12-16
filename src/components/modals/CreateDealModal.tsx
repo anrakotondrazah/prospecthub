@@ -159,17 +159,20 @@ export function CreateDealModal({
 
      {/* Value */}
      <div>
-      <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+      <label htmlFor="deal-value" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
        Montant (EUR) <span className="text-[#B42318]">*</span>
       </label>
-      <ModernStepper
-       value={value ? parseFloat(value) : 0}
-       onChange={(v) => setValue(String(v))}
-       min={0}
-       step={0.01}
-       currency
+      <input
+       type="number"
+       id="deal-value"
+       value={value}
+       onChange={(e) => setValue(e.target.value)}
+       placeholder="0.00"
+       min="0"
+       step="0.01"
+       className="w-full px-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D] disabled:opacity-50"
        disabled={isLoading}
-       ariaLabel="Montant de l'affaire"
+       aria-label="Montant de l'affaire"
       />
      </div>
 

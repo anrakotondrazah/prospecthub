@@ -23,6 +23,7 @@ interface ActivityFormProps {
 }
 
 const CALL_OUTCOMES = [
+ { value: '', label: 'Selectionner...' },
  { value: 'connected', label: 'Connecte' },
  { value: 'no_answer', label: 'Pas de réponse' },
  { value: 'left_voicemail', label: 'Message vocal' },

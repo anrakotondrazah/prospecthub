@@ -122,20 +122,20 @@ export function CreateViewModal({
 
    {/* Modal */}
    <div
-    className="relative bg-white rounded-[14px] shadow-lg max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col"
+    className="relative bg-white dark:bg-[#161B22] rounded-[14px] shadow-lg max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col"
     onClick={(e) => e.stopPropagation()}
    >
     {/* Header */}
-    <div className="flex items-center justify-between p-6 border-b border-black/[0.06]">
+    <div className="flex items-center justify-between p-6 border-b border-black/[0.06] dark:border-white/[0.06]">
      <div>
-      <h2 className="text-xl font-semibold text-[#0D0F14]">Créer une vue</h2>
-      <p className="text-sm text-[#4E525A] mt-1">
+      <h2 className="text-xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">Créer une vue</h2>
+      <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mt-1">
        {entityLabels[entityType] || entityType}
       </p>
      </div>
      <button
       onClick={onClose}
-      className="w-8 h-8 rounded-[10px] hover:bg-black/[0.04] flex items-center justify-center transition-all duration-200 active:scale-95"
+      className="w-8 h-8 rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] flex items-center justify-center transition-all duration-200 active:scale-95"
       aria-label="Fermer"
      >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4E525A" strokeWidth="2" aria-hidden="true">
@@ -162,7 +162,7 @@ export function CreateViewModal({
 
       {/* Name Field */}
       <div>
-       <label htmlFor="view-name" className="block text-sm font-medium text-[#0D0F14] mb-2">
+       <label htmlFor="view-name" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Nom de la vue <span className="text-[#B42318]">*</span>
        </label>
        <input
@@ -171,7 +171,7 @@ export function CreateViewModal({
         value={name}
         onChange={(e) => setName(e.target.value)}
         placeholder="Ex: Leads qualifiés Q4"
-        className="w-full px-4 py-2.5 bg-white/80 backdrop-blur-sm border border-black/[0.08] rounded-[10px] text-sm focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12]"
+        className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#21262D]/80 backdrop-blur-sm border border-black/[0.08] dark:border-white/[0.08] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-white/[0.12]"
         disabled={isLoading}
         maxLength={255}
        />
@@ -179,7 +179,7 @@ export function CreateViewModal({
 
       {/* Visibility Selection */}
       <div>
-       <label className="block text-sm font-medium text-[#0D0F14] mb-3">
+       <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-3">
         Visibilite
        </label>
        <div className="grid grid-cols-2 gap-3">
@@ -190,14 +190,14 @@ export function CreateViewModal({
          className={`p-4 rounded-[14px] border transition-all duration-200 ${
           !isShared
            ? 'border-[#7C3AED] bg-[#7C3AED]/5 shadow-sm'
-           : 'border-black/[0.08] hover:border-black/[0.12] hover:bg-black/[0.02]'
+           : 'border-black/[0.08] dark:border-white/[0.08] hover:border-black/[0.12] dark:hover:border-white/[0.12] hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
          }`}
         >
          <div className="flex items-center gap-2 mb-2">
           <Lock className={`w-5 h-5 ${!isShared ? 'text-[#7C3AED]' : 'text-[#9BA0A6]'}`} />
-          <span className="font-medium text-[#0D0F14]">Privee</span>
+          <span className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Privee</span>
          </div>
-         <p className="text-xs text-[#4E525A] text-left">
+         <p className="text-xs text-[#4E525A] dark:text-[#8B949E] text-left">
           Visible uniquement par vous
          </p>
         </button>
@@ -209,14 +209,14 @@ export function CreateViewModal({
          className={`p-4 rounded-[14px] border transition-all duration-200 ${
           isShared
            ? 'border-[#7C3AED] bg-[#7C3AED]/5 shadow-sm'
-           : 'border-black/[0.08] hover:border-black/[0.12] hover:bg-black/[0.02]'
+           : 'border-black/[0.08] dark:border-white/[0.08] hover:border-black/[0.12] dark:hover:border-white/[0.12] hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
          }`}
         >
          <div className="flex items-center gap-2 mb-2">
           <Users className={`w-5 h-5 ${isShared ? 'text-[#7C3AED]' : 'text-[#9BA0A6]'}`} />
-          <span className="font-medium text-[#0D0F14]">Partagee</span>
+          <span className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Partagee</span>
          </div>
-         <p className="text-xs text-[#4E525A] text-left">
+         <p className="text-xs text-[#4E525A] dark:text-[#8B949E] text-left">
           Visible par toute l&apos;equipe
          </p>
         </button>
@@ -231,14 +231,14 @@ export function CreateViewModal({
         onChange={setIsDefault}
        />
        <div>
-        <span className="text-sm font-medium text-[#0D0F14]">Definir comme vue par defaut</span>
-        <p className="text-xs text-[#4E525A]">Cette vue s&apos;affichera automatiquement</p>
+        <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Definir comme vue par defaut</span>
+        <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">Cette vue s&apos;affichera automatiquement</p>
        </div>
       </div>
 
       {/* Columns Selection */}
       <div>
-       <label className="block text-sm font-medium text-[#0D0F14] mb-3">
+       <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-3">
         Colonnes a afficher
        </label>
        <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-1">
@@ -248,7 +248,7 @@ export function CreateViewModal({
           className={`flex items-center gap-2 px-3 py-2 rounded-[10px] cursor-pointer transition-all ${
            selectedColumns.includes(col.key)
             ? 'bg-[#7C3AED]/10 border border-[#7C3AED]/30'
-            : 'bg-[#F5F7F9] border border-transparent hover:bg-[#E8EAED]'
+            : 'bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent hover:bg-[#E8EAED] dark:hover:bg-[#30363D]'
           }`}
          >
           <input
@@ -261,7 +261,7 @@ export function CreateViewModal({
           <div className={`w-4 h-4 rounded border transition-all flex items-center justify-center ${
            selectedColumns.includes(col.key)
             ? 'bg-[#7C3AED] border-[#7C3AED]'
-            : 'border-black/[0.2]'
+            : 'border-black/[0.2] dark:border-white/[0.2]'
           }`}>
            {selectedColumns.includes(col.key) && (
             <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
@@ -269,19 +269,19 @@ export function CreateViewModal({
             </svg>
            )}
           </div>
-          <span className="text-sm text-[#0D0F14] truncate">{col.label}</span>
+          <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3] truncate">{col.label}</span>
          </label>
         ))}
        </div>
-       <p className="text-xs text-[#9BA0A6] mt-2">
+       <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mt-2">
         {selectedColumns.length} colonne{selectedColumns.length > 1 ? 's' : ''} selectionnee{selectedColumns.length > 1 ? 's' : ''}
        </p>
       </div>
 
       {/* Current Filters Info */}
       {currentFilters.length > 0 && (
-       <div className="p-3 bg-[#F5F7F9] rounded-[14px]">
-        <p className="text-sm text-[#4E525A]">
+       <div className="p-3 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[14px]">
+        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
          <span className="font-medium">{currentFilters.length} filtre{currentFilters.length > 1 ? 's' : ''}</span> sera{currentFilters.length > 1 ? 'ont' : ''} enregistre{currentFilters.length > 1 ? 's' : ''} avec cette vue
         </p>
        </div>
@@ -289,12 +289,12 @@ export function CreateViewModal({
      </div>
 
      {/* Actions */}
-     <div className="flex items-center gap-3 p-6 border-t border-black/[0.06]">
+     <div className="flex items-center gap-3 p-6 border-t border-black/[0.06] dark:border-white/[0.06]">
       <button
        type="button"
        onClick={onClose}
        disabled={isLoading}
-       className="flex-1 px-4 py-2.5 bg-transparent border border-black/[0.08] text-[#4E525A] rounded-[10px] font-medium hover:bg-black/[0.03] transition-all duration-200 disabled:opacity-50 active:scale-[0.98]"
+       className="flex-1 px-4 py-2.5 bg-transparent border border-black/[0.08] dark:border-white/[0.08] text-[#4E525A] dark:text-[#8B949E] rounded-[10px] font-medium hover:bg-black/[0.03] dark:hover:bg-white/[0.03] transition-all duration-200 disabled:opacity-50 active:scale-[0.98]"
       >
        Annuler
       </button>

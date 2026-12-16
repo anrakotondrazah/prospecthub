@@ -36,19 +36,19 @@ export function QuoteSummary({
  }
 
  return (
-  <div className="bg-[#F5F7F9] rounded-[14px] p-5">
-   <h3 className="text-sm font-semibold text-[#0D0F14] mb-4">Recapitulatif</h3>
+  <div className="bg-[#F5F7F9] dark:bg-[#161B22] rounded-[14px] p-5">
+   <h3 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">Recapitulatif</h3>
 
    <div className="space-y-3">
     {/* Subtotal */}
     <div className="flex items-center justify-between">
-     <span className="text-sm text-[#4E525A]">Sous-total HT</span>
-     <span className="text-sm font-medium text-[#0D0F14]">{formatCurrency(subtotal)} {currency}</span>
+     <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Sous-total HT</span>
+     <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">{formatCurrency(subtotal)} {currency}</span>
     </div>
 
     {/* Discount */}
     <div className="flex items-center justify-between">
-     <span className="text-sm text-[#4E525A]">Remise globale</span>
+     <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Remise globale</span>
      {editable ? (
       <div className="flex items-center gap-2">
        <div className="w-32">
@@ -70,7 +70,7 @@ export function QuoteSummary({
        />
       </div>
      ) : (
-      <span className="text-sm text-[#B42318]">
+      <span className="text-sm text-[#B42318] dark:text-[#F87171]">
        -{formatCurrency(discountAmount)} {currency}
       </span>
      )}
@@ -79,24 +79,24 @@ export function QuoteSummary({
     {/* Show discount amount when editable */}
     {editable && discountAmount > 0 && (
      <div className="flex items-center justify-between pl-4">
-      <span className="text-xs text-[#9BA0A6]">Montant remise</span>
-      <span className="text-xs text-[#B42318]">-{formatCurrency(discountAmount)} {currency}</span>
+      <span className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">Montant remise</span>
+      <span className="text-xs text-[#B42318] dark:text-[#F87171]">-{formatCurrency(discountAmount)} {currency}</span>
      </div>
     )}
 
     {/* Tax */}
     <div className="flex items-center justify-between">
-     <span className="text-sm text-[#4E525A]">TVA</span>
-     <span className="text-sm text-[#0D0F14]">{formatCurrency(taxAmount)} {currency}</span>
+     <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">TVA</span>
+     <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{formatCurrency(taxAmount)} {currency}</span>
     </div>
 
     {/* Divider */}
-    <div className="border-t border-[#E2E4E6] my-3"></div>
+    <div className="border-t border-[#E2E4E6] dark:border-[#30363D] my-3"></div>
 
     {/* Total */}
     <div className="flex items-center justify-between">
-     <span className="text-base font-semibold text-[#0D0F14]">Total TTC</span>
-     <span className="text-xl font-bold text-[#0D0F14]">{formatCurrency(total)} {currency}</span>
+     <span className="text-base font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">Total TTC</span>
+     <span className="text-xl font-bold text-[#0D0F14] dark:text-[#E6EDF3]">{formatCurrency(total)} {currency}</span>
     </div>
    </div>
   </div>

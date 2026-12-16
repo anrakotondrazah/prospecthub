@@ -154,8 +154,8 @@ export function getActionsByCategory(
 export function getActionCategories(): { key: ActionDefinition['category']; label: string }[] {
   return [
     { key: 'communication', label: 'Communication' },
-    { key: 'task', label: 'Taches' },
-    { key: 'update', label: 'Mise a jour' },
+    { key: 'task', label: 'Tâches' },
+    { key: 'update', label: 'Mise à jour' },
     { key: 'workflow', label: 'Workflow' },
   ]
 }

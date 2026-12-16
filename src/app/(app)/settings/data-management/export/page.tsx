@@ -39,12 +39,12 @@ const EXPORT_OBJECTS: ObjectConfig[] = [
  {
   key: 'deals',
   label: 'Deals',
-  properties: ['Nom', 'Montant', 'Etape', 'Probabilite', 'Date fermeture', 'Proprietaire', 'Contact', 'Entreprise'],
+  properties: ['Nom', 'Montant', 'Étape', 'Probabilité', 'Date fermeture', 'Propriétaire', 'Contact', 'Entreprise'],
  },
  {
   key: 'tasks',
-  label: 'Taches',
-  properties: ['Titre', 'Type', 'Priorite', 'Statut', 'Date echeance', 'Assigne a', 'Contact associe'],
+  label: 'Tâches',
+  properties: ['Titre', 'Type', 'Priorité', 'Statut', 'Date échéance', 'Assigné à', 'Contact associé'],
  },
 ]
 
@@ -276,7 +276,7 @@ export default function ExportPage() {
       <div>
        <label className="flex items-center gap-2 text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         <User className="w-4 h-4" />
-        Proprietaire
+        Propriétaire
        </label>
        <ModernSelect
         value={owner}
@@ -286,7 +286,7 @@ export default function ExportPage() {
          { value: 'me', label: 'Mes donnees' },
          { value: 'team', label: 'Mon equipe' },
         ]}
-        placeholder="Proprietaire"
+        placeholder="Propriétaire"
        />
       </div>
      </div>

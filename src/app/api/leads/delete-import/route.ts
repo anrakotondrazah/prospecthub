@@ -117,8 +117,10 @@ export async function DELETE(request: Request) {
     }
 
     if (search) {
-      // Escape special characters for ILIKE pattern
-      const escapedSearch = search.replace(/[%_\\]/g, '\\$&')
+      // Escape ILIKE special characters AND PostgREST filter syntax characters
+      const escapedSearch = search
+        .replace(/[%_\\]/g, '\\$&')
+        .replace(/[.,()]/g, '')
       countQuery = countQuery.or(`first_name.ilike.%${escapedSearch}%,last_name.ilike.%${escapedSearch}%,company_name.ilike.%${escapedSearch}%`)
     }
 
@@ -163,7 +165,10 @@ export async function DELETE(request: Request) {
     }
 
     if (search) {
-      const escapedSearch = search.replace(/[%_\\]/g, '\\$&')
+      // Escape ILIKE special characters AND PostgREST filter syntax characters
+      const escapedSearch = search
+        .replace(/[%_\\]/g, '\\$&')
+        .replace(/[.,()]/g, '')
       deleteQuery = deleteQuery.or(`first_name.ilike.%${escapedSearch}%,last_name.ilike.%${escapedSearch}%,company_name.ilike.%${escapedSearch}%`)
     }
 

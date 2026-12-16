@@ -35,11 +35,11 @@ function validateLead(lead: LeadImportData): { valid: boolean; error?: string } 
   }
 
   if (lead.email && !validateEmail(lead.email)) {
-    return { valid: false, error: `Email invalide: ${lead.email}` }
+    return { valid: false, error: 'Format d\'email invalide' }
   }
 
   if (lead.phone && !validatePhone(lead.phone)) {
-    return { valid: false, error: `Telephone invalide: ${lead.phone}` }
+    return { valid: false, error: 'Format de téléphone invalide' }
   }
 
   return { valid: true }
@@ -116,7 +116,69 @@ export async function POST(request: Request) {
       })
     }
 
-    // Insert in batches of 50
+    // Create companies for unique company_name values
+    const uniqueCompanies = new Map<string, { name: string; siret?: string; city?: string; postal_code?: string }>()
+    for (const lead of validLeads) {
+      if (lead.company_name) {
+        const key = lead.company_name.toLowerCase().trim()
+        if (!uniqueCompanies.has(key)) {
+          uniqueCompanies.set(key, {
+            name: lead.company_name.trim(),
+            siret: lead.company_siret || undefined,
+            city: lead.address_city || undefined,
+            postal_code: lead.address_postal_code || undefined,
+          })
+        }
+      }
+    }
+
+    // Check existing companies and create missing ones
+    const companyNameToId = new Map<string, number>()
+    if (uniqueCompanies.size > 0) {
+      const companyNames = Array.from(uniqueCompanies.values()).map(c => c.name)
+
+      // Get existing companies
+      const { data: existingCompanies } = await supabase
+        .from('companies')
+        .select('id, name')
+        .eq('organization_id', orgId)
+        .in('name', companyNames)
+
+      if (existingCompanies) {
+        for (const company of existingCompanies) {
+          companyNameToId.set(company.name.toLowerCase().trim(), company.id)
+        }
+      }
+
+      // Create missing companies with organization_id
+      const missingCompanies = Array.from(uniqueCompanies.entries())
+        .filter(([key]) => !companyNameToId.has(key))
+        .map(([, company]) => ({
+          organization_id: orgId,
+          owner_id: user.id,
+          name: company.name,
+          siret: company.siret || null,
+          address_city: company.city || null,
+          address_postal_code: company.postal_code || null,
+          type: 'prospect' as const,
+          address_country: 'FR',
+        }))
+
+      if (missingCompanies.length > 0) {
+        const { data: newCompanies } = await supabase
+          .from('companies')
+          .insert(missingCompanies)
+          .select('id, name')
+
+        if (newCompanies) {
+          for (const company of newCompanies) {
+            companyNameToId.set(company.name.toLowerCase().trim(), company.id)
+          }
+        }
+      }
+    }
+
+    // Insert leads in batches of 50
     const BATCH_SIZE = 50
     let successCount = 0
     const insertErrors: string[] = []
@@ -160,7 +222,8 @@ export async function POST(request: Request) {
             .upsert(lead, { onConflict: 'organization_id,email', ignoreDuplicates: true })
             .select('id')
           if (singleError) {
-            retryErrors.push(`${lead.email}: ${singleError.message}`)
+            console.error('Lead insert error:', lead.email, singleError.message)
+            retryErrors.push('Erreur lors de l\'insertion d\'une ligne')
           } else if (singleData?.length) {
             batchSuccess++
           }

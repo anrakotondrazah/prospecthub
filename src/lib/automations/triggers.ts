@@ -40,7 +40,7 @@ export const TRIGGER_DEFINITIONS: Record<TriggerType, TriggerDefinition> = {
   lead_created: {
     type: 'lead_created',
     label: 'Nouveau lead',
-    description: 'Se declenche quand un lead est cree',
+    description: 'Se déclenche quand un lead est créé',
     icon: UserPlus,
     entityType: 'lead',
     availableFields: [
@@ -61,8 +61,8 @@ export const TRIGGER_DEFINITIONS: Record<TriggerType, TriggerDefinition> = {
 
   lead_updated: {
     type: 'lead_updated',
-    label: 'Lead modifie',
-    description: 'Se declenche quand un lead est mis a jour',
+    label: 'Lead modifié',
+    description: 'Se déclenche quand un lead est mis à jour',
     icon: Edit,
     entityType: 'lead',
     availableFields: [
@@ -87,7 +87,7 @@ export const TRIGGER_DEFINITIONS: Record<TriggerType, TriggerDefinition> = {
   deal_created: {
     type: 'deal_created',
     label: 'Nouveau deal',
-    description: 'Se declenche quand un deal est cree',
+    description: 'Se déclenche quand un deal est créé',
     icon: Handshake,
     entityType: 'deal',
     availableFields: [
@@ -109,8 +109,8 @@ export const TRIGGER_DEFINITIONS: Record<TriggerType, TriggerDefinition> = {
 
   deal_stage_changed: {
     type: 'deal_stage_changed',
-    label: 'Changement etape deal',
-    description: 'Se declenche quand un deal change d\'etape pipeline',
+    label: 'Changement étape deal',
+    description: 'Se déclenche quand un deal change d\'étape pipeline',
     icon: ArrowRightLeft,
     entityType: 'deal',
     availableFields: [
@@ -128,14 +128,14 @@ export const TRIGGER_DEFINITIONS: Record<TriggerType, TriggerDefinition> = {
       'expected_close_date',
       'tags',
     ],
-    // from_stage_id et to_stage_id sont optionnels: si absents, declenche sur tout changement d'etape
+    // from_stage_id et to_stage_id sont optionnels: si absents, déclenche sur tout changement d'étape
     configFields: ['from_stage_id', 'to_stage_id'],
   },
 
   deal_stale: {
     type: 'deal_stale',
     label: 'Deal inactif',
-    description: 'Se declenche quand un deal n\'a pas ete modifie depuis X jours',
+    description: 'Se déclenche quand un deal n\'a pas été modifié depuis X jours',
     icon: Clock,
     entityType: 'deal',
     availableFields: [
@@ -159,7 +159,7 @@ export const TRIGGER_DEFINITIONS: Record<TriggerType, TriggerDefinition> = {
   form_submitted: {
     type: 'form_submitted',
     label: 'Formulaire soumis',
-    description: 'Se declenche quand un formulaire est soumis',
+    description: 'Se déclenche quand un formulaire est soumis',
     icon: FileText,
     entityType: 'form',
     availableFields: [
@@ -174,8 +174,8 @@ export const TRIGGER_DEFINITIONS: Record<TriggerType, TriggerDefinition> = {
 
   task_completed: {
     type: 'task_completed',
-    label: 'Tache terminee',
-    description: 'Se declenche quand une tache est marquee comme terminee',
+    label: 'Tâche terminée',
+    description: 'Se déclenche quand une tâche est marquée comme terminée',
     icon: CheckSquare,
     entityType: 'task',
     availableFields: [

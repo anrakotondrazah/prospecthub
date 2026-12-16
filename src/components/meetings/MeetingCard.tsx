@@ -37,6 +37,7 @@ interface MeetingCardProps {
  onJoin?: (meeting: MeetingData) => void
  onReschedule?: (meeting: MeetingData) => void
  onCancel?: (meeting: MeetingData) => void
+ onClick?: (meeting: MeetingData) => void
 }
 
 const MEETING_TYPE_ICONS: Record<string, string> = {
@@ -57,7 +58,7 @@ const STATUS_CONFIG: Record<string, { label: string; bg: string; text: string }>
  no_show: { label: 'No-show', bg: 'bg-[#FFF3E0]', text: 'text-[#E65100]' },
 }
 
-export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, onCancel }: MeetingCardProps) {
+export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, onCancel, onClick }: MeetingCardProps) {
  const startTime = new Date(meeting.start_time)
  const endTime = new Date(meeting.end_time)
  const now = new Date()
@@ -110,7 +111,13 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
  }
 
  return (
-  <div className="group p-4 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[14px] hover:shadow-md hover:border-black/[0.12] dark:hover:border-[#30363D] transition-all duration-200">
+  <div
+   className={`group p-4 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[14px] hover:shadow-md hover:border-black/[0.12] dark:hover:border-[#30363D] transition-all duration-200 ${onClick ? 'cursor-pointer' : ''}`}
+   onClick={onClick ? () => onClick(meeting) : undefined}
+   role={onClick ? 'button' : undefined}
+   tabIndex={onClick ? 0 : undefined}
+   onKeyDown={onClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(meeting) } } : undefined}
+  >
    {/* Header */}
    <div className="flex items-start justify-between gap-3">
     <div className="flex items-start gap-3 min-w-0">
@@ -234,7 +241,7 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
      <div className="flex items-center gap-2">
       {isStartingSoon && meeting.video_link && onJoin && (
        <button
-        onClick={() => onJoin(meeting)}
+        onClick={(e) => { e.stopPropagation(); onJoin(meeting) }}
         className="px-3 py-1.5 bg-[#16A34A] text-white rounded-[10px] text-xs font-medium hover:bg-[#15803D] transition-colors flex items-center gap-1.5"
        >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -246,7 +253,7 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
       <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
        {onReschedule && (
         <button
-         onClick={() => onReschedule(meeting)}
+         onClick={(e) => { e.stopPropagation(); onReschedule(meeting) }}
          className="p-1.5 rounded-[10px] hover:bg-black/[0.06] dark:hover:bg-white/[0.06] transition-colors"
          title="Reporter"
         >
@@ -257,7 +264,7 @@ export function MeetingCard({ meeting, compact = false, onJoin, onReschedule, on
        )}
        {onCancel && (
         <button
-         onClick={() => onCancel(meeting)}
+         onClick={(e) => { e.stopPropagation(); onCancel(meeting) }}
          className="p-1.5 rounded-[10px] hover:bg-[#FDE8E5] transition-colors"
          title="Annuler"
         >

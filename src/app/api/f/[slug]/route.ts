@@ -230,7 +230,7 @@ export async function POST(
 
     return NextResponse.json({
       success: true,
-      message: 'Formulaire soumis avec succes',
+      message: 'Formulaire soumis avec succès',
       submission_uuid: submission.uuid,
     })
   } catch {

@@ -14,11 +14,11 @@ interface LogCallModalProps {
 }
 
 const CALL_OUTCOMES = [
- { value: 'connected', label: 'Connecte', icon: 'M5 13l4 4L19 7', color: '#147A3A' },
+ { value: 'connected', label: 'Connecté', icon: 'M5 13l4 4L19 7', color: '#147A3A' },
  { value: 'no_answer', label: 'Pas de réponse', icon: 'M18.364 5.636l-12.728 12.728M5.636 5.636l12.728 12.728', color: '#B42318' },
  { value: 'left_voicemail', label: 'Message vocal', icon: 'M3 5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5zM7 10h10M7 14h6', color: '#E65100' },
- { value: 'busy', label: 'Occupe', icon: 'M12 8v4M12 16h.01', color: '#F59E0B' },
- { value: 'callback_scheduled', label: 'Rappel planifie', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z', color: '#3949AB' },
+ { value: 'busy', label: 'Occupé', icon: 'M12 8v4M12 16h.01', color: '#F59E0B' },
+ { value: 'callback_scheduled', label: 'Rappel planifié', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z', color: '#3949AB' },
 ]
 
 export function LogCallModal({
@@ -176,7 +176,7 @@ export function LogCallModal({
      {/* Duration */}
      <div>
       <label htmlFor="call-duration" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-       Duree (minutes)
+       Durée (minutes)
       </label>
       <div className="flex gap-2">
        {[5, 10, 15, 30].map((d) => (

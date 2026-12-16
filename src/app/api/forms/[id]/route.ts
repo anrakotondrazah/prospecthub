@@ -277,7 +277,7 @@ export async function DELETE(
 
     return NextResponse.json({
       success: true,
-      message: 'Formulaire archive avec succes',
+      message: 'Formulaire archive avec succès',
     })
   } catch {
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })

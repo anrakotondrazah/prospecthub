@@ -296,8 +296,8 @@ export default async function ReportsPage({
     call: 'Appels',
     email: 'Emails',
     note: 'Notes',
-    meeting: 'Reunions',
-    task: 'Taches',
+    meeting: 'Réunions',
+    task: 'Tâches',
     other: 'Autres',
    }
    const grouped: Record<string, number> = {}

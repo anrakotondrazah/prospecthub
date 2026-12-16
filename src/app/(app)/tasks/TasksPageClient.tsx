@@ -37,9 +37,9 @@ export function TasksPageClient({ tasks, totalCount, hasCountError, serverToday 
    {/* Header - Responsive */}
    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
     <div>
-     <h1 className="text-xl lg:text-[23.5px] font-semibold text-foreground mb-1">Taches</h1>
+     <h1 className="text-xl lg:text-[23.5px] font-semibold text-foreground mb-1">Tâches</h1>
      <p className="text-sm text-muted-foreground">
-      Gerez vos taches et suivis
+      Gérez vos tâches et suivis
      </p>
     </div>
     <NewTaskButton />

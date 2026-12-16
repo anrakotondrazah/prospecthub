@@ -190,6 +190,32 @@ export function QuoteDetailClient({
    // Save pending edits first
    await handleSave(quote)
 
+   // Generate PDF first
+   const response = await fetch(`/api/quotes/${initialQuote.uuid}/pdf`, {
+    method: 'POST',
+   })
+
+   if (!response.ok) {
+    throw new Error('Impossible de générer le PDF')
+   }
+
+   const { url: pdfUrl } = await response.json()
+
+   // Validate recipient email
+   const recipientEmail = quote.recipient_email?.trim()
+   if (!recipientEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail)) {
+    throw new Error('Adresse email du destinataire invalide ou manquante')
+   }
+
+   // Build mailto link with PDF URL
+   const subject = encodeURIComponent(`Devis ${quote.quote_number} - ${quote.name}`)
+   const body = encodeURIComponent(
+    `Bonjour,\n\nVeuillez trouver ci-joint notre devis.\n\nLien vers le devis PDF: ${pdfUrl}\n\nCordialement`
+   )
+
+   // Open default mail client
+   window.open(`mailto:${recipientEmail}?subject=${subject}&body=${body}`, '_blank')
+
    // Update status to sent
    const supabase = createClient()
    const { error } = await supabase

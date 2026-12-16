@@ -83,18 +83,18 @@ export function QuoteLineItem({
  }
 
  return (
-  <div className="bg-white border border-[#E2E4E6] rounded-[14px] p-4 hover:border-[#17191F]/20 transition-colors">
+  <div className="bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] p-4 hover:border-[#17191F]/20 dark:hover:border-[#58A6FF]/30 transition-colors">
    {/* Main row */}
    <div className="flex items-start gap-4">
     {/* Drag handle & order */}
     <div className="flex flex-col items-center gap-1 pt-2">
-     <span className="text-xs text-[#9BA0A6] font-medium">{index + 1}</span>
+     <span className="text-xs text-[#9BA0A6] dark:text-[#8B949E] font-medium">{index + 1}</span>
      <div className="flex flex-col gap-0.5">
       <button
        type="button"
        onClick={() => onMoveUp?.(index)}
        disabled={disabled || isFirst}
-       className="w-6 h-5 rounded flex items-center justify-center hover:bg-[#F5F7F9] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+       className="w-6 h-5 rounded flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
       >
        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <polyline points="18 15 12 9 6 15" />
@@ -104,7 +104,7 @@ export function QuoteLineItem({
        type="button"
        onClick={() => onMoveDown?.(index)}
        disabled={disabled || isLast}
-       className="w-6 h-5 rounded flex items-center justify-center hover:bg-[#F5F7F9] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+       className="w-6 h-5 rounded flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
       >
        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <polyline points="6 9 12 15 18 9" />
@@ -121,7 +121,7 @@ export function QuoteLineItem({
       onChange={(e) => handleChange('name', e.target.value)}
       placeholder="Nom du produit"
       disabled={disabled}
-      className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm font-medium focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+      className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
      />
      {isExpanded && (
       <textarea
@@ -130,14 +130,14 @@ export function QuoteLineItem({
        placeholder="Description (optionnel)"
        disabled={disabled}
        rows={2}
-       className="w-full mt-2 px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors resize-none disabled:opacity-50"
+       className="w-full mt-2 px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors resize-none disabled:opacity-50"
       />
      )}
     </div>
 
     {/* Quantity */}
     <div className="w-24">
-     <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">Quantite</label>
+     <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Quantité</label>
      <input
       type="number"
       value={line.quantity}
@@ -145,13 +145,13 @@ export function QuoteLineItem({
       min="0"
       step="0.01"
       disabled={disabled}
-      className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm text-right focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+      className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-right text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
      />
     </div>
 
     {/* Unit price */}
     <div className="w-28">
-     <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">Prix unitaire</label>
+     <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Prix unitaire</label>
      <div className="relative">
       <input
        type="number"
@@ -160,17 +160,17 @@ export function QuoteLineItem({
        min="0"
        step="0.01"
        disabled={disabled}
-       className="w-full px-3 py-2 pr-7 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm text-right focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+       className="w-full px-3 py-2 pr-7 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-right text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
       />
-      <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#9BA0A6]">EUR</span>
+      <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#9BA0A6] dark:text-[#8B949E]">EUR</span>
      </div>
     </div>
 
     {/* Total */}
     <div className="w-28 text-right pt-5">
-     <p className="text-sm font-semibold text-[#0D0F14]">{formatCurrency(line.subtotal)} EUR</p>
+     <p className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">{formatCurrency(line.subtotal)} EUR</p>
      {line.tax_amount > 0 && (
-      <p className="text-xs text-[#9BA0A6]">+{formatCurrency(line.tax_amount)} TVA</p>
+      <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">+{formatCurrency(line.tax_amount)} TVA</p>
      )}
     </div>
 
@@ -179,15 +179,15 @@ export function QuoteLineItem({
      <button
       type="button"
       onClick={() => setIsExpanded(!isExpanded)}
-      className="w-8 h-8 rounded-[10px] flex items-center justify-center hover:bg-[#F5F7F9] transition-colors"
-      title={isExpanded ? 'Réduire' : 'Etendre'}
+      className="w-8 h-8 rounded-[10px] flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
+      title={isExpanded ? 'Réduire' : 'Étendre'}
      >
-      <svg 
+      <svg
        width="16"
        height="16"
        viewBox="0 0 24 24"
        fill="none"
-       stroke="#4E525A"
+       stroke="currentColor"
        strokeWidth="2"
        className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`}
        aria-hidden="true">
@@ -198,10 +198,10 @@ export function QuoteLineItem({
       type="button"
       onClick={() => onRemove(index)}
       disabled={disabled}
-      className="w-8 h-8 rounded-[10px] flex items-center justify-center hover:bg-[#FDE8E5] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      className="w-8 h-8 rounded-[10px] flex items-center justify-center text-[#B42318] dark:text-[#F87171] hover:bg-[#FDE8E5] dark:hover:bg-[#B42318]/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       title="Supprimer"
      >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="2" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
        <polyline points="3 6 5 6 21 6" />
        <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" />
       </svg>
@@ -211,37 +211,37 @@ export function QuoteLineItem({
 
    {/* Expanded details */}
    {isExpanded && (
-    <div className="mt-4 pt-4 border-t border-[#EFF1F3] grid grid-cols-4 gap-4">
+    <div className="mt-4 pt-4 border-t border-[#EFF1F3] dark:border-[#30363D] grid grid-cols-4 gap-4">
      <div>
-      <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">Reference/SKU</label>
+      <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Référence/SKU</label>
       <input
        type="text"
        value={line.sku || ''}
        onChange={(e) => handleChange('sku', e.target.value)}
        placeholder="REF-001"
        disabled={disabled}
-       className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+       className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
       />
      </div>
      <div>
-      <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">Unite</label>
+      <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Unité</label>
       <select
        value={line.unit}
        onChange={(e) => handleChange('unit', e.target.value)}
        disabled={disabled}
-       className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+       className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
       >
-       <option value="unit">Unite</option>
+       <option value="unit">Unité</option>
        <option value="hour">Heure</option>
        <option value="day">Jour</option>
        <option value="month">Mois</option>
-       <option value="year">Annee</option>
+       <option value="year">Année</option>
        <option value="kg">Kg</option>
-       <option value="m2">m2</option>
+       <option value="m2">m²</option>
       </select>
      </div>
      <div>
-      <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">Remise</label>
+      <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Remise</label>
       <div className="flex gap-2">
        <input
         type="number"
@@ -250,13 +250,13 @@ export function QuoteLineItem({
         min="0"
         step="0.01"
         disabled={disabled}
-        className="flex-1 px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm text-right focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+        className="flex-1 px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-right text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
        />
        <select
         value={line.discount_type}
         onChange={(e) => handleChange('discount_type', e.target.value)}
         disabled={disabled}
-        className="w-16 px-2 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+        className="w-16 px-2 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
        >
         <option value="percentage">%</option>
         <option value="fixed">EUR</option>
@@ -264,12 +264,12 @@ export function QuoteLineItem({
       </div>
      </div>
      <div>
-      <label className="block text-xs font-medium text-[#9BA0A6] uppercase mb-1">TVA (%)</label>
+      <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">TVA (%)</label>
       <select
        value={line.tax_rate}
        onChange={(e) => handleChange('tax_rate', parseFloat(e.target.value))}
        disabled={disabled}
-       className="w-full px-3 py-2 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors disabled:opacity-50"
+       className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
       >
        <option value="0">0%</option>
        <option value="5.5">5.5%</option>

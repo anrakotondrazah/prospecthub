@@ -153,7 +153,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: 'Lead debloque avec succes',
+      message: 'Lead debloque avec succès',
       lead_id: newLead.id,
       credits_spent: cost,
       new_balance: newBalance,

@@ -50,7 +50,7 @@ export const ACTIVITY_LABELS: Record<string, string> = {
   call: 'Appels',
   email: 'Emails',
   note: 'Notes',
-  meeting: 'Reunions',
-  task: 'Taches',
+  meeting: 'Réunions',
+  task: 'Tâches',
   other: 'Autres',
 }

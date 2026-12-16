@@ -78,7 +78,8 @@ export function FormsPageClient({
   return result
  }, [forms, filter, searchQuery])
 
- const handleCreateForm = useCallback(async () => {
+ const handleCreateForm = useCallback(async (e?: React.FormEvent) => {
+  e?.preventDefault()
   if (isCreating) return
   if (!newFormName.trim()) {
    setCreateError('Le nom du formulaire est requis')
@@ -372,11 +373,11 @@ export function FormsPageClient({
        <FileText className="w-8 h-8 text-[#9BA0A6] dark:text-[#8B949E]" />
       </div>
       <p className="text-[#0D0F14] dark:text-[#E6EDF3] font-medium mb-2">
-       {filter === 'all' && !searchQuery ? 'Aucun formulaire cree' : 'Aucun formulaire trouve'}
+       {filter === 'all' && !searchQuery ? 'Aucun formulaire créé' : 'Aucun formulaire trouvé'}
       </p>
       <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-4">
        {filter === 'all' && !searchQuery
-        ? 'Creez votre premier formulaire pour capturer des prospects'
+        ? 'Créez votre premier formulaire pour capturer des prospects'
         : 'Modifiez votre recherche ou vos filtres'
        }
       </p>
@@ -415,7 +416,7 @@ export function FormsPageClient({
       className="absolute inset-0 bg-black/50 backdrop-blur-sm"
       onClick={() => setIsModalOpen(false)}
      />
-     <div className="relative w-full max-w-md bg-white dark:bg-[#161B22] rounded-[14px] shadow-xl p-6 mx-4">
+     <form onSubmit={handleCreateForm} className="relative w-full max-w-md bg-white dark:bg-[#161B22] rounded-[14px] shadow-xl p-6 mx-4">
       <div className="flex items-center justify-between mb-6">
        <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
         Nouveau formulaire
@@ -473,13 +474,14 @@ export function FormsPageClient({
 
       <div className="flex gap-3 mt-6">
        <button
+        type="button"
         onClick={() => setIsModalOpen(false)}
         className="flex-1 px-4 py-2.5 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] text-[#4E525A] dark:text-[#8B949E] font-medium hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
        >
         Annuler
        </button>
        <button
-        onClick={handleCreateForm}
+        type="submit"
         disabled={isCreating || !newFormName.trim()}
         className="flex-1 px-4 py-2.5 rounded-[10px] bg-[#7C3AED] text-white font-medium hover:bg-[#6D28D9] disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
        >
@@ -493,7 +495,7 @@ export function FormsPageClient({
         )}
        </button>
       </div>
-     </div>
+     </form>
     </div>
    )}
   </div>

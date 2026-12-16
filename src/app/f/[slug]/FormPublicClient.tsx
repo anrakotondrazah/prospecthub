@@ -103,7 +103,7 @@ export function FormPublicClient({ form }: FormPublicClientProps) {
     // Redirect if configured (validate URL for security)
     if (settings.redirectUrl) {
      const redirectUrl = settings.redirectUrl as string
-     const isRelative = redirectUrl.startsWith('/')
+     const isRelative = redirectUrl.startsWith('/') && !redirectUrl.startsWith('//')
      let isSameDomain = false
      if (redirectUrl.startsWith('https://')) {
       try {

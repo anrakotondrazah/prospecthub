@@ -237,7 +237,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
      value={condition.value}
      onChange={(v) => handleUpdateCondition(groupId, condition.id, { value: v })}
      disabled={disabled}
-     className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
+     className="flex-1"
     />
    )
   }
@@ -249,7 +249,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
     onChange={(e) => handleUpdateCondition(groupId, condition.id, { value: e.target.value })}
     disabled={disabled}
     placeholder="Valeur"
-    className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
+    className="flex-1 px-3 py-2 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#7C3AED] transition-colors disabled:opacity-50"
    />
   )
  }

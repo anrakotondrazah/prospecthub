@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { useRouter } from 'next/navigation'
 
 interface Member {
  id: string
@@ -43,6 +44,7 @@ export function TicketControls({
  currentPriority,
  currentAssigneeId,
 }: TicketControlsProps) {
+ const router = useRouter()
  const [status, setStatus] = useState<TicketStatus>(currentStatus as TicketStatus)
  const [priority, setPriority] = useState<TicketPriority>(currentPriority as TicketPriority)
  const [assigneeId, setAssigneeId] = useState<string | null>(currentAssigneeId)
@@ -170,6 +172,7 @@ export function TicketControls({
    lastObservedStatus.current = newStatus
    setStatus(newStatus)
    showToast('success', 'Statut mis à jour')
+   router.refresh()
   }
   setSavingStatus(false)
  }
@@ -189,6 +192,7 @@ export function TicketControls({
    lastObservedPriority.current = newPriority
    setPriority(newPriority)
    showToast('success', 'Priorité mise à jour')
+   router.refresh()
   }
   setSavingPriority(false)
  }
@@ -208,6 +212,7 @@ export function TicketControls({
    lastObservedAssignee.current = newAssigneeId
    setAssigneeId(newAssigneeId)
    showToast('success', 'Assignation mise à jour')
+   router.refresh()
   }
   setSavingAssignee(false)
  }

@@ -237,7 +237,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
      value={condition.value}
      onChange={(v) => handleUpdateCondition(groupId, condition.id, { value: v })}
      disabled={disabled}
-     className="flex-1 px-3 py-2 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#7C3AED] transition-colors disabled:opacity-50"
+     className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
     />
    )
   }
@@ -249,7 +249,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
     onChange={(e) => handleUpdateCondition(groupId, condition.id, { value: e.target.value })}
     disabled={disabled}
     placeholder="Valeur"
-    className="flex-1 px-3 py-2 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#7C3AED] transition-colors disabled:opacity-50"
+    className="flex-1 px-3 py-2 bg-white border border-[#E2E4E6] rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] transition-colors disabled:opacity-50"
    />
   )
  }
@@ -260,15 +260,15 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
     <div key={group.id} className="relative">
      {groupIndex > 0 && (
       <div className="flex items-center justify-center mb-3">
-       <div className="flex items-center gap-2 px-3 py-1 bg-[#F5F7F9] dark:bg-[#21262D] rounded-full">
+       <div className="flex items-center gap-2 px-3 py-1 bg-[#F5F7F9] rounded-full">
         <button
          type="button"
          onClick={() => handleUpdateGlobalLogic('AND')}
          disabled={disabled}
          className={`px-2 py-0.5 text-xs font-medium rounded transition-colors ${
           filters.logic === 'AND'
-           ? 'bg-[#17191F] dark:bg-[#E6EDF3] text-white dark:text-[#0D0F14]'
-           : 'text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E2E4E6] dark:hover:bg-[#30363D]'
+           ? 'bg-[#17191F] text-white'
+           : 'text-[#4E525A] hover:bg-[#E2E4E6]'
          } disabled:opacity-50`}
         >
          ET
@@ -279,8 +279,8 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
          disabled={disabled}
          className={`px-2 py-0.5 text-xs font-medium rounded transition-colors ${
           filters.logic === 'OR'
-           ? 'bg-[#17191F] dark:bg-[#E6EDF3] text-white dark:text-[#0D0F14]'
-           : 'text-[#4E525A] dark:text-[#8B949E] hover:bg-[#E2E4E6] dark:hover:bg-[#30363D]'
+           ? 'bg-[#17191F] text-white'
+           : 'text-[#4E525A] hover:bg-[#E2E4E6]'
          } disabled:opacity-50`}
         >
          OU
@@ -305,8 +305,8 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
              disabled={disabled}
              className={`px-1.5 py-0.5 text-xs font-medium rounded transition-colors ${
               group.logic === 'AND'
-               ? 'bg-[#E3F2FD] dark:bg-[#1565C0]/20 text-[#1565C0]'
-               : 'text-[#9BA0A6] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D]'
+               ? 'bg-[#E3F2FD] text-[#1565C0]'
+               : 'text-[#9BA0A6] hover:bg-[#F5F7F9]'
              } disabled:opacity-50`}
             >
              ET
@@ -317,8 +317,8 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
              disabled={disabled}
              className={`px-1.5 py-0.5 text-xs font-medium rounded transition-colors ${
               group.logic === 'OR'
-               ? 'bg-[#FFF3E0] dark:bg-[#E65100]/20 text-[#E65100]'
-               : 'text-[#9BA0A6] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D]'
+               ? 'bg-[#FFF3E0] text-[#E65100]'
+               : 'text-[#9BA0A6] hover:bg-[#F5F7F9]'
              } disabled:opacity-50`}
             >
              OU
@@ -381,7 +381,7 @@ export function ListFiltersEditor({ filters, onChange, disabled = false }: ListF
     type="button"
     onClick={handleAddGroup}
     disabled={disabled}
-    className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#17191F] dark:text-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#21262D] hover:bg-[#E2E4E6] dark:hover:bg-[#30363D] rounded-[10px] transition-colors disabled:opacity-50"
+    className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#17191F] bg-[#F5F7F9] hover:bg-[#E2E4E6] rounded-[10px] transition-colors disabled:opacity-50"
    >
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
      <rect x="3" y="3" width="18" height="18" rx="2" />

@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { unstable_noStore as noStore } from 'next/cache'
 import { TicketDetailClient } from './TicketDetailClient'
 import { TicketControls } from './TicketControls'
 
@@ -51,6 +52,7 @@ interface Ticket {
 }
 
 export default async function TicketDetailPage({ params }: { params: Promise<{ id: string }> }) {
+ noStore()
  const { id } = await params
  const supabase = await createClient()
 

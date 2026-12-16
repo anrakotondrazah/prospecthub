@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Check, ChevronDown, X } from 'lucide-react'
 import { IOSDatePicker } from '@/components/ui/ios-date-picker'
+import { AnimatedCheckbox } from '@/components/ui/buttons'
 
 export type PropertyType = 'text' | 'number' | 'date' | 'select' | 'multiselect' | 'checkbox' | 'url' | 'email' | 'phone'
 
@@ -102,27 +103,14 @@ export function PropertyField({
   switch (property.field_type) {
    case 'checkbox':
     return (
-     <label className="flex items-center gap-3 cursor-pointer">
-      <div className="relative">
-       <input
-        type="checkbox"
-        checked={getCurrentValue() as boolean}
-        onChange={(e) => handleChange(e.target.checked)}
-        disabled={disabled}
-        className="sr-only"
-       />
-       <div className={`w-5 h-5 rounded border-2 transition-all flex items-center justify-center ${
-        getCurrentValue()
-         ? 'bg-[#7C3AED] border-[#7C3AED]'
-         : 'border-black/[0.2] dark:border-[#484F58] hover:border-black/[0.3] dark:hover:border-[#6E7681]'
-       } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}>
-        {getCurrentValue() && (
-         <Check className="w-3.5 h-3.5 text-white" />
-        )}
-       </div>
-      </div>
-      <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{property.field_label}</span>
-     </label>
+     <div className={disabled ? 'opacity-50 cursor-not-allowed' : ''}>
+      <AnimatedCheckbox
+       id={`prop-${property.uuid}`}
+       checked={getCurrentValue() as boolean}
+       onChange={(checked) => handleChange(checked)}
+       label={property.field_label}
+      />
+     </div>
     )
 
    case 'select':
@@ -194,32 +182,21 @@ export function PropertyField({
       </div>
       <div className="grid grid-cols-2 gap-1">
        {property.options?.map((option) => (
-        <label
+        <div
          key={option.value}
-         className={`flex items-center gap-2 px-2 py-1.5 rounded cursor-pointer transition-colors ${
+         className={`px-2 py-1.5 rounded transition-colors ${
           selectedValues.includes(option.value)
            ? 'bg-[#7C3AED]/10'
            : 'hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117]'
          } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
         >
-         <input
-          type="checkbox"
+         <AnimatedCheckbox
+          id={`multiselect-${property.uuid}-${option.value}`}
           checked={selectedValues.includes(option.value)}
           onChange={() => !disabled && toggleMultiselectOption(option.value)}
-          disabled={disabled}
-          className="sr-only"
+          label={option.label}
          />
-         <div className={`w-4 h-4 rounded border transition-all flex items-center justify-center ${
-          selectedValues.includes(option.value)
-           ? 'bg-[#7C3AED] border-[#7C3AED]'
-           : 'border-black/[0.2] dark:border-[#484F58]'
-         }`}>
-          {selectedValues.includes(option.value) && (
-           <Check className="w-3 h-3 text-white" />
-          )}
-         </div>
-         <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{option.label}</span>
-        </label>
+        </div>
        ))}
       </div>
      </div>

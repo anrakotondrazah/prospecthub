@@ -525,6 +525,7 @@ export function CampaignDetailClient({
            <Users className="w-4 h-4" />
            {selectedList ? 'Changer la liste' : 'Sélectionner une liste'}
           </span>
+         </FillButton>
         )}
        </div>
 

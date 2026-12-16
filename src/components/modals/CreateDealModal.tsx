@@ -58,7 +58,7 @@ export function CreateDealModal({
     .insert({
      organization_id: organizationId,
      name: name.trim(),
-     value: parseFloat(value),
+     value: value,
      currency: 'EUR',
      stage_id: stageId,
      priority,
@@ -74,7 +74,7 @@ export function CreateDealModal({
 
    // Reset form
    setName('')
-   setValue('')
+   setValue(0)
    setPriority('medium')
    setExpectedCloseDate('')
    setNotes('')
@@ -163,8 +163,8 @@ export function CreateDealModal({
        Montant (EUR) <span className="text-[#B42318]">*</span>
       </label>
       <ModernStepper
-       value={value ? parseFloat(value) : 0}
-       onChange={(v) => setValue(String(v))}
+       value={value}
+       onChange={setValue}
        min={0}
        step={0.01}
        currency

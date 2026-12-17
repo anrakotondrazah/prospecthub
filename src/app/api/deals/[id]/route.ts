@@ -11,6 +11,7 @@ interface DealUpdateInput {
   company_id?: number | null
   lead_id?: number | null
   pipeline_id?: number | null
+  notes?: string | null
 }
 
 type RouteContext = { params: Promise<{ id: string }> }
@@ -53,6 +54,7 @@ export async function GET(
       `)
       .eq('uuid', id)
       .eq('organization_id', profile.organization_id)
+      .is('deleted_at', null)
       .single()
 
     if (fetchError || !deal) {
@@ -93,7 +95,7 @@ export async function PUT(
 
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('organization_id')
+      .select('organization_id, role:roles(code)')
       .eq('id', user.id)
       .single()
 
@@ -104,11 +106,21 @@ export async function PUT(
       )
     }
 
+    const roleData = profile.role as { code: string } | { code: string }[] | null
+    const roleCode = Array.isArray(roleData) ? roleData[0]?.code : roleData?.code
+    if (roleCode === 'viewer') {
+      return NextResponse.json(
+        { success: false, message: 'Acces refuse - role viewer ne peut pas modifier d\'affaires' },
+        { status: 403 }
+      )
+    }
+
     const { data: existing, error: existError } = await supabase
       .from('deals')
       .select('id')
       .eq('uuid', id)
       .eq('organization_id', profile.organization_id)
+      .is('deleted_at', null)
       .single()
 
     if (existError || !existing) {
@@ -155,6 +167,7 @@ export async function PUT(
     if (body.company_id !== undefined) updateData.company_id = body.company_id
     if (body.lead_id !== undefined) updateData.lead_id = body.lead_id
     if (body.pipeline_id !== undefined) updateData.pipeline_id = body.pipeline_id
+    if (body.notes !== undefined) updateData.notes = body.notes
 
     const { data: deal, error: updateError } = await supabase
       .from('deals')
@@ -204,7 +217,7 @@ export async function DELETE(
 
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('organization_id')
+      .select('organization_id, role:roles(code)')
       .eq('id', user.id)
       .single()
 
@@ -215,11 +228,21 @@ export async function DELETE(
       )
     }
 
+    const roleData = profile.role as { code: string } | { code: string }[] | null
+    const roleCode = Array.isArray(roleData) ? roleData[0]?.code : roleData?.code
+    if (roleCode === 'viewer') {
+      return NextResponse.json(
+        { success: false, message: 'Acces refuse - role viewer ne peut pas supprimer d\'affaires' },
+        { status: 403 }
+      )
+    }
+
     const { data: existing, error: existError } = await supabase
       .from('deals')
       .select('id')
       .eq('uuid', id)
       .eq('organization_id', profile.organization_id)
+      .is('deleted_at', null)
       .single()
 
     if (existError || !existing) {
@@ -231,7 +254,7 @@ export async function DELETE(
 
     const { error: deleteError } = await supabase
       .from('deals')
-      .delete()
+      .update({ deleted_at: new Date().toISOString() })
       .eq('uuid', id)
       .eq('organization_id', profile.organization_id)
 

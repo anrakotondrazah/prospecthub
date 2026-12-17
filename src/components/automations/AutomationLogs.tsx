@@ -94,13 +94,13 @@ export function AutomationLogs({ logs }: AutomationLogsProps) {
         {log.entity_type && log.entity_id ? (
          <span>
           {log.entity_type === 'lead' && 'Lead'}
-          {log.entity_type === 'deal' && 'Deal'}
+          {log.entity_type === 'deal' && 'Affaire'}
           {log.entity_type === 'form' && 'Formulaire'}
-          {log.entity_type === 'task' && 'Tache'}
+          {log.entity_type === 'task' && 'Tâche'}
           {' #'}{log.entity_id}
          </span>
         ) : (
-         <span>Declenchement automatique</span>
+         <span>Déclenchement automatique</span>
         )}
        </p>
 

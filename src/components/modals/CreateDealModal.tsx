@@ -71,6 +71,7 @@ export function CreateDealModal({
      stage_id: stageId,
      priority,
      expected_close_date: expectedCloseDate || null,
+     notes: notes.trim() || null,
     }),
    })
 
@@ -83,6 +84,7 @@ export function CreateDealModal({
    const data = result.deal
 
    // Reset form
+   setError(null)
    setName('')
    setValue('')
    setPriority('medium')
@@ -102,7 +104,7 @@ export function CreateDealModal({
 
  if (!isOpen) return null
 
- const priorityOptions = [
+ const priorityOptions: { value: 'low' | 'medium' | 'high' | 'urgent'; label: string; color: string }[] = [
   { value: 'low', label: 'Faible', color: 'bg-[#F5F7F9] text-[#9BA0A6]' },
   { value: 'medium', label: 'Moyenne', color: 'bg-[#FFF9E6] text-[#F59E0B]' },
   { value: 'high', label: 'Haute', color: 'bg-[#FFF3E0] text-[#E65100]' },
@@ -153,7 +155,7 @@ export function CreateDealModal({
      {/* Name */}
      <div>
       <label htmlFor="deal-name" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-       Nom de l'affaire <span className="text-[#B42318]">*</span>
+       Nom de l&apos;affaire <span className="text-[#B42318]">*</span>
       </label>
       <input
        id="deal-name"
@@ -211,7 +213,7 @@ export function CreateDealModal({
         <button
          key={option.value}
          type="button"
-         onClick={() => setPriority(option.value as any)}
+         onClick={() => setPriority(option.value)}
          disabled={isLoading}
          className={`px-4 py-2.5 rounded-[10px] text-sm font-medium transition-all duration-200 ${
           priority === option.value

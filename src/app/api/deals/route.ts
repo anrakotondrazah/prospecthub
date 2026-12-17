@@ -11,6 +11,7 @@ interface DealInput {
   company_id?: number | null
   lead_id?: number | null
   pipeline_id?: number | null
+  notes?: string | null
 }
 
 export async function GET() {
@@ -46,6 +47,7 @@ export async function GET() {
         leads:lead_id (id, first_name, last_name, email)
       `)
       .eq('organization_id', profile.organization_id)
+      .is('deleted_at', null)
       .order('created_at', { ascending: false })
 
     if (fetchError) {
@@ -83,7 +85,7 @@ export async function POST(request: NextRequest) {
 
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('organization_id')
+      .select('organization_id, role:roles(code)')
       .eq('id', user.id)
       .single()
 
@@ -91,6 +93,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { success: false, message: 'Organisation non trouvée' },
         { status: 400 }
+      )
+    }
+
+    const roleData = profile.role as { code: string } | { code: string }[] | null
+    const roleCode = Array.isArray(roleData) ? roleData[0]?.code : roleData?.code
+    if (roleCode === 'viewer') {
+      return NextResponse.json(
+        { success: false, message: 'Acces refuse - role viewer ne peut pas creer d\'affaires' },
+        { status: 403 }
       )
     }
 
@@ -132,6 +143,7 @@ export async function POST(request: NextRequest) {
         company_id: body.company_id ?? null,
         lead_id: body.lead_id ?? null,
         pipeline_id: body.pipeline_id ?? null,
+        notes: body.notes ?? null,
       })
       .select()
       .single()

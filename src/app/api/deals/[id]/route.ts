@@ -10,7 +10,6 @@ interface DealUpdateInput {
   expected_close_date?: string | null
   company_id?: number | null
   lead_id?: number | null
-  pipeline_id?: number | null
   notes?: string | null
 }
 
@@ -147,11 +146,56 @@ export async function PUT(
     }
 
     const validPriorities = ['low', 'medium', 'high', 'urgent']
-    if (body.priority && !validPriorities.includes(body.priority)) {
+    if (body.priority !== undefined && !validPriorities.includes(body.priority)) {
       return NextResponse.json(
         { success: false, message: 'Priorité invalide' },
         { status: 400 }
       )
+    }
+
+    if (body.stage_id !== undefined && body.stage_id !== null) {
+      const { data: stage } = await supabase
+        .from('pipeline_stages')
+        .select('id')
+        .eq('id', body.stage_id)
+        .eq('organization_id', profile.organization_id)
+        .single()
+      if (!stage) {
+        return NextResponse.json(
+          { success: false, message: 'Etape de pipeline invalide' },
+          { status: 400 }
+        )
+      }
+    }
+
+    if (body.company_id !== undefined && body.company_id !== null) {
+      const { data: company } = await supabase
+        .from('companies')
+        .select('id')
+        .eq('id', body.company_id)
+        .eq('organization_id', profile.organization_id)
+        .single()
+      if (!company) {
+        return NextResponse.json(
+          { success: false, message: 'Entreprise invalide' },
+          { status: 400 }
+        )
+      }
+    }
+
+    if (body.lead_id !== undefined && body.lead_id !== null) {
+      const { data: lead } = await supabase
+        .from('leads')
+        .select('id')
+        .eq('id', body.lead_id)
+        .eq('organization_id', profile.organization_id)
+        .single()
+      if (!lead) {
+        return NextResponse.json(
+          { success: false, message: 'Prospect invalide' },
+          { status: 400 }
+        )
+      }
     }
 
     const updateData: Record<string, unknown> = {
@@ -166,7 +210,6 @@ export async function PUT(
     if (body.expected_close_date !== undefined) updateData.expected_close_date = body.expected_close_date
     if (body.company_id !== undefined) updateData.company_id = body.company_id
     if (body.lead_id !== undefined) updateData.lead_id = body.lead_id
-    if (body.pipeline_id !== undefined) updateData.pipeline_id = body.pipeline_id
     if (body.notes !== undefined) updateData.notes = body.notes
 
     const { data: deal, error: updateError } = await supabase

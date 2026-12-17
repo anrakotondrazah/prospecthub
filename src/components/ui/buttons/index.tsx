@@ -1,6 +1,7 @@
 'use client'
 
 import { forwardRef } from 'react'
+import { cn } from '@/lib/utils/cn'
 
 // ============================================
 // BOUTON LOGOUT - Expand on hover
@@ -232,22 +233,27 @@ export const AnimatedCheckbox = forwardRef<HTMLInputElement, {
  onChange?: (checked: boolean) => void
  id?: string
  label?: string
+ disabled?: boolean
  'aria-label'?: string
 }>(
- ({ checked = false, onChange, id = 'cbx', label, 'aria-label': ariaLabel }, ref) => (
-  <div className="inline-flex items-center gap-3">
+ ({ checked = false, onChange, id = 'cbx', label, disabled = false, 'aria-label': ariaLabel }, ref) => (
+  <div className={cn('inline-flex items-center gap-3', disabled && 'opacity-50')}>
    <input
     ref={ref}
     type="checkbox"
     id={id}
     checked={checked}
-    onChange={(e) => onChange?.(e.target.checked)}
+    onChange={(e) => !disabled && onChange?.(e.target.checked)}
+    disabled={disabled}
     className="sr-only peer"
-    aria-label={ariaLabel}
+    aria-label={ariaLabel || label}
    />
    <label
     htmlFor={id}
-    className="check cursor-pointer relative w-[18px] h-[18px] flex-shrink-0 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-[#0066FF]/30 peer-focus-visible:ring-offset-2"
+    className={cn(
+     'check relative w-[18px] h-[18px] flex-shrink-0 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-[#0066FF]/30 peer-focus-visible:ring-offset-2',
+     disabled ? 'cursor-not-allowed' : 'cursor-pointer'
+    )}
    >
     <svg viewBox="0 0 18 18" className="w-[18px] h-[18px]" aria-hidden="true">
      <path
@@ -261,7 +267,10 @@ export const AnimatedCheckbox = forwardRef<HTMLInputElement, {
     </svg>
    </label>
    {label && (
-    <span className="text-foreground cursor-pointer select-none" onClick={() => onChange?.(!checked)}>
+    <span
+     className={cn('text-foreground select-none', disabled ? 'cursor-not-allowed' : 'cursor-pointer')}
+     onClick={() => !disabled && onChange?.(!checked)}
+    >
      {label}
     </span>
    )}

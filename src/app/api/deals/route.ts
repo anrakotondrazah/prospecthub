@@ -10,7 +10,6 @@ interface DealInput {
   expected_close_date?: string | null
   company_id?: number | null
   lead_id?: number | null
-  pipeline_id?: number | null
   notes?: string | null
 }
 
@@ -122,11 +121,56 @@ export async function POST(request: NextRequest) {
     }
 
     const validPriorities = ['low', 'medium', 'high', 'urgent']
-    if (body.priority && !validPriorities.includes(body.priority)) {
+    if (body.priority !== undefined && !validPriorities.includes(body.priority)) {
       return NextResponse.json(
         { success: false, message: 'Priorité invalide' },
         { status: 400 }
       )
+    }
+
+    if (body.stage_id) {
+      const { data: stage } = await supabase
+        .from('pipeline_stages')
+        .select('id')
+        .eq('id', body.stage_id)
+        .eq('organization_id', profile.organization_id)
+        .single()
+      if (!stage) {
+        return NextResponse.json(
+          { success: false, message: 'Etape de pipeline invalide' },
+          { status: 400 }
+        )
+      }
+    }
+
+    if (body.company_id) {
+      const { data: company } = await supabase
+        .from('companies')
+        .select('id')
+        .eq('id', body.company_id)
+        .eq('organization_id', profile.organization_id)
+        .single()
+      if (!company) {
+        return NextResponse.json(
+          { success: false, message: 'Entreprise invalide' },
+          { status: 400 }
+        )
+      }
+    }
+
+    if (body.lead_id) {
+      const { data: lead } = await supabase
+        .from('leads')
+        .select('id')
+        .eq('id', body.lead_id)
+        .eq('organization_id', profile.organization_id)
+        .single()
+      if (!lead) {
+        return NextResponse.json(
+          { success: false, message: 'Prospect invalide' },
+          { status: 400 }
+        )
+      }
     }
 
     const { data: deal, error: insertError } = await supabase
@@ -134,6 +178,7 @@ export async function POST(request: NextRequest) {
       .insert({
         organization_id: profile.organization_id,
         owner_id: user.id,
+        created_by: user.id,
         name: body.name.trim(),
         value: body.value ?? 0,
         currency: body.currency ?? 'EUR',
@@ -142,7 +187,6 @@ export async function POST(request: NextRequest) {
         expected_close_date: body.expected_close_date ?? null,
         company_id: body.company_id ?? null,
         lead_id: body.lead_id ?? null,
-        pipeline_id: body.pipeline_id ?? null,
         notes: body.notes ?? null,
       })
       .select()

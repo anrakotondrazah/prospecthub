@@ -189,10 +189,8 @@ export function CreateDealModal({
 
      {/* Stage */}
      <div>
-      <label htmlFor="deal-stage" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-       Étape du pipeline
-      </label>
       <ModernSelect
+       label="Etape du pipeline"
        value={stageId.toString()}
        onChange={(val) => setStageId(parseInt(val))}
        options={stages.filter(s => !s.is_lost && !s.is_won).map((stage) => ({

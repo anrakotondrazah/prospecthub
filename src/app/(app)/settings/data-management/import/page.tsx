@@ -1,8 +1,9 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useMemo } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 import { Upload, FileSpreadsheet, ChevronRight, Check, AlertCircle, Clock, X } from 'lucide-react'
 
 type ImportStep = 'upload' | 'mapping' | 'validation' | 'import'
@@ -165,15 +166,16 @@ export default function ImportPage() {
         <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
          Type de données
         </label>
-        <select
+        <ModernSelect
          value={importType}
-         onChange={(e) => setImportType(e.target.value as typeof importType)}
-         className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-        >
-         <option value="contacts">Contacts</option>
-         <option value="companies">Entreprises</option>
-         <option value="deals">Deals</option>
-        </select>
+         onChange={(value) => setImportType(value as typeof importType)}
+         className="max-w-xs"
+         options={[
+          { value: 'contacts', label: 'Contacts' },
+          { value: 'companies', label: 'Entreprises' },
+          { value: 'deals', label: 'Deals' },
+         ]}
+        />
        </div>
 
        <div
@@ -250,7 +252,7 @@ export default function ImportPage() {
         <h3 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
          Apercu des données
         </h3>
-        <p className="text-sm text-[#9BA0A6] mb-4">5 premieres lignes de votre fichier</p>
+        <p className="text-sm text-[#9BA0A6] mb-4">5 premières lignes de votre fichier</p>
         <div className="overflow-x-auto border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px]">
          <table className="w-full text-sm">
           <thead className="bg-[#F5F6F8] dark:bg-[#21262D]">
@@ -286,16 +288,17 @@ export default function ImportPage() {
             <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{mapping.sourceColumn}</span>
            </div>
            <ChevronRight className="w-4 h-4 text-[#9BA0A6]" />
-           <select
-            value={mapping.targetProperty}
-            onChange={(e) => handleMappingChange(index, e.target.value)}
-            className="flex-1 h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-           >
-            <option value="">-- Selectionner --</option>
-            {AVAILABLE_PROPERTIES[importType].map((prop) => (
-             <option key={prop} value={prop}>{prop}</option>
-            ))}
-           </select>
+           <div className="flex-1">
+            <ModernSelect
+             value={mapping.targetProperty}
+             onChange={(value) => handleMappingChange(index, value)}
+             placeholder="-- Sélectionner --"
+             options={[
+              { value: '', label: '-- Sélectionner --' },
+              ...AVAILABLE_PROPERTIES[importType].map((prop) => ({ value: prop, label: prop }))
+             ]}
+            />
+           </div>
           </div>
          ))}
         </div>
@@ -373,7 +376,7 @@ export default function ImportPage() {
            className="mt-0.5"
           />
           <div>
-           <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Creer uniquement les nouveaux</p>
+           <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Créer uniquement les nouveaux</p>
            <p className="text-xs text-[#9BA0A6]">Seuls les nouveaux enregistrements seront crees</p>
           </div>
          </label>

@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface BrandSettings {
  logo_url: string | null
@@ -211,7 +212,7 @@ export default function BrandSettingsPage() {
      // Logo saved but preview generation failed
      setBrandSettings(prev => ({ ...prev, logo_url: '' })) // Show placeholder
      setHasLogo(true) // Logo exists even if preview failed
-     setMessage({ type: 'success', text: 'Logo sauvegarde (apercu indisponible)' })
+     setMessage({ type: 'success', text: 'Logo sauvegardé (aperçu indisponible)' })
      return
     }
     displayUrl = signedData.signedUrl
@@ -219,9 +220,9 @@ export default function BrandSettingsPage() {
 
    setBrandSettings(prev => ({ ...prev, logo_url: displayUrl }))
    setHasLogo(true)
-   setMessage({ type: 'success', text: 'Logo mis a jour' })
+   setMessage({ type: 'success', text: 'Logo mis à jour' })
   } catch (error: unknown) {
-   setMessage({ type: 'error', text: 'Erreur lors du telechargement' })
+   setMessage({ type: 'error', text: 'Erreur lors du téléchargement' })
   } finally {
    setIsUploadingLogo(false)
    if (logoInputRef.current) logoInputRef.current.value = ''
@@ -540,19 +541,15 @@ export default function BrandSettingsPage() {
      <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
       <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">Typographie</h2>
       <div>
-       <label htmlFor="font-family-select" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-        Police de caracteres
+       <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+        Police de caractères
        </label>
-       <select
-        id="font-family-select"
+       <ModernSelect
         value={brandSettings.font_family}
-        onChange={(e) => setBrandSettings(prev => ({ ...prev, font_family: e.target.value }))}
-        className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3]"
-       >
-        {FONT_OPTIONS.map(font => (
-         <option key={font.value} value={font.value}>{font.label}</option>
-        ))}
-       </select>
+        onChange={(value) => setBrandSettings(prev => ({ ...prev, font_family: value }))}
+        options={FONT_OPTIONS}
+        className="max-w-xs"
+       />
       </div>
      </div>
 
@@ -616,14 +613,14 @@ export default function BrandSettingsPage() {
      <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6">
       <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">Voix de marque</h2>
       <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-4">
-       Generez automatiquement le ton de vos communications
+       Généréz automatiquement le ton de vos communications
       </p>
       <button
        className="w-full px-4 py-2 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] cursor-not-allowed"
        disabled
        title="Bientôt disponible"
       >
-       Generer avec l&apos;IA
+       Générér avec l&apos;IA
       </button>
      </div>
     </div>

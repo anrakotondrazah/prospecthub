@@ -234,7 +234,7 @@ export function FormsPageClient({
        Module en cours de configuration
       </h2>
       <p className="text-[#4E525A] dark:text-[#8B949E] max-w-md mx-auto">
-       La table des formulaires n&apos;est pas encore creee. Executez les migrations de base de donnees pour activer ce module.
+       La table des formulaires n&apos;est pas encore créée. Exécutez les migrations de base de données pour activer ce module.
       </p>
      </div>
     </div>

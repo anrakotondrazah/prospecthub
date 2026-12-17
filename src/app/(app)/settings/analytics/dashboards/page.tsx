@@ -1,8 +1,16 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
+
+const refreshIntervalOptions = [
+ { value: '1', label: '1 minute' },
+ { value: '5', label: '5 minutes' },
+ { value: '15', label: '15 minutes' },
+ { value: '30', label: '30 minutes' },
+]
 
 interface Dashboard {
  id: string
@@ -36,7 +44,7 @@ export default function DashboardsSettingsPage() {
   { id: 'revenue', name: 'Revenue mensuel', enabled: true },
   { id: 'deals', name: 'Deals par etape', enabled: true },
   { id: 'contacts', name: 'Nouveaux contacts', enabled: true },
-  { id: 'activities', name: 'Activites recentes', enabled: true },
+  { id: 'activities', name: 'Activités recentes', enabled: true },
   { id: 'tasks', name: 'Taches a venir', enabled: false },
   { id: 'leaderboard', name: 'Classement équipe', enabled: false },
  ])
@@ -58,7 +66,7 @@ export default function DashboardsSettingsPage() {
   <div>
    <SettingsHeader
     title="Dashboards"
-    description="Configurez vos tableaux de bord et widgets par defaut"
+    description="Configurez vos tableaux de bord et widgets par défaut"
     breadcrumbs={[{ label: 'Analytics', href: '/settings/analytics/dashboards' }]}
    />
 
@@ -74,9 +82,9 @@ export default function DashboardsSettingsPage() {
         <tr className="border-b border-[#E2E4E6] dark:border-[#30363D]">
          <th className="text-left py-3 px-2 font-medium text-[#4E525A] dark:text-[#8B949E]">Nom</th>
          <th className="text-left py-3 px-2 font-medium text-[#4E525A] dark:text-[#8B949E]">Type</th>
-         <th className="text-left py-3 px-2 font-medium text-[#4E525A] dark:text-[#8B949E]">Proprietaire</th>
+         <th className="text-left py-3 px-2 font-medium text-[#4E525A] dark:text-[#8B949E]">Propriétaire</th>
          <th className="text-left py-3 px-2 font-medium text-[#4E525A] dark:text-[#8B949E]">Partage</th>
-         <th className="text-left py-3 px-2 font-medium text-[#4E525A] dark:text-[#8B949E]">Derniere vue</th>
+         <th className="text-left py-3 px-2 font-medium text-[#4E525A] dark:text-[#8B949E]">Dernière vue</th>
         </tr>
        </thead>
        <tbody>
@@ -108,11 +116,11 @@ export default function DashboardsSettingsPage() {
      </div>
     </div>
 
-    {/* Paramètres par defaut */}
+    {/* Paramètres par défaut */}
     <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
      <div className="flex items-center justify-between mb-6">
       <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-       Paramètres par defaut
+       Paramètres par défaut
       </h2>
       <SaveButton onClick={handleSave} disabled={isSaving}>
        {isSaving ? 'Enregistrement...' : 'Enregistrer'}
@@ -124,16 +132,14 @@ export default function DashboardsSettingsPage() {
        <label htmlFor="defaultDashboard" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Dashboard d'accueil
        </label>
-       <select
-        id="defaultDashboard"
-        value={defaultDashboard}
-        onChange={(e) => setDefaultDashboard(e.target.value)}
-        className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-       >
-        {dashboards.map(d => (
-         <option key={d.id} value={d.id}>{d.name}</option>
-        ))}
-       </select>
+       <div className="max-w-xs">
+        <ModernSelect
+         options={dashboards.map(d => ({ value: d.id, label: d.name }))}
+         value={defaultDashboard}
+         onChange={(value) => setDefaultDashboard(value)}
+         placeholder="Sélectionner un dashboard"
+        />
+       </div>
       </div>
 
       <div className="flex items-center justify-between py-3 border-t border-[#E2E4E6] dark:border-[#30363D]">
@@ -161,17 +167,14 @@ export default function DashboardsSettingsPage() {
         <label htmlFor="refreshInterval" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
          Intervalle de rafraichissement
         </label>
-        <select
-         id="refreshInterval"
-         value={refreshInterval}
-         onChange={(e) => setRefreshInterval(e.target.value)}
-         className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-        >
-         <option value="1">1 minute</option>
-         <option value="5">5 minutes</option>
-         <option value="15">15 minutes</option>
-         <option value="30">30 minutes</option>
-        </select>
+        <div className="max-w-xs">
+         <ModernSelect
+          options={refreshIntervalOptions}
+          value={refreshInterval}
+          onChange={(value) => setRefreshInterval(value)}
+          placeholder="Sélectionner un intervalle"
+         />
+        </div>
        </div>
       )}
      </div>

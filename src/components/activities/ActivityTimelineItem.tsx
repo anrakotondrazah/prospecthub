@@ -44,8 +44,8 @@ const TYPE_LABELS: Record<ActivityType, string> = {
  note: 'Note',
  call: 'Appel',
  email: 'Email',
- meeting: 'Reunion',
- task: 'Tache',
+ meeting: 'Réunion',
+ task: 'Tâche',
  other: 'Autre',
 }
 

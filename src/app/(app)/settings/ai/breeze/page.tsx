@@ -21,7 +21,7 @@ export default function BreezePage() {
  const [aiEnabled, setAiEnabled] = useState(true)
 
  const [features, setFeatures] = useState<AIFeature[]>([
-  { id: 'summary', name: 'Resume automatique des conversations', description: 'Genere un resume des echanges avec les contacts', enabled: true },
+  { id: 'summary', name: 'Resume automatique des conversations', description: 'Généré un resume des echanges avec les contacts', enabled: true },
   { id: 'suggestions', name: 'Suggestions de reponses', description: 'Propose des reponses pertinentes aux emails', enabled: true },
   { id: 'scoring', name: 'Scoring predictif', description: 'Evalue la probabilite de conversion des leads', enabled: false },
   { id: 'enrichment', name: 'Enrichissement des données', description: 'Complete automatiquement les informations manquantes', enabled: true },
@@ -58,7 +58,7 @@ export default function BreezePage() {
   <div>
    <SettingsHeader
     title="Breeze AI"
-    description="Configurez les fonctionnalites d'intelligence artificielle de votre CRM"
+    description="Configurez les fonctionnalités d'intelligence artificielle de votre CRM"
     breadcrumbs={[{ label: 'IA', href: '/settings/ai/breeze' }]}
    />
 
@@ -71,7 +71,7 @@ export default function BreezePage() {
         Activer Breeze AI
        </h2>
        <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mt-1">
-        Activez ou desactivez toutes les fonctionnalites IA
+        Activez ou désactivez toutes les fonctionnalités IA
        </p>
       </div>
       <button
@@ -92,11 +92,11 @@ export default function BreezePage() {
 
     {aiEnabled && (
      <>
-      {/* Fonctionnalites */}
+      {/* Fonctionnalités */}
       <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
        <div className="flex items-center justify-between mb-6">
         <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-         Fonctionnalites IA
+         Fonctionnalités IA
         </h2>
         <SaveButton onClick={handleSave} disabled={isSaving}>
          {isSaving ? 'Enregistrement...' : 'Enregistrer'}
@@ -128,7 +128,7 @@ export default function BreezePage() {
       {/* Acces par role */}
       <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
        <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
-        Niveau d'acces par role
+        Niveau d'accès par rôle
        </h2>
        <div className="overflow-x-auto">
         <table className="w-full text-sm">
@@ -184,9 +184,9 @@ export default function BreezePage() {
         Information sur l'utilisation des données
        </h3>
        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-        Les fonctionnalites IA utilisent vos données CRM pour generer des insights et des suggestions.
+        Les fonctionnalités IA utilisent vos données CRM pour generer des insights et des suggestions.
         Vos données sont traitees de maniere securisee et ne sont jamais partagees avec des tiers.
-        Vous pouvez desactiver ces fonctionnalites a tout moment.
+        Vous pouvez desactiver ces fonctionnalités a tout moment.
        </p>
       </div>
      </>

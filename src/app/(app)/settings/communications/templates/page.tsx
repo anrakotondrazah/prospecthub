@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
+import { ModernSelect } from '@/components/ui/modern-select'
 import {
  Mail,
  MessageSquare,
@@ -79,6 +80,13 @@ export default function TemplatesPage() {
  const [openMenuId, setOpenMenuId] = useState<string | null>(null)
  const [previewTemplate, setPreviewTemplate] = useState<Template | null>(null)
 
+ // Close menu on outside click
+ useEffect(() => {
+  const handleClick = () => setOpenMenuId(null)
+  document.addEventListener('click', handleClick)
+  return () => document.removeEventListener('click', handleClick)
+ }, [])
+
  const filteredTemplates = mockTemplates.filter((template) => {
   const matchesType = template.type === activeTab
   const matchesSearch = template.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -109,7 +117,7 @@ export default function TemplatesPage() {
   <div>
    <SettingsHeader
     title="Templates"
-    description="Gerez vos modeles d'emails, SMS et messages WhatsApp"
+    description="Gérez vos modèles d'emails, SMS et messages WhatsApp"
     breadcrumbs={[{ label: 'Communications', href: '/settings/communications' }]}
    />
 
@@ -170,20 +178,15 @@ export default function TemplatesPage() {
       </div>
 
       {/* Category filter */}
-      <label htmlFor="category-filter" className="sr-only">Filtrer par categorie</label>
-      <select
-       id="category-filter"
+      <ModernSelect
        value={selectedCategory}
-       onChange={(e) => setSelectedCategory(e.target.value as Category | 'all')}
-       className="h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-      >
-       <option value="all">Toutes les categories</option>
-       {categories.map((cat) => (
-        <option key={cat} value={cat}>
-         {cat}
-        </option>
-       ))}
-      </select>
+       onChange={(value) => setSelectedCategory(value as Category | 'all')}
+       ariaLabel="Filtrer par catégorie"
+       options={[
+        { value: 'all', label: 'Toutes les catégories' },
+        ...categories.map((cat) => ({ value: cat, label: cat }))
+       ]}
+      />
      </div>
 
      {/* Create button */}
@@ -193,7 +196,7 @@ export default function TemplatesPage() {
       className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] opacity-50 cursor-not-allowed"
      >
       <Plus className="w-4 h-4" />
-      Creer template
+      Créer template
      </button>
     </div>
 
@@ -241,7 +244,11 @@ export default function TemplatesPage() {
          {/* Actions menu */}
          <div className="relative">
           <button
-           onClick={() => setOpenMenuId(openMenuId === template.id ? null : template.id)}
+           onClick={(e) => {
+            e.stopPropagation()
+            e.nativeEvent.stopImmediatePropagation()
+            setOpenMenuId(openMenuId === template.id ? null : template.id)
+           }}
            className="p-1.5 rounded-[10px] hover:bg-[#F5F6F8] dark:hover:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E]"
            aria-label={`Actions pour ${template.name}`}
           >
@@ -249,9 +256,17 @@ export default function TemplatesPage() {
           </button>
 
           {openMenuId === template.id && (
-           <div className="absolute right-0 top-full mt-1 w-40 bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-lg z-10">
+           <div
+            onClick={(e) => {
+             e.stopPropagation()
+             e.nativeEvent.stopImmediatePropagation()
+            }}
+            className="absolute right-0 top-full mt-1 w-40 bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] shadow-lg z-10"
+           >
             <button
-             onClick={() => {
+             onClick={(e) => {
+              e.stopPropagation()
+              e.nativeEvent.stopImmediatePropagation()
               setPreviewTemplate(template)
               setOpenMenuId(null)
              }}
@@ -291,7 +306,7 @@ export default function TemplatesPage() {
 
         {/* Preview */}
         <div className="bg-[#F5F6F8] dark:bg-[#0D1117] rounded-[10px] p-4 text-sm text-[#4E525A] dark:text-[#8B949E] line-clamp-3 mb-3">
-         {template.preview || 'Aucun apercu disponible'}
+         {template.preview || 'Aucun aperçu disponible'}
         </div>
 
         <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">

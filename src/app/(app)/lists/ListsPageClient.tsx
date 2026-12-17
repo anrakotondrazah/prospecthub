@@ -166,8 +166,8 @@ export function ListsPageClient({ initialLists, organizationId, userId }: ListsP
       </h3>
       <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto">
        {searchQuery
-        ? 'Essayez avec dautres mots-cles'
-        : 'Creez votre première liste pour organiser vos leads'}
+        ? 'Essayez avec d\'autres mots-clés'
+        : 'Créez votre première liste pour organiser vos leads'}
       </p>
       {!searchQuery && (
        <FillButton onClick={() => setIsCreateModalOpen(true)}>

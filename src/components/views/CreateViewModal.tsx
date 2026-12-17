@@ -122,20 +122,20 @@ export function CreateViewModal({
 
    {/* Modal */}
    <div
-    className="relative bg-white rounded-[14px] shadow-lg max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col"
+    className="relative bg-white dark:bg-[#161B22] rounded-[14px] shadow-lg max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col"
     onClick={(e) => e.stopPropagation()}
    >
     {/* Header */}
-    <div className="flex items-center justify-between p-6 border-b border-black/[0.06]">
+    <div className="flex items-center justify-between p-6 border-b border-black/[0.06] dark:border-[#30363D]">
      <div>
-      <h2 className="text-xl font-semibold text-[#0D0F14]">Créer une vue</h2>
-      <p className="text-sm text-[#4E525A] mt-1">
+      <h2 className="text-xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">Créer une vue</h2>
+      <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mt-1">
        {entityLabels[entityType] || entityType}
       </p>
      </div>
      <button
       onClick={onClose}
-      className="w-8 h-8 rounded-[10px] hover:bg-black/[0.04] flex items-center justify-center transition-all duration-200 active:scale-95"
+      className="w-8 h-8 rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] flex items-center justify-center transition-all duration-200 active:scale-95"
       aria-label="Fermer"
      >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4E525A" strokeWidth="2" aria-hidden="true">
@@ -162,7 +162,7 @@ export function CreateViewModal({
 
       {/* Name Field */}
       <div>
-       <label htmlFor="view-name" className="block text-sm font-medium text-[#0D0F14] mb-2">
+       <label htmlFor="view-name" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Nom de la vue <span className="text-[#B42318]">*</span>
        </label>
        <input
@@ -171,7 +171,7 @@ export function CreateViewModal({
         value={name}
         onChange={(e) => setName(e.target.value)}
         placeholder="Ex: Leads qualifiés Q4"
-        className="w-full px-4 py-2.5 bg-white/80 backdrop-blur-sm border border-black/[0.08] rounded-[10px] text-sm focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12]"
+        className="w-full px-4 py-2.5 bg-white/80 dark:bg-[#21262D] backdrop-blur-sm border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#58A6FF]/50"
         disabled={isLoading}
         maxLength={255}
        />
@@ -179,8 +179,8 @@ export function CreateViewModal({
 
       {/* Visibility Selection */}
       <div>
-       <label className="block text-sm font-medium text-[#0D0F14] mb-3">
-        Visibilite
+       <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-3">
+        Visibilité
        </label>
        <div className="grid grid-cols-2 gap-3">
         <button
@@ -195,9 +195,9 @@ export function CreateViewModal({
         >
          <div className="flex items-center gap-2 mb-2">
           <Lock className={`w-5 h-5 ${!isShared ? 'text-[#7C3AED]' : 'text-[#9BA0A6]'}`} />
-          <span className="font-medium text-[#0D0F14]">Privee</span>
+          <span className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Privée</span>
          </div>
-         <p className="text-xs text-[#4E525A] text-left">
+         <p className="text-xs text-[#4E525A] dark:text-[#8B949E] text-left">
           Visible uniquement par vous
          </p>
         </button>
@@ -214,10 +214,10 @@ export function CreateViewModal({
         >
          <div className="flex items-center gap-2 mb-2">
           <Users className={`w-5 h-5 ${isShared ? 'text-[#7C3AED]' : 'text-[#9BA0A6]'}`} />
-          <span className="font-medium text-[#0D0F14]">Partagee</span>
+          <span className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Partagée</span>
          </div>
-         <p className="text-xs text-[#4E525A] text-left">
-          Visible par toute l&apos;equipe
+         <p className="text-xs text-[#4E525A] dark:text-[#8B949E] text-left">
+          Visible par toute l&apos;équipe
          </p>
         </button>
        </div>
@@ -231,70 +231,57 @@ export function CreateViewModal({
         onChange={setIsDefault}
        />
        <div>
-        <span className="text-sm font-medium text-[#0D0F14]">Definir comme vue par defaut</span>
-        <p className="text-xs text-[#4E525A]">Cette vue s&apos;affichera automatiquement</p>
+        <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Définir comme vue par défaut</span>
+        <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">Cette vue s&apos;affichera automatiquement</p>
        </div>
       </div>
 
       {/* Columns Selection */}
       <div>
-       <label className="block text-sm font-medium text-[#0D0F14] mb-3">
-        Colonnes a afficher
+       <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-3">
+        Colonnes à afficher
        </label>
        <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-1">
         {availableColumns.map((col) => (
-         <label
+         <div
           key={col.key}
-          className={`flex items-center gap-2 px-3 py-2 rounded-[10px] cursor-pointer transition-all ${
+          className={`px-3 py-2 rounded-[10px] transition-all ${
            selectedColumns.includes(col.key)
             ? 'bg-[#7C3AED]/10 border border-[#7C3AED]/30'
-            : 'bg-[#F5F7F9] border border-transparent hover:bg-[#E8EAED]'
-          }`}
+            : 'bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent hover:bg-[#E8EAED] dark:hover:bg-[#30363D]'
+          } ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
          >
-          <input
-           type="checkbox"
+          <AnimatedCheckbox
+           id={`col-${col.key}`}
            checked={selectedColumns.includes(col.key)}
-           onChange={() => toggleColumn(col.key)}
-           disabled={isLoading}
-           className="sr-only"
+           onChange={() => !isLoading && toggleColumn(col.key)}
+           label={col.label}
           />
-          <div className={`w-4 h-4 rounded border transition-all flex items-center justify-center ${
-           selectedColumns.includes(col.key)
-            ? 'bg-[#7C3AED] border-[#7C3AED]'
-            : 'border-black/[0.2]'
-          }`}>
-           {selectedColumns.includes(col.key) && (
-            <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-             <polyline points="20 6 9 17 4 12" />
-            </svg>
-           )}
-          </div>
-          <span className="text-sm text-[#0D0F14] truncate">{col.label}</span>
-         </label>
+         </div>
         ))}
        </div>
-       <p className="text-xs text-[#9BA0A6] mt-2">
-        {selectedColumns.length} colonne{selectedColumns.length > 1 ? 's' : ''} selectionnee{selectedColumns.length > 1 ? 's' : ''}
+       <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mt-2">
+        {selectedColumns.length} colonne{selectedColumns.length > 1 ? 's' : ''} sélectionnée{selectedColumns.length > 1 ? 's' : ''}
        </p>
       </div>
 
       {/* Current Filters Info */}
       {currentFilters.length > 0 && (
-       <div className="p-3 bg-[#F5F7F9] rounded-[14px]">
-        <p className="text-sm text-[#4E525A]">
-         <span className="font-medium">{currentFilters.length} filtre{currentFilters.length > 1 ? 's' : ''}</span> sera{currentFilters.length > 1 ? 'ont' : ''} enregistre{currentFilters.length > 1 ? 's' : ''} avec cette vue
+       <div className="p-3 bg-[#F5F7F9] dark:bg-[#21262D] rounded-[14px]">
+        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
+         <span className="font-medium">{currentFilters.length} filtre{currentFilters.length > 1 ? 's' : ''}</span> sera{currentFilters.length > 1 ? 'ont' : ''} enregistré{currentFilters.length > 1 ? 's' : ''} avec cette vue
         </p>
        </div>
       )}
      </div>
 
      {/* Actions */}
-     <div className="flex items-center gap-3 p-6 border-t border-black/[0.06]">
+     <div className="flex items-center gap-3 p-6 border-t border-black/[0.06] dark:border-[#30363D]">
       <button
        type="button"
        onClick={onClose}
        disabled={isLoading}
-       className="flex-1 px-4 py-2.5 bg-transparent border border-black/[0.08] text-[#4E525A] rounded-[10px] font-medium hover:bg-black/[0.03] transition-all duration-200 disabled:opacity-50 active:scale-[0.98]"
+       className="flex-1 px-4 py-2.5 bg-transparent border border-black/[0.08] dark:border-[#30363D] text-[#4E525A] dark:text-[#8B949E] rounded-[10px] font-medium hover:bg-black/[0.03] dark:hover:bg-white/[0.03] transition-all duration-200 disabled:opacity-50 active:scale-[0.98]"
       >
        Annuler
       </button>

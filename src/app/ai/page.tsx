@@ -77,7 +77,7 @@ const aiProviders = [
  },
  {
   name: 'Mistral AI',
-  description: 'Modeles francais pour la comprehension locale',
+  description: 'Modèles francais pour la comprehension locale',
  },
 ]
 
@@ -308,7 +308,7 @@ export default function AIPage() {
         </div>
         <div>
          <h3 className="text-lg font-semibold text-[#0D0F14] dark:text-white mb-2">
-          Modeles audites et explicitables
+          Modèles audites et explicitables
          </h3>
          <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
           Chaque prediction peut etre expliquee. Transparence totale sur les criteres de decision.
@@ -461,7 +461,7 @@ export default function AIPage() {
         </li>
         <li>
          <Link href="/securite" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
-          Securite
+          Sécurité
          </Link>
         </li>
        </ul>

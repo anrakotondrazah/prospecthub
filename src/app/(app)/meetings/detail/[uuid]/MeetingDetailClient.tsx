@@ -34,7 +34,7 @@ export function MeetingDetailClient({ meeting: initialMeeting, organizationId }:
  const [isLoading, setIsLoading] = useState(false)
 
  const handleCancel = useCallback(async () => {
-  if (!confirm('Annuler cette reunion ?')) return
+  if (!confirm('Annuler cette réunion ?')) return
   setIsLoading(true)
   try {
    const response = await fetch('/api/meetings', {
@@ -44,7 +44,7 @@ export function MeetingDetailClient({ meeting: initialMeeting, organizationId }:
    })
    if (!response.ok) throw new Error('Erreur')
    setMeeting(prev => ({ ...prev, status: 'cancelled' }))
-   showToast('Reunion annulee', 'success')
+   showToast('Réunion annulée', 'success')
   } catch {
    showToast('Erreur lors de l\'annulation', 'error')
   } finally {
@@ -62,9 +62,9 @@ export function MeetingDetailClient({ meeting: initialMeeting, organizationId }:
    })
    if (!response.ok) throw new Error('Erreur')
    setMeeting(prev => ({ ...prev, status: 'completed' }))
-   showToast('Reunion terminee', 'success')
+   showToast('Réunion terminée', 'success')
   } catch {
-   showToast('Erreur lors de la mise a jour', 'error')
+   showToast('Erreur lors de la mise à jour', 'error')
   } finally {
    setIsLoading(false)
   }
@@ -80,9 +80,9 @@ export function MeetingDetailClient({ meeting: initialMeeting, organizationId }:
  }
 
  const statusLabels = {
-  scheduled: 'Planifiee',
-  completed: 'Terminee',
-  cancelled: 'Annulee',
+  scheduled: 'Planifiée',
+  completed: 'Terminée',
+  cancelled: 'Annulée',
  }
 
  return (

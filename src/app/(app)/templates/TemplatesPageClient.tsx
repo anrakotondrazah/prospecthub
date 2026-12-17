@@ -211,8 +211,8 @@ export function TemplatesPageClient({
       onClick={() => setFilterType('all')}
       className={`px-4 py-2 rounded-[10px] text-sm font-medium whitespace-nowrap transition-all duration-200 ${
        filterType === 'all'
-        ? 'bg-foreground text-background'
-        : 'bg-muted text-muted-foreground hover:bg-muted/80'
+        ? 'bg-[#0D0F14] text-white dark:bg-[#E6EDF3] dark:text-[#161B22]'
+        : 'bg-transparent text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.04] dark:hover:bg-white/[0.04]'
       }`}
      >
       Tous
@@ -223,8 +223,8 @@ export function TemplatesPageClient({
        onClick={() => setFilterType(type)}
        className={`flex items-center gap-1.5 px-4 py-2 rounded-[10px] text-sm font-medium whitespace-nowrap transition-all duration-200 ${
         filterType === type
-         ? 'bg-foreground text-background'
-         : 'bg-muted text-muted-foreground hover:bg-muted/80'
+         ? 'bg-[#0D0F14] text-white dark:bg-[#E6EDF3] dark:text-[#161B22]'
+         : 'bg-transparent text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.04] dark:hover:bg-white/[0.04]'
        }`}
       >
        {TYPE_ICONS[type]}
@@ -313,6 +313,7 @@ export function TemplatesPageClient({
          <button
           onClick={(e) => {
            e.stopPropagation()
+           e.nativeEvent.stopImmediatePropagation()
            setActiveDropdown(activeDropdown === template.id ? null : template.id)
           }}
           className="w-7 h-7 rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
@@ -321,9 +322,16 @@ export function TemplatesPageClient({
          </button>
 
          {activeDropdown === template.id && (
-          <div className="absolute right-0 top-full mt-1 w-40 bg-white dark:bg-[#161B22] rounded-[14px] shadow-lg border border-black/[0.08] dark:border-white/[0.08] py-1 z-10">
+          <div
+           onClick={(e) => {
+            e.stopPropagation()
+            e.nativeEvent.stopImmediatePropagation()
+           }}
+           className="absolute right-0 top-full mt-1 w-40 bg-white dark:bg-[#161B22] rounded-[14px] shadow-lg border border-black/[0.08] dark:border-white/[0.08] py-1 z-10">
            <button
-            onClick={() => {
+            onClick={(e) => {
+             e.stopPropagation()
+             e.nativeEvent.stopImmediatePropagation()
              setEditingTemplate(template)
              setShowCreateModal(true)
              setActiveDropdown(null)
@@ -334,14 +342,22 @@ export function TemplatesPageClient({
             Modifier
            </button>
            <button
-            onClick={() => handleDuplicate(template)}
+            onClick={(e) => {
+             e.stopPropagation()
+             e.nativeEvent.stopImmediatePropagation()
+             handleDuplicate(template)
+            }}
             className="w-full flex items-center gap-2 px-3 py-2 text-sm text-[#0D0F14] dark:text-[#E6EDF3] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D]"
            >
             <Copy className="w-4 h-4" />
             Dupliquer
            </button>
            <button
-            onClick={() => handleDelete(template)}
+            onClick={(e) => {
+             e.stopPropagation()
+             e.nativeEvent.stopImmediatePropagation()
+             handleDelete(template)
+            }}
             disabled={isDeleting === template.id}
             className="w-full flex items-center gap-2 px-3 py-2 text-sm text-[#B42318] dark:text-[#F87171] hover:bg-[#FDE8E5] dark:hover:bg-[#B42318]/10"
            >

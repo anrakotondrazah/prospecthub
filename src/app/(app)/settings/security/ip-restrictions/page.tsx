@@ -111,7 +111,7 @@ export default function IPRestrictionsPage() {
   <>
    <SettingsHeader
     title="Restrictions IP"
-    description="Limitez l'acces a votre organisation depuis des adresses IP specifiques"
+    description="Limitez l'accès à votre organisation depuis des adresses IP spécifiques"
     breadcrumbs={[{ label: 'Sécurité', href: '/settings/security/login' }]}
    />
 

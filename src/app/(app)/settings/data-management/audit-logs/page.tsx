@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { IOSDatePicker } from '@/components/ui/ios-date-picker'
+import { ModernSelect } from '@/components/ui/modern-select'
 // DownloadButton available if needed
 import {
  FileSearch,
@@ -36,7 +37,7 @@ interface AuditLog {
 
 const mockLogs: AuditLog[] = [
  { id: '1', date: '2026-11-29 14:32', user: 'Jean Dupont', userEmail: 'jean.dupont@email.fr', action: 'UPDATE', object: 'Contact', objectId: 'c-123', details: 'Email modifié', ip: '192.168.1.1' },
- { id: '2', date: '2026-11-29 14:28', user: 'Marie Martin', userEmail: 'marie.martin@company.com', action: 'CREATE', object: 'Deal', objectId: 'd-456', details: 'Deal "Contrat ABC" créé', ip: '192.168.1.2' },
+ { id: '2', date: '2026-11-29 14:28', user: 'Marie Martin', userEmail: 'marie.martin@company.com', action: 'CREATE', object: 'Affaire', objectId: 'd-456', details: 'Affaire "Contrat ABC" creee', ip: '192.168.1.2' },
  { id: '3', date: '2026-11-29 14:15', user: 'Pierre Bernard', userEmail: 'p.bernard@test.fr', action: 'DELETE', object: 'Task', objectId: 't-789', details: 'Tâche "Appel client" supprimée', ip: '192.168.1.3' },
  { id: '4', date: '2026-11-29 13:45', user: 'Sophie Leroy', userEmail: 'sophie.leroy@demo.com', action: 'LOGIN', object: 'Session', details: 'Connexion réussie', ip: '192.168.1.4' },
  { id: '5', date: '2026-11-29 12:30', user: 'Thomas Moreau', userEmail: 'thomas.m@example.fr', action: 'EXPORT', object: 'Contacts', details: 'Export CSV de 234 contacts', ip: '192.168.1.5' },
@@ -68,7 +69,7 @@ const ACTION_LABELS: Record<ActionType, string> = {
  UPDATE: 'Modification',
  DELETE: 'Suppression',
  LOGIN: 'Connexion',
- LOGOUT: 'Deconnexion',
+ LOGOUT: 'Déconnexion',
  EXPORT: 'Export',
 }
 
@@ -167,37 +168,37 @@ export default function AuditLogsPage() {
         <User className="w-4 h-4" />
         Utilisateur
        </label>
-       <select
+       <ModernSelect
         value={filterUser}
-        onChange={(e) => setFilterUser(e.target.value)}
-        className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-       >
-        <option value="">Tous les utilisateurs</option>
-        {uniqueUsers.map(user => (
-         <option key={user} value={user}>{user}</option>
-        ))}
-       </select>
+        onChange={setFilterUser}
+        placeholder="Tous les utilisateurs"
+        options={[
+         { value: '', label: 'Tous les utilisateurs' },
+         ...uniqueUsers.map(user => ({ value: user, label: user }))
+        ]}
+       />
       </div>
 
       {/* Action Filter */}
       <div>
        <label className="flex items-center gap-2 text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         <FileSearch className="w-4 h-4" />
-        Type d action
+        Type d'action
        </label>
-       <select
+       <ModernSelect
         value={filterAction}
-        onChange={(e) => setFilterAction(e.target.value as ActionType | '')}
-        className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-       >
-        <option value="">Toutes les actions</option>
-        <option value="CREATE">Creation</option>
-        <option value="UPDATE">Modification</option>
-        <option value="DELETE">Suppression</option>
-        <option value="LOGIN">Connexion</option>
-        <option value="LOGOUT">Deconnexion</option>
-        <option value="EXPORT">Export</option>
-       </select>
+        onChange={(value) => setFilterAction(value as ActionType | '')}
+        placeholder="Toutes les actions"
+        options={[
+         { value: '', label: 'Toutes les actions' },
+         { value: 'CREATE', label: 'Création' },
+         { value: 'UPDATE', label: 'Modification' },
+         { value: 'DELETE', label: 'Suppression' },
+         { value: 'LOGIN', label: 'Connexion' },
+         { value: 'LOGOUT', label: 'Déconnexion' },
+         { value: 'EXPORT', label: 'Export' },
+        ]}
+       />
       </div>
 
       {/* Date Range - Start */}

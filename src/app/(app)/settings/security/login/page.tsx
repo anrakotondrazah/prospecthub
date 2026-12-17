@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import { LogIn, Mail, KeyRound, Globe, Clock, AlertTriangle } from 'lucide-react'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 type SessionTimeout = '15' | '30' | '60' | '240' | '480' | '1440'
 type InactivityTimeout = '5' | '15' | '30' | '60'
@@ -199,23 +200,17 @@ export default function LoginMethodsPage() {
        >
         Duree de session
        </label>
-       <select
-        id="sessionTimeout"
+       <ModernSelect
         value={settings.sessionTimeout}
-        onChange={(e) => setSettings((prev) => ({ ...prev, sessionTimeout: e.target.value as SessionTimeout }))}
-        className="w-full max-w-xs h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
-       >
-        {SESSION_TIMEOUTS.map((opt) => (
-         <option key={opt.value} value={opt.value}>
-          {opt.label}
-         </option>
-        ))}
-       </select>
+        onChange={(value) => setSettings((prev) => ({ ...prev, sessionTimeout: value as SessionTimeout }))}
+        options={SESSION_TIMEOUTS}
+        className="w-full max-w-xs"
+       />
       </div>
      </div>
     </div>
 
-    {/* Deconnexion inactivite */}
+    {/* Déconnexion inactivite */}
     <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
      <div className="flex items-center justify-between mb-6">
       <div className="flex items-center gap-3">
@@ -224,10 +219,10 @@ export default function LoginMethodsPage() {
        </div>
        <div>
         <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-         Deconnexion pour inactivite
+         Déconnexion pour inactivite
         </h2>
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-         Deconnexion automatique apres une periode d&apos;inactivite
+         Déconnexion automatique apres une periode d&apos;inactivite
         </p>
        </div>
       </div>
@@ -235,7 +230,7 @@ export default function LoginMethodsPage() {
        id="inactivity-logout"
        checked={settings.inactivityLogoutEnabled}
        onChange={(checked) => setSettings((prev) => ({ ...prev, inactivityLogoutEnabled: checked }))}
-       aria-label="Activer deconnexion pour inactivite"
+       aria-label="Activer déconnexion pour inactivité"
       />
      </div>
 
@@ -245,20 +240,14 @@ export default function LoginMethodsPage() {
         htmlFor="inactivityTimeout"
         className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2"
        >
-        Duree d&apos;inactivite avant deconnexion
+        Durée d&apos;inactivité avant déconnexion
        </label>
-       <select
-        id="inactivityTimeout"
+       <ModernSelect
         value={settings.inactivityTimeout}
-        onChange={(e) => setSettings((prev) => ({ ...prev, inactivityTimeout: e.target.value as InactivityTimeout }))}
-        className="w-full max-w-xs h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
-       >
-        {INACTIVITY_TIMEOUTS.map((opt) => (
-         <option key={opt.value} value={opt.value}>
-          {opt.label}
-         </option>
-        ))}
-       </select>
+        onChange={(value) => setSettings((prev) => ({ ...prev, inactivityTimeout: value as InactivityTimeout }))}
+        options={INACTIVITY_TIMEOUTS}
+        className="w-full max-w-xs"
+       />
        <p className="mt-2 text-xs text-[#9BA0A6] dark:text-[#8B949E]">
         L&apos;utilisateur sera averti 1 minute avant la deconnexion
        </p>

@@ -75,7 +75,7 @@ const mockAssociations: Association[] = [
   from: 'company',
   to: 'company',
   label: 'Filiale de',
-  reverseLabel: 'Societe mere de',
+  reverseLabel: 'Société mere de',
   limit: 1,
   description: 'Structure de groupe entreprise',
  },

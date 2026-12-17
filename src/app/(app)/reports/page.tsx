@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { createClient } from '@/lib/supabase/server'
 import { subDays, startOfYear, format } from 'date-fns'
 import {
@@ -92,7 +93,15 @@ export default async function ReportsPage({
  const supabase = await createClient()
  const { data: { user } } = await supabase.auth.getUser()
 
- if (!user) return null
+ if (!user) {
+  return (
+   <div className="flex items-center justify-center min-h-[400px]">
+    <div className="text-center">
+     <p className="text-[#4E525A] dark:text-[#8B949E]">Veuillez vous connecter pour voir les rapports</p>
+    </div>
+   </div>
+  )
+ }
 
  const { data: profile } = await supabase
   .from('profiles')
@@ -171,7 +180,8 @@ export default async function ReportsPage({
    supabase
     .from('deals')
     .select('id, stage_id, value, lead_id, pipeline_stages(id, name, color, is_won)')
-    .eq('organization_id', orgId),
+    .eq('organization_id', orgId)
+    .is('deleted_at', null),
    supabase
     .from('pipeline_stages')
     .select('id, name, color, is_won, is_lost')
@@ -202,6 +212,7 @@ export default async function ReportsPage({
     .select('actual_close_date, value')
     .eq('organization_id', orgId)
     .eq('closed_won', true)
+    .is('deleted_at', null)
     .gte('actual_close_date', startDateISO)
     .order('actual_close_date', { ascending: true }),
    // Tasks over time
@@ -393,7 +404,15 @@ export default async function ReportsPage({
      </p>
     </div>
     <div className="flex items-center gap-3">
-     <ReportDateFilter currentRange={range} />
+     <Suspense fallback={
+      <div className="flex flex-wrap items-center gap-2">
+       {[1, 2, 3, 4, 5].map((i) => (
+        <div key={i} className="h-9 w-16 bg-muted rounded-[10px] animate-pulse" />
+       ))}
+      </div>
+     }>
+      <ReportDateFilter currentRange={range} />
+     </Suspense>
      <ReportDownloadButton />
     </div>
    </div>

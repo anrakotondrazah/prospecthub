@@ -31,7 +31,7 @@ export default async function MeetingsPage() {
       {profileError ? 'Erreur de chargement' : 'Organisation non configurée'}
      </h2>
      <p className="text-[#4E525A] dark:text-[#8B949E]">
-      {profileError ? 'Impossible de charger votre profil.' : 'Complétez votre onboarding pour accéder aux reunions.'}
+      {profileError ? 'Impossible de charger votre profil.' : 'Complétez votre onboarding pour accéder aux réunions.'}
      </p>
     </div>
    </div>

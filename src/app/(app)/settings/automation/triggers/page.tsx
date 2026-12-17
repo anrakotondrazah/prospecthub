@@ -3,8 +3,26 @@
 // TODO: Scoper STORAGE_KEY par userId pour isolation multi-comptes
 
 import { useState } from 'react'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 const STORAGE_KEY = 'prospecthub_triggers_settings'
+
+const delayOptions = [
+ { value: '0', label: 'Aucun délai' },
+ { value: '1', label: '1 minute' },
+ { value: '5', label: '5 minutes' },
+ { value: '15', label: '15 minutes' },
+ { value: '30', label: '30 minutes' },
+ { value: '60', label: '1 heure' },
+]
+
+const timezoneOptions = [
+ { value: 'Europe/Paris', label: 'Europe/Paris (UTC+1)' },
+ { value: 'Europe/London', label: 'Europe/London (UTC+0)' },
+ { value: 'America/New_York', label: 'America/New_York (UTC-5)' },
+ { value: 'America/Los_Angeles', label: 'America/Los_Angeles (UTC-8)' },
+ { value: 'Asia/Tokyo', label: 'Asia/Tokyo (UTC+9)' },
+]
 
 interface TriggerSettingsForm {
  minDelayBetweenActions: string
@@ -269,7 +287,7 @@ export default function TriggersSettingsPage() {
           Conditions
          </th>
          <th className="text-left py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
-          Dernier declenchement
+          Dernier déclenchement
          </th>
         </tr>
        </thead>
@@ -337,18 +355,14 @@ export default function TriggersSettingsPage() {
        <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Delai minimum entre actions
        </label>
-       <select
-        value={minDelayBetweenActions}
-        onChange={(e) => updateSetting('minDelayBetweenActions', e.target.value)}
-        className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-       >
-        <option value="0">Aucun delai</option>
-        <option value="1">1 minute</option>
-        <option value="5">5 minutes</option>
-        <option value="15">15 minutes</option>
-        <option value="30">30 minutes</option>
-        <option value="60">1 heure</option>
-       </select>
+       <div className="max-w-xs">
+        <ModernSelect
+         options={delayOptions}
+         value={minDelayBetweenActions}
+         onChange={(value) => updateSetting('minDelayBetweenActions', value)}
+         placeholder="Sélectionner un délai"
+        />
+       </div>
        <p className="mt-1 text-xs text-[#4E525A] dark:text-[#8B949E]">
         Temps minimum entre deux actions pour le meme contact
        </p>
@@ -367,7 +381,7 @@ export default function TriggersSettingsPage() {
          Respecter les heures de bureau
         </label>
         <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">
-         Les actions seront reportees si declenchees en dehors des heures de bureau
+         Les actions seront reportées si déclenchées en dehors des heures de bureau
          (9h-18h)
         </p>
        </div>
@@ -381,17 +395,14 @@ export default function TriggersSettingsPage() {
          Fuseau horaire par defaut
         </div>
        </label>
-       <select
-        value={defaultTimezone}
-        onChange={(e) => updateSetting('defaultTimezone', e.target.value)}
-        className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-       >
-        <option value="Europe/Paris">Europe/Paris (UTC+1)</option>
-        <option value="Europe/London">Europe/London (UTC+0)</option>
-        <option value="America/New_York">America/New_York (UTC-5)</option>
-        <option value="America/Los_Angeles">America/Los_Angeles (UTC-8)</option>
-        <option value="Asia/Tokyo">Asia/Tokyo (UTC+9)</option>
-       </select>
+       <div className="max-w-xs">
+        <ModernSelect
+         options={timezoneOptions}
+         value={defaultTimezone}
+         onChange={(value) => updateSetting('defaultTimezone', value)}
+         placeholder="Sélectionner un fuseau horaire"
+        />
+       </div>
        <p className="mt-1 text-xs text-[#4E525A] dark:text-[#8B949E]">
         Utilisé pour les déclencheurs basés sur la date/heure
        </p>

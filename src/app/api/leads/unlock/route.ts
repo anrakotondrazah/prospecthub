@@ -15,7 +15,7 @@ export async function POST(request: Request) {
 
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('organization_id')
+      .select('organization_id, role:roles(code)')
       .eq('id', user.id)
       .single()
 
@@ -23,6 +23,16 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { success: false, message: 'Organisation non trouvee' },
         { status: 400 }
+      )
+    }
+
+    // RBAC: Viewer cannot unlock leads
+    const roleData = profile.role as { code: string } | { code: string }[] | null
+    const roleCode = Array.isArray(roleData) ? roleData[0]?.code : roleData?.code
+    if (roleCode === 'viewer') {
+      return NextResponse.json(
+        { success: false, message: 'Acces refuse - role viewer ne peut pas debloquer de leads' },
+        { status: 403 }
       )
     }
 

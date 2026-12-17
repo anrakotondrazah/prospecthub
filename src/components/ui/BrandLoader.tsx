@@ -63,7 +63,7 @@ export function BrandLoader({
    className={cn('relative inline-flex items-center justify-center', className)}
    style={{ width: sizeValue, height: sizeValue }}
    role="status"
-   aria-label="Loading"
+   aria-label="Chargement"
   >
    <svg 
     viewBox="0 0 256 256"

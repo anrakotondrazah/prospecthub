@@ -127,7 +127,7 @@ export default function HubSpotIntegrationPage() {
 
    setTestResult({
     success: data.success,
-    message: data.message || (data.success ? 'Connexion etablie avec HubSpot' : 'Echec de la connexion'),
+    message: data.message || (data.success ? 'Connexion établie avec HubSpot' : 'Échec de la connexion'),
    })
   } catch (error: unknown) {
    setTestResult({
@@ -166,7 +166,7 @@ export default function HubSpotIntegrationPage() {
    if (data.success) {
     setTestResult({
      success: true,
-     message: 'Synchronisation terminee',
+     message: 'Synchronisation terminée',
     })
 
     if (data.lastSync) {
@@ -175,7 +175,7 @@ export default function HubSpotIntegrationPage() {
    } else {
     setTestResult({
      success: false,
-     message: data.message || 'Echec de la synchronisation',
+     message: data.message || 'Échec de la synchronisation',
     })
    }
   } catch (error: unknown) {
@@ -433,14 +433,14 @@ export default function HubSpotIntegrationPage() {
 
     <div className="flex items-center justify-between">
      <div>
-      <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Derniere synchronisation</p>
+      <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Dernière synchronisation</p>
       <p className="text-base font-medium text-[#0D0F14] dark:text-[#E6EDF3] mt-1">
        {config.lastSync
         ? new Date(config.lastSync).toLocaleString('fr-FR', {
           dateStyle: 'medium',
           timeStyle: 'short',
          })
-        : 'Jamais synchronise'}
+        : 'Jamais synchronisé'}
       </p>
      </div>
      <div

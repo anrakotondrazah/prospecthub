@@ -385,7 +385,7 @@ export default function MarketplacePage() {
       <div className="text-center py-12 bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px]">
        <Store className="w-12 h-12 mx-auto text-[#9BA0A6] dark:text-[#6E7681] mb-3" />
        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-        Aucune application trouvee pour cette recherche.
+        Aucune application trouvée pour cette recherche.
        </p>
       </div>
      )}

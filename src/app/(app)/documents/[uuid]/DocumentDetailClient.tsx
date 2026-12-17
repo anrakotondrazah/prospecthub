@@ -145,7 +145,7 @@ export function DocumentDetailClient({ document }: DocumentDetailClientProps) {
    })
 
    if (!response.ok) {
-    throw new Error('Echec de la suppression')
+    throw new Error('Échec de la suppression')
    }
 
    // Redirect to documents list

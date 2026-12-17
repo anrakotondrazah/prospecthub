@@ -106,7 +106,7 @@ export default function SubscriptionPage() {
    <>
     <SettingsHeader
      title="Abonnement"
-     description="Gerez votre plan et vos limites d'utilisation"
+     description="Gérez votre plan et vos limites d'utilisation"
      breadcrumbs={[{ label: 'Facturation', href: '/settings/billing/subscription' }]}
     />
     <div className="flex items-center justify-center min-h-[400px]">
@@ -124,7 +124,7 @@ export default function SubscriptionPage() {
   <div>
    <SettingsHeader
     title="Abonnement"
-    description="Gerez votre plan et vos limites d'utilisation"
+    description="Gérez votre plan et vos limites d'utilisation"
     breadcrumbs={[{ label: 'Facturation', href: '/settings/billing/subscription' }]}
    />
 

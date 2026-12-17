@@ -87,7 +87,7 @@ export async function PATCH(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: 'Profil mis a jour',
+      message: 'Profil mis à jour',
       profile,
     })
   } catch (error: unknown) {

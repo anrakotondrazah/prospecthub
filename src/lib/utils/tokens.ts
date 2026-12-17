@@ -328,7 +328,7 @@ export function getTokensByCategory(): Record<TokenCategory, Token[]> {
 export const TOKEN_CATEGORY_LABELS: Record<TokenCategory, string> = {
   lead: 'Lead',
   company: 'Entreprise',
-  deal: 'Deal',
+  deal: 'Affaire',
   user: 'Expéditeur',
   organization: 'Mon organisation',
   date: 'Dates',

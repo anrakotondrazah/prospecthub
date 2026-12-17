@@ -27,14 +27,14 @@ function getActionSummary(action: ActionData): string {
   case 'send_email':
    return config.template_id
     ? `Template #${config.template_id}`
-    : 'Email a configurer'
+    : 'Email à configurer'
   case 'create_task':
-   return config.task_title || 'Tache a configurer'
+   return config.task_title || 'Tâche à configurer'
   case 'update_lead':
   case 'update_deal':
    return config.field_updates
     ? `${Object.keys(config.field_updates).length} champ(s)`
-    : 'Mise a jour a configurer'
+    : 'Mise à jour à configurer'
   case 'add_to_sequence':
    return config.sequence_id
     ? `Sequence #${config.sequence_id}`

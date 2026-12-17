@@ -1,6 +1,7 @@
 'use client'
 
 import { forwardRef } from 'react'
+import { cn } from '@/lib/utils/cn'
 
 // ============================================
 // BOUTON LOGOUT - Expand on hover
@@ -46,7 +47,7 @@ export const SaveButton = forwardRef<HTMLButtonElement, {
      ref={ref}
      onClick={onClick}
      disabled={isDisabled}
-     className={`group font-inherit text-lg bg-foreground dark:bg-[var(--card)] text-background dark:text-white fill-muted-foreground h-[42px] px-4 pl-3.5 flex items-center border-none rounded-[15px] font-bold transition-all duration-200 ${
+     className={`group font-inherit text-lg bg-foreground dark:bg-[var(--card)] text-background dark:text-white fill-muted-foreground h-[42px] px-4 pl-3.5 flex items-center border-none rounded-[10px] font-bold transition-all duration-200 ${
       isDisabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:bg-foreground/90 dark:hover:bg-black active:scale-95'
      }`}
     >
@@ -57,12 +58,18 @@ export const SaveButton = forwardRef<HTMLButtonElement, {
         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
        </svg>
       ) : (
-       <svg 
-        className="w-6 h-6 transition-all duration-300 group-hover:fill-white"
+       <svg
+        className="w-5 h-5 transition-all duration-300 group-hover:stroke-white"
         viewBox="0 0 24 24"
-        fill="currentColor"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         aria-hidden="true">
-        <path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z" />
+        <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+        <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+        <path d="M7 3v4a1 1 0 0 0 1 1h7" />
        </svg>
       )}
      </div>
@@ -215,7 +222,7 @@ export const FillButton = forwardRef<HTMLButtonElement, {
     onClick={onClick}
     disabled={disabled}
     title={title}
-    className={`relative h-[42px] px-6 border-none rounded-[15px] z-[1] font-bold text-[17px] shadow-md transition-all duration-[250ms] ease-out overflow-hidden before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[15px] before:z-[-1] before:shadow-md before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full active:scale-95 ${variantClasses[variant]} ${disabled ? 'opacity-50 cursor-not-allowed hover:before:w-0 active:scale-100' : ''} ${className}`}
+    className={`relative flex items-center justify-center h-[42px] px-6 border-none rounded-[10px] z-[1] font-bold text-[17px] shadow-md transition-all duration-[250ms] ease-out overflow-hidden before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:z-[-1] before:shadow-md before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full active:scale-95 ${variantClasses[variant]} ${disabled ? 'opacity-50 cursor-not-allowed hover:before:w-0 active:scale-100' : ''} ${className}`}
    >
     {children}
    </button>
@@ -232,22 +239,27 @@ export const AnimatedCheckbox = forwardRef<HTMLInputElement, {
  onChange?: (checked: boolean) => void
  id?: string
  label?: string
+ disabled?: boolean
  'aria-label'?: string
 }>(
- ({ checked = false, onChange, id = 'cbx', label, 'aria-label': ariaLabel }, ref) => (
-  <div className="inline-flex items-center gap-3">
+ ({ checked = false, onChange, id = 'cbx', label, disabled = false, 'aria-label': ariaLabel }, ref) => (
+  <div className={cn('inline-flex items-center gap-3', disabled && 'opacity-50')}>
    <input
     ref={ref}
     type="checkbox"
     id={id}
     checked={checked}
-    onChange={(e) => onChange?.(e.target.checked)}
+    onChange={(e) => !disabled && onChange?.(e.target.checked)}
+    disabled={disabled}
     className="sr-only peer"
-    aria-label={ariaLabel}
+    aria-label={ariaLabel || label}
    />
    <label
     htmlFor={id}
-    className="check cursor-pointer relative w-[18px] h-[18px] flex-shrink-0 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-[#0066FF]/30 peer-focus-visible:ring-offset-2"
+    className={cn(
+     'check relative w-[18px] h-[18px] flex-shrink-0 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-[#0066FF]/30 peer-focus-visible:ring-offset-2',
+     disabled ? 'cursor-not-allowed' : 'cursor-pointer'
+    )}
    >
     <svg viewBox="0 0 18 18" className="w-[18px] h-[18px]" aria-hidden="true">
      <path
@@ -261,7 +273,10 @@ export const AnimatedCheckbox = forwardRef<HTMLInputElement, {
     </svg>
    </label>
    {label && (
-    <span className="text-foreground cursor-pointer select-none" onClick={() => onChange?.(!checked)}>
+    <span
+     className={cn('text-foreground select-none', disabled ? 'cursor-not-allowed' : 'cursor-pointer')}
+     onClick={() => !disabled && onChange?.(!checked)}
+    >
      {label}
     </span>
    )}

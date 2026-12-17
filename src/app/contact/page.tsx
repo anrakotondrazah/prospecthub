@@ -55,7 +55,7 @@ export default function ContactPage() {
    {/* Contact Form */}
    <section className="pb-16 px-6">
     <div className="max-w-4xl mx-auto">
-     <div className="rounded-[20px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 md:p-12">
+     <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 md:p-12">
       <h2 className="text-3xl font-bold text-[#0D0F14] dark:text-white mb-6">
        Envoyez-nous un message
       </h2>
@@ -93,20 +93,27 @@ export default function ContactPage() {
         <label htmlFor="subject" className="block text-sm font-medium text-[#0D0F14] dark:text-white mb-2">
          Sujet
         </label>
-        <select
-         id="subject"
-         name="subject"
-         required
-         className="w-full px-4 py-3 text-[#0D0F14] dark:text-white bg-white dark:bg-[#0D0F14] border border-[#E2E4E6] dark:border-[#2D3039] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all"
-        >
-         <option value="">Choisissez un sujet</option>
-         <option value="demo">Demande de démonstration</option>
-         <option value="pricing">Question sur les tarifs</option>
-         <option value="support">Support technique</option>
-         <option value="feature">Demande de fonctionnalité</option>
-         <option value="partnership">Partenariat</option>
-         <option value="other">Autre</option>
-        </select>
+        <div className="relative">
+         <select
+          id="subject"
+          name="subject"
+          required
+          className="w-full h-[42px] px-4 pr-10 text-[#0D0F14] dark:text-[#E6EDF3] bg-white dark:bg-[#0D0F14] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-offset-2 hover:border-[#7C3AED]/30 appearance-none cursor-pointer transition-all"
+         >
+          <option value="">Choisissez un sujet</option>
+          <option value="demo">Demande de démonstration</option>
+          <option value="pricing">Question sur les tarifs</option>
+          <option value="support">Support technique</option>
+          <option value="feature">Demande de fonctionnalité</option>
+          <option value="partnership">Partenariat</option>
+          <option value="other">Autre</option>
+         </select>
+         <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#4E525A]">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+          </svg>
+         </div>
+        </div>
        </div>
 
        <div>
@@ -406,7 +413,7 @@ export default function ContactPage() {
    {/* CTA Section */}
    <section className="pb-24 px-6">
     <div className="max-w-4xl mx-auto">
-     <div className="relative overflow-hidden rounded-[20px] border border-[#E2E4E6] dark:border-[#2D3039] bg-[#7C3AED] p-12 text-center">
+     <div className="relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-[#7C3AED] p-12 text-center">
       <div className="absolute inset-0 bg-white/5 backdrop-blur-sm" />
       <div className="relative">
        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">

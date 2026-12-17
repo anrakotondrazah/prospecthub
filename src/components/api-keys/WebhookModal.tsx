@@ -31,11 +31,11 @@ export function WebhookModal({
     return
    }
    if (e.key === 'Tab' && modalRef.current) {
-    const focusableElements = modalRef.current.querySelectorAll<HTMLElement>(
+    const focusableÉléments = modalRef.current.querySelectorAll<HTMLElement>(
      'button, input, [tabindex]:not([tabindex="-1"])'
     )
-    const firstElement = focusableElements[0]
-    const lastElement = focusableElements[focusableElements.length - 1]
+    const firstElement = focusableÉléments[0]
+    const lastElement = focusableÉléments[focusableÉléments.length - 1]
 
     if (e.shiftKey && document.activeElement === firstElement) {
      e.preventDefault()

@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import { DocumentItem, type DocumentItemData } from './DocumentItem'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface DocumentListProps {
  documents: DocumentItemData[]
@@ -168,17 +169,14 @@ export function DocumentList({
 
     {/* Sort */}
     <div className="flex items-center gap-2">
-     <select
+     <ModernSelect
       value={sortField}
-      onChange={(e) => setSortField(e.target.value as SortField)}
-      className="px-3 py-2 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-xs text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED]"
-     >
-      {sortOptions.map((option) => (
-       <option key={option.value} value={option.value}>
-        {option.label}
-       </option>
-      ))}
-     </select>
+      onChange={(val) => setSortField(val as SortField)}
+      options={sortOptions.map((option) => ({
+       value: option.value,
+       label: option.label,
+      }))}
+     />
      <button
       onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
       className="p-2 bg-white/80 dark:bg-[#161B22]/80 border border-black/[0.08] dark:border-[#30363D] rounded-[10px] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] transition-colors"

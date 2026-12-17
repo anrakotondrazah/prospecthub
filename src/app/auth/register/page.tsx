@@ -210,7 +210,7 @@ export default function RegisterPage() {
         <Input
          id="password"
          type={showPassword ? 'text' : 'password'}
-         placeholder="Creez un mot de passe"
+         placeholder="Créez un mot de passe"
          value={password}
          onChange={(e) => setPassword(e.target.value)}
          className="pr-10"

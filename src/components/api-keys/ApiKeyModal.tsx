@@ -34,11 +34,11 @@ export function ApiKeyModal({
     return
    }
    if (e.key === 'Tab' && modalRef.current) {
-    const focusableElements = modalRef.current.querySelectorAll<HTMLElement>(
+    const focusableÉléments = modalRef.current.querySelectorAll<HTMLElement>(
      'button, input, [tabindex]:not([tabindex="-1"])'
     )
-    const firstElement = focusableElements[0]
-    const lastElement = focusableElements[focusableElements.length - 1]
+    const firstElement = focusableÉléments[0]
+    const lastElement = focusableÉléments[focusableÉléments.length - 1]
 
     if (e.shiftKey && document.activeElement === firstElement) {
      e.preventDefault()
@@ -116,7 +116,7 @@ export function ApiKeyModal({
     ) : (
      <>
       <h3 id="api-key-modal-title" className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
-       Generer une cle API
+       Générér une cle API
       </h3>
 
       {errorMessage && (
@@ -194,7 +194,7 @@ export function ApiKeyModal({
         disabled={!newKeyName}
         className="flex-1 h-10 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
        >
-        Generer
+        Générér
        </button>
       </div>
      </>

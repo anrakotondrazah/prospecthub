@@ -3,8 +3,15 @@
 // TODO: Scoper STORAGE_KEY par userId pour isolation multi-comptes
 
 import { useState } from 'react'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 const STORAGE_KEY = 'prospecthub_workflows_settings'
+
+const logsRetentionOptions = [
+ { value: '7', label: '7 jours' },
+ { value: '30', label: '30 jours' },
+ { value: '90', label: '90 jours' },
+]
 
 interface WorkflowSettingsForm {
  execLimitPerHour: number
@@ -131,7 +138,7 @@ export default function WorkflowsSettingsPage() {
   <div>
    <SettingsHeader
     title="Workflows"
-    description="Configurez et gerez vos workflows automatises"
+    description="Configurez et gérez vos workflows automatisés"
     breadcrumbs={[{ label: 'Automation', href: '/settings/automation' }]}
    />
 
@@ -184,7 +191,7 @@ export default function WorkflowsSettingsPage() {
        className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[14px] hover:bg-[#6D28D9] transition-colors"
       >
        <Plus className="w-4 h-4" />
-       Creer workflow
+       Créer workflow
       </Link>
      </div>
 
@@ -196,7 +203,7 @@ export default function WorkflowsSettingsPage() {
           Nom
          </th>
          <th className="text-left py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
-          Declencheur
+          Déclencheur
          </th>
          <th className="text-left py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
           Actions
@@ -205,7 +212,7 @@ export default function WorkflowsSettingsPage() {
           Statut
          </th>
          <th className="text-left py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
-          Derniere execution
+          Dernière exécution
          </th>
          <th className="text-right py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
           Actions
@@ -358,15 +365,14 @@ export default function WorkflowsSettingsPage() {
        <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Retention des logs
        </label>
-       <select
-        value={logsRetention}
-        onChange={(e) => updateSetting('logsRetention', e.target.value)}
-        className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-       >
-        <option value="7">7 jours</option>
-        <option value="30">30 jours</option>
-        <option value="90">90 jours</option>
-       </select>
+       <div className="max-w-xs">
+        <ModernSelect
+         options={logsRetentionOptions}
+         value={logsRetention}
+         onChange={(value) => updateSetting('logsRetention', value)}
+         placeholder="Sélectionner une durée"
+        />
+       </div>
        <p className="mt-1 text-xs text-[#4E525A] dark:text-[#8B949E]">
         Duree de conservation des logs d&apos;execution
        </p>

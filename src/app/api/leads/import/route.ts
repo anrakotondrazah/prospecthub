@@ -70,12 +70,22 @@ export async function POST(request: Request) {
       )
     }
 
-    // Get organization_id
+    // Get organization_id and role
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('organization_id')
+      .select('organization_id, role:roles(code)')
       .eq('id', user.id)
       .single()
+
+    // RBAC: Viewer cannot import leads
+    const roleData = profile?.role as { code: string } | { code: string }[] | null
+    const roleCode = Array.isArray(roleData) ? roleData[0]?.code : roleData?.code
+    if (roleCode === 'viewer') {
+      return NextResponse.json(
+        { success: false, message: 'Acces refuse - role viewer ne peut pas importer de leads' },
+        { status: 403 }
+      )
+    }
 
     if (profileError || !profile?.organization_id) {
       return NextResponse.json(
@@ -222,7 +232,6 @@ export async function POST(request: Request) {
             .upsert(lead, { onConflict: 'organization_id,email', ignoreDuplicates: true })
             .select('id')
           if (singleError) {
-            console.error('Lead insert error:', lead.email, singleError.message)
             retryErrors.push('Erreur lors de l\'insertion d\'une ligne')
           } else if (singleData?.length) {
             batchSuccess++

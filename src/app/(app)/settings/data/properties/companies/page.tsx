@@ -78,12 +78,12 @@ export default function CompanyPropertiesPage() {
     {/* Actions */}
     <div className="flex items-center justify-between">
      <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-      {properties.length} proprietes au total
+      {properties.length} propriétés au total
      </p>
      <FillButton>
       <span className="flex items-center gap-2">
        <Plus className="w-4 h-4" />
-       Ajouter propriete
+       Ajouter propriété
       </span>
      </FillButton>
     </div>

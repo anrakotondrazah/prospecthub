@@ -46,13 +46,13 @@ export function TokenPreview({ subject, body, showToggle = true }: TokenPreviewP
      <Eye className="w-4 h-4 text-[#4E525A] dark:text-[#8B949E]" aria-hidden="true" />
      <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">Aperçu</span>
      {invalidTokens.length > 0 && (
-      <span className="flex items-center gap-1 text-xs text-[#B42318] bg-[#FDE8E5] px-2 py-0.5 rounded-full">
+      <span className="flex items-center gap-1 text-xs text-[#B42318] dark:text-[#F87171] bg-[#FDE8E5] dark:bg-[#B42318]/10 px-2 py-0.5 rounded-full">
        <AlertCircle className="w-3 h-3" />
        {invalidTokens.length} token{invalidTokens.length > 1 ? 's' : ''} invalide{invalidTokens.length > 1 ? 's' : ''}
       </span>
      )}
      {invalidTokens.length === 0 && validTokens.length > 0 && (
-      <span className="flex items-center gap-1 text-xs text-[#059669] bg-[#ECFDF5] px-2 py-0.5 rounded-full">
+      <span className="flex items-center gap-1 text-xs text-[#059669] dark:text-[#34D399] bg-[#ECFDF5] dark:bg-[#059669]/10 px-2 py-0.5 rounded-full">
        <CheckCircle className="w-3 h-3" />
        {validTokens.length} token{validTokens.length > 1 ? 's' : ''}
       </span>
@@ -120,7 +120,7 @@ export function TokenPreview({ subject, body, showToggle = true }: TokenPreviewP
            // Highlight tokens that couldn't be replaced
            .replace(
             /\{\{([^}]+)\}\}/g,
-            '<span class="bg-[#FEF3C7] text-[#92400E] px-1 rounded font-medium text-xs">[$1]</span>'
+            '<span class="bg-[#FEF3C7] dark:bg-[#92400E]/20 text-[#92400E] dark:text-[#F59E0B] px-1 rounded font-medium text-xs">[$1]</span>'
            ),
           { ALLOWED_TAGS: ['br', 'span'], ALLOWED_ATTR: ['class'] }
          ),

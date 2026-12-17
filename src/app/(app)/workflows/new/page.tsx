@@ -13,7 +13,7 @@ export default function NewWorkflowPage() {
           <span>Nouveau</span>
         </div>
         <h1 className="text-2xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-          Creer un workflow
+          Créer un workflow
         </h1>
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
           Automatisez vos processus metier

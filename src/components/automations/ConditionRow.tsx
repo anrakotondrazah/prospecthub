@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Trash2 } from 'lucide-react'
+import { ModernSelect } from '@/components/ui/modern-select'
 import type {
  ConditionData,
  ConditionOperator,
@@ -104,26 +105,21 @@ export function ConditionRow({
    {/* Logic Operator - modifie la condition PRECEDENTE si callback fourni */}
    <div className="flex-shrink-0 w-16">
     {!isFirst ? (
-     <select
+     <ModernSelect
       value={condition.logic_operator}
-      onChange={(e) => {
-       const newLogicOp = e.target.value as LogicOperator
-       // Si callback pour condition precedente fourni, l'utiliser
-       // Sinon fallback sur modification de la condition actuelle
+      onChange={(val) => {
+       const newLogicOp = val as LogicOperator
        if (onPreviousLogicChange) {
         onPreviousLogicChange(newLogicOp)
        } else {
         handleFieldChange('logic_operator', newLogicOp)
        }
       }}
-      className="w-full px-2 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-xs font-medium text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-     >
-      {logicOptions.map((op) => (
-       <option key={op} value={op}>
-        {op === 'AND' ? 'ET' : 'OU'}
-       </option>
-      ))}
-     </select>
+      options={logicOptions.map((op) => ({
+       value: op,
+       label: op === 'AND' ? 'ET' : 'OU',
+      }))}
+     />
     ) : (
      <div className="w-full h-9 flex items-center justify-center">
       <span className="text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E]">SI</span>
@@ -133,33 +129,30 @@ export function ConditionRow({
 
    {/* Field Path */}
    <div className="flex-1 min-w-0">
-    <select
-     value={condition.field_path}
-     onChange={(e) => handleFieldChange('field_path', e.target.value)}
-     className="w-full px-3 py-2 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-    >
-     <option value="">Champ</option>
-     {availableFields.map((field) => (
-      <option key={field} value={field}>
-       {field}
-      </option>
-     ))}
-    </select>
+    <ModernSelect
+     value={condition.field_path || ''}
+     onChange={(val) => handleFieldChange('field_path', val)}
+     options={[
+      { value: '', label: 'Champ' },
+      ...availableFields.map((field) => ({
+       value: field,
+       label: field,
+      })),
+     ]}
+     placeholder="Champ"
+    />
    </div>
 
    {/* Operator */}
    <div className="flex-shrink-0 w-40">
-    <select
+    <ModernSelect
      value={condition.operator}
-     onChange={(e) => handleFieldChange('operator', e.target.value as ConditionOperator)}
-     className="w-full px-3 py-2 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-    >
-     {operatorOptions.map((op) => (
-      <option key={op} value={op}>
-       {OPERATOR_DEFINITIONS[op].label}
-      </option>
-     ))}
-    </select>
+     onChange={(val) => handleFieldChange('operator', val as ConditionOperator)}
+     options={operatorOptions.map((op) => ({
+      value: op,
+      label: OPERATOR_DEFINITIONS[op].label,
+     }))}
+    />
    </div>
 
    {/* Value - local state preserves typing, commits on blur */}

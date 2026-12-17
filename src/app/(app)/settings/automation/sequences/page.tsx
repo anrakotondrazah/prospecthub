@@ -4,6 +4,15 @@
 
 import { useState } from 'react'
 import { IOSTimePicker } from '@/components/ui/ios-time-picker'
+import { ModernSelect } from '@/components/ui/modern-select'
+
+const timezoneOptions = [
+ { value: 'Europe/Paris', label: 'Europe/Paris (UTC+1)' },
+ { value: 'Europe/London', label: 'Europe/London (UTC+0)' },
+ { value: 'America/New_York', label: 'America/New_York (UTC-5)' },
+ { value: 'America/Los_Angeles', label: 'America/Los_Angeles (UTC-8)' },
+ { value: 'Asia/Tokyo', label: 'Asia/Tokyo (UTC+9)' },
+]
 
 const STORAGE_KEY = 'prospecthub_sequences_settings'
 
@@ -160,8 +169,8 @@ export default function SequencesSettingsPage() {
  return (
   <div>
    <SettingsHeader
-    title="Sequences email"
-    description="Automatisez vos campagnes email avec des sequences personnalisees"
+    title="Séquences email"
+    description="Automatisez vos campagnes email avec des séquences personnalisées"
     breadcrumbs={[{ label: 'Automation', href: '/settings/automation' }]}
    />
 
@@ -173,7 +182,7 @@ export default function SequencesSettingsPage() {
        <div className="w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 flex items-center justify-center">
         <Send className="w-5 h-5 text-[#7C3AED]" />
        </div>
-       <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Emails envoyes</span>
+       <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">Emails envoyés</span>
       </div>
       <p className="text-3xl font-bold text-[#0D0F14] dark:text-[#E6EDF3]">
        {globalStats.emailsSent.toLocaleString()}
@@ -216,7 +225,7 @@ export default function SequencesSettingsPage() {
        className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[14px] hover:bg-[#6D28D9] transition-colors"
       >
        <Plus className="w-4 h-4" />
-       Creer sequence
+       Créer sequence
       </Link>
      </div>
 
@@ -327,7 +336,7 @@ export default function SequencesSettingsPage() {
         />
        </div>
        <p className="mt-1 text-xs text-[#4E525A] dark:text-[#8B949E]">
-        Les emails seront envoyes uniquement pendant cette plage horaire
+        Les emails seront envoyés uniquement pendant cette plage horaire
        </p>
       </div>
 
@@ -364,17 +373,14 @@ export default function SequencesSettingsPage() {
          Fuseau horaire de reference
         </div>
        </label>
-       <select
-        value={timezone}
-        onChange={(e) => updateSetting('timezone', e.target.value)}
-        className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-       >
-        <option value="Europe/Paris">Europe/Paris (UTC+1)</option>
-        <option value="Europe/London">Europe/London (UTC+0)</option>
-        <option value="America/New_York">America/New_York (UTC-5)</option>
-        <option value="America/Los_Angeles">America/Los_Angeles (UTC-8)</option>
-        <option value="Asia/Tokyo">Asia/Tokyo (UTC+9)</option>
-       </select>
+       <div className="max-w-xs">
+        <ModernSelect
+         options={timezoneOptions}
+         value={timezone}
+         onChange={(value) => updateSetting('timezone', value)}
+         placeholder="Sélectionner un fuseau horaire"
+        />
+       </div>
       </div>
 
       {/* Pause Weekend */}

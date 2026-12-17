@@ -60,7 +60,7 @@ export function DocumentsPageClient({
    })
 
    if (!response.ok) {
-    throw new Error('Echec de la suppression')
+    throw new Error('Échec de la suppression')
    }
 
    // Remove from local state

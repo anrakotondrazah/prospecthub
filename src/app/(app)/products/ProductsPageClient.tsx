@@ -273,7 +273,7 @@ export function ProductsPageClient({
       <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-6 max-w-md mx-auto">
        {searchQuery || selectedCategory
         ? 'Essayez avec d\'autres criteres de recherche'
-        : 'Creez votre premier produit pour commencer'}
+        : 'Créez votre premier produit pour commencer'}
       </p>
       {!searchQuery && !selectedCategory && (
        <FillButton onClick={() => setIsCreateModalOpen(true)}>

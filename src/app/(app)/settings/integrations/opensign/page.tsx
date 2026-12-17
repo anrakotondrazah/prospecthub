@@ -401,7 +401,7 @@ export default function OpenSignIntegrationPage() {
          <ExternalLink className="w-3 h-3" />
         </a>
        </li>
-       <li>Generez une cle API dans les parametres</li>
+       <li>Généréz une cle API dans les parametres</li>
        <li>Collez la cle ci-dessus et testez la connexion</li>
        <li>Configurez le webhook avec URL fournie</li>
       </ol>

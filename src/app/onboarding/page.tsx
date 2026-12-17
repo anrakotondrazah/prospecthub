@@ -229,7 +229,7 @@ export default function OnboardingPage() {
         <Label htmlFor="companyName">Nom de votre entreprise</Label>
         <Input
          id="companyName"
-         placeholder="Ma Societe SAS"
+         placeholder="Ma Société SAS"
          value={companyName}
          onChange={(e) => { setCompanyName(e.target.value); setError(null) }}
          className="mt-2"
@@ -368,7 +368,13 @@ export default function OnboardingPage() {
      >
       {showCelebration && (
        <div className="fixed inset-0 pointer-events-none flex items-center justify-center z-50">
-        <div className="text-6xl animate-bounce">🎉</div>
+        <div className="w-16 h-16 rounded-full bg-[#7C3AED]/10 flex items-center justify-center animate-bounce">
+         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="2" aria-hidden="true">
+          <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z" />
+          <path d="M5 19l1 2 2-1-1-2-2 1z" />
+          <path d="M19 5l-1-2-2 1 1 2 2-1z" />
+         </svg>
+        </div>
        </div>
       )}
 

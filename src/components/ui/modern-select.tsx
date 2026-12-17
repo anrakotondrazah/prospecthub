@@ -87,8 +87,11 @@ export function ModernSelect({
         }
         break
       case 'Escape':
-        setIsOpen(false)
-        setHighlightedIndex(-1)
+        if (isOpen) {
+          event.stopPropagation()
+          setIsOpen(false)
+          setHighlightedIndex(-1)
+        }
         break
       case 'ArrowDown':
         event.preventDefault()

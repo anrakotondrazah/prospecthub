@@ -8,8 +8,8 @@ const ACTIVITY_TYPE_LABELS: Record<string, string> = {
  note: 'Note',
  call: 'Appel',
  email: 'Email',
- meeting: 'Reunion',
- task: 'Tache',
+ meeting: 'Réunion',
+ task: 'Tâche',
  other: 'Activité',
 }
 
@@ -71,6 +71,7 @@ export default async function CompanyDetailPage({ params }: CompanyPageProps) {
   .select('id, uuid, name, value, currency, stage_id')
   .eq('organization_id', profile.organization_id)
   .eq('company_id', companyId)
+  .is('deleted_at', null)
   .order('created_at', { ascending: false })
   .limit(5)
 

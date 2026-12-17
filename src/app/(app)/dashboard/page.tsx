@@ -134,7 +134,7 @@ export default async function DashboardPage() {
    supabase.from('leads').select('id, first_name, last_name, company_name, status, score, is_hot, created_at').eq('organization_id', orgId).order('created_at', { ascending: false }).limit(4),
    supabase.from('tasks').select('id, title, due_date, priority, task_type, status').eq('organization_id', orgId).in('status', ['pending', 'in_progress']).order('due_date', { ascending: true }).limit(4),
    supabase.from('tasks').select('*', { count: 'exact', head: true }).eq('organization_id', orgId).in('status', ['pending', 'in_progress']),
-   supabase.from('deals').select('id, stage_id, value').eq('organization_id', orgId),
+   supabase.from('deals').select('id, stage_id, value').eq('organization_id', orgId).is('deleted_at', null),
    supabase.from('pipeline_stages').select('id, name, color, probability, is_won, is_lost').eq('organization_id', orgId).order('display_order'),
    supabase.from('organizations').select('credits_balance').eq('id', orgId).single(),
    supabase.from('activities').select('id, activity_type, created_at').eq('organization_id', orgId).gte('created_at', sevenDaysAgo).order('created_at', { ascending: false }),

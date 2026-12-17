@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { IOSTimePicker } from '@/components/ui/ios-time-picker'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface MeetingSlot {
  id: string
@@ -78,7 +79,7 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
  const validateForm = (): boolean => {
   const { start_time, end_time } = formData
   if (end_time <= start_time) {
-   setFormError("L'heure de fin doit etre apres l'heure de debut")
+   setFormError("L'heure de fin doit être après l'heure de début")
    return false
   }
   setFormError(null)
@@ -100,7 +101,7 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
    const data = await response.json()
 
    if (!response.ok || !data.success) {
-    setError(data.message || 'Erreur lors de la creation du creneau')
+    setError(data.message || 'Erreur lors de la création du créneau')
     return
    }
 
@@ -108,7 +109,7 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
     if (a.day_of_week !== b.day_of_week) return a.day_of_week - b.day_of_week
     return a.start_time.localeCompare(b.start_time)
    }))
-   setSuccessMessage('Creneau ajoute avec succes')
+   setSuccessMessage('Créneau ajouté avec succès')
    setShowForm(false)
    setFormData({
     day_of_week: 1,
@@ -119,7 +120,7 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
 
    setTimeout(() => setSuccessMessage(null), 3000)
   } catch {
-   setError('Erreur reseau lors de la creation du creneau')
+   setError('Erreur réseau lors de la création du créneau')
   } finally {
    setIsLoading(false)
   }
@@ -138,15 +139,15 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
    const data = await response.json()
 
    if (!response.ok || !data.success) {
-    setError(data.message || 'Erreur lors de la suppression du creneau')
+    setError(data.message || 'Erreur lors de la suppression du créneau')
     return
    }
 
    setSlots((prev) => prev.filter((slot) => slot.id !== slotId))
-   setSuccessMessage('Creneau supprime avec succes')
+   setSuccessMessage('Créneau supprimé avec succès')
    setTimeout(() => setSuccessMessage(null), 3000)
   } catch {
-   setError('Erreur reseau lors de la suppression du creneau')
+   setError('Erreur réseau lors de la suppression du créneau')
   } finally {
    setDeletingSlotId(null)
   }
@@ -164,7 +165,7 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
    {/* Header */}
    <div className="p-6 border-b border-[#E2E4E6] dark:border-[#30363D] flex items-center justify-between">
     <h2 className="text-sm font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-     Disponibilites
+     Disponibilités
     </h2>
     <button
      onClick={() => {
@@ -214,18 +215,12 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
        <label htmlFor="slot-day" className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">
         Jour
        </label>
-       <select
-        id="slot-day"
-        value={formData.day_of_week}
-        onChange={(e) => setFormData((prev) => ({ ...prev, day_of_week: parseInt(e.target.value, 10) }))}
-        className="w-full px-3 py-2 text-sm bg-white dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
-       >
-        {DAY_LABELS.map((label, index) => (
-         <option key={index} value={index}>
-          {label}
-         </option>
-        ))}
-       </select>
+       <ModernSelect
+        value={String(formData.day_of_week)}
+        onChange={(value) => setFormData((prev) => ({ ...prev, day_of_week: parseInt(value, 10) }))}
+        options={DAY_LABELS.map((label, index) => ({ value: String(index), label }))}
+        className="w-full"
+       />
       </div>
 
       {/* Timezone */}
@@ -233,18 +228,12 @@ export function MeetingSlotsEditor({ meetingTypeId, initialSlots = [] }: Meeting
        <label htmlFor="slot-timezone" className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5">
         Fuseau horaire
        </label>
-       <select
-        id="slot-timezone"
+       <ModernSelect
         value={formData.timezone}
-        onChange={(e) => setFormData((prev) => ({ ...prev, timezone: e.target.value }))}
-        className="w-full px-3 py-2 text-sm bg-white dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
-       >
-        {TIMEZONES.map((tz) => (
-         <option key={tz} value={tz}>
-          {tz}
-         </option>
-        ))}
-       </select>
+        onChange={(value) => setFormData((prev) => ({ ...prev, timezone: value }))}
+        options={TIMEZONES.map((tz) => ({ value: tz, label: tz }))}
+        className="w-full"
+       />
       </div>
 
       {/* Start Time */}

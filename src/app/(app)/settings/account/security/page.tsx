@@ -336,7 +336,7 @@ export default function SecurityPage() {
         Sessions actives
        </h2>
        <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mt-1">
-        Gerez les appareils connectes a votre compte
+        Gérez les appareils connectés à votre compte
        </p>
        {sessionsLoadFailed && (
         <p className="text-sm text-amber-600 dark:text-amber-400 mt-2 flex items-center gap-1">

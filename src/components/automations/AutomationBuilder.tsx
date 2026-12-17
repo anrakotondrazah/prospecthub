@@ -1,6 +1,7 @@
 'use client'
 
 import { Zap, Save, X } from 'lucide-react'
+import { ModernSelect } from '@/components/ui/modern-select'
 import type { AutomationData, TriggerConfig, ConditionData, ActionData } from '@/lib/automations/types'
 import { TriggerSelector } from './TriggerSelector'
 import { TriggerConfig as TriggerConfigComponent } from './TriggerConfig'
@@ -101,19 +102,16 @@ export function AutomationBuilder({
 
       <div className="flex items-center gap-3">
        {/* Status Selector */}
-       <select
+       <ModernSelect
         value={automation.status}
-        onChange={(e) =>
-         onUpdateAutomation({ status: e.target.value as AutomationData['status'] })
+        onChange={(val) =>
+         onUpdateAutomation({ status: val as AutomationData['status'] })
         }
-        className="px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-       >
-        {STATUS_OPTIONS.map((option) => (
-         <option key={option.value} value={option.value}>
-          {option.label}
-         </option>
-        ))}
-       </select>
+        options={STATUS_OPTIONS.map((option) => ({
+         value: option.value,
+         label: option.label,
+        }))}
+       />
 
        {onCancel && (
         <button

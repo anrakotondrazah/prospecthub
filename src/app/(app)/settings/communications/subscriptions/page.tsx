@@ -143,7 +143,7 @@ export default function SubscriptionsPage() {
   <div>
    <SettingsHeader
     title="Types d'abonnement"
-    description="Gerez les differentes categories d'emails auxquelles vos contacts peuvent s'abonner"
+    description="Gérez les différentes catégories d'emails auxquelles vos contacts peuvent s'abonner"
     breadcrumbs={[{ label: 'Communications', href: '/settings/communications' }]}
    />
 
@@ -156,7 +156,7 @@ export default function SubscriptionsPage() {
         <Users className="w-5 h-5 text-[#7C3AED] dark:text-[#58A6FF]" />
        </div>
        <div>
-        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Total abonnes</p>
+        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Total abonnés</p>
         <p className="text-2xl font-bold text-[#0D0F14] dark:text-[#E6EDF3]">
          {totalSubscribers.toLocaleString()}
         </p>
@@ -187,11 +187,11 @@ export default function SubscriptionsPage() {
        </div>
        <div className="flex-1">
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-         Centre de preferences
+         Centre de préférences
         </p>
         <span
          className="inline-flex items-center gap-1 text-sm text-[#9BA0A6] dark:text-[#6E7681] cursor-not-allowed"
-         title="Centre de preferences bientot disponible"
+         title="Centre de préférences bientôt disponible"
         >
          Voir la page publique
          <ExternalLink className="w-3.5 h-3.5" />
@@ -211,7 +211,7 @@ export default function SubscriptionsPage() {
       className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
      >
       <Plus className="w-4 h-4" />
-      Creer type
+      Créer type
      </button>
     </div>
 
@@ -306,7 +306,7 @@ export default function SubscriptionsPage() {
       </h2>
       <span
        className="inline-flex items-center gap-1 text-sm text-[#9BA0A6] dark:text-[#6E7681] cursor-not-allowed"
-       title="Centre de preferences bientot disponible"
+       title="Centre de préférences bientôt disponible"
       >
        Ouvrir
        <ExternalLink className="w-3.5 h-3.5" />
@@ -315,7 +315,7 @@ export default function SubscriptionsPage() {
 
      <div className="bg-[#F5F6F8] dark:bg-[#0D1117] rounded-[10px] p-6 border border-[#E2E4E6] dark:border-[#30363D]">
       <h3 className="text-base font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
-       Gerez vos preferences email
+       Gérez vos préférences email
       </h3>
       <div className="space-y-3">
        {subscriptionTypes.map((type) => (

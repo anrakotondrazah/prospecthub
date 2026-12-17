@@ -226,11 +226,11 @@ export default async function LeadDetailPage({ params }: LeadPageProps) {
         <p className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{lead.company_siret || '-'}</p>
        </div>
        <div>
-        <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">Cree le</p>
+        <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">Créé le</p>
         <p className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">{createdDate}</p>
        </div>
        <div>
-        <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">Derniere mise a jour</p>
+        <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E]">Dernière mise à jour</p>
         <p className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
          {new Date(lead.updated_at).toLocaleDateString('fr-FR', {
           day: 'numeric',

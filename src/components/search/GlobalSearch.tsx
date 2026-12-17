@@ -81,6 +81,7 @@ export function GlobalSearch({ organizationId }: GlobalSearchProps) {
      .from('deals')
      .select('id, name, value')
      .eq('organization_id', organizationId)
+     .is('deleted_at', null)
      .ilike('name', `%${searchQuery}%`)
      .limit(5),
    ])

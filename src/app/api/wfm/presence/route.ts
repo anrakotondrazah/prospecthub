@@ -291,7 +291,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: 'Statut mis a jour',
+      message: 'Statut mis à jour',
       presence: {
         ...newPresence,
         presence_history_id: newPresence.id, // Alias pour compatibilite

@@ -5,6 +5,7 @@ import { Upload, AlertCircle } from 'lucide-react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
 import { ColorPicker } from '@/components/ui/ColorPicker'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 // TODO: Prefixer avec userId pour isolation multi-utilisateur: `prospecthub_${userId}_branding_settings`
 const STORAGE_KEY = 'prospecthub_branding_settings'
@@ -305,24 +306,14 @@ export default function BrandingPage() {
      </h2>
 
      <div className="max-w-md">
-      <label
-       htmlFor="font"
-       className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2"
-      >
+      <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
        Police principale
       </label>
-      <select
-       id="font"
+      <ModernSelect
        value={form.font}
-       onChange={(e) => setForm((prev) => ({ ...prev, font: e.target.value }))}
-       className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
-      >
-       {FONTS.map((f) => (
-        <option key={f.value} value={f.value}>
-         {f.label}
-        </option>
-       ))}
-      </select>
+       onChange={(value) => setForm((prev) => ({ ...prev, font: value }))}
+       options={FONTS}
+      />
      </div>
     </div>
 

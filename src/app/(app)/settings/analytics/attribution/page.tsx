@@ -3,6 +3,14 @@
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
+
+const attributionWindowOptions = [
+ { value: '7', label: '7 jours' },
+ { value: '30', label: '30 jours' },
+ { value: '60', label: '60 jours' },
+ { value: '90', label: '90 jours' },
+]
 
 interface AttributionModel {
  id: string
@@ -26,12 +34,12 @@ export default function AttributionPage() {
   {
    id: 'first-touch',
    name: 'Premier contact',
-   description: 'Attribue 100% du credit a la premiere interaction qui a genere le lead.',
+   description: 'Attribue 100% du crédit à la première interaction qui a généré le lead.',
   },
   {
    id: 'last-touch',
    name: 'Dernier contact',
-   description: 'Attribue 100% du credit a la derniere interaction avant la conversion.',
+   description: 'Attribue 100% du crédit à la dernière interaction avant la conversion.',
   },
   {
    id: 'linear',
@@ -95,17 +103,17 @@ export default function AttributionPage() {
  return (
   <div>
    <SettingsHeader
-    title="Modeles d'attribution"
-    description="Definissez comment le credit des conversions est attribue aux differents points de contact"
+    title="Modèles d'attribution"
+    description="Définissez comment le crédit des conversions est attribué aux différents points de contact"
     breadcrumbs={[{ label: 'Analytics', href: '/settings/analytics/dashboards' }]}
    />
 
    <div className="space-y-6">
-    {/* Modeles disponibles */}
+    {/* Modèles disponibles */}
     <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
      <div className="flex items-center justify-between mb-6">
       <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-       Modele d'attribution
+       Modèle d'attribution
       </h2>
       <SaveButton onClick={handleSave} disabled={isSaving}>
        {isSaving ? 'Enregistrement...' : 'Enregistrer'}
@@ -151,16 +159,14 @@ export default function AttributionPage() {
      <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-4">
       Periode pendant laquelle les interactions sont prises en compte pour l'attribution.
      </p>
-     <select
-      value={attributionWindow}
-      onChange={(e) => setAttributionWindow(e.target.value)}
-      className="w-full max-w-xs h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-     >
-      <option value="7">7 jours</option>
-      <option value="30">30 jours</option>
-      <option value="60">60 jours</option>
-      <option value="90">90 jours</option>
-     </select>
+     <div className="max-w-xs">
+      <ModernSelect
+       options={attributionWindowOptions}
+       value={attributionWindow}
+       onChange={(value) => setAttributionWindow(value)}
+       placeholder="Sélectionner une période"
+      />
+     </div>
     </div>
 
     {/* Preview impact */}

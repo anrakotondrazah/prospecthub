@@ -6,10 +6,10 @@ import { TaskDetailClient } from './TaskDetailClient'
 export const instant = false
 
 const TASK_TYPE_LABELS: Record<string, string> = {
- task: 'Tache',
+ task: 'Tâche',
  call: 'Appel',
  email: 'Email',
- meeting: 'Reunion',
+ meeting: 'Réunion',
  follow_up: 'Suivi',
  reminder: 'Rappel',
  other: 'Autre',
@@ -252,7 +252,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
 
       {/* Created At */}
       <div>
-       <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">Creee le</p>
+       <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">Créée le</p>
        <p className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
         {new Date(task.created_at).toLocaleDateString('fr-FR', {
          day: 'numeric',

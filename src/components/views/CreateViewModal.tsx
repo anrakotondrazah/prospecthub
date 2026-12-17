@@ -243,34 +243,21 @@ export function CreateViewModal({
        </label>
        <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-1">
         {availableColumns.map((col) => (
-         <label
+         <div
           key={col.key}
-          className={`flex items-center gap-2 px-3 py-2 rounded-[10px] cursor-pointer transition-all ${
+          className={`px-3 py-2 rounded-[10px] transition-all ${
            selectedColumns.includes(col.key)
             ? 'bg-[#7C3AED]/10 border border-[#7C3AED]/30'
-            : 'bg-[#F5F7F9] border border-transparent hover:bg-[#E8EAED]'
-          }`}
+            : 'bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent hover:bg-[#E8EAED] dark:hover:bg-[#30363D]'
+          } ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
          >
-          <input
-           type="checkbox"
+          <AnimatedCheckbox
+           id={`col-${col.key}`}
            checked={selectedColumns.includes(col.key)}
-           onChange={() => toggleColumn(col.key)}
-           disabled={isLoading}
-           className="sr-only"
+           onChange={() => !isLoading && toggleColumn(col.key)}
+           label={col.label}
           />
-          <div className={`w-4 h-4 rounded border transition-all flex items-center justify-center ${
-           selectedColumns.includes(col.key)
-            ? 'bg-[#7C3AED] border-[#7C3AED]'
-            : 'border-black/[0.2]'
-          }`}>
-           {selectedColumns.includes(col.key) && (
-            <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-             <polyline points="20 6 9 17 4 12" />
-            </svg>
-           )}
-          </div>
-          <span className="text-sm text-[#0D0F14] truncate">{col.label}</span>
-         </label>
+         </div>
         ))}
        </div>
        <p className="text-xs text-[#9BA0A6] mt-2">

@@ -344,7 +344,7 @@ export default function LandingPage() {
        </div>
        <div className="flex flex-col">
         <span className="text-sm font-semibold text-foreground">Support Francais</span>
-        <span className="text-xs text-muted-foreground">Reponse sous 24h</span>
+        <span className="text-xs text-muted-foreground">Réponse sous 24h</span>
        </div>
       </div>
      </div>
@@ -381,7 +381,7 @@ export default function LandingPage() {
        <div className="w-12 h-12 mb-4 mx-auto rounded-[10px] bg-[#FEF2F2] flex items-center justify-center">
         <PhoneOff className="w-6 h-6 text-red-600" />
        </div>
-       <h3 className="font-semibold text-foreground mb-2">Numeros qui ne repondent plus</h3>
+       <h3 className="font-semibold text-foreground mb-2">Numéros qui ne repondent plus</h3>
        <p className="text-sm text-muted-foreground mb-3">En France, 15% des entreprises changent de numero chaque annee. Chaque appel sans reponse, c est du temps commercial gaspille.</p>
        <span className="text-xs font-medium text-red-600 bg-red-50 px-2 py-1 rounded-full">1 appel sur 6 inutile</span>
       </div>

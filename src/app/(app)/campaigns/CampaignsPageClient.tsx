@@ -203,7 +203,7 @@ export function CampaignsPageClient({
        Module en cours de configuration
       </h2>
       <p className="text-[#4E525A] dark:text-[#8B949E] max-w-md mx-auto">
-       La table des campagnes n&apos;est pas encore creee. Executez les migrations de base de donnees pour activer ce module.
+       La table des campagnes n&apos;est pas encore créée. Exécutez les migrations de base de données pour activer ce module.
       </p>
      </div>
     </div>
@@ -333,11 +333,11 @@ export function CampaignsPageClient({
        <Mail className="w-8 h-8 text-[#9BA0A6] dark:text-[#8B949E]" />
       </div>
       <p className="text-[#0D0F14] dark:text-[#E6EDF3] font-medium mb-2">
-       {filter === 'all' && !searchQuery ? 'Aucune campagne creee' : 'Aucune campagne trouvee'}
+       {filter === 'all' && !searchQuery ? 'Aucune campagne créée' : 'Aucune campagne trouvée'}
       </p>
       <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-4">
        {filter === 'all' && !searchQuery
-        ? 'Creez votre premiere campagne marketing pour atteindre vos prospects'
+        ? 'Créez votre première campagne marketing pour atteindre vos prospects'
         : 'Modifiez votre recherche ou vos filtres'
        }
       </p>
@@ -350,7 +350,7 @@ export function CampaignsPageClient({
          <line x1="12" y1="5" x2="12" y2="19" />
          <line x1="5" y1="12" x2="19" y2="12" />
         </svg>
-        Creer une campagne
+        Créer une campagne
        </button>
       )}
      </div>
@@ -390,7 +390,7 @@ export function CampaignsPageClient({
 
        <div className="flex items-center justify-between pt-3 border-t border-[#E2E4E6] dark:border-[#30363D]">
         <span className="text-xs text-[#9BA0A6]">
-         Creee le {formatDate(campaign.created_at)}
+         Créée le {formatDate(campaign.created_at)}
         </span>
         {campaign.stats && (
          <div className="flex items-center gap-3 text-xs text-[#4E525A] dark:text-[#8B949E]">
@@ -488,7 +488,7 @@ export function CampaignsPageClient({
         disabled={!newCampaignName.trim()}
         className="flex-1 px-4 py-2.5 rounded-[10px] bg-[#7C3AED] text-white font-medium hover:bg-[#6D28D9] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
        >
-        Creer
+        Créer
        </button>
       </div>
      </div>

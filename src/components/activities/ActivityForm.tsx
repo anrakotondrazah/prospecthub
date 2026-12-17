@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import type { ActivityType } from '@/hooks/useActivities'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 interface ActivityFormProps {
  activityType: ActivityType
@@ -114,20 +115,16 @@ export function ActivityForm({
       <label htmlFor="activity-outcome" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
        Résultat de l'appel
       </label>
-      <select
-       id="activity-outcome"
+      <ModernSelect
        value={outcome}
-       onChange={(e) => setOutcome(e.target.value)}
-       className="w-full px-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+       onChange={setOutcome}
+       options={[
+        { value: '', label: 'Selectionnez un resultat' },
+        ...CALL_OUTCOMES.map((o) => ({ value: o.value, label: o.label })),
+       ]}
        disabled={isLoading}
-      >
-       <option value="">Sélectionnez un résultat</option>
-       {CALL_OUTCOMES.map((o) => (
-        <option key={o.value} value={o.value}>
-         {o.label}
-        </option>
-       ))}
-      </select>
+       ariaLabel="Resultat de l'appel"
+      />
      </div>
 
      {/* Duration */}

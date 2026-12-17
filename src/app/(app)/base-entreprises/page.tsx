@@ -224,6 +224,21 @@ export default function BaseEntreprisesPage() {
     </div>
    </div>
 
+   {/* Info banner - redirect to /companies for own companies */}
+   <div className="bg-[#E3F2FD] dark:bg-[#1565C0]/10 text-[#1565C0] p-4 rounded-[14px] mb-4 flex items-center justify-between">
+    <div className="flex items-center gap-3">
+     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="16" x2="12" y2="12" />
+      <line x1="12" y1="8" x2="12.01" y2="8" />
+     </svg>
+     <span className="text-sm">
+      Cette page affiche la marketplace d'entreprises enrichies. Pour voir vos propres entreprises (importees avec vos leads), consultez la page{' '}
+      <a href="/companies" className="font-semibold underline hover:no-underline">Entreprises</a>.
+     </span>
+    </div>
+   </div>
+
    {error && (
     <div className="bg-[#FDE8E5] dark:bg-[#B42318]/10 text-[#B42318] p-4 rounded-[14px] mb-4">
      {error}

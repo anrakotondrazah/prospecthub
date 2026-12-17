@@ -1,5 +1,6 @@
 'use client'
 
+import { ModernSelect } from '@/components/ui/modern-select'
 import type { TriggerType, TriggerConfig as TriggerConfigType } from '@/lib/automations/types'
 import { TRIGGER_DEFINITIONS, triggerRequiresConfig } from '@/lib/automations/triggers'
 
@@ -56,39 +57,39 @@ export function TriggerConfig({
        <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-2">
         Etape source
        </label>
-       <select
-        value={config.from_stage_id ?? ''}
-        onChange={(e) =>
-         handleChange('from_stage_id', e.target.value ? Number(e.target.value) : undefined)
+       <ModernSelect
+        value={String(config.from_stage_id ?? '')}
+        onChange={(val) =>
+         handleChange('from_stage_id', val ? Number(val) : undefined)
         }
-        className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-       >
-        <option value="">Toutes les etapes</option>
-        {pipelineStages.map((stage) => (
-         <option key={stage.id} value={stage.id}>
-          {stage.name}
-         </option>
-        ))}
-       </select>
+        options={[
+         { value: '', label: 'Toutes les etapes' },
+         ...pipelineStages.map((stage) => ({
+          value: String(stage.id),
+          label: stage.name,
+         })),
+        ]}
+        placeholder="Toutes les etapes"
+       />
       </div>
       <div>
        <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-2">
         Etape cible *
        </label>
-       <select
-        value={config.to_stage_id ?? ''}
-        onChange={(e) =>
-         handleChange('to_stage_id', e.target.value ? Number(e.target.value) : undefined)
+       <ModernSelect
+        value={String(config.to_stage_id ?? '')}
+        onChange={(val) =>
+         handleChange('to_stage_id', val ? Number(val) : undefined)
         }
-        className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-       >
-        <option value="">Selectionnez une etape</option>
-        {pipelineStages.map((stage) => (
-         <option key={stage.id} value={stage.id}>
-          {stage.name}
-         </option>
-        ))}
-       </select>
+        options={[
+         { value: '', label: 'Selectionnez une etape' },
+         ...pipelineStages.map((stage) => ({
+          value: String(stage.id),
+          label: stage.name,
+         })),
+        ]}
+        placeholder="Selectionnez une etape"
+       />
       </div>
      </>
     )}
@@ -127,20 +128,20 @@ export function TriggerConfig({
       <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-2">
        Formulaire *
       </label>
-      <select
-       value={config.form_id ?? ''}
-       onChange={(e) =>
-        handleChange('form_id', e.target.value ? Number(e.target.value) : undefined)
+      <ModernSelect
+       value={String(config.form_id ?? '')}
+       onChange={(val) =>
+        handleChange('form_id', val ? Number(val) : undefined)
        }
-       className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-      >
-       <option value="">Selectionnez un formulaire</option>
-       {forms.map((form) => (
-        <option key={form.id} value={form.id}>
-         {form.name}
-        </option>
-       ))}
-      </select>
+       options={[
+        { value: '', label: 'Selectionnez un formulaire' },
+        ...forms.map((form) => ({
+         value: String(form.id),
+         label: form.name,
+        })),
+       ]}
+       placeholder="Selectionnez un formulaire"
+      />
      </div>
     )}
 
@@ -150,26 +151,23 @@ export function TriggerConfig({
       <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-2">
        Champ modifie *
       </label>
-      <select
+      <ModernSelect
        value={config.field_changed ?? ''}
-       onChange={(e) => handleChange('field_changed', e.target.value || undefined)}
-       className="w-full px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-      >
-       <option value="">Tous les champs</option>
-       {availableFields.length > 0 ? (
-        availableFields.map((field) => (
-         <option key={field.value} value={field.value}>
-          {field.label}
-         </option>
-        ))
-       ) : (
-        definition.availableFields.map((field) => (
-         <option key={field} value={field}>
-          {field}
-         </option>
-        ))
-       )}
-      </select>
+       onChange={(val) => handleChange('field_changed', val || undefined)}
+       options={[
+        { value: '', label: 'Tous les champs' },
+        ...(availableFields.length > 0
+         ? availableFields.map((field) => ({
+           value: field.value,
+           label: field.label,
+          }))
+         : definition.availableFields.map((field) => ({
+           value: field,
+           label: field,
+          }))),
+       ]}
+       placeholder="Tous les champs"
+      />
       <p className="mt-2 text-xs text-[#9BA0A6] dark:text-[#8B949E]">
        L&apos;automatisation ne se declenchera que si ce champ est modifie.
       </p>

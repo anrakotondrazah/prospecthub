@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { useRouter } from 'next/navigation'
 
 interface Member {
  id: string
@@ -43,6 +44,7 @@ export function TicketControls({
  currentPriority,
  currentAssigneeId,
 }: TicketControlsProps) {
+ const router = useRouter()
  const [status, setStatus] = useState<TicketStatus>(currentStatus as TicketStatus)
  const [priority, setPriority] = useState<TicketPriority>(currentPriority as TicketPriority)
  const [assigneeId, setAssigneeId] = useState<string | null>(currentAssigneeId)
@@ -106,6 +108,7 @@ export function TicketControls({
      setMembers(data.members.filter((m: Member) => m.is_active !== false))
     }
    } catch (error: unknown) {
+    console.error('Failed to fetch members:', error)
    } finally {
     setLoadingMembers(false)
    }
@@ -170,6 +173,7 @@ export function TicketControls({
    lastObservedStatus.current = newStatus
    setStatus(newStatus)
    showToast('success', 'Statut mis à jour')
+   router.refresh()
   }
   setSavingStatus(false)
  }
@@ -189,6 +193,7 @@ export function TicketControls({
    lastObservedPriority.current = newPriority
    setPriority(newPriority)
    showToast('success', 'Priorité mise à jour')
+   router.refresh()
   }
   setSavingPriority(false)
  }
@@ -208,6 +213,7 @@ export function TicketControls({
    lastObservedAssignee.current = newAssigneeId
    setAssigneeId(newAssigneeId)
    showToast('success', 'Assignation mise à jour')
+   router.refresh()
   }
   setSavingAssignee(false)
  }
@@ -358,7 +364,7 @@ export function TicketControls({
         {currentAssignee.first_name} {currentAssignee.last_name}
        </>
       ) : (
-       <span className="text-[#9BA0A6]">Non assigné</span>
+       <span className="text-[#9BA0A6] dark:text-[#8B949E]">Non assigné</span>
       )}
      </span>
      {savingAssignee ? (
@@ -383,7 +389,7 @@ export function TicketControls({
          : 'hover:bg-[#F5F7F9] dark:hover:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3]'
        }`}
       >
-       <span className="text-[#9BA0A6]">Non assigné</span>
+       <span className="text-[#9BA0A6] dark:text-[#8B949E]">Non assigné</span>
        {assigneeId === null && (
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
          <polyline points="20 6 9 17 4 12" />

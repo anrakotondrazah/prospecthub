@@ -143,7 +143,7 @@ export function SequenceCard({
      <p className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
       {replyRate}%
      </p>
-     <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] uppercase">Reponse</p>
+     <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] uppercase">Réponse</p>
     </div>
    </div>
 

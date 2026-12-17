@@ -89,6 +89,7 @@ export function CreateListModal({ isOpen, onClose, onListCreated, organizationId
 
    // Call parent callback
    onListCreated(data)
+   onClose()
   } catch (err: unknown) {
    const message = err instanceof Error ? err.message : 'Erreur lors de la création de la liste'
    setError(message)

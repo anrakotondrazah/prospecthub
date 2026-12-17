@@ -199,7 +199,7 @@ export default function SignaturesPage() {
   <div>
    <SettingsHeader
     title="Signatures"
-    description="Gerez vos signatures email pour personnaliser vos communications"
+    description="Gérez vos signatures email pour personnaliser vos communications"
     breadcrumbs={[{ label: 'Communications', href: '/settings/communications' }]}
    />
 
@@ -226,7 +226,7 @@ export default function SignaturesPage() {
       className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
      >
       <Plus className="w-4 h-4" />
-      Creer signature
+      Créer signature
      </button>
     </div>
 
@@ -240,14 +240,14 @@ export default function SignaturesPage() {
        Aucune signature
       </h3>
       <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-4">
-       Creez votre premiere signature email
+       Créez votre première signature email
       </p>
       <button
        onClick={handleCreateNew}
        className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
       >
        <Plus className="w-4 h-4" />
-       Creer signature
+       Créer signature
       </button>
      </div>
     ) : (
@@ -293,7 +293,7 @@ export default function SignaturesPage() {
            <button
             onClick={() => handleSetDefault(signature.id)}
             className="h-9 px-3 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] hover:bg-[#F5F6F8] dark:hover:bg-[#0D1117] transition-colors"
-            title="Definir par defaut"
+            title="Définir par défaut"
            >
             <Star className="w-4 h-4" />
            </button>
@@ -448,13 +448,13 @@ export default function SignaturesPage() {
          onChange={(checked) =>
           setNewSignature((prev) => ({ ...prev, isDefault: checked }))
          }
-         aria-label="Definir comme signature par defaut"
+         aria-label="Définir comme signature par défaut"
         />
         <label
          htmlFor="isDefault"
          className="text-sm text-[#0D0F14] dark:text-[#E6EDF3] cursor-pointer"
         >
-         Definir comme signature par defaut
+         Définir comme signature par défaut
         </label>
        </div>
 

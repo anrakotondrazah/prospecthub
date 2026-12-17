@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { FillButton } from '@/components/ui/buttons'
+import { ModernStepper } from '@/components/ui/modern-stepper'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 type CreatedProduct = {
  id: number
@@ -114,6 +116,7 @@ export function CreateProductModal({
    setIsRecurring(false)
 
    onProductCreated(data)
+   onClose()
   } catch (err: unknown) {
    const errorMessage = err instanceof Error ? err.message : 'Erreur lors de la creation du produit'
    setError(errorMessage)
@@ -234,36 +237,27 @@ export function CreateProductModal({
        <label htmlFor="product-price" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Prix unitaire HT <span className="text-[#B42318]">*</span>
        </label>
-       <div className="relative">
-        <input
-         id="product-price"
-         type="number"
-         value={unitPrice}
-         onChange={(e) => setUnitPrice(e.target.value)}
-         placeholder="0.00"
-         min="0"
-         step="0.01"
-         className="w-full px-4 py-2.5 pr-12 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+       <div className="flex items-center gap-2">
+        <ModernStepper
+         value={parseFloat(unitPrice) || 0}
+         onChange={(v) => setUnitPrice(v.toString())}
+         min={0}
+         step={0.01}
          disabled={isLoading}
+         className="flex-1"
+         ariaLabel="Prix unitaire HT"
         />
-        <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-[#9BA0A6] dark:text-[#8B949E]">EUR</span>
+        <span className="text-sm text-[#9BA0A6] dark:text-[#8B949E] font-medium">EUR</span>
        </div>
       </div>
       <div>
-       <label htmlFor="product-unit" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-        Unite
-       </label>
-       <select
-        id="product-unit"
+       <ModernSelect
         value={unit}
-        onChange={(e) => setUnit(e.target.value)}
-        className="w-full px-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+        onChange={setUnit}
+        options={UNITS.map((u) => ({ value: u.value, label: u.label }))}
+        label="Unité"
         disabled={isLoading}
-       >
-        {UNITS.map((u) => (
-         <option key={u.value} value={u.value}>{u.label}</option>
-        ))}
-       </select>
+       />
       </div>
      </div>
 

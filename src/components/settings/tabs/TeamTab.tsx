@@ -94,13 +94,13 @@ export function TeamTab({ members, teams, isOwner, isLoading }: TeamTabProps) {
    {/* Teams */}
    <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-4 lg:p-6 transition-colors duration-200">
     <div className="flex items-center justify-between mb-4">
-     <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">Equipes ({teams.length})</h2>
+     <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">Équipes ({teams.length})</h2>
      <button
       className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-not-allowed"
       disabled
       title="Bientôt disponible"
      >
-      Creer une equipe
+      Créer une equipe
      </button>
     </div>
     {teams.length === 0 ? (
@@ -111,7 +111,7 @@ export function TeamTab({ members, teams, isOwner, isLoading }: TeamTabProps) {
        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
       </svg>
-      <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E]">Aucune equipe creee.</p>
+      <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E]">Aucune équipe créée.</p>
       <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] mt-1">Les equipes permettent d'organiser vos membres.</p>
      </div>
     ) : (

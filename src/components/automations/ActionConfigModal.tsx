@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect } from 'react'
 import { X, Plus, Trash2 } from 'lucide-react'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 import type { ActionData, ActionType, ActionConfig } from '@/lib/automations/types'
 import { ACTION_DEFINITIONS, getAvailableActions, validateActionConfig } from '@/lib/automations/actions'
 
@@ -236,23 +237,23 @@ export function ActionConfigModal({
          <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
           Template email *
          </label>
-         <select
-          value={currentAction.action_config.template_id ?? ''}
-          onChange={(e) =>
+         <ModernSelect
+          value={String(currentAction.action_config.template_id ?? '')}
+          onChange={(val) =>
            handleConfigChange(
             'template_id',
-            e.target.value ? Number(e.target.value) : undefined
+            val ? Number(val) : undefined
            )
           }
-          className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-         >
-          <option value="">Selectionnez un template</option>
-          {emailTemplates.map((template) => (
-           <option key={template.id} value={template.id}>
-            {template.name}
-           </option>
-          ))}
-         </select>
+          options={[
+           { value: '', label: 'Selectionnez un template' },
+           ...emailTemplates.map((template) => ({
+            value: String(template.id),
+            label: template.name,
+           })),
+          ]}
+          placeholder="Selectionnez un template"
+         />
         </div>
        </div>
       )}
@@ -276,36 +277,36 @@ export function ActionConfigModal({
           <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
            Type
           </label>
-          <select
+          <ModernSelect
            value={currentAction.action_config.task_type ?? 'call'}
-           onChange={(e) => handleConfigChange('task_type', e.target.value)}
-           className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-          >
-           <option value="call">Appel</option>
-           <option value="email">Email</option>
-           <option value="meeting">Reunion</option>
-           <option value="other">Autre</option>
-          </select>
+           onChange={(val) => handleConfigChange('task_type', val)}
+           options={[
+            { value: 'call', label: 'Appel' },
+            { value: 'email', label: 'Email' },
+            { value: 'meeting', label: 'Réunion' },
+            { value: 'other', label: 'Autre' },
+           ]}
+          />
          </div>
          <div>
           <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-           Priorite
+           Priorité
           </label>
-          <select
+          <ModernSelect
            value={currentAction.action_config.task_priority ?? 'medium'}
-           onChange={(e) => handleConfigChange('task_priority', e.target.value)}
-           className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-          >
-           <option value="low">Basse</option>
-           <option value="medium">Moyenne</option>
-           <option value="high">Haute</option>
-           <option value="urgent">Urgente</option>
-          </select>
+           onChange={(val) => handleConfigChange('task_priority', val)}
+           options={[
+            { value: 'low', label: 'Basse' },
+            { value: 'medium', label: 'Moyenne' },
+            { value: 'high', label: 'Haute' },
+            { value: 'urgent', label: 'Urgente' },
+           ]}
+          />
          </div>
         </div>
         <div>
          <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-          Echeance (jours)
+          Échéance (jours)
          </label>
          <input
           type="number"
@@ -324,20 +325,20 @@ export function ActionConfigModal({
           <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
            Assigner a
           </label>
-          <select
+          <ModernSelect
            value={currentAction.action_config.assigned_to ?? ''}
-           onChange={(e) =>
-            handleConfigChange('assigned_to', e.target.value || undefined)
+           onChange={(val) =>
+            handleConfigChange('assigned_to', val || undefined)
            }
-           className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-          >
-           <option value="">Proprietaire de l&apos;entite</option>
-           {users.map((user) => (
-            <option key={user.id} value={user.id}>
-             {user.name}
-            </option>
-           ))}
-          </select>
+           options={[
+            { value: '', label: 'Proprietaire de l\'entite' },
+            ...users.map((user) => ({
+             value: user.id,
+             label: user.name,
+            })),
+           ]}
+           placeholder="Proprietaire de l'entite"
+          />
          </div>
         )}
        </div>
@@ -403,23 +404,23 @@ export function ActionConfigModal({
         <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
          Sequence *
         </label>
-        <select
-         value={currentAction.action_config.sequence_id ?? ''}
-         onChange={(e) =>
+        <ModernSelect
+         value={String(currentAction.action_config.sequence_id ?? '')}
+         onChange={(val) =>
           handleConfigChange(
            'sequence_id',
-           e.target.value ? Number(e.target.value) : undefined
+           val ? Number(val) : undefined
           )
          }
-         className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-        >
-         <option value="">Selectionnez une sequence</option>
-         {sequences.map((seq) => (
-          <option key={seq.id} value={seq.id}>
-           {seq.name}
-          </option>
-         ))}
-        </select>
+         options={[
+          { value: '', label: 'Selectionnez une sequence' },
+          ...sequences.map((seq) => ({
+           value: String(seq.id),
+           label: seq.name,
+          })),
+         ]}
+         placeholder="Selectionnez une sequence"
+        />
        </div>
       )}
 
@@ -478,14 +479,15 @@ export function ActionConfigModal({
          <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
           Template de signature *
          </label>
-         <select
+         <ModernSelect
           value={currentAction.action_config.signature_template_id ?? ''}
-          onChange={(e) => handleConfigChange('signature_template_id', e.target.value || undefined)}
-          className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-         >
-          <option value="">Selectionnez un template</option>
-          <option value="default">Template par defaut</option>
-         </select>
+          onChange={(val) => handleConfigChange('signature_template_id', val || undefined)}
+          options={[
+           { value: '', label: 'Selectionnez un template' },
+           { value: 'default', label: 'Template par defaut' },
+          ]}
+          placeholder="Selectionnez un template"
+         />
          <p className="mt-1 text-xs text-[#9BA0A6]">
           Configurez vos templates dans Paramètres &gt; Integrations &gt; OpenSign
          </p>
@@ -494,14 +496,14 @@ export function ActionConfigModal({
          <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
           Email du signataire *
          </label>
-         <select
+         <ModernSelect
           value={currentAction.action_config.signer_field ?? 'lead_email'}
-          onChange={(e) => handleConfigChange('signer_field', e.target.value as 'lead_email' | 'contact_email')}
-          className="w-full px-4 py-3 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
-         >
-          <option value="lead_email">Email du lead</option>
-          <option value="contact_email">Email du contact</option>
-         </select>
+          onChange={(val) => handleConfigChange('signer_field', val as 'lead_email' | 'contact_email')}
+          options={[
+           { value: 'lead_email', label: 'Email du lead' },
+           { value: 'contact_email', label: 'Email du contact' },
+          ]}
+         />
         </div>
         <div>
          <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">

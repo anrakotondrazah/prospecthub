@@ -432,7 +432,7 @@ function AddLeadsModal({ isOpen, onClose, onAddLeads, availableLeads }: {
  return (
   <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
    <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
-   <div className="relative bg-card rounded-[20px] shadow-2xl max-w-2xl w-full max-h-[80vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
+   <div className="relative bg-card rounded-[14px] shadow-2xl max-w-2xl w-full max-h-[80vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
     <div className="flex items-center justify-between p-6 border-b border-border">
      <div>
       <h2 className="text-xl font-semibold text-foreground">Ajouter des leads</h2>

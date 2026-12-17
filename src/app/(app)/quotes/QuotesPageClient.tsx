@@ -249,7 +249,7 @@ export function QuotesPageClient({
       <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-6 max-w-md mx-auto">
        {searchQuery || statusFilter !== 'all'
         ? 'Essayez avec d\'autres criteres de recherche'
-        : 'Creez votre premier devis pour commencer'}
+        : 'Créez votre premier devis pour commencer'}
       </p>
       {!searchQuery && statusFilter === 'all' && (
        <FillButton onClick={() => setIsCreateModalOpen(true)}>

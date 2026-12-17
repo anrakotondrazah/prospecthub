@@ -227,7 +227,7 @@ export default function ApiKeysPage() {
    <>
     <SettingsHeader
      title="API & Webhooks"
-     description="Gerez vos cles API et configurez des webhooks"
+     description="Gérez vos clés API et configurez des webhooks"
      breadcrumbs={[{ label: 'Integrations', href: '/settings/integrations' }]}
      helpLink={{
       label: 'Documentation API',
@@ -249,7 +249,7 @@ export default function ApiKeysPage() {
   <div>
    <SettingsHeader
     title="API & Webhooks"
-    description="Gerez vos cles API et configurez des webhooks"
+    description="Gérez vos clés API et configurez des webhooks"
     breadcrumbs={[{ label: 'Integrations', href: '/settings/integrations' }]}
     helpLink={{
      label: 'Documentation API',
@@ -289,7 +289,7 @@ export default function ApiKeysPage() {
        className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
       >
        <Plus className="w-4 h-4" aria-hidden="true" />
-       Generer une cle
+       Générér une cle
       </button>
      </div>
 
@@ -308,10 +308,10 @@ export default function ApiKeysPage() {
            Permissions
           </th>
           <th className="text-left py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
-           Derniere utilisation
+           Dernière utilisation
           </th>
           <th className="text-left py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
-           Creee le
+           Créée le
           </th>
           <th className="text-right py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
            Actions
@@ -385,7 +385,7 @@ export default function ApiKeysPage() {
       <div className="text-center py-8">
        <Key className="w-12 h-12 mx-auto text-[#9BA0A6] dark:text-[#6E7681] mb-3" aria-hidden="true" />
        <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-        Aucune cle API. Generez votre premiere cle pour commencer.
+        Aucune clé API. Générez votre première clé pour commencer.
        </p>
       </div>
      )}
@@ -424,7 +424,7 @@ export default function ApiKeysPage() {
            Statut
           </th>
           <th className="text-left py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
-           Derniere execution
+           Dernière exécution
           </th>
           <th className="text-right py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
            Actions

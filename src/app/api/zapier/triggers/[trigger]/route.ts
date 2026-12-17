@@ -132,6 +132,9 @@ export async function GET(
         break
       }
 
+      // Note: Seules les affaires actives (non supprimees) declenchent des evenements.
+      // Si une affaire est supprimee avant la lecture Zapier, l'evenement ne sera pas livre.
+      // Ce comportement est intentionnel pour eviter de traiter des donnees obsoletes.
       case 'new_deal': {
         let query = supabase
           .from('deals')
@@ -139,6 +142,7 @@ export async function GET(
             'id, name, value, currency, probability, stage_id, lead_id, created_at'
           )
           .eq('organization_id', organizationId)
+          .is('deleted_at', null)
           .order('created_at', { ascending: false })
           .limit(limit)
 
@@ -165,6 +169,7 @@ export async function GET(
           )
           .eq('organization_id', organizationId)
           .eq('closed_won', true)
+          .is('deleted_at', null)
           .order('actual_close_date', { ascending: false })
           .limit(limit)
 
@@ -191,6 +196,7 @@ export async function GET(
           )
           .eq('organization_id', organizationId)
           .eq('closed_won', false)
+          .is('deleted_at', null)
           .not('actual_close_date', 'is', null)
           .order('actual_close_date', { ascending: false })
           .limit(limit)

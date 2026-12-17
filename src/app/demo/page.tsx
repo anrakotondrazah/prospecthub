@@ -153,7 +153,7 @@ export default function DemoPage() {
       <button
        className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#17191F] rounded-[10px] opacity-60 cursor-not-allowed"
        disabled
-       title="Creez un compte pour ajouter des leads"
+       title="Créez un compte pour ajouter des leads"
       >
        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <line x1="12" y1="5" x2="12" y2="19" />

@@ -18,7 +18,7 @@ interface ActivitiesOverviewChartProps {
 
 export function ActivitiesOverviewChart({
  data,
- title = 'Activites par type',
+ title = 'Activités par type',
 }: ActivitiesOverviewChartProps) {
  const isEmpty = data.length === 0 || data.every((d) => d.count === 0)
  const total = data.reduce((sum, d) => sum + d.count, 0)

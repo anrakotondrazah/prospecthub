@@ -1,15 +1,27 @@
 'use client'
 
 import { useState } from 'react'
-import { createClient } from '@/lib/supabase/client'
 import { FillButton } from '@/components/ui/buttons'
 import type { PipelineStage } from '@/components/deals/KanbanColumn'
 import { IOSDatePicker } from '@/components/ui/ios-date-picker'
+import { ModernSelect } from '@/components/ui/modern-select'
+
+interface Deal {
+ id: number
+ uuid: string
+ name: string
+ value: number
+ currency: string
+ stage_id: number
+ priority: 'low' | 'medium' | 'high' | 'urgent'
+ expected_close_date: string | null
+ company_id: number | null
+}
 
 type CreateDealModalProps = {
  isOpen: boolean
  onClose: () => void
- onDealCreated: (deal: any) => void
+ onDealCreated: (deal: Deal) => void
  organizationId: number
  userId: string
  stages: PipelineStage[]
@@ -49,12 +61,10 @@ export function CreateDealModal({
   setError(null)
 
   try {
-   const supabase = createClient()
-
-   const { data, error: insertError } = await supabase
-    .from('deals')
-    .insert({
-     organization_id: organizationId,
+   const response = await fetch('/api/deals', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
      name: name.trim(),
      value: parseFloat(value),
      currency: 'EUR',
@@ -62,15 +72,19 @@ export function CreateDealModal({
      priority,
      expected_close_date: expectedCloseDate || null,
      notes: notes.trim() || null,
-     created_by: userId,
-     owner_id: userId,
-    })
-    .select('id, uuid, name, value, currency, stage_id, priority, expected_close_date')
-    .single()
+    }),
+   })
 
-   if (insertError) throw insertError
+   const result = await response.json()
+
+   if (!response.ok || !result.success) {
+    throw new Error(result.message || 'Erreur lors de la création')
+   }
+
+   const data = result.deal
 
    // Reset form
+   setError(null)
    setName('')
    setValue('')
    setPriority('medium')
@@ -90,7 +104,7 @@ export function CreateDealModal({
 
  if (!isOpen) return null
 
- const priorityOptions = [
+ const priorityOptions: { value: 'low' | 'medium' | 'high' | 'urgent'; label: string; color: string }[] = [
   { value: 'low', label: 'Faible', color: 'bg-[#F5F7F9] text-[#9BA0A6]' },
   { value: 'medium', label: 'Moyenne', color: 'bg-[#FFF9E6] text-[#F59E0B]' },
   { value: 'high', label: 'Haute', color: 'bg-[#FFF3E0] text-[#E65100]' },
@@ -141,7 +155,7 @@ export function CreateDealModal({
      {/* Name */}
      <div>
       <label htmlFor="deal-name" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-       Nom de l'affaire <span className="text-[#B42318]">*</span>
+       Nom de l&apos;affaire <span className="text-[#B42318]">*</span>
       </label>
       <input
        id="deal-name"
@@ -175,22 +189,16 @@ export function CreateDealModal({
 
      {/* Stage */}
      <div>
-      <label htmlFor="deal-stage" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-       Étape du pipeline
-      </label>
-      <select
-       id="deal-stage"
-       value={stageId}
-       onChange={(e) => setStageId(parseInt(e.target.value))}
-       className="w-full px-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+      <ModernSelect
+       label="Etape du pipeline"
+       value={stageId.toString()}
+       onChange={(val) => setStageId(parseInt(val))}
+       options={stages.filter(s => !s.is_lost && !s.is_won).map((stage) => ({
+        value: stage.id.toString(),
+        label: `${stage.name} (${stage.probability}%)`,
+       }))}
        disabled={isLoading}
-      >
-       {stages.filter(s => !s.is_lost && !s.is_won).map((stage) => (
-        <option key={stage.id} value={stage.id}>
-         {stage.name} ({stage.probability}%)
-        </option>
-       ))}
-      </select>
+      />
      </div>
 
      {/* Priority */}
@@ -203,7 +211,7 @@ export function CreateDealModal({
         <button
          key={option.value}
          type="button"
-         onClick={() => setPriority(option.value as any)}
+         onClick={() => setPriority(option.value)}
          disabled={isLoading}
          className={`px-4 py-2.5 rounded-[10px] text-sm font-medium transition-all duration-200 ${
           priority === option.value

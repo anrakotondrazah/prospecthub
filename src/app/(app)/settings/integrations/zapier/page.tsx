@@ -197,7 +197,7 @@ export default function ZapierIntegrationPage() {
        Pour configurer l'integration Zapier:
       </p>
       <ol className="list-decimal list-inside space-y-1 ml-2">
-       <li>Generez une cle API ci-dessous</li>
+       <li>Généréz une cle API ci-dessous</li>
        <li>Sauvegardez la configuration</li>
        <li>
         Creez un Zap sur{' '}
@@ -259,7 +259,7 @@ export default function ZapierIntegrationPage() {
         className="text-xs font-medium text-[#7C3AED] dark:text-[#58A6FF] hover:underline inline-flex items-center gap-1 disabled:opacity-50"
        >
         <RefreshCw className={`w-3 h-3 ${isGenerating ? 'animate-spin' : ''}`} />
-        Generer nouvelle cle
+        Générér nouvelle cle
        </button>
       </div>
       <div className="relative">
@@ -270,7 +270,7 @@ export default function ZapierIntegrationPage() {
         placeholder={
          hasApiKey
           ? '••••••••••••••••••••••••••••••••'
-          : 'Generez une cle API'
+          : 'Généréz une cle API'
         }
         className="w-full h-10 px-3 pr-20 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-[#F5F7F9] dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#6E7681] cursor-not-allowed"
        />

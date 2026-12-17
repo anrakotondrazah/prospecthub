@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 
 export default function PaymentPage() {
  const [isSaving, setIsSaving] = useState(false)
@@ -35,7 +36,7 @@ export default function PaymentPage() {
   <div>
    <SettingsHeader
     title="Moyens de paiement"
-    description="Gerez vos informations de paiement et de facturation"
+    description="Gérez vos informations de paiement et de facturation"
     breadcrumbs={[{ label: 'Facturation', href: '/settings/billing/subscription' }]}
    />
 
@@ -137,26 +138,25 @@ export default function PaymentPage() {
       </div>
 
       <div>
-       <label htmlFor="country" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+       <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Pays
        </label>
-       <select
-        id="country"
+       <ModernSelect
         value={billingAddress.country}
-        onChange={(e) => setBillingAddress(prev => ({ ...prev, country: e.target.value }))}
-        className="w-full h-10 px-3 border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-       >
-        <option value="France">France</option>
-        <option value="Belgique">Belgique</option>
-        <option value="Suisse">Suisse</option>
-        <option value="Luxembourg">Luxembourg</option>
-        <option value="Canada">Canada</option>
-       </select>
+        onChange={(value) => setBillingAddress(prev => ({ ...prev, country: value }))}
+        options={[
+         { value: 'France', label: 'France' },
+         { value: 'Belgique', label: 'Belgique' },
+         { value: 'Suisse', label: 'Suisse' },
+         { value: 'Luxembourg', label: 'Luxembourg' },
+         { value: 'Canada', label: 'Canada' },
+        ]}
+       />
       </div>
 
       <div>
        <label htmlFor="vatNumber" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-        Numero de TVA
+        Numéro de TVA
        </label>
        <input
         id="vatNumber"

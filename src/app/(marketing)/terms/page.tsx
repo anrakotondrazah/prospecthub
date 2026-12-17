@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 export const metadata = {
- title: 'Conditions Generales d\'Utilisation | urcrm',
+ title: 'Conditions Générales d\'Utilisation | urcrm',
  description: 'Conditions generales d\'utilisation de la plateforme urcrm.',
 }
 
@@ -12,7 +12,7 @@ export default function TermsPage() {
    <section className="pt-20 pb-16 px-6">
     <div className="max-w-4xl mx-auto text-center">
      <h1 className="text-[48px] md:text-[56px] font-bold text-foreground leading-[1.1] tracking-[-0.02em] mb-6">
-      Conditions Generales d&apos;Utilisation
+      Conditions Générales d&apos;Utilisation
      </h1>
      <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
       Derniere mise a jour : 26 novembre 2026
@@ -27,7 +27,7 @@ export default function TermsPage() {
       <div className="rounded-[14px] border border-border bg-card/80 backdrop-blur-sm p-8">
        <h2 className="text-2xl font-semibold text-foreground mb-4">1. Objet</h2>
        <p className="text-muted-foreground leading-relaxed mb-4">
-        Les presentes Conditions Generales d&apos;Utilisation (CGU) regissent l&apos;acces et l&apos;utilisation de la plateforme urcrm, un service SaaS de gestion de la prospection commerciale.
+        Les presentes Conditions Générales d&apos;Utilisation (CGU) regissent l&apos;acces et l&apos;utilisation de la plateforme urcrm, un service SaaS de gestion de la prospection commerciale.
        </p>
        <p className="text-muted-foreground leading-relaxed">
         En accedant a urcrm, vous acceptez sans reserve les presentes CGU. Si vous n&apos;acceptez pas ces conditions, vous ne pouvez pas utiliser le service.

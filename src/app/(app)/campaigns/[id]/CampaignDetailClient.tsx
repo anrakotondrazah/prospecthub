@@ -285,7 +285,7 @@ export function CampaignDetailClient({
 
    {/* Header */}
    <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-6 mb-6">
-    <div className="flex items-start justify-between">
+    <div className="flex items-center justify-between gap-4">
      <div className="flex-1 min-w-0">
       {/* Name (editable) */}
       <div className="flex items-center gap-3 mb-3">
@@ -380,7 +380,7 @@ export function CampaignDetailClient({
 
      {/* Actions */}
      {canEdit && (
-      <div className="flex items-center gap-2 ml-4">
+      <div className="flex items-center gap-3 shrink-0">
        <FillButton onClick={handleSave} disabled={isSaving}>
         {isSaving ? (
          <>

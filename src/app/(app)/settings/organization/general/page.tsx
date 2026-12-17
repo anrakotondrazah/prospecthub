@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernSelect } from '@/components/ui/modern-select'
 import { AlertCircle } from 'lucide-react'
 
 // TODO: Prefixer avec userId pour isolation multi-utilisateur: `prospecthub_${userId}_organization_settings`
@@ -245,68 +246,38 @@ export default function GeneralPage() {
 
       {/* Industrie */}
       <div>
-       <label
-        htmlFor="industry"
-        className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2"
-       >
+       <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Industrie
        </label>
-       <select
-        id="industry"
+       <ModernSelect
         value={form.industry}
-        onChange={(e) => setForm((prev) => ({ ...prev, industry: e.target.value }))}
-        className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
-       >
-        {INDUSTRIES.map((ind) => (
-         <option key={ind.value} value={ind.value}>
-          {ind.label}
-         </option>
-        ))}
-       </select>
+        onChange={(value) => setForm((prev) => ({ ...prev, industry: value }))}
+        options={INDUSTRIES}
+       />
       </div>
 
       {/* Taille */}
       <div>
-       <label
-        htmlFor="size"
-        className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2"
-       >
-        Taille de l&apos;entreprise
+       <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+        Taille de l'entreprise
        </label>
-       <select
-        id="size"
+       <ModernSelect
         value={form.size}
-        onChange={(e) => setForm((prev) => ({ ...prev, size: e.target.value }))}
-        className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
-       >
-        {COMPANY_SIZES.map((s) => (
-         <option key={s.value} value={s.value}>
-          {s.label}
-         </option>
-        ))}
-       </select>
+        onChange={(value) => setForm((prev) => ({ ...prev, size: value }))}
+        options={COMPANY_SIZES}
+       />
       </div>
 
       {/* Annee fiscale */}
       <div>
-       <label
-        htmlFor="fiscalYearStart"
-        className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2"
-       >
+       <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Début année fiscale
        </label>
-       <select
-        id="fiscalYearStart"
+       <ModernSelect
         value={form.fiscalYearStart}
-        onChange={(e) => setForm((prev) => ({ ...prev, fiscalYearStart: e.target.value }))}
-        className="w-full h-10 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
-       >
-        {MONTHS.map((m) => (
-         <option key={m.value} value={m.value}>
-          {m.label}
-         </option>
-        ))}
-       </select>
+        onChange={(value) => setForm((prev) => ({ ...prev, fiscalYearStart: value }))}
+        options={MONTHS}
+       />
       </div>
 
       {/* Description */}

@@ -153,7 +153,15 @@ export async function PUT(
       )
     }
 
-    if (body.stage_id !== undefined && body.stage_id !== null) {
+    // stage_id: null n'est pas autorise (une affaire doit avoir une etape)
+    if (body.stage_id === null) {
+      return NextResponse.json(
+        { success: false, message: 'Une affaire doit avoir une étape de pipeline' },
+        { status: 400 }
+      )
+    }
+
+    if (body.stage_id !== undefined) {
       const { data: stage } = await supabase
         .from('pipeline_stages')
         .select('id')
@@ -212,15 +220,24 @@ export async function PUT(
     if (body.lead_id !== undefined) updateData.lead_id = body.lead_id
     if (body.notes !== undefined) updateData.notes = body.notes
 
+    // Ne modifier que les affaires actives (non supprimees)
     const { data: deal, error: updateError } = await supabase
       .from('deals')
       .update(updateData)
       .eq('uuid', id)
       .eq('organization_id', profile.organization_id)
+      .is('deleted_at', null)
       .select()
       .single()
 
     if (updateError) {
+      // PGRST116 = no rows returned (affaire supprimee ou inexistante)
+      if (updateError.code === 'PGRST116') {
+        return NextResponse.json(
+          { success: false, message: 'Affaire non trouvée ou déjà supprimée' },
+          { status: 404 }
+        )
+      }
       console.error('[API deals/[id] PUT] Erreur:', updateError.message)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la mise à jour' },
@@ -295,13 +312,24 @@ export async function DELETE(
       )
     }
 
-    const { error: deleteError } = await supabase
+    // Ne supprimer que les affaires actives (evite double suppression)
+    const { data: deleted, error: deleteError } = await supabase
       .from('deals')
       .update({ deleted_at: new Date().toISOString() })
       .eq('uuid', id)
       .eq('organization_id', profile.organization_id)
+      .is('deleted_at', null)
+      .select('id')
+      .single()
 
     if (deleteError) {
+      // PGRST116 = aucune ligne modifiee (deja supprimee ou inexistante)
+      if (deleteError.code === 'PGRST116') {
+        return NextResponse.json(
+          { success: false, message: 'Affaire déjà supprimée ou inexistante' },
+          { status: 404 }
+        )
+      }
       console.error('[API deals/[id] DELETE] Erreur:', deleteError.message)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression' },

@@ -45,7 +45,7 @@ const SUCCESS_CONFIG = {
   icon: (
    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-[#10B981]" aria-hidden="true">
     <circle cx="12" cy="12" r="10" fill="currentColor" fillOpacity="0.1"/>
-    <path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16l-6.5 5 2-7.5L2 9h7l3-7z" fill="currentColor"/>
+    <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679 5.164.754a.53.53 0 0 1 .294.904l-3.736 3.642.882 5.141a.53.53 0 0 1-.77.56L12 15.347l-4.619 2.428a.53.53 0 0 1-.77-.56l.882-5.141-3.736-3.642a.53.53 0 0 1 .294-.904l5.164-.754z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
    </svg>
   )
  },

@@ -210,7 +210,7 @@ export default function LoginMethodsPage() {
      </div>
     </div>
 
-    {/* Deconnexion inactivite */}
+    {/* Déconnexion inactivite */}
     <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
      <div className="flex items-center justify-between mb-6">
       <div className="flex items-center gap-3">
@@ -219,10 +219,10 @@ export default function LoginMethodsPage() {
        </div>
        <div>
         <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">
-         Deconnexion pour inactivite
+         Déconnexion pour inactivite
         </h2>
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-         Deconnexion automatique apres une periode d&apos;inactivite
+         Déconnexion automatique apres une periode d&apos;inactivite
         </p>
        </div>
       </div>

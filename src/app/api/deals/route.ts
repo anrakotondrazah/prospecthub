@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
+import { onDealCreated } from '@/lib/automations/trigger-hooks'
 
 interface DealInput {
   name: string
@@ -50,7 +51,6 @@ export async function GET() {
       .order('created_at', { ascending: false })
 
     if (fetchError) {
-      console.error('[API deals GET] Erreur:', fetchError.message)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la récupération des affaires' },
         { status: 500 }
@@ -61,8 +61,7 @@ export async function GET() {
       success: true,
       deals: deals || [],
     })
-  } catch (error: unknown) {
-    console.error('[API deals GET] Exception:', error)
+  } catch {
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -173,6 +172,26 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    // Si pas de stage_id fourni, chercher le premier stage de l'organisation
+    let finalStageId = body.stage_id
+    if (!finalStageId) {
+      const { data: defaultStage } = await supabase
+        .from('pipeline_stages')
+        .select('id')
+        .eq('organization_id', profile.organization_id)
+        .order('display_order', { ascending: true })
+        .limit(1)
+        .single()
+      finalStageId = defaultStage?.id ?? null
+    }
+
+    if (!finalStageId) {
+      return NextResponse.json(
+        { success: false, message: 'Aucun stage disponible pour cette organisation' },
+        { status: 400 }
+      )
+    }
+
     const { data: deal, error: insertError } = await supabase
       .from('deals')
       .insert({
@@ -182,7 +201,7 @@ export async function POST(request: NextRequest) {
         name: body.name.trim(),
         value: body.value ?? 0,
         currency: body.currency ?? 'EUR',
-        stage_id: body.stage_id ?? 1,
+        stage_id: finalStageId,
         priority: body.priority ?? 'medium',
         expected_close_date: body.expected_close_date ?? null,
         company_id: body.company_id ?? null,
@@ -193,20 +212,34 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('[API deals POST] Erreur insertion:', insertError.message)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la création de l\'affaire' },
         { status: 500 }
       )
     }
 
+    // Trigger automations for new deal (fire-and-forget, don't block response)
+    onDealCreated(supabase, {
+      id: deal.id,
+      organization_id: profile.organization_id,
+      name: deal.name,
+      value: deal.value,
+      currency: deal.currency,
+      stage_id: deal.stage_id,
+      priority: deal.priority,
+      owner_id: deal.owner_id,
+      company_id: deal.company_id,
+      lead_id: deal.lead_id,
+    }).catch(() => {
+      // Silently ignore automation errors to not affect deal creation
+    })
+
     return NextResponse.json({
       success: true,
       message: 'Affaire créée avec succès',
       deal,
     }, { status: 201 })
-  } catch (error: unknown) {
-    console.error('[API deals POST] Exception:', error)
+  } catch {
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

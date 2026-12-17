@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
+import { onDealStageChanged } from '@/lib/automations/trigger-hooks'
 
 interface DealUpdateInput {
   name?: string
@@ -67,8 +68,7 @@ export async function GET(
       success: true,
       deal,
     })
-  } catch (error: unknown) {
-    console.error('[API deals/[id] GET] Exception:', error)
+  } catch {
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -116,7 +116,7 @@ export async function PUT(
 
     const { data: existing, error: existError } = await supabase
       .from('deals')
-      .select('id')
+      .select('id, stage_id, name, value, currency, priority, owner_id, company_id, lead_id')
       .eq('uuid', id)
       .eq('organization_id', profile.organization_id)
       .is('deleted_at', null)
@@ -128,6 +128,8 @@ export async function PUT(
         { status: 404 }
       )
     }
+
+    const oldStageId = existing.stage_id
 
     const body: DealUpdateInput = await request.json()
 
@@ -238,11 +240,28 @@ export async function PUT(
           { status: 404 }
         )
       }
-      console.error('[API deals/[id] PUT] Erreur:', updateError.message)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la mise à jour' },
         { status: 500 }
       )
+    }
+
+    // Trigger automations if stage changed (fire-and-forget)
+    if (body.stage_id !== undefined && oldStageId !== body.stage_id) {
+      onDealStageChanged(supabase, {
+        id: deal.id,
+        organization_id: profile.organization_id,
+        name: deal.name,
+        value: deal.value,
+        currency: deal.currency,
+        stage_id: deal.stage_id,
+        priority: deal.priority,
+        owner_id: deal.owner_id,
+        company_id: deal.company_id,
+        lead_id: deal.lead_id,
+      }, oldStageId, body.stage_id).catch(() => {
+        // Silently ignore automation errors
+      })
     }
 
     return NextResponse.json({
@@ -250,8 +269,7 @@ export async function PUT(
       message: 'Affaire mise à jour avec succès',
       deal,
     })
-  } catch (error: unknown) {
-    console.error('[API deals/[id] PUT] Exception:', error)
+  } catch {
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }
@@ -330,7 +348,6 @@ export async function DELETE(
           { status: 404 }
         )
       }
-      console.error('[API deals/[id] DELETE] Erreur:', deleteError.message)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression' },
         { status: 500 }
@@ -341,8 +358,7 @@ export async function DELETE(
       success: true,
       message: 'Affaire supprimée avec succès',
     })
-  } catch (error: unknown) {
-    console.error('[API deals/[id] DELETE] Exception:', error)
+  } catch {
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
+import { onLeadCreated, onFormSubmitted } from '@/lib/automations/trigger-hooks'
 
 // GET - Fetch form config for public display (no auth required)
 export async function GET(
@@ -197,11 +198,24 @@ export async function POST(
         const { data: newLead, error: leadError } = await supabase
           .from('leads')
           .insert(leadData)
-          .select('id')
+          .select('*')
           .single()
 
         if (!leadError && newLead) {
           leadId = newLead.id
+
+          // Trigger lead_created automations (fire-and-forget)
+          onLeadCreated(supabase, {
+            id: newLead.id,
+            organization_id: form.organization_id,
+            first_name: newLead.first_name,
+            last_name: newLead.last_name,
+            email: newLead.email,
+            phone: newLead.phone,
+            company_name: newLead.company_name,
+            source: newLead.source,
+            status: newLead.status,
+          }).catch(() => {})
         }
       }
     }
@@ -227,6 +241,17 @@ export async function POST(
         { status: 500 }
       )
     }
+
+    // Trigger form_submitted automations (fire-and-forget)
+    onFormSubmitted(supabase, {
+      id: 0, // Submission ID not available in select
+      organization_id: form.organization_id,
+      form_id: form.id,
+      form_name: form.name,
+      submission_data: data as Record<string, unknown>,
+      source_url: source_url || undefined,
+      lead_id: leadId || undefined,
+    }).catch(() => {})
 
     return NextResponse.json({
       success: true,

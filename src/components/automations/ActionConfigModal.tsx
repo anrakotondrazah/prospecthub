@@ -648,7 +648,7 @@ export function ActionConfigModal({
       </button>
       <button
        type="submit"
-       className="relative h-[42px] px-6 border-none rounded-[15px] z-[1] font-bold text-[17px] shadow-md transition-all duration-[250ms] ease-out overflow-hidden bg-muted text-foreground before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[15px] before:z-[-1] before:shadow-md before:transition-all before:duration-[250ms] before:ease-out before:bg-foreground hover:before:w-full hover:text-background active:scale-95"
+       className="relative h-[42px] px-6 border-none rounded-[10px] z-[1] font-bold text-[17px] shadow-md transition-all duration-[250ms] ease-out overflow-hidden bg-muted text-foreground before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:z-[-1] before:shadow-md before:transition-all before:duration-[250ms] before:ease-out before:bg-foreground hover:before:w-full hover:text-background active:scale-95"
       >
        {isEditing ? 'Enregistrer' : 'Ajouter'}
       </button>

@@ -128,7 +128,7 @@ export default function PropertiesSettingsPage() {
 
     setProperties(grouped)
    } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : 'Erreur lors du chargement des proprietes'
+    const message = error instanceof Error ? error.message : 'Erreur lors du chargement des propriétés'
     setError(message)
    } finally {
     setIsLoading(false)

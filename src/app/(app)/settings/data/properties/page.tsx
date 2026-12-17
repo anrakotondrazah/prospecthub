@@ -178,7 +178,7 @@ export default function PropertiesOverviewPage() {
           </p>
           <div className="flex items-center gap-4 mt-3">
            <span className="text-sm text-[#0D0F14] dark:text-[#E6EDF3]">
-            <span className="font-semibold">{card.count}</span> proprietes
+            <span className="font-semibold">{card.count}</span> propriétés
            </span>
            <span className="text-sm text-[#7C3AED]">
             <span className="font-semibold">{card.customCount}</span> custom

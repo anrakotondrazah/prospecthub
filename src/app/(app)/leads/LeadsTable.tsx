@@ -125,8 +125,10 @@ function LeadDetailPanel({ lead, onClose }: { lead: Lead; onClose: () => void })
         </span>
         {lead.is_hot && (
          <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded bg-[#B42318]/10 dark:bg-[#B42318]/20 text-[#B42318] dark:text-[#F87171]">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+           <path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+           <path d="M12 9v4" />
+           <path d="M12 17h.01" />
           </svg>
           Chaud
          </span>

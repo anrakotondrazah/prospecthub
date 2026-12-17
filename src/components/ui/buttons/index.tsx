@@ -47,7 +47,7 @@ export const SaveButton = forwardRef<HTMLButtonElement, {
      ref={ref}
      onClick={onClick}
      disabled={isDisabled}
-     className={`group font-inherit text-lg bg-foreground dark:bg-[var(--card)] text-background dark:text-white fill-muted-foreground h-[42px] px-4 pl-3.5 flex items-center border-none rounded-[15px] font-bold transition-all duration-200 ${
+     className={`group font-inherit text-lg bg-foreground dark:bg-[var(--card)] text-background dark:text-white fill-muted-foreground h-[42px] px-4 pl-3.5 flex items-center border-none rounded-[10px] font-bold transition-all duration-200 ${
       isDisabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:bg-foreground/90 dark:hover:bg-black active:scale-95'
      }`}
     >
@@ -216,7 +216,7 @@ export const FillButton = forwardRef<HTMLButtonElement, {
     onClick={onClick}
     disabled={disabled}
     title={title}
-    className={`relative flex items-center justify-center h-[42px] px-6 border-none rounded-[10px] z-[1] font-bold text-[17px] shadow-md transition-all duration-[250ms] ease-out overflow-hidden before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[15px] before:z-[-1] before:shadow-md before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full active:scale-95 ${variantClasses[variant]} ${disabled ? 'opacity-50 cursor-not-allowed hover:before:w-0 active:scale-100' : ''} ${className}`}
+    className={`relative flex items-center justify-center h-[42px] px-6 border-none rounded-[10px] z-[1] font-bold text-[17px] shadow-md transition-all duration-[250ms] ease-out overflow-hidden before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:z-[-1] before:shadow-md before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full active:scale-95 ${variantClasses[variant]} ${disabled ? 'opacity-50 cursor-not-allowed hover:before:w-0 active:scale-100' : ''} ${className}`}
    >
     {children}
    </button>

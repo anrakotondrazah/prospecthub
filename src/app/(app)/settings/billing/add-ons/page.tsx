@@ -220,7 +220,7 @@ export default function AddOnsPage() {
       Information de facturation
      </h3>
      <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-      Les extensions sont facturees au prorata de votre cycle de facturation actuel.
+      Les extensions sont facturées au prorata de votre cycle de facturation actuel.
       Les credits IA sont des achats uniques et n'expirent pas.
       Vous pouvez annuler une extension a tout moment et elle restera active jusqu'a la fin de la periode payee.
      </p>

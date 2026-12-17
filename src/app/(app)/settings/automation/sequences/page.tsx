@@ -336,7 +336,7 @@ export default function SequencesSettingsPage() {
         />
        </div>
        <p className="mt-1 text-xs text-[#4E525A] dark:text-[#8B949E]">
-        Les emails seront envoyes uniquement pendant cette plage horaire
+        Les emails seront envoyés uniquement pendant cette plage horaire
        </p>
       </div>
 

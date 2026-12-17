@@ -69,7 +69,7 @@ const ACTION_LABELS: Record<ActionType, string> = {
  UPDATE: 'Modification',
  DELETE: 'Suppression',
  LOGIN: 'Connexion',
- LOGOUT: 'Deconnexion',
+ LOGOUT: 'Déconnexion',
  EXPORT: 'Export',
 }
 

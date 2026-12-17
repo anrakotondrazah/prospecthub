@@ -287,7 +287,7 @@ export default function TriggersSettingsPage() {
           Conditions
          </th>
          <th className="text-left py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
-          Dernier declenchement
+          Dernier déclenchement
          </th>
         </tr>
        </thead>
@@ -381,7 +381,7 @@ export default function TriggersSettingsPage() {
          Respecter les heures de bureau
         </label>
         <p className="text-xs text-[#4E525A] dark:text-[#8B949E]">
-         Les actions seront reportees si declenchees en dehors des heures de bureau
+         Les actions seront reportées si déclenchées en dehors des heures de bureau
          (9h-18h)
         </p>
        </div>

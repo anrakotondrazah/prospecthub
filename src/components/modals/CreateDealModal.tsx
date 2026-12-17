@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { FillButton } from '@/components/ui/buttons'
 import type { PipelineStage } from '@/components/deals/KanbanColumn'
 import { IOSDatePicker } from '@/components/ui/ios-date-picker'
@@ -43,6 +43,18 @@ export function CreateDealModal({
  const [notes, setNotes] = useState('')
  const [isLoading, setIsLoading] = useState(false)
  const [error, setError] = useState<string | null>(null)
+
+ // Fermer avec Escape
+ useEffect(() => {
+  if (!isOpen) return
+  const handleKeyDown = (e: KeyboardEvent) => {
+   if (e.key === 'Escape') {
+    onClose()
+   }
+  }
+  document.addEventListener('keydown', handleKeyDown)
+  return () => document.removeEventListener('keydown', handleKeyDown)
+ }, [isOpen, onClose])
 
  const handleSubmit = async (e: React.FormEvent) => {
   e.preventDefault()

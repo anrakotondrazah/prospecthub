@@ -203,7 +203,7 @@ export default function WorkflowsSettingsPage() {
           Nom
          </th>
          <th className="text-left py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
-          Declencheur
+          Déclencheur
          </th>
          <th className="text-left py-3 px-4 font-medium text-[#4E525A] dark:text-[#8B949E]">
           Actions

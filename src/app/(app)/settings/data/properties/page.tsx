@@ -140,7 +140,7 @@ export default function PropertiesOverviewPage() {
     {/* Stats cards */}
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
      <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-4">
-      <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-1">Total proprietes</p>
+      <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-1">Total propriétés</p>
       <p className="text-2xl font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">{totalProperties}</p>
      </div>
      <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-4">

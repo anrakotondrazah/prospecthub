@@ -219,7 +219,7 @@ export function QuoteDetailClient({
    URL.revokeObjectURL(pdfUrl)
 
    // Alert user to attach the downloaded PDF
-   alert('Le PDF a ete telecharge. Pensez a le joindre manuellement a votre email.')
+   alert('Le PDF a été téléchargé. Pensez à le joindre manuellement à votre email.')
 
    // Build mailto link
    const subject = encodeURIComponent(`Devis ${quote.quote_number} - ${quote.name}`)

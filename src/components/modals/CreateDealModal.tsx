@@ -180,7 +180,7 @@ export function CreateDealModal({
 
      {/* Value */}
      <div>
-      <label htmlFor="deal-value" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+      <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
        Montant (EUR) <span className="text-[#B42318]">*</span>
       </label>
       <ModernStepper

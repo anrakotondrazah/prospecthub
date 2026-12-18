@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, useCallback } from 'react'
-import { motion } from 'framer-motion'
+import { motion, MotionConfig } from 'framer-motion'
 
 interface Milestone {
  year: string
@@ -16,6 +16,7 @@ export function AnimatedTimeline({ milestones }: TimelineProps) {
  const [activeIndex, setActiveIndex] = useState(0)
 
  return (
+  <MotionConfig reducedMotion="user">
   <div className="space-y-0">
    {milestones.map((milestone, i) => (
     <motion.div
@@ -87,6 +88,7 @@ export function AnimatedTimeline({ milestones }: TimelineProps) {
     </div>
    </motion.div>
   </div>
+  </MotionConfig>
  )
 }
 
@@ -196,6 +198,7 @@ interface StatsGridProps {
 
 export function AnimatedStats({ stats }: StatsGridProps) {
  return (
+  <MotionConfig reducedMotion="user">
   <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
    {stats.map((stat, i) => (
     <StatCard
@@ -208,5 +211,6 @@ export function AnimatedStats({ stats }: StatsGridProps) {
     />
    ))}
   </div>
+  </MotionConfig>
  )
 }

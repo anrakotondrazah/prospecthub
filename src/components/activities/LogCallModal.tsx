@@ -176,7 +176,7 @@ export function LogCallModal({
 
      {/* Duration */}
      <div>
-      <label htmlFor="call-duration" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+      <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
        Durée (minutes)
       </label>
       <div className="flex gap-2">

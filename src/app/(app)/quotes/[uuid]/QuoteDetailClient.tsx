@@ -190,7 +190,13 @@ export function QuoteDetailClient({
    // Save pending edits first
    await handleSave(quote)
 
-   // Generate PDF first
+   // Validate recipient email
+   const recipientEmail = quote.recipient_email?.trim()
+   if (!recipientEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail)) {
+    throw new Error('Adresse email du destinataire invalide ou manquante')
+   }
+
+   // Generate and download PDF first so user can attach it manually
    const response = await fetch(`/api/quotes/${initialQuote.uuid}/pdf`, {
     method: 'POST',
    })
@@ -199,18 +205,20 @@ export function QuoteDetailClient({
     throw new Error('Impossible de générer le PDF')
    }
 
-   const { url: pdfUrl } = await response.json()
+   const blob = await response.blob()
+   const pdfUrl = URL.createObjectURL(blob)
+   const link = document.createElement('a')
+   link.href = pdfUrl
+   link.download = `devis-${quote.quote_number}.pdf`
+   document.body.appendChild(link)
+   link.click()
+   document.body.removeChild(link)
+   URL.revokeObjectURL(pdfUrl)
 
-   // Validate recipient email
-   const recipientEmail = quote.recipient_email?.trim()
-   if (!recipientEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail)) {
-    throw new Error('Adresse email du destinataire invalide ou manquante')
-   }
-
-   // Build mailto link with PDF URL
+   // Build mailto link
    const subject = encodeURIComponent(`Devis ${quote.quote_number} - ${quote.name}`)
    const body = encodeURIComponent(
-    `Bonjour,\n\nVeuillez trouver ci-joint notre devis.\n\nLien vers le devis PDF: ${pdfUrl}\n\nCordialement`
+    `Bonjour,\n\nVeuillez trouver ci-joint notre devis.\n\nCordialement`
    )
 
    // Open default mail client
@@ -234,7 +242,6 @@ export function QuoteDetailClient({
  }
 
  const handleGeneratePdf = async (): Promise<string> => {
-  // Call PDF génération API
   const response = await fetch(`/api/quotes/${initialQuote.uuid}/pdf`, {
    method: 'POST',
   })
@@ -243,8 +250,15 @@ export function QuoteDetailClient({
    throw new Error('Failed to generate PDF')
   }
 
-  const { url } = await response.json()
-  window.open(url, '_blank')
+  const blob = await response.blob()
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `devis-${initialQuote.quote_number}.pdf`
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+  URL.revokeObjectURL(url)
   return url
  }
 

@@ -1,7 +1,8 @@
 import Link from 'next/link'
-import { Logo, LogoText } from '@/components/ui/Logo'
 import { Mascot } from '@/components/ui/Mascot'
 import { Mail, Download, Calendar } from 'lucide-react'
+import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
+import { MarketingFooter } from '@/components/layout/MarketingFooter'
 
 export const metadata = {
  title: 'Espace Presse | urcrm',
@@ -47,26 +48,7 @@ const mediaKit = [
 export default function PressPage() {
  return (
   <div className="min-h-screen">
-   {/* Navigation */}
-   <nav className="sticky top-0 z-50 h-[72px] border-b border-border bg-background/98 backdrop-blur-sm">
-    <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
-     <Link href="/" className="flex items-center gap-3 group" aria-label="urcrm - Accueil">
-      <div className="w-10 h-10 bg-[#7C3AED] rounded-[10px] flex items-center justify-center shadow-lg shadow-gray-200 dark:shadow-gray-800 group-hover:shadow-xl transition-all duration-300">
-       <Logo size="sm" color="white" animated />
-      </div>
-      <div className="flex flex-col">
-       <LogoText className="text-xl" />
-       <span className="text-xs text-muted-foreground/70 tracking-wide hidden sm:block">Our CRM is Your CRM.</span>
-      </div>
-     </Link>
-     <Link
-      href="/"
-      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-     >
-      Retour à l'accueil
-     </Link>
-    </div>
-   </nav>
+   <MarketingNavbar />
 
    {/* Hero */}
    <section className="pt-20 pb-16 px-6">
@@ -180,6 +162,8 @@ export default function PressPage() {
      </div>
     </div>
    </section>
+
+   <MarketingFooter />
   </div>
  )
 }

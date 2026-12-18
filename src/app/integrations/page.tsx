@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Logo, LogoText } from '@/components/ui/Logo'
 import { ArrowRight, Code2, Webhook, Building2, Mail, Zap } from 'lucide-react'
+import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
+import { MarketingFooter } from '@/components/layout/MarketingFooter'
 
 export const metadata = {
  title: 'Integrations | urcrm',
@@ -179,44 +180,37 @@ function IntegrationCard({ integration }: { integration: Integration }) {
 export default function IntegrationsPage() {
  return (
   <div className="min-h-screen">
-   <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-    <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-     <Link href="/" className="flex items-center gap-2">
-      <Logo size="sm" />
-      <LogoText />
-     </Link>
-     <nav className="flex items-center gap-6">
-      <Link href="/pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-       Tarifs
-      </Link>
-      <Link href="/auth/login" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-       Connexion
-      </Link>
-      <Link
-       href="/auth/register"
-       className="text-sm px-4 py-2 rounded-[10px] bg-[#7C3AED] text-white hover:bg-[#6D28D9] transition-colors"
-      >
-       Commencer
-      </Link>
-     </nav>
-    </div>
-   </header>
+   <MarketingNavbar />
 
    <main>
-    <section className="py-20 text-center">
-     <div className="max-w-4xl mx-auto px-6">
-      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#7C3AED]/10 text-[#7C3AED] text-sm mb-6">
-       <Zap className="w-4 h-4" />
-       <span>50+ integrations disponibles</span>
+    <section className="py-20">
+     <div className="max-w-6xl mx-auto px-6">
+      <div className="flex flex-col md:flex-row items-center gap-12">
+       <div className="flex-1 text-center md:text-left">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#7C3AED]/10 text-[#7C3AED] text-sm mb-6">
+         <Zap className="w-4 h-4" />
+         <span>50+ integrations disponibles</span>
+        </div>
+        <h1 className="text-[36px] sm:text-[48px] font-bold text-foreground leading-[1.1] tracking-[-0.02em]">
+         Connectez vos outils
+         <span className="text-[#7C3AED] italic"> preferes</span>
+        </h1>
+        <p className="text-lg text-muted-foreground mt-6 max-w-2xl">
+         urcrm s'integre avec les outils que vous utilisez deja.
+         Synchronisez vos donnees, automatisez vos workflows et gagnez du temps.
+        </p>
+       </div>
+       <div className="flex-shrink-0">
+        <Image
+         src="https://res.cloudinary.com/kd5ujryr/image/upload/v1797590558/Gemini_Generated_Image_1__transparent_zb7y4y.webp"
+         alt="Mascotte integrations urcrm"
+         width={280}
+         height={280}
+         className="w-[200px] h-[200px] md:w-[280px] md:h-[280px] object-contain"
+         priority
+        />
+       </div>
       </div>
-      <h1 className="text-[36px] sm:text-[48px] font-bold text-foreground leading-[1.1] tracking-[-0.02em]">
-       Connectez vos outils
-       <span className="text-[#7C3AED] italic"> preferes</span>
-      </h1>
-      <p className="text-lg text-muted-foreground mt-6 max-w-2xl mx-auto">
-       urcrm s'integre avec les outils que vous utilisez deja.
-       Synchronisez vos donnees, automatisez vos workflows et gagnez du temps.
-      </p>
      </div>
     </section>
 
@@ -307,19 +301,7 @@ export default function IntegrationsPage() {
     </section>
    </main>
 
-   <footer className="py-12 border-t border-border">
-    <div className="max-w-6xl mx-auto px-6">
-     <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-      <Link href="/" className="flex items-center gap-2">
-       <Logo size="sm" />
-       <LogoText />
-      </Link>
-      <p className="text-sm text-muted-foreground">
-       2026 urcrm. Tous droits reserves.
-      </p>
-     </div>
-    </div>
-   </footer>
+   <MarketingFooter />
   </div>
  )
 }

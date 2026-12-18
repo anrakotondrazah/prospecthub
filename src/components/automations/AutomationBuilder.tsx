@@ -73,8 +73,8 @@ export function AutomationBuilder({
  return (
   <div className="min-h-screen bg-[#F9FAFB] dark:bg-[#0D1117]">
    {/* Header */}
-   <div className="sticky top-0 z-10 bg-white dark:bg-[#161B22] border-b border-black/[0.08] dark:border-[#30363D]">
-    <div className="max-w-4xl mx-auto px-6 py-4">
+   <div className="sticky top-0 z-10 w-full bg-white dark:bg-[#161B22] border-b border-black/[0.08] dark:border-[#30363D]">
+    <div className="max-w-7xl mx-auto px-6 py-4">
      <div className="flex items-center justify-between">
       <div className="flex items-center gap-4">
        <div className="w-10 h-10 rounded-[14px] bg-[#7C3AED]/10 flex items-center justify-center">

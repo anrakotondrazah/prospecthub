@@ -103,7 +103,7 @@ export function ConditionRow({
  return (
   <div className="flex items-start gap-3 group">
    {/* Logic Operator - modifie la condition PRECEDENTE si callback fourni */}
-   <div className="flex-shrink-0 w-16">
+   <div className="flex-shrink-0 w-24 min-w-[96px]">
     {!isFirst ? (
      <ModernSelect
       value={condition.logic_operator}

@@ -82,18 +82,18 @@ export function ProductPicker({
 
    {/* Modal */}
    <div
-    className="relative bg-white rounded-[14px] shadow-lg max-w-2xl w-full max-h-[80vh] flex flex-col"
+    className="relative bg-background dark:bg-[#161B22] rounded-[14px] shadow-lg max-w-2xl w-full max-h-[80vh] flex flex-col"
     onClick={(e) => e.stopPropagation()}
    >
     {/* Header */}
-    <div className="flex items-center justify-between p-6 border-b border-black/[0.06]">
-     <h2 className="text-xl font-semibold text-[#0D0F14]">Ajouter un produit</h2>
+    <div className="flex items-center justify-between p-6 border-b border-border">
+     <h2 className="text-xl font-semibold text-foreground">Ajouter un produit</h2>
      <button
       onClick={onClose}
-      className="w-8 h-8 rounded-[10px] hover:bg-black/[0.04] flex items-center justify-center transition-all duration-200 active:scale-95"
+      className="w-8 h-8 rounded-[10px] hover:bg-muted flex items-center justify-center transition-all duration-200 active:scale-95"
       aria-label="Fermer"
      >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4E525A" strokeWidth="2" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="text-muted-foreground">
        <line x1="18" y1="6" x2="6" y2="18" />
        <line x1="6" y1="6" x2="18" y2="18" />
       </svg>
@@ -101,10 +101,10 @@ export function ProductPicker({
     </div>
 
     {/* Search & Filters */}
-    <div className="p-4 border-b border-black/[0.06] space-y-3">
+    <div className="p-4 border-b border-border space-y-3">
      <div className="relative">
       <svg 
-       className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9BA0A6]"
+       className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
        width="16"
        height="16"
        viewBox="0 0 24 24"
@@ -120,7 +120,7 @@ export function ProductPicker({
        placeholder="Rechercher un produit..."
        value={searchQuery}
        onChange={(e) => setSearchQuery(e.target.value)}
-       className="w-full pl-10 pr-4 py-2.5 bg-[#F5F7F9] border border-transparent rounded-[10px] text-sm focus:outline-none focus:border-[#17191F] focus:bg-white transition-colors"
+       className="w-full pl-10 pr-4 py-2.5 bg-muted border border-transparent rounded-[10px] text-sm text-foreground focus:outline-none focus:border-foreground focus:bg-background transition-colors"
       />
      </div>
 
@@ -130,8 +130,8 @@ export function ProductPicker({
         onClick={() => setSelectedCategory(null)}
         className={`px-3 py-1.5 rounded-[10px] text-sm font-medium transition-colors ${
          !selectedCategory
-          ? 'bg-[#17191F] text-white'
-          : 'bg-[#F5F7F9] text-[#4E525A] hover:bg-[#E2E4E6]'
+          ? 'bg-foreground text-background'
+          : 'bg-muted text-muted-foreground hover:bg-muted/80'
         }`}
        >
         Tous
@@ -142,8 +142,8 @@ export function ProductPicker({
          onClick={() => setSelectedCategory(cat)}
          className={`px-3 py-1.5 rounded-[10px] text-sm font-medium transition-colors ${
           selectedCategory === cat
-           ? 'bg-[#17191F] text-white'
-           : 'bg-[#F5F7F9] text-[#4E525A] hover:bg-[#E2E4E6]'
+           ? 'bg-foreground text-background'
+           : 'bg-muted text-muted-foreground hover:bg-muted/80'
          }`}
         >
          {cat}
@@ -157,12 +157,12 @@ export function ProductPicker({
     <div className="flex-1 overflow-y-auto p-4">
      {filteredProducts.length === 0 ? (
       <div className="text-center py-12">
-       <div className="w-16 h-16 mx-auto mb-4 rounded-[14px] bg-[#F5F7F9] flex items-center justify-center">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9BA0A6" strokeWidth="1.5" aria-hidden="true">
+       <div className="w-16 h-16 mx-auto mb-4 rounded-[14px] bg-muted flex items-center justify-center">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className="text-muted-foreground">
          <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
         </svg>
        </div>
-       <p className="text-sm text-[#4E525A] mb-4">
+       <p className="text-sm text-muted-foreground mb-4">
         {searchQuery || selectedCategory
          ? 'Aucun produit ne correspond a votre recherche'
          : 'Aucun produit dans le catalogue'}
@@ -174,32 +174,32 @@ export function ProductPicker({
         <button
          key={product.id}
          onClick={() => onSelect(product)}
-         className="w-full text-left p-4 bg-white border border-[#E2E4E6] rounded-[10px] hover:border-[#17191F]/30 hover:shadow-sm transition-all group"
+         className="w-full text-left p-4 bg-background dark:bg-[#161B22] border border-border rounded-[10px] hover:border-foreground/30 hover:shadow-sm transition-all group"
         >
          <div className="flex items-start justify-between gap-4">
           <div className="flex-1 min-w-0">
            <div className="flex items-center gap-2 mb-1">
-            <h4 className="font-medium text-[#0D0F14] group-hover:text-[#17191F]">{product.name}</h4>
+            <h4 className="font-medium text-foreground">{product.name}</h4>
             {product.is_recurring && (
-             <span className="text-xs px-1.5 py-0.5 rounded bg-[#E3F2FD] text-[#1565C0] font-medium">
+             <span className="text-xs px-1.5 py-0.5 rounded bg-primary/10 text-primary font-medium">
               Recurrent
              </span>
             )}
            </div>
            {product.description && (
-            <p className="text-sm text-[#4E525A] line-clamp-1">{product.description}</p>
+            <p className="text-sm text-muted-foreground line-clamp-1">{product.description}</p>
            )}
-           <div className="flex items-center gap-3 mt-2 text-xs text-[#9BA0A6]">
+           <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
             {product.sku && <span>REF: {product.sku}</span>}
             {product.category && <span>{product.category}</span>}
             <span>TVA {product.tax_rate}%</span>
            </div>
           </div>
           <div className="text-right flex-shrink-0">
-           <p className="text-lg font-semibold text-[#0D0F14]">
+           <p className="text-lg font-semibold text-foreground">
             {formatCurrency(product.unit_price, product.currency)}
            </p>
-           <p className="text-xs text-[#9BA0A6]">/ {product.unit}</p>
+           <p className="text-xs text-muted-foreground">/ {product.unit}</p>
           </div>
          </div>
         </button>
@@ -209,10 +209,10 @@ export function ProductPicker({
     </div>
 
     {/* Footer */}
-    <div className="p-4 border-t border-black/[0.06]">
+    <div className="p-4 border-t border-border">
      <button
       onClick={onAddEmpty}
-      className="w-full px-4 py-2.5 border border-dashed border-[#E2E4E6] text-[#4E525A] rounded-[10px] font-medium hover:bg-[#F5F7F9] hover:border-[#17191F]/30 transition-colors flex items-center justify-center gap-2"
+      className="w-full px-4 py-2.5 border border-dashed border-border text-muted-foreground rounded-[10px] font-medium hover:bg-muted hover:border-foreground/30 transition-colors flex items-center justify-center gap-2"
      >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
        <line x1="12" y1="5" x2="12" y2="19" />

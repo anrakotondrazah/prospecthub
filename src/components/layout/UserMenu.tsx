@@ -10,6 +10,7 @@ interface UserMenuProps {
   id?: string
   email?: string
   full_name?: string
+  avatar_url?: string | null
  }
  organizationName?: string
 }
@@ -136,9 +137,17 @@ export function UserMenu({ user, organizationName }: UserMenuProps) {
     aria-haspopup="menu"
     aria-label={`Menu de ${displayName}`}
    >
-    <div className="w-8 h-8 rounded-full bg-[#7C3AED] dark:from-[#58A6FF] dark:to-[#1F6FEB] flex items-center justify-center text-white text-sm font-medium shadow-sm">
-     {initials}
-    </div>
+    {user.avatar_url ? (
+     <img
+      src={user.avatar_url}
+      alt=""
+      className="w-8 h-8 rounded-full object-cover shadow-sm"
+     />
+    ) : (
+     <div className="w-8 h-8 rounded-full bg-[#7C3AED] dark:from-[#58A6FF] dark:to-[#1F6FEB] flex items-center justify-center text-white text-sm font-medium shadow-sm">
+      {initials}
+     </div>
+    )}
     <div className="flex-1 min-w-0">
      <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] truncate">
       {displayName}

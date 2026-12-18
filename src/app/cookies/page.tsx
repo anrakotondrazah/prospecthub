@@ -1,6 +1,7 @@
 import Link from 'next/link'
-import { Logo } from '@/components/ui/Logo'
 import { Mascot } from '@/components/ui/Mascot'
+import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
+import { MarketingFooter } from '@/components/layout/MarketingFooter'
 
 export const metadata = {
  title: 'Politique Cookies | urcrm',
@@ -11,29 +12,7 @@ export default function CookiesPage() {
  return (
   <div className="min-h-screen">
    {/* Navigation */}
-   <nav className="sticky top-0 z-50 h-[72px] border-b border-[#E2E4E6] dark:border-[#2D3039] bg-white/98 dark:bg-[#0D0F14]/98 backdrop-blur-sm">
-    <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
-     <Link href="/" className="flex items-center gap-3">
-      <Logo size="md" />
-      <span className="text-xl font-semibold text-[#0D0F14] dark:text-white">urcrm</span>
-     </Link>
-
-     <div className="flex items-center gap-3">
-      <Link
-       href="/auth/login"
-       className="px-4 py-2 text-sm font-medium text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors"
-      >
-       Connexion
-      </Link>
-      <Link
-       href="/auth/register"
-       className="px-4 py-2 text-sm font-medium text-white bg-[#17191F] dark:bg-white dark:text-[#17191F] rounded-[10px] hover:bg-[#2D3039] dark:hover:bg-[#E2E4E6] transition-colors"
-      >
-       Commencer
-      </Link>
-     </div>
-    </div>
-   </nav>
+   <MarketingNavbar />
 
    {/* Hero - clean, no mascot */}
    <section className="pt-20 pb-12 px-6">
@@ -285,73 +264,7 @@ export default function CookiesPage() {
    </section>
 
    {/* Footer */}
-   <footer className="border-t border-[#E2E4E6] dark:border-[#2D3039] py-12 px-6">
-    <div className="max-w-7xl mx-auto">
-     <div className="grid md:grid-cols-4 gap-8 mb-8">
-      <div>
-       <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">Produit</h4>
-       <ul className="space-y-2">
-        <li>
-         <Link href="/#features" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
-          Fonctionnalités
-         </Link>
-        </li>
-        <li>
-         <Link href="/#pricing" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
-          Tarifs
-         </Link>
-        </li>
-       </ul>
-      </div>
-      <div>
-       <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">Légal</h4>
-       <ul className="space-y-2">
-        <li>
-         <Link href="/terms" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
-          CGU
-         </Link>
-        </li>
-        <li>
-         <Link href="/privacy" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
-          Confidentialité
-         </Link>
-        </li>
-        <li>
-         <Link href="/cookies" className="text-sm text-[#7C3AED] dark:text-[#A78BFA] font-medium">
-          Cookies
-         </Link>
-        </li>
-        <li>
-         <Link href="/legal" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
-          Mentions légales
-         </Link>
-        </li>
-       </ul>
-      </div>
-      <div>
-       <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">Support</h4>
-       <ul className="space-y-2">
-        <li>
-         <Link href="/contact" className="text-sm text-[#4E525A] dark:text-[#9BA0A6] hover:text-[#0D0F14] dark:hover:text-white transition-colors">
-          Contact
-         </Link>
-        </li>
-       </ul>
-      </div>
-      <div>
-       <h4 className="text-sm font-semibold text-[#0D0F14] dark:text-white mb-4">urcrm</h4>
-       <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6]">
-        La solution de prospection commerciale B2B pour PME françaises.
-       </p>
-      </div>
-     </div>
-     <div className="pt-8 border-t border-[#E2E4E6] dark:border-[#2D3039]">
-      <p className="text-sm text-[#9BA0A6] dark:text-[#4E525A] text-center">
-       © 2026 urcrm. Tous droits réservés.
-      </p>
-     </div>
-    </div>
-   </footer>
+   <MarketingFooter />
   </div>
  )
 }

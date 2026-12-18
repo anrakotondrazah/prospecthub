@@ -149,10 +149,12 @@ export function QuoteDetailClient({
    if (quoteError) throw quoteError
 
    // Delete existing lines
-   await supabase
+   const { error: deleteError } = await supabase
     .from('quote_lines')
     .delete()
     .eq('quote_id', quote.id)
+
+   if (deleteError) throw deleteError
 
    // Insert new lines
    if (quote.lines.length > 0) {
@@ -180,6 +182,7 @@ export function QuoteDetailClient({
 
    router.refresh()
   } catch (error: unknown) {
+   throw error
   } finally {
    setIsSaving(false)
   }
@@ -214,6 +217,9 @@ export function QuoteDetailClient({
    link.click()
    document.body.removeChild(link)
    URL.revokeObjectURL(pdfUrl)
+
+   // Alert user to attach the downloaded PDF
+   alert('Le PDF a ete telecharge. Pensez a le joindre manuellement a votre email.')
 
    // Build mailto link
    const subject = encodeURIComponent(`Devis ${quote.quote_number} - ${quote.name}`)

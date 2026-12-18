@@ -9,7 +9,17 @@ import { ThemeToggle } from '@/components/landing/ThemeToggle'
 export function MarketingNavbar() {
  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
+ const mobileLinks = [
+  { href: '/features', label: 'Fonctionnalites' },
+  { href: '/pricing', label: 'Tarifs' },
+  { href: '/integrations', label: 'Integrations' },
+  { href: '/docs', label: 'Documentation' },
+  { href: '/demo', label: 'Demo' },
+  { href: '/about', label: 'A propos' },
+ ]
+
  return (
+  <>
   <nav className="sticky top-0 z-50 h-[72px] border-b border-border bg-background/98 backdrop-blur-sm">
    <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
     <Link href="/" className="flex items-center gap-3 group" aria-label="urcrm - Accueil">
@@ -64,5 +74,39 @@ export function MarketingNavbar() {
     </div>
    </div>
   </nav>
+
+  {mobileMenuOpen && (
+   <div className="md:hidden fixed inset-0 z-40 bg-background/95 backdrop-blur-sm pt-[72px]">
+    <div className="p-6 space-y-2">
+     {mobileLinks.map((link) => (
+      <Link
+       key={link.href}
+       href={link.href}
+       onClick={() => setMobileMenuOpen(false)}
+       className="block px-4 py-3 text-lg font-medium text-foreground hover:bg-muted rounded-[10px] transition-colors"
+      >
+       {link.label}
+      </Link>
+     ))}
+     <div className="pt-4 border-t border-border mt-4 space-y-2">
+      <Link
+       href="/auth/login"
+       onClick={() => setMobileMenuOpen(false)}
+       className="block px-4 py-3 text-lg font-medium text-muted-foreground hover:text-foreground transition-colors"
+      >
+       Connexion
+      </Link>
+      <Link
+       href="/auth/register"
+       onClick={() => setMobileMenuOpen(false)}
+       className="block px-4 py-3 text-lg font-medium text-white bg-[#7C3AED] rounded-[10px] text-center"
+      >
+       Commencer gratuitement
+      </Link>
+     </div>
+    </div>
+   </div>
+  )}
+  </>
  )
 }

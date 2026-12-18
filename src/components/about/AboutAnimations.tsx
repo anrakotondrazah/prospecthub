@@ -122,9 +122,15 @@ function useCountAnimation(target: number, decimals: number = 0, isVisible: bool
  }, [target, decimals])
 
  useEffect(() => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
   if (isVisible) {
-   startTimeRef.current = null
-   animationRef.current = requestAnimationFrame(animate)
+   if (prefersReducedMotion) {
+    setCount(target)
+   } else {
+    startTimeRef.current = null
+    animationRef.current = requestAnimationFrame(animate)
+   }
   } else {
    setCount(0)
    if (animationRef.current) {
@@ -137,7 +143,7 @@ function useCountAnimation(target: number, decimals: number = 0, isVisible: bool
     cancelAnimationFrame(animationRef.current)
    }
   }
- }, [isVisible, animate])
+ }, [isVisible, animate, target])
 
  return count
 }

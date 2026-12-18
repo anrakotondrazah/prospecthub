@@ -301,7 +301,7 @@ export function QuoteEditor({
           onChange={(e) => updateQuote({ recipient_name: e.target.value })}
           placeholder="Jean Dupont"
           disabled={disabled}
-          className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-foreground dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
+          className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-foreground dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#9F7AEA] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
          />
         </div>
         <div>
@@ -312,7 +312,7 @@ export function QuoteEditor({
           onChange={(e) => updateQuote({ recipient_email: e.target.value })}
           placeholder="jean@entreprise.fr"
           disabled={disabled}
-          className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-foreground dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
+          className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-foreground dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#9F7AEA] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
          />
         </div>
         <div>
@@ -323,7 +323,7 @@ export function QuoteEditor({
           onChange={(e) => updateQuote({ recipient_phone: e.target.value })}
           placeholder="+33 1 23 45 67 89"
           disabled={disabled}
-          className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-foreground dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
+          className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-foreground dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#9F7AEA] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
          />
         </div>
        </div>
@@ -346,7 +346,7 @@ export function QuoteEditor({
         placeholder="Message d'introduction du devis..."
         rows={3}
         disabled={disabled}
-        className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-foreground dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors resize-none disabled:opacity-50"
+        className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-foreground dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#9F7AEA] focus:bg-white dark:focus:bg-[#161B22] transition-colors resize-none disabled:opacity-50"
        />
       </div>
 
@@ -414,7 +414,7 @@ export function QuoteEditor({
         placeholder="Conditions de vente, modalites de paiement..."
         rows={3}
         disabled={disabled}
-        className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-foreground dark:text-[#E6EDF3] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] focus:bg-white dark:focus:bg-[#161B22] transition-colors resize-none disabled:opacity-50"
+        className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-foreground dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#9F7AEA] focus:bg-white dark:focus:bg-[#161B22] transition-colors resize-none disabled:opacity-50"
        />
       </div>
      </div>

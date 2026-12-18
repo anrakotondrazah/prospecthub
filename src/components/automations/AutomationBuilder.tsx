@@ -158,7 +158,7 @@ export function AutomationBuilder({
    </div>
 
    {/* Content */}
-   <div className="max-w-4xl mx-auto px-6 py-8 space-y-8">
+   <div className="max-w-7xl mx-auto px-6 py-8 space-y-8">
     {/* Section 1: Trigger */}
     <section className="bg-white dark:bg-[#161B22] rounded-[14px] border border-black/[0.08] dark:border-[#30363D] p-6">
      <div className="flex items-center gap-2 mb-6">

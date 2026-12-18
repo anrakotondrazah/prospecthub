@@ -380,7 +380,7 @@ export function QuoteEditor({
          <button
           onClick={() => setIsProductPickerOpen(true)}
           disabled={disabled}
-          className="text-sm text-foreground font-medium hover:underline disabled:opacity-50"
+          className="text-sm text-[#7C3AED] font-medium hover:text-[#6D28D9] hover:underline disabled:opacity-50"
          >
           Ajouter un produit
          </button>
@@ -439,20 +439,20 @@ export function QuoteEditor({
     </div>
    )}
 
-   {/* Preview Tab */}
+   {/* Preview Tab - Forced light mode for printable document */}
    {activeTab === 'preview' && (
-    <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-border dark:border-[#30363D] p-8">
+    <div className="bg-white rounded-[14px] border border-[#E2E4E6] p-8 shadow-sm">
      <div className="max-w-2xl mx-auto">
       {/* Header */}
-      <div className="flex justify-between items-start mb-8 pb-6 border-b border-border">
+      <div className="flex justify-between items-start mb-8 pb-6 border-b border-[#E2E4E6]">
        <div>
-        <h2 className="text-2xl font-bold text-foreground mb-1">{quote.name || 'Devis'}</h2>
-        <p className="text-sm text-muted-foreground">{quote.quote_number}</p>
+        <h2 className="text-2xl font-bold text-[#0D0F14] mb-1">{quote.name || 'Devis'}</h2>
+        <p className="text-sm text-[#4E525A]">{quote.quote_number}</p>
        </div>
        <div className="text-right">
-        <p className="text-sm text-muted-foreground">Date: {new Date(quote.quote_date).toLocaleDateString('fr-FR')}</p>
+        <p className="text-sm text-[#4E525A]">Date: {new Date(quote.quote_date).toLocaleDateString('fr-FR')}</p>
         {quote.valid_until && (
-         <p className="text-sm text-muted-foreground">
+         <p className="text-sm text-[#4E525A]">
           Valide jusqu&apos;au: {new Date(quote.valid_until).toLocaleDateString('fr-FR')}
          </p>
         )}
@@ -462,40 +462,40 @@ export function QuoteEditor({
       {/* Recipient */}
       {(quote.recipient_name || quote.recipient_company) && (
        <div className="mb-8">
-        <h3 className="text-xs font-semibold text-muted-foreground uppercase mb-2">Destinataire</h3>
-        <p className="font-medium text-foreground">{quote.recipient_name}</p>
-        {quote.recipient_company && <p className="text-sm text-muted-foreground">{quote.recipient_company}</p>}
-        {quote.recipient_email && <p className="text-sm text-muted-foreground">{quote.recipient_email}</p>}
+        <h3 className="text-xs font-semibold text-[#4E525A] uppercase mb-2">Destinataire</h3>
+        <p className="font-medium text-[#0D0F14]">{quote.recipient_name}</p>
+        {quote.recipient_company && <p className="text-sm text-[#4E525A]">{quote.recipient_company}</p>}
+        {quote.recipient_email && <p className="text-sm text-[#4E525A]">{quote.recipient_email}</p>}
        </div>
       )}
 
       {/* Introduction */}
       {quote.introduction && (
        <div className="mb-8">
-        <p className="text-sm text-muted-foreground whitespace-pre-wrap">{quote.introduction}</p>
+        <p className="text-sm text-[#4E525A] whitespace-pre-wrap">{quote.introduction}</p>
        </div>
       )}
 
       {/* Lines table */}
       <table className="w-full mb-8">
        <thead>
-        <tr className="border-b-2 border-border">
-         <th className="text-left py-3 text-xs font-semibold text-muted-foreground uppercase">Description</th>
-         <th className="text-right py-3 text-xs font-semibold text-muted-foreground uppercase w-20">Qte</th>
-         <th className="text-right py-3 text-xs font-semibold text-muted-foreground uppercase w-28">Prix unit.</th>
-         <th className="text-right py-3 text-xs font-semibold text-muted-foreground uppercase w-28">Total HT</th>
+        <tr className="border-b-2 border-[#E2E4E6]">
+         <th className="text-left py-3 text-xs font-semibold text-[#4E525A] uppercase">Description</th>
+         <th className="text-right py-3 text-xs font-semibold text-[#4E525A] uppercase w-20">Qte</th>
+         <th className="text-right py-3 text-xs font-semibold text-[#4E525A] uppercase w-28">Prix unit.</th>
+         <th className="text-right py-3 text-xs font-semibold text-[#4E525A] uppercase w-28">Total HT</th>
         </tr>
        </thead>
        <tbody>
         {quote.lines.map((line, i) => (
-         <tr key={i} className="border-b border-border">
+         <tr key={i} className="border-b border-[#E2E4E6]">
           <td className="py-3">
-           <p className="font-medium text-foreground">{line.name}</p>
-           {line.description && <p className="text-sm text-muted-foreground mt-0.5">{line.description}</p>}
+           <p className="font-medium text-[#0D0F14]">{line.name}</p>
+           {line.description && <p className="text-sm text-[#4E525A] mt-0.5">{line.description}</p>}
           </td>
-          <td className="py-3 text-right text-sm text-foreground">{line.quantity}</td>
-          <td className="py-3 text-right text-sm text-foreground">{line.unit_price.toLocaleString('fr-FR')} EUR</td>
-          <td className="py-3 text-right text-sm font-medium text-foreground">{line.subtotal.toLocaleString('fr-FR')} EUR</td>
+          <td className="py-3 text-right text-sm text-[#0D0F14]">{line.quantity}</td>
+          <td className="py-3 text-right text-sm text-[#0D0F14]">{line.unit_price.toLocaleString('fr-FR')} EUR</td>
+          <td className="py-3 text-right text-sm font-medium text-[#0D0F14]">{line.subtotal.toLocaleString('fr-FR')} EUR</td>
          </tr>
         ))}
        </tbody>
@@ -505,31 +505,31 @@ export function QuoteEditor({
       <div className="flex justify-end mb-8">
        <div className="w-64">
         <div className="flex justify-between py-2">
-         <span className="text-sm text-muted-foreground">Sous-total HT</span>
-         <span className="text-sm text-foreground">{quote.subtotal.toLocaleString('fr-FR')} EUR</span>
+         <span className="text-sm text-[#4E525A]">Sous-total HT</span>
+         <span className="text-sm text-[#0D0F14]">{quote.subtotal.toLocaleString('fr-FR')} EUR</span>
         </div>
         {quote.discount_amount > 0 && (
          <div className="flex justify-between py-2">
-          <span className="text-sm text-muted-foreground">Remise</span>
+          <span className="text-sm text-[#4E525A]">Remise</span>
           <span className="text-sm text-[#B42318]">-{quote.discount_amount.toLocaleString('fr-FR')} EUR</span>
          </div>
         )}
         <div className="flex justify-between py-2">
-         <span className="text-sm text-muted-foreground">TVA</span>
-         <span className="text-sm text-foreground">{quote.tax_amount.toLocaleString('fr-FR')} EUR</span>
+         <span className="text-sm text-[#4E525A]">TVA</span>
+         <span className="text-sm text-[#0D0F14]">{quote.tax_amount.toLocaleString('fr-FR')} EUR</span>
         </div>
-        <div className="flex justify-between py-3 border-t-2 border-border mt-2">
-         <span className="font-semibold text-foreground">Total TTC</span>
-         <span className="text-lg font-bold text-foreground">{quote.total.toLocaleString('fr-FR')} EUR</span>
+        <div className="flex justify-between py-3 border-t-2 border-[#E2E4E6] mt-2">
+         <span className="font-semibold text-[#0D0F14]">Total TTC</span>
+         <span className="text-lg font-bold text-[#0D0F14]">{quote.total.toLocaleString('fr-FR')} EUR</span>
         </div>
        </div>
       </div>
 
       {/* Terms */}
       {quote.terms && (
-       <div className="pt-6 border-t border-border">
-        <h3 className="text-xs font-semibold text-muted-foreground uppercase mb-2">Conditions</h3>
-        <p className="text-sm text-muted-foreground whitespace-pre-wrap">{quote.terms}</p>
+       <div className="pt-6 border-t border-[#E2E4E6]">
+        <h3 className="text-xs font-semibold text-[#4E525A] uppercase mb-2">Conditions</h3>
+        <p className="text-sm text-[#4E525A] whitespace-pre-wrap">{quote.terms}</p>
        </div>
       )}
      </div>

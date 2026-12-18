@@ -241,7 +241,7 @@ export function QuoteLineItem({
      <div>
       <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Remise</label>
       <div className="flex gap-2 items-start">
-       <div className="flex-1">
+       <div className="flex-1 min-w-0">
         <ModernStepper
          value={line.discount_value}
          onChange={(val) => handleChange('discount_value', val)}
@@ -252,7 +252,7 @@ export function QuoteLineItem({
          ariaLabel="Valeur de remise"
         />
        </div>
-       <div className="w-20">
+       <div className="w-24 flex-shrink-0">
         <ModernSelect
          value={line.discount_type}
          onChange={(val) => handleChange('discount_type', val)}

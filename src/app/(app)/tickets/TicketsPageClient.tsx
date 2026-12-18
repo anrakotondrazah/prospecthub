@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { FillButton } from '@/components/ui/buttons'
 import { TicketCard, type TicketData } from '@/components/tickets/TicketCard'
@@ -20,13 +21,23 @@ export function TicketsPageClient({
  userId,
  error,
 }: TicketsPageClientProps) {
+ const router = useRouter()
  const [tickets, setTickets] = useState<TicketData[]>(initialTickets)
  const [isModalOpen, setIsModalOpen] = useState(false)
  const [filterStatus, setFilterStatus] = useState<string>('all')
 
+ useEffect(() => {
+  if (initialTickets !== tickets) {
+   setTickets(initialTickets)
+  }
+  // Sync props to state when server data changes (from router.refresh)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+ }, [initialTickets])
+
  const handleTicketCreated = useCallback((newTicket: TicketData) => {
   setTickets((prev) => [newTicket, ...prev])
- }, [])
+  router.refresh()
+ }, [router])
 
  // Calculate stats
  const openCount = tickets.filter((t) => t.status === 'open').length

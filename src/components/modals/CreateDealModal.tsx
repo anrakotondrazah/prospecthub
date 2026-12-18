@@ -5,6 +5,7 @@ import { FillButton } from '@/components/ui/buttons'
 import type { PipelineStage } from '@/components/deals/KanbanColumn'
 import { IOSDatePicker } from '@/components/ui/ios-date-picker'
 import { ModernSelect } from '@/components/ui/modern-select'
+import { ModernStepper } from '@/components/ui/modern-stepper'
 
 interface Deal {
  id: number
@@ -22,8 +23,6 @@ type CreateDealModalProps = {
  isOpen: boolean
  onClose: () => void
  onDealCreated: (deal: Deal) => void
- organizationId: number
- userId: string
  stages: PipelineStage[]
 }
 
@@ -31,12 +30,10 @@ export function CreateDealModal({
  isOpen,
  onClose,
  onDealCreated,
- organizationId,
- userId,
  stages,
 }: CreateDealModalProps) {
  const [name, setName] = useState('')
- const [value, setValue] = useState('')
+ const [value, setValue] = useState(0)
  const [stageId, setStageId] = useState<number>(stages[0]?.id || 1)
  const [priority, setPriority] = useState<'low' | 'medium' | 'high' | 'urgent'>('medium')
  const [expectedCloseDate, setExpectedCloseDate] = useState('')
@@ -64,7 +61,7 @@ export function CreateDealModal({
    return
   }
 
-  if (!value || parseFloat(value) <= 0) {
+  if (value <= 0) {
    setError('La valeur doit être supérieure à 0')
    return
   }
@@ -78,7 +75,7 @@ export function CreateDealModal({
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
      name: name.trim(),
-     value: parseFloat(value),
+     value,
      currency: 'EUR',
      stage_id: stageId,
      priority,
@@ -98,7 +95,7 @@ export function CreateDealModal({
    // Reset form
    setError(null)
    setName('')
-   setValue('')
+   setValue(0)
    setPriority('medium')
    setExpectedCloseDate('')
    setNotes('')
@@ -186,16 +183,14 @@ export function CreateDealModal({
       <label htmlFor="deal-value" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
        Montant (EUR) <span className="text-[#B42318]">*</span>
       </label>
-      <input
-       id="deal-value"
-       type="number"
-       step="0.01"
-       min="0"
+      <ModernStepper
        value={value}
-       onChange={(e) => setValue(e.target.value)}
-       placeholder="0.00"
-       className="w-full px-4 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
+       onChange={setValue}
+       min={0}
+       step={0.01}
+       currency
        disabled={isLoading}
+       ariaLabel="Montant du deal"
       />
      </div>
 
@@ -276,7 +271,7 @@ export function CreateDealModal({
        Annuler
       </button>
       <FillButton
-       disabled={isLoading || !name.trim() || !value}
+       disabled={isLoading || !name.trim() || value <= 0}
        className="flex-1"
       >
        {isLoading ? (

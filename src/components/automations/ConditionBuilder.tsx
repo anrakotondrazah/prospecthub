@@ -94,7 +94,7 @@ export function ConditionBuilder({
         isFirst={index === 0}
         onChange={(updated) => handleUpdateCondition(index, updated)}
         onRemove={() => handleRemoveCondition(index)}
-        onPreviousLogicChange={(logicOp) => handlePreviousLogicChange(index, logicOp)}
+        onLogicChange={(logicOp) => handlePreviousLogicChange(index, logicOp)}
        />
       ))}
 

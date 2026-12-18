@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
 import { ModernSelect } from '@/components/ui/modern-select'
+import { ModernStepper } from '@/components/ui/modern-stepper'
 
 interface MeetingType {
  id: string
@@ -218,19 +219,14 @@ export function MeetingTypeDetailClient({
 
     {/* Duration */}
     <div>
-     <label htmlFor="meeting-duration" className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1.5">
-      Durée (minutes) *
-     </label>
-     <input
-      id="meeting-duration"
-      type="number"
+     <ModernStepper
       value={duration}
-      onChange={(e) => setDuration(parseInt(e.target.value, 10))}
+      onChange={setDuration}
       min={5}
       max={480}
       step={5}
-      className="w-full px-3 py-2.5 bg-[#F5F7F9] dark:bg-white/[0.05] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED]"
-      required
+      label="Durée (minutes) *"
+      ariaLabel="Durée du meeting en minutes"
      />
     </div>
 

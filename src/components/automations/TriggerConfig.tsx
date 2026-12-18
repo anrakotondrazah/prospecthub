@@ -1,6 +1,7 @@
 'use client'
 
 import { ModernSelect } from '@/components/ui/modern-select'
+import { ModernStepper } from '@/components/ui/modern-stepper'
 import type { TriggerType, TriggerConfig as TriggerConfigType } from '@/lib/automations/types'
 import { TRIGGER_DEFINITIONS, triggerRequiresConfig } from '@/lib/automations/triggers'
 
@@ -101,18 +102,12 @@ export function TriggerConfig({
        Nombre de jours d&apos;inactivite *
       </label>
       <div className="flex items-center gap-3">
-       <input
-        type="number"
-        min="1"
-        max="365"
+       <ModernStepper
         value={config.stale_days ?? 7}
-        onChange={(e) => {
-         const val = parseInt(e.target.value, 10)
-         // Clamp entre 1 et 365
-         const clamped = Number.isNaN(val) ? 7 : Math.min(365, Math.max(1, val))
-         handleChange('stale_days', clamped)
-        }}
-        className="w-32 px-3 py-2.5 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
+        onChange={(val) => handleChange('stale_days', val)}
+        min={1}
+        max={365}
+        ariaLabel="Nombre de jours d'inactivite"
        />
        <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">jours</span>
       </div>

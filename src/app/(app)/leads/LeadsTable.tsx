@@ -582,8 +582,10 @@ export function LeadsTable({ leads }: LeadsTableProps) {
       <tbody>
        {filteredLeads.length === 0 && !searchQuery ? (
         <tr>
-         <td colSpan={8}>
-          <EmptyState type="leads" />
+         <td colSpan={8} className="p-0">
+          <div className="bg-white dark:bg-[#0D1117] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D]">
+           <EmptyState type="leads" />
+          </div>
          </td>
         </tr>
        ) : filteredLeads.length === 0 ? (

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
+import { ModernStepper } from '@/components/ui/modern-stepper'
 import { Users, Building2, DollarSign, ArrowLeftRight, Info } from 'lucide-react'
 
 interface Association {
@@ -226,19 +227,20 @@ export default function AssociationsPage() {
 
           {/* Limit */}
           <div>
-           <label className="block text-xs font-medium text-[#4E525A] dark:text-[#8B949E] mb-1.5 flex items-center gap-1">
-            Limite par association
-            <span title="Laisser vide pour illimite" className="cursor-help">
-             <Info className="w-3 h-3" />
+           <div className="flex items-center gap-1 mb-1.5">
+            <span className="text-xs font-medium text-[#4E525A] dark:text-[#8B949E]">
+             Limite par association
             </span>
-           </label>
-           <input
-            type="number"
-            min="1"
-            value={assoc.limit ?? ''}
-            onChange={(e) => handleLimitChange(assoc.id, e.target.value)}
-            placeholder="Illimite"
-            className="w-full h-9 px-3 rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#0D1117] text-[#0D0F14] dark:text-[#E6EDF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-colors"
+            <span title="0 = illimite" className="cursor-help">
+             <Info className="w-3 h-3 text-[#4E525A] dark:text-[#8B949E]" />
+            </span>
+           </div>
+           <ModernStepper
+            value={assoc.limit ?? 0}
+            onChange={(val) => handleLimitChange(assoc.id, val === 0 ? '' : String(val))}
+            min={0}
+            max={100}
+            ariaLabel="Limite par association"
            />
           </div>
          </div>

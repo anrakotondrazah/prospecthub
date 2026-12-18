@@ -99,13 +99,13 @@
     --muted-foreground: #8B949E;
     --border: #30363D;
     --input: #30363D;
-    --ring: #58A6FF;
+    --ring: #9F7AEA;
     --background-glass: rgba(13, 17, 23, 0.72);
     --background-glass-hover: rgba(13, 17, 23, 0.85);
     --shadow-glass: 0 4px 16px rgba(0, 0, 0, 0.4);
     --shadow-glass-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
     --border-glass: rgba(255, 255, 255, 0.12);
-    --accent: #58A6FF;
+    --accent: #9F7AEA;
   }
 }
 
@@ -119,13 +119,13 @@
   --muted-foreground: #8B949E;
   --border: #30363D;
   --input: #30363D;
-  --ring: #58A6FF;
+  --ring: #9F7AEA;
   --background-glass: rgba(13, 17, 23, 0.72);
   --background-glass-hover: rgba(13, 17, 23, 0.85);
   --shadow-glass: 0 4px 16px rgba(0, 0, 0, 0.4);
   --shadow-glass-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
   --border-glass: rgba(255, 255, 255, 0.12);
-  --accent: #58A6FF;
+  --accent: #9F7AEA;
 }
 
 /* Base styles - simple and clean */

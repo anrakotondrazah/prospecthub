@@ -212,7 +212,7 @@ export function QuotesPageClient({
       placeholder="Rechercher un devis..."
       value={searchQuery}
       onChange={(e) => setSearchQuery(e.target.value)}
-      className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:border-[#17191F] dark:focus:border-[#58A6FF] transition-colors"
+      className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#9F7AEA] transition-colors"
      />
     </div>
 

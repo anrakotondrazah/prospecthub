@@ -169,7 +169,7 @@ export function ModernSelect({
         onClick={handleTriggerClick}
         onKeyDown={handleKeyDown}
         className={cn(
-          'w-full h-11 px-4 pr-10 rounded-[10px] border',
+          'relative w-full h-11 px-4 pr-10 rounded-[10px] border',
           'bg-white dark:bg-[#0D1117] text-left',
           'text-sm font-medium cursor-pointer',
           'transition-colors transition-shadow duration-150',

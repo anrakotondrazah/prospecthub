@@ -1,8 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { Logo, LogoText } from '@/components/ui/Logo'
-import { MegaMenu, ThemeToggle, Footer } from '@/components/landing'
+import Image from 'next/image'
+import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
+import { MarketingFooter } from '@/components/layout/MarketingFooter'
 import {
  FileSignature, CheckCircle, Clock, Shield, Zap,
  Check, ArrowRight, Settings, Send, BarChart3
@@ -121,117 +122,94 @@ const sectionVariants: Variants = {
 export default function ESignaturePage() {
  return (
   <div className="min-h-screen bg-background">
-   {/* Navigation */}
-   <nav className="sticky top-0 z-50 h-[72px] border-b border-white/12 dark:border-white/08 glass-ios">
-    <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
-     <Link href="/" className="flex items-center gap-3 group" aria-label="urcrm - Accueil">
-      <div className="w-10 h-10 bg-[#7C3AED] rounded-[10px] flex items-center justify-center shadow-lg shadow-gray-200 dark:shadow-gray-800 group-hover:shadow-xl transition-all duration-300">
-       <Logo size="sm" color="white" animated />
-      </div>
-      <div className="flex flex-col">
-       <LogoText className="text-xl" />
-       <span className="text-xs text-muted-foreground/70 tracking-wide hidden sm:block">Our CRM is Your CRM.</span>
-      </div>
-     </Link>
-
-     <MegaMenu />
-
-     <div className="flex items-center gap-2">
-      <ThemeToggle />
-      <Link
-       href="/demo"
-       className="hidden sm:flex px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-      >
-       Demo
-      </Link>
-      <Link
-       href="/auth/login"
-       className="hidden sm:flex px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-      >
-       Connexion
-      </Link>
-      <Link
-       href="/auth/register"
-       className="relative px-4 py-2 text-sm font-medium text-white bg-[#17191F] rounded-[10px] overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-[#7C3AED] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full active:scale-95"
-      >
-       Commencer
-      </Link>
-     </div>
-    </div>
-   </nav>
+   <MarketingNavbar />
 
    {/* Hero */}
    <section className="pt-20 pb-24 px-6">
     <motion.div
-     className="max-w-4xl mx-auto text-center"
+     className="max-w-6xl mx-auto"
      variants={containerVariants}
      initial="hidden"
      animate="visible"
     >
-     <motion.h1
-      variants={itemVariants}
-      className="text-[48px] md:text-[56px] font-bold text-foreground leading-[1.1] tracking-[-0.02em] mb-6"
-     >
-      Signature electronique integree
-     </motion.h1>
+     <div className="flex flex-col md:flex-row items-center gap-12">
+      <div className="flex-1 text-center md:text-left">
+       <motion.h1
+        variants={itemVariants}
+        className="text-[48px] md:text-[56px] font-bold text-foreground leading-[1.1] tracking-[-0.02em] mb-6"
+       >
+        Signature electronique integree
+       </motion.h1>
 
-     <motion.p
-      variants={itemVariants}
-      className="text-xl text-muted-foreground mb-6 max-w-2xl mx-auto"
-     >
-      Faites signer vos documents en quelques clics, directement depuis ProspectHub.
-      Workflow automatise, conformite eIDAS, suivi en temps reel.
-     </motion.p>
+       <motion.p
+        variants={itemVariants}
+        className="text-xl text-muted-foreground mb-6 max-w-2xl"
+       >
+        Faites signer vos documents en quelques clics, directement depuis ProspectHub.
+        Workflow automatise, conformite eIDAS, suivi en temps reel.
+       </motion.p>
 
-     {/* Hero Benefits List */}
-     <motion.div
-      variants={itemVariants}
-      className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-10 max-w-3xl mx-auto"
-     >
-      <div className="flex items-center gap-2">
-       <div className="w-5 h-5 rounded-full bg-[#147A3A]/10 flex items-center justify-center flex-shrink-0">
-        <Check className="w-3 h-3 text-[#147A3A]" />
-       </div>
-       <span className="text-sm font-medium text-foreground">Conformite eIDAS</span>
+       {/* Hero Benefits List */}
+       <motion.div
+        variants={itemVariants}
+        className="flex flex-col sm:flex-row items-center md:items-start md:justify-start justify-center gap-4 sm:gap-6 mb-10"
+       >
+        <div className="flex items-center gap-2">
+         <div className="w-5 h-5 rounded-full bg-[#147A3A]/10 flex items-center justify-center flex-shrink-0">
+          <Check className="w-3 h-3 text-[#147A3A]" />
+         </div>
+         <span className="text-sm font-medium text-foreground">Conformite eIDAS</span>
+        </div>
+        <div className="flex items-center gap-2">
+         <div className="w-5 h-5 rounded-full bg-[#147A3A]/10 flex items-center justify-center flex-shrink-0">
+          <Check className="w-3 h-3 text-[#147A3A]" />
+         </div>
+         <span className="text-sm font-medium text-foreground">Integration OpenSign</span>
+        </div>
+        <div className="flex items-center gap-2">
+         <div className="w-5 h-5 rounded-full bg-[#147A3A]/10 flex items-center justify-center flex-shrink-0">
+          <Check className="w-3 h-3 text-[#147A3A]" />
+         </div>
+         <span className="text-sm font-medium text-foreground">Automatisation complete</span>
+        </div>
+       </motion.div>
+
+       <motion.div
+        variants={itemVariants}
+        className="flex flex-col sm:flex-row items-center md:justify-start justify-center gap-4"
+       >
+        <Link
+         href="/auth/register"
+         className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-[#7C3AED] rounded-[10px] shadow-lg shadow-gray-200 dark:shadow-gray-800 overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-white before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-[#7C3AED] active:scale-95"
+        >
+         Essayer gratuitement
+        </Link>
+        <Link
+         href="/demo"
+         className="relative w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-foreground bg-card/80 backdrop-blur-sm border-2 border-border rounded-[10px] overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-[#7C3AED] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-white hover:border-[#7C3AED] active:scale-95"
+        >
+         Voir la demo
+        </Link>
+       </motion.div>
+
+       <motion.p
+        variants={itemVariants}
+        className="mt-6 text-sm text-muted-foreground/70"
+       >
+        Essai gratuit 14 jours. Aucune carte bancaire requise.
+       </motion.p>
       </div>
-      <div className="flex items-center gap-2">
-       <div className="w-5 h-5 rounded-full bg-[#147A3A]/10 flex items-center justify-center flex-shrink-0">
-        <Check className="w-3 h-3 text-[#147A3A]" />
-       </div>
-       <span className="text-sm font-medium text-foreground">Integration OpenSign</span>
-      </div>
-      <div className="flex items-center gap-2">
-       <div className="w-5 h-5 rounded-full bg-[#147A3A]/10 flex items-center justify-center flex-shrink-0">
-        <Check className="w-3 h-3 text-[#147A3A]" />
-       </div>
-       <span className="text-sm font-medium text-foreground">Automatisation complete</span>
-      </div>
-     </motion.div>
-
-     <motion.div
-      variants={itemVariants}
-      className="flex flex-col sm:flex-row items-center justify-center gap-4"
-     >
-      <Link
-       href="/auth/register"
-       className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-[#7C3AED] rounded-[10px] shadow-lg shadow-gray-200 dark:shadow-gray-800 overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-white before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-[#7C3AED] active:scale-95"
-      >
-       Essayer gratuitement
-      </Link>
-      <Link
-       href="/demo"
-       className="relative w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-foreground bg-card/80 backdrop-blur-sm border-2 border-border rounded-[10px] overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-[#7C3AED] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:text-white hover:border-[#7C3AED] active:scale-95"
-      >
-       Voir la demo
-      </Link>
-     </motion.div>
-
-     <motion.p
-      variants={itemVariants}
-      className="mt-6 text-sm text-muted-foreground/70"
-     >
-      Essai gratuit 14 jours. Aucune carte bancaire requise.
-     </motion.p>
+      <motion.div variants={itemVariants} className="flex-shrink-0">
+       <Image
+        src="https://res.cloudinary.com/kd5ujryr/image/upload/v1797590558/Gemini_Generated_Image_transparent_sot4py.webp"
+        alt="Mascotte signature electronique urcrm"
+        width={280}
+        height={280}
+        className="w-[200px] h-[200px] md:w-[280px] md:h-[280px] object-contain"
+        priority
+       />
+      </motion.div>
+     </div>
     </motion.div>
    </section>
 
@@ -433,8 +411,7 @@ export default function ESignaturePage() {
     </div>
    </motion.section>
 
-   {/* Footer */}
-   <Footer />
+   <MarketingFooter />
   </div>
  )
 }

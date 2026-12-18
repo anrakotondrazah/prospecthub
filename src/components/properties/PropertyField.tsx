@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Check, ChevronDown, X } from 'lucide-react'
 import { IOSDatePicker } from '@/components/ui/ios-date-picker'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
+import { ModernStepper } from '@/components/ui/modern-stepper'
 
 export type PropertyType = 'text' | 'number' | 'date' | 'select' | 'multiselect' | 'checkbox' | 'url' | 'email' | 'phone'
 
@@ -204,13 +205,12 @@ export function PropertyField({
 
    case 'number':
     return (
-     <input
-      type="number"
-      value={getCurrentValue() as number | string}
-      onChange={(e) => handleChange(e.target.value)}
+     <ModernStepper
+      value={Number(getCurrentValue()) || 0}
+      onChange={(val) => handleChange(val)}
+      min={0}
       disabled={disabled}
-      placeholder={property.default_value || 'Entrez un nombre...'}
-      className={baseInputClasses}
+      ariaLabel={property.field_label}
      />
     )
 

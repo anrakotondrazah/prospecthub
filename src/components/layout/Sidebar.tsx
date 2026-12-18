@@ -121,6 +121,7 @@ interface SidebarProps {
   id?: string
   email?: string
   full_name?: string
+  avatar_url?: string | null
  }
  organizationId?: number
  organizationName?: string

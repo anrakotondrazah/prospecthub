@@ -1,5 +1,5 @@
 import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
-import { Footer } from '@/components/landing/Footer'
+import { MarketingFooter } from '@/components/layout/MarketingFooter'
 
 export default function MarketingLayout({
  children,
@@ -10,7 +10,7 @@ export default function MarketingLayout({
   <div className="min-h-screen flex flex-col bg-background">
    <MarketingNavbar />
    <main className="flex-1">{children}</main>
-   <Footer />
+   <MarketingFooter />
   </div>
  )
 }

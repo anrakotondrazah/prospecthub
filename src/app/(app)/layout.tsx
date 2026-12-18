@@ -23,6 +23,7 @@ export default async function AppLayout({
   .select(`
    first_name,
    last_name,
+   avatar_url,
    organization_id,
    onboarding_completed,
    organization:organizations(name)
@@ -46,6 +47,7 @@ export default async function AppLayout({
      id: user.id,
      email: user.email,
      full_name: fullName || user.user_metadata?.full_name,
+     avatar_url: profile.avatar_url || null,
     }}
     organizationId={profile.organization_id}
     organizationName={organizationName || undefined}

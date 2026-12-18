@@ -247,8 +247,6 @@ export function DealsPageClient({
     isOpen={isCreateModalOpen}
     onClose={() => setIsCreateModalOpen(false)}
     onDealCreated={handleDealCreated}
-    organizationId={organizationId}
-    userId={userId}
     stages={stages}
    />
   </div>

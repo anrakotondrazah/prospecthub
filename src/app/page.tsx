@@ -1,8 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { Logo, LogoText } from '@/components/ui/Logo'
-import { MegaMenu, ThemeToggle, Footer } from '@/components/landing'
+import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
+import { MarketingFooter } from '@/components/layout/MarketingFooter'
 import {
  Zap, PlayCircle, FileX, PhoneOff, Building2,
  CalendarCheck, FileSearch, Send, Check,
@@ -179,43 +179,7 @@ export default function LandingPage() {
  return (
   <div className="min-h-screen bg-background">
    {/* Navigation */}
-   <nav className="sticky top-0 z-50 h-[72px] border-b border-white/12 dark:border-white/08 glass-ios">
-    <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
-     <Link href="/" className="flex items-center gap-3 group" aria-label="urcrm - Accueil">
-      <div className="w-10 h-10 bg-[#7C3AED] rounded-[10px] flex items-center justify-center shadow-lg shadow-gray-200 dark:shadow-gray-800 group-hover:shadow-xl transition-all duration-300">
-       <Logo size="sm" color="white" animated />
-      </div>
-      <div className="flex flex-col">
-       <LogoText className="text-xl" />
-       <span className="text-xs text-muted-foreground/70 tracking-wide hidden sm:block">Our CRM is Your CRM.</span>
-      </div>
-     </Link>
-
-     <MegaMenu />
-
-     <div className="flex items-center gap-2">
-      <ThemeToggle />
-      <Link
-       href="/demo"
-       className="hidden sm:flex px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-      >
-       Demo
-      </Link>
-      <Link
-       href="/auth/login"
-       className="hidden sm:flex px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-      >
-       Connexion
-      </Link>
-      <Link
-       href="/auth/register"
-       className="relative px-4 py-2 text-sm font-medium text-white bg-[#17191F] rounded-[10px] overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-[#7C3AED] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full active:scale-95"
-      >
-       Commencer
-      </Link>
-     </div>
-    </div>
-   </nav>
+   <MarketingNavbar />
 
    {/* Hero */}
    <section className="pt-20 pb-24 px-6">
@@ -719,7 +683,7 @@ export default function LandingPage() {
    </motion.section>
 
    {/* Footer */}
-   <Footer />
+   <MarketingFooter />
   </div>
  )
 }

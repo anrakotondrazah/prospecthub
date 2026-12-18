@@ -1,11 +1,11 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { FillButton } from '@/components/ui/buttons'
 import { TicketCard, type TicketData } from '@/components/tickets/TicketCard'
 import { CreateTicketModal } from '@/components/tickets/CreateTicketModal'
-import { TicketStatusBadge } from '@/components/tickets/TicketStatusBadge'
 
 interface TicketsPageClientProps {
  initialTickets: TicketData[]
@@ -20,13 +20,22 @@ export function TicketsPageClient({
  userId,
  error,
 }: TicketsPageClientProps) {
- const [tickets, setTickets] = useState<TicketData[]>(initialTickets)
+ const router = useRouter()
+ const pathname = usePathname()
+ const tickets = initialTickets
  const [isModalOpen, setIsModalOpen] = useState(false)
  const [filterStatus, setFilterStatus] = useState<string>('all')
 
- const handleTicketCreated = useCallback((newTicket: TicketData) => {
-  setTickets((prev) => [newTicket, ...prev])
- }, [])
+ // Refresh whenever the ticket list route becomes active again.
+ useEffect(() => {
+  if (pathname === '/tickets') {
+   router.refresh()
+  }
+ }, [pathname, router])
+
+ const handleTicketCreated = useCallback(() => {
+  router.refresh()
+ }, [router])
 
  // Calculate stats
  const openCount = tickets.filter((t) => t.status === 'open').length
@@ -169,8 +178,10 @@ export function TicketsPageClient({
      { value: 'resolved', label: 'Résolus', count: resolvedCount },
     ].map((tab) => (
      <button
+      type="button"
       key={tab.value}
       onClick={() => setFilterStatus(tab.value)}
+      aria-pressed={filterStatus === tab.value}
       className={`flex items-center gap-2 px-4 py-2 rounded-[10px] text-sm font-medium whitespace-nowrap transition-all duration-200 ${
        filterStatus === tab.value
         ? 'bg-foreground text-background'

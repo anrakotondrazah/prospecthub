@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { FillButton } from '@/components/ui/buttons'
+import { ModernStepper } from '@/components/ui/modern-stepper'
 import { useActivities } from '@/hooks/useActivities'
 
 interface LogCallModalProps {
@@ -175,7 +176,7 @@ export function LogCallModal({
 
      {/* Duration */}
      <div>
-      <label htmlFor="call-duration" className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
+      <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
        Durée (minutes)
       </label>
       <div className="flex gap-2">
@@ -194,17 +195,17 @@ export function LogCallModal({
          {d}m
         </button>
        ))}
-       <input
-        id="call-duration"
-        type="number"
-        min="1"
-        max="480"
-        value={duration}
-        onChange={(e) => setDuration(e.target.value)}
-        placeholder="Autre"
-        className="flex-1 px-4 py-2 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] focus:ring-3 focus:ring-[#7C3AED]/10 transition-all duration-200 shadow-sm hover:border-black/[0.12] dark:hover:border-[#30363D]"
-        disabled={isLoading}
-       />
+       <div className="flex-1">
+        <ModernStepper
+         value={parseInt(duration) || 0}
+         onChange={(val) => setDuration(val.toString())}
+         min={1}
+         max={480}
+         step={1}
+         disabled={isLoading}
+         ariaLabel="Duree personnalisee en minutes"
+        />
+       </div>
       </div>
      </div>
 

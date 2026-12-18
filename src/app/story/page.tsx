@@ -2,6 +2,8 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { Mascot } from '@/components/ui/Mascot'
 import { Code2, Eye, Shield, Users, Rocket, ArrowRight } from 'lucide-react'
+import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
+import { MarketingFooter } from '@/components/layout/MarketingFooter'
 
 export const metadata: Metadata = {
  title: "L'histoire d'urcrm",
@@ -11,31 +13,7 @@ export const metadata: Metadata = {
 export default function StoryPage() {
  return (
   <div className="min-h-screen bg-gradient-to-b from-primary/5 to-background">
-   {/* Header */}
-   <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-     <div className="flex items-center justify-between">
-      <Link href="/" className="flex items-center gap-2">
-       <div className="w-8 h-8 bg-[#7C3AED] rounded-[10px]" />
-       <span className="text-xl font-semibold text-foreground">urcrm</span>
-      </Link>
-      <nav className="flex items-center gap-6">
-       <Link href="/about" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        À propos
-       </Link>
-       <Link href="/careers" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        Carrières
-       </Link>
-       <Link
-        href="/auth/register"
-        className="px-4 py-2 bg-primary text-white text-sm font-medium rounded-[10px] hover:bg-primary/90 transition-colors"
-       >
-        Essayer gratuitement
-       </Link>
-      </nav>
-     </div>
-    </div>
-   </header>
+   <MarketingNavbar />
 
    {/* Hero */}
    <section className="pt-20 pb-16">
@@ -197,28 +175,7 @@ export default function StoryPage() {
     </div>
    </section>
 
-   {/* Footer */}
-   <footer className="border-t border-border bg-muted py-8">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-     <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-      <div className="flex items-center gap-2">
-       <div className="w-6 h-6 bg-[#7C3AED] rounded-[10px]" />
-       <span className="text-sm text-muted-foreground">© 2026 urcrm. Tous droits réservés.</span>
-      </div>
-      <div className="flex items-center gap-6">
-       <Link href="/about" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        À propos
-       </Link>
-       <Link href="/story" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        Notre histoire
-       </Link>
-       <Link href="/careers" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        Carrières
-       </Link>
-      </div>
-     </div>
-    </div>
-   </footer>
+   <MarketingFooter />
   </div>
  )
 }

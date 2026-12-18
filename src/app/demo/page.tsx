@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
-import { Logo, LogoText } from '@/components/ui/Logo'
+import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
+import { MarketingFooter } from '@/components/layout/MarketingFooter'
 
 const DEMO_LEADS = [
  { id: 1, first_name: 'Marie', last_name: 'Dupont', email: 'marie.dupont@techcorp.fr', company: 'TechCorp SAS', status: 'qualified', score: 9, is_hot: true, source: 'LinkedIn' },
@@ -44,100 +45,58 @@ const STATUS_LABELS: Record<string, string> = {
  nurturing: 'En maturation',
 }
 
-const NAV_ITEMS = [
- { label: 'Dashboard', href: '#', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6', active: false },
- { label: 'Leads', href: '#', icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z', active: true },
- { label: 'Entreprises', href: '#', icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4', active: false },
- { label: 'Tâches', href: '#', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4', active: false },
-]
-
 export default function DemoPage() {
  const [activeTab, setActiveTab] = useState('all')
  const [selectedLeads, setSelectedLeads] = useState<number[]>([])
+ const [searchQuery, setSearchQuery] = useState('')
 
  const filteredLeads = DEMO_LEADS.filter((lead) => {
-  if (activeTab === 'new') return lead.status === 'new'
-  if (activeTab === 'hot') return lead.is_hot
-  if (activeTab === 'qualified') return lead.status === 'qualified'
-  return true
+  const matchesTab = activeTab === 'new'
+   ? lead.status === 'new'
+   : activeTab === 'hot'
+    ? lead.is_hot
+    : activeTab === 'qualified'
+     ? lead.status === 'qualified'
+     : true
+  const searchText = `${lead.first_name} ${lead.last_name} ${lead.email} ${lead.company}`.toLocaleLowerCase()
+  return matchesTab && searchText.includes(searchQuery.trim().toLocaleLowerCase())
  })
+ const visibleLeadIds = filteredLeads.map((lead) => lead.id)
+ const allVisibleLeadsSelected = visibleLeadIds.length > 0 && visibleLeadIds.every((id) => selectedLeads.includes(id))
+
+ const handleSelectAll = (checked: boolean) => {
+  setSelectedLeads((current) => checked
+   ? Array.from(new Set([...current, ...visibleLeadIds]))
+   : current.filter((id) => !visibleLeadIds.includes(id)))
+ }
 
  return (
-  <div className="min-h-screen bg-[#F5F7F9]">
-   {/* Démo Banner */}
-   <div className="bg-[#1565C0] text-white py-2 px-4 text-center text-sm">
-    <span className="font-medium">Mode Démo</span>
-    <span className="mx-2">-</span>
-    <span>Données fictives pour demonstration.</span>
-    <Link href="/auth/register" className="ml-3 underline font-medium hover:no-underline">
-     Créer un compte gratuit
-    </Link>
-   </div>
+  <div className="min-h-screen flex flex-col bg-background">
+   <MarketingNavbar />
 
-   <div className="flex">
-    {/* Sidebar */}
-    <aside className="w-[260px] bg-white border-r border-[#E2E4E6] min-h-[calc(100vh-36px)] hidden lg:block relative">
-     <div className="p-5 border-b border-[#EFF1F3]">
-      <Link href="/" className="flex items-center gap-3 group">
-       <div className="w-9 h-9 bg-[#7C3AED] rounded-[10px] flex items-center justify-center shadow-md shadow-gray-200 dark:shadow-gray-800 group-hover:shadow-lg transition-all duration-300">
-        <Logo size="sm" color="white" animated />
-       </div>
-       <LogoText forceDark />
-       <span className="ml-auto text-xs font-semibold uppercase px-1.5 py-0.5 rounded bg-[#7C3AED]/10 text-[#7C3AED]">
-        Démo
-       </span>
-      </Link>
-     </div>
+   <main className="flex-1">
+    {/* Demo Banner */}
+    <div className="bg-[#7C3AED] text-white py-3 px-4 text-center text-sm">
+     <span className="font-semibold">Mode Démo</span>
+     <span className="mx-2">-</span>
+     <span>Données fictives pour démonstration.</span>
+     <Link href="/auth/register" className="ml-3 underline font-medium hover:no-underline">
+      Créer un compte gratuit
+     </Link>
+    </div>
 
-     <nav className="p-3">
-      <ul className="space-y-1">
-       {NAV_ITEMS.map((item) => (
-        <li key={item.label}>
-         <a
-          href={item.href}
-          className={`flex items-center gap-3 px-3 py-2.5 rounded-[10px] transition-colors ${
-           item.active
-            ? 'bg-[#F5F7F9] text-[#0D0F14] font-medium'
-            : 'text-[#4E525A] hover:bg-[#F5F7F9]'
-          }`}
-         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-           <path d={item.icon} />
-          </svg>
-          {item.label}
-         </a>
-        </li>
-       ))}
-      </ul>
-     </nav>
-
-     <div className="absolute bottom-4 left-4 right-4">
-      <div className="p-4 bg-[#F5F7F9] rounded-[14px]">
-       <p className="text-sm font-medium text-[#0D0F14] mb-2">Passer en production ?</p>
-       <p className="text-xs text-[#4E525A] mb-3">Creez votre compte pour sauvegarder vos données.</p>
-       <Link
-        href="/auth/register"
-        className="block w-full py-2 text-center text-sm font-medium text-white bg-[#17191F] rounded-[10px] hover:bg-[#2D3039]"
-       >
-        Créer un compte
-       </Link>
-      </div>
-     </div>
-    </aside>
-
-    {/* Main Content */}
-    <main className="flex-1 p-4 lg:p-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
      {/* Stats */}
-     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-6">
+     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
       {[
        { label: 'Total leads', value: DEMO_STATS.total },
        { label: 'Nouveaux', value: DEMO_STATS.new },
        { label: 'Qualifiés', value: DEMO_STATS.qualified },
        { label: 'Chauds', value: DEMO_STATS.hot },
       ].map((stat, i) => (
-       <div key={i} className="bg-white rounded-[14px] border border-[#E2E4E6] p-4 lg:p-5">
-        <p className="text-xs lg:text-sm text-[#4E525A] mb-1">{stat.label}</p>
-        <span className="text-2xl lg:text-[31.5px] font-semibold text-[#0D0F14]">
+       <div key={i} className="bg-card rounded-[14px] border border-border p-5">
+        <p className="text-sm text-muted-foreground mb-1">{stat.label}</p>
+        <span className="text-3xl font-semibold text-foreground">
          {stat.value}
         </span>
        </div>
@@ -147,11 +106,11 @@ export default function DemoPage() {
      {/* Leads Header */}
      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
       <div>
-       <h1 className="text-xl lg:text-[23.5px] font-semibold text-[#0D0F14] mb-1">Leads</h1>
-       <p className="text-sm text-[#4E525A]">Gérez et suivez vos prospects</p>
+       <h1 className="text-2xl font-semibold text-foreground mb-1">Leads</h1>
+       <p className="text-sm text-muted-foreground">Gérez et suivez vos prospects</p>
       </div>
       <button
-       className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#17191F] rounded-[10px] opacity-60 cursor-not-allowed"
+       className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#17191F] dark:bg-white dark:text-[#17191F] rounded-[10px] opacity-60 cursor-not-allowed"
        disabled
        title="Créez un compte pour ajouter des leads"
       >
@@ -164,22 +123,24 @@ export default function DemoPage() {
      </div>
 
      {/* Leads Table */}
-     <div className="bg-white rounded-[14px] border border-[#E2E4E6] overflow-hidden">
+     <div className="bg-card rounded-[14px] border border-border overflow-hidden">
       {/* Tabs */}
-      <div className="flex items-center gap-1 px-4 pt-4 border-b border-[#E2E4E6] overflow-x-auto">
+      <div className="flex items-center gap-1 px-4 pt-4 border-b border-border overflow-x-auto">
        {TABS.map((tab) => (
         <button
+         type="button"
          key={tab.id}
          onClick={() => setActiveTab(tab.id)}
+         aria-pressed={activeTab === tab.id}
          className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
           activeTab === tab.id
-           ? 'text-[#0D0F14] border-[#17191F]'
-           : 'text-[#4E525A] border-transparent hover:text-[#0D0F14]'
+           ? 'text-foreground border-[#7C3AED]'
+           : 'text-muted-foreground border-transparent hover:text-foreground'
          }`}
         >
          {tab.label}
          <span className={`px-1.5 py-0.5 text-xs rounded ${
-          activeTab === tab.id ? 'bg-[#17191F] text-white' : 'bg-[#F5F7F9] text-[#4E525A]'
+          activeTab === tab.id ? 'bg-[#7C3AED] text-white' : 'bg-muted text-muted-foreground'
          }`}>
           {tab.count}
          </span>
@@ -188,16 +149,19 @@ export default function DemoPage() {
       </div>
 
       {/* Toolbar */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-[#E2E4E6]">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-border">
        <div className="relative">
-        <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9BA0A6]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
          <circle cx="11" cy="11" r="8" />
          <path d="M21 21l-4.35-4.35" />
         </svg>
         <input
-         type="text"
+         type="search"
+         aria-label="Rechercher un prospect"
          placeholder="Rechercher..."
-         className="w-64 h-9 pl-9 pr-3 text-sm border border-[#E2E4E6] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#17191F]"
+         value={searchQuery}
+         onChange={(event) => setSearchQuery(event.target.value)}
+         className="w-64 h-9 pl-9 pr-3 text-sm bg-background border border-border rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] text-foreground placeholder:text-muted-foreground"
         />
        </div>
       </div>
@@ -206,17 +170,22 @@ export default function DemoPage() {
       <div className="overflow-x-auto">
        <table className="w-full">
         <thead>
-         <tr className="border-b border-[#E2E4E6]">
-          <th className="w-12 px-4 py-3">
-           <AnimatedCheckbox />
+         <tr className="border-b border-border">
+          <th scope="col" className="w-12 px-4 py-3">
+           <AnimatedCheckbox
+            id="demo-select-visible-leads"
+            aria-label="Sélectionner tous les prospects affichés"
+            checked={allVisibleLeadsSelected}
+            onChange={handleSelectAll}
+           />
           </th>
-          <th className="px-4 py-3 text-left text-xs font-medium text-[#4E525A] uppercase">Contact</th>
-          <th className="px-4 py-3 text-left text-xs font-medium text-[#4E525A] uppercase">Entreprise</th>
-          <th className="px-4 py-3 text-left text-xs font-medium text-[#4E525A] uppercase hidden md:table-cell">Email</th>
-          <th className="px-4 py-3 text-left text-xs font-medium text-[#4E525A] uppercase">Statut</th>
-          <th className="px-4 py-3 text-left text-xs font-medium text-[#4E525A] uppercase hidden lg:table-cell">Score</th>
-          <th className="px-4 py-3 text-left text-xs font-medium text-[#4E525A] uppercase hidden lg:table-cell">Source</th>
-          <th className="w-12 px-4 py-3"></th>
+          <th scope="col" className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase">Contact</th>
+          <th scope="col" className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase">Entreprise</th>
+          <th scope="col" className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase hidden md:table-cell">Email</th>
+          <th scope="col" className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase">Statut</th>
+          <th scope="col" className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase hidden lg:table-cell">Score</th>
+          <th scope="col" className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase hidden lg:table-cell">Source</th>
+          <th scope="col" className="w-12 px-4 py-3"><span className="sr-only">Actions</span></th>
          </tr>
         </thead>
         <tbody>
@@ -226,9 +195,11 @@ export default function DemoPage() {
           const scoreColor = lead.score >= 8 ? 'bg-[#E8F5E9] text-[#147A3A]' : lead.score >= 5 ? 'bg-[#FFF3E0] text-[#E65100]' : 'bg-[#FFEBEE] text-[#C62828]'
 
           return (
-           <tr key={lead.id} className="border-b border-[#E2E4E6] hover:bg-[#F5F7F9] transition-colors">
+           <tr key={lead.id} className="border-b border-border hover:bg-muted/50 transition-colors">
             <td className="px-4 py-3">
              <AnimatedCheckbox
+              id={`demo-lead-${lead.id}`}
+              aria-label={`Sélectionner ${lead.first_name} ${lead.last_name}`}
               checked={selectedLeads.includes(lead.id)}
               onChange={() => setSelectedLeads(prev =>
                prev.includes(lead.id) ? prev.filter(id => id !== lead.id) : [...prev, lead.id]
@@ -237,11 +208,11 @@ export default function DemoPage() {
             </td>
             <td className="px-4 py-3">
              <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#17191F] flex items-center justify-center text-white text-xs font-medium">
+              <div className="w-8 h-8 rounded-full bg-[#7C3AED] flex items-center justify-center text-white text-xs font-medium">
                {initials}
               </div>
               <div>
-               <span className="font-medium text-[#0D0F14]">
+               <span className="font-medium text-foreground">
                 {lead.first_name} {lead.last_name}
                </span>
                {lead.is_hot && (
@@ -250,8 +221,8 @@ export default function DemoPage() {
               </div>
              </div>
             </td>
-            <td className="px-4 py-3 text-[#4E525A]">{lead.company}</td>
-            <td className="px-4 py-3 text-[#4E525A] hidden md:table-cell">{lead.email}</td>
+            <td className="px-4 py-3 text-muted-foreground">{lead.company}</td>
+            <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">{lead.email}</td>
             <td className="px-4 py-3">
              <span className={`inline-flex px-2 py-1 text-xs font-medium rounded ${statusStyle.bg} ${statusStyle.text}`}>
               {STATUS_LABELS[lead.status] || 'Nouveau'}
@@ -262,10 +233,15 @@ export default function DemoPage() {
               {lead.score}/10
              </span>
             </td>
-            <td className="px-4 py-3 text-[#4E525A] hidden lg:table-cell">{lead.source}</td>
+            <td className="px-4 py-3 text-muted-foreground hidden lg:table-cell">{lead.source}</td>
             <td className="px-4 py-3">
-             <button className="p-1 rounded hover:bg-[#E2E4E6]">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4E525A" strokeWidth="2" aria-hidden="true">
+             <button
+              type="button"
+              aria-label={`Actions du prospect ${lead.first_name} ${lead.last_name}`}
+              disabled
+              className="p-1 rounded hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
+             >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground" aria-hidden="true">
                <circle cx="12" cy="12" r="1" />
                <circle cx="12" cy="5" r="1" />
                <circle cx="12" cy="19" r="1" />
@@ -280,20 +256,37 @@ export default function DemoPage() {
       </div>
 
       {/* Pagination */}
-      <div className="flex items-center justify-between px-4 py-3 border-t border-[#E2E4E6]">
-       <p className="text-sm text-[#4E525A]">{filteredLeads.length} leads</p>
+      <div className="flex items-center justify-between px-4 py-3 border-t border-border">
+       <p className="text-sm text-muted-foreground">{filteredLeads.length} leads</p>
        <div className="flex items-center gap-2">
-        <button disabled className="px-3 py-1.5 text-sm text-[#9BA0A6] border border-[#E2E4E6] rounded-[10px] cursor-not-allowed">
+        <button type="button" disabled className="px-3 py-1.5 text-sm text-muted-foreground border border-border rounded-[10px] cursor-not-allowed">
          Précédent
         </button>
-        <button disabled className="px-3 py-1.5 text-sm text-[#9BA0A6] border border-[#E2E4E6] rounded-[10px] cursor-not-allowed">
+        <button type="button" disabled className="px-3 py-1.5 text-sm text-muted-foreground border border-border rounded-[10px] cursor-not-allowed">
          Suivant
         </button>
        </div>
       </div>
      </div>
-    </main>
-   </div>
+
+     {/* CTA */}
+     <div className="mt-8 p-6 bg-[#7C3AED]/5 border border-[#7C3AED]/20 rounded-[14px] text-center">
+      <h2 className="text-xl font-semibold text-foreground mb-2">Prêt à passer en production ?</h2>
+      <p className="text-muted-foreground mb-4">Créez votre compte gratuit pour sauvegarder vos données et accéder à toutes les fonctionnalités.</p>
+      <Link
+       href="/auth/register"
+       className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
+      >
+       Créer un compte gratuit
+       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round"/>
+       </svg>
+      </Link>
+     </div>
+    </div>
+   </main>
+
+   <MarketingFooter />
   </div>
  )
 }

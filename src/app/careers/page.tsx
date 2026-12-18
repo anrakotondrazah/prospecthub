@@ -1,7 +1,8 @@
 import Link from 'next/link'
-import { Logo, LogoText } from '@/components/ui/Logo'
 import { Minus, Lightbulb, Eye, Target, Scale } from 'lucide-react'
 import { Mascot } from '@/components/ui/Mascot'
+import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
+import { MarketingFooter } from '@/components/layout/MarketingFooter'
 
 export const metadata = {
  title: 'Carrières | urcrm',
@@ -175,40 +176,7 @@ export default function CareersPage() {
  return (
   <div className="min-h-screen">
    {/* Navigation */}
-   <nav className="sticky top-0 z-50 h-[72px] border-b border-border bg-background/98 backdrop-blur-sm">
-    <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
-     <Link href="/" className="flex items-center gap-3 group" aria-label="urcrm - Accueil">
-      <div className="w-10 h-10 bg-[#7C3AED] rounded-[10px] flex items-center justify-center shadow-lg shadow-gray-200 dark:shadow-gray-800 group-hover:shadow-xl transition-all duration-300">
-       <Logo size="sm" color="white" animated />
-      </div>
-      <div className="flex flex-col">
-       <LogoText className="text-xl" />
-       <span className="text-xs text-muted-foreground/70 tracking-wide hidden sm:block">Our CRM is Your CRM.</span>
-      </div>
-     </Link>
-
-     <div className="flex items-center gap-2">
-      <Link
-       href="/about"
-       className="hidden sm:flex px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-      >
-       À propos
-      </Link>
-      <Link
-       href="/contact"
-       className="hidden sm:flex px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-      >
-       Contact
-      </Link>
-      <Link
-       href="/auth/login"
-       className="hidden sm:flex px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-      >
-       Connexion
-      </Link>
-     </div>
-    </div>
-   </nav>
+   <MarketingNavbar />
 
    {/* Hero with Mascot */}
    <section className="pt-20 pb-16 px-6">
@@ -533,30 +501,7 @@ export default function CareersPage() {
    </section>
 
    {/* Footer */}
-   <footer className="py-12 px-6 border-t border-border">
-    <div className="max-w-7xl mx-auto">
-     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-      <div className="flex items-center gap-3">
-       <div className="w-8 h-8 bg-[#7C3AED] rounded-[10px] flex items-center justify-center shadow-sm">
-        <Logo size="sm" color="white" />
-       </div>
-       <LogoText className="text-base" />
-      </div>
-
-      <div className="flex items-center gap-6 text-sm text-muted-foreground">
-       <Link href="/about" className="hover:text-foreground">À propos</Link>
-       <Link href="/careers" className="text-foreground font-medium">Carrières</Link>
-       <Link href="/privacy" className="hover:text-foreground">Confidentialité</Link>
-       <Link href="/terms" className="hover:text-foreground">CGU</Link>
-       <Link href="/contact" className="hover:text-foreground">Contact</Link>
-      </div>
-
-      <p className="text-sm text-muted-foreground/70">
-       2026 urcrm. Tous droits réservés.
-      </p>
-     </div>
-    </div>
-   </footer>
+   <MarketingFooter />
   </div>
  )
 }

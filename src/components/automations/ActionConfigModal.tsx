@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect } from 'react'
 import { X, Plus, Trash2 } from 'lucide-react'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
 import { ModernSelect } from '@/components/ui/modern-select'
+import { ModernStepper } from '@/components/ui/modern-stepper'
 import type { ActionData, ActionType, ActionConfig } from '@/lib/automations/types'
 import { ACTION_DEFINITIONS, getAvailableActions, validateActionConfig } from '@/lib/automations/actions'
 
@@ -306,18 +307,14 @@ export function ActionConfigModal({
         </div>
         <div>
          <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
-          Échéance (jours)
+          Echeance (jours)
          </label>
-         <input
-          type="number"
-          min="0"
-          max="365"
+         <ModernStepper
           value={currentAction.action_config.due_days ?? 1}
-          onChange={(e) => {
-           const val = parseInt(e.target.value, 10)
-           handleConfigChange('due_days', Number.isNaN(val) ? 1 : val)
-          }}
-          className="w-32 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
+          onChange={(val) => handleConfigChange('due_days', val)}
+          min={0}
+          max={365}
+          ariaLabel="Echeance en jours"
          />
         </div>
         {users.length > 0 && (
@@ -354,45 +351,36 @@ export function ActionConfigModal({
           <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">
            Jours
           </label>
-          <input
-           type="number"
-           min="0"
-           max="365"
+          <ModernStepper
            value={currentAction.action_config.wait_days ?? 0}
-           onChange={(e) =>
-            handleConfigChange('wait_days', parseInt(e.target.value, 10) || 0)
-           }
-           className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
+           onChange={(val) => handleConfigChange('wait_days', val)}
+           min={0}
+           max={365}
+           ariaLabel="Jours d'attente"
           />
          </div>
          <div>
           <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">
            Heures
           </label>
-          <input
-           type="number"
-           min="0"
-           max="23"
+          <ModernStepper
            value={currentAction.action_config.wait_hours ?? 0}
-           onChange={(e) =>
-            handleConfigChange('wait_hours', parseInt(e.target.value, 10) || 0)
-           }
-           className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
+           onChange={(val) => handleConfigChange('wait_hours', val)}
+           min={0}
+           max={23}
+           ariaLabel="Heures d'attente"
           />
          </div>
          <div>
           <label className="block text-xs text-[#9BA0A6] dark:text-[#8B949E] mb-1">
            Minutes
           </label>
-          <input
-           type="number"
-           min="0"
-           max="59"
+          <ModernStepper
            value={currentAction.action_config.wait_minutes ?? 0}
-           onChange={(e) =>
-            handleConfigChange('wait_minutes', parseInt(e.target.value, 10) || 0)
-           }
-           className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
+           onChange={(val) => handleConfigChange('wait_minutes', val)}
+           min={0}
+           max={59}
+           ariaLabel="Minutes d'attente"
           />
          </div>
         </div>
@@ -521,16 +509,12 @@ export function ActionConfigModal({
          <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
           Expiration (jours)
          </label>
-         <input
-          type="number"
-          min="1"
-          max="90"
+         <ModernStepper
           value={currentAction.action_config.signature_expires_days ?? 7}
-          onChange={(e) => {
-           const val = parseInt(e.target.value, 10)
-           handleConfigChange('signature_expires_days', Number.isNaN(val) ? 7 : val)
-          }}
-          className="w-32 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
+          onChange={(val) => handleConfigChange('signature_expires_days', val)}
+          min={1}
+          max={90}
+          ariaLabel="Expiration en jours"
          />
          <p className="mt-1 text-xs text-[#9BA0A6]">
           Le destinataire aura ce nombre de jours pour signer
@@ -623,13 +607,12 @@ export function ActionConfigModal({
        <label className="block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2">
         Delai avant execution (minutes)
        </label>
-       <input
-        type="number"
-        min="0"
-        max="10080"
+       <ModernStepper
         value={currentAction.delay_minutes}
-        onChange={(e) => handleDelayChange(parseInt(e.target.value, 10) || 0)}
-        className="w-32 px-3 py-2.5 bg-[#F5F7F9] dark:bg-[#0D1117] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
+        onChange={handleDelayChange}
+        min={0}
+        max={10080}
+        ariaLabel="Delai en minutes"
        />
        <p className="mt-1 text-xs text-[#9BA0A6] dark:text-[#8B949E]">
         0 = execution immediate apres l&apos;action precedente
@@ -648,7 +631,7 @@ export function ActionConfigModal({
       </button>
       <button
        type="submit"
-       className="relative h-[42px] px-6 border-none rounded-[10px] z-[1] font-bold text-[17px] shadow-md transition-all duration-[250ms] ease-out overflow-hidden bg-muted text-foreground before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:z-[-1] before:shadow-md before:transition-all before:duration-[250ms] before:ease-out before:bg-foreground hover:before:w-full hover:text-background active:scale-95"
+       className="relative h-[42px] px-6 border-none rounded-[10px] z-[1] font-semibold text-sm shadow-md transition-all duration-[250ms] ease-out overflow-hidden bg-muted text-foreground before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:z-[-1] before:shadow-md before:transition-all before:duration-[250ms] before:ease-out before:bg-foreground hover:before:w-full hover:text-background active:scale-95"
       >
        {isEditing ? 'Enregistrer' : 'Ajouter'}
       </button>

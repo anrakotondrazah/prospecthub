@@ -166,7 +166,7 @@ export function CreateAutomationModal({
       <button
        type="submit"
        disabled={isSubmitting || !name.trim()}
-       className={`relative h-[42px] px-6 border-none rounded-[10px] z-[1] font-bold text-[17px] shadow-md transition-all duration-[250ms] ease-out overflow-hidden bg-muted text-foreground before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:z-[-1] before:shadow-md before:transition-all before:duration-[250ms] before:ease-out before:bg-foreground hover:before:w-full hover:text-background active:scale-95 ${isSubmitting || !name.trim() ? 'opacity-50 cursor-not-allowed hover:before:w-0 active:scale-100' : ''}`}
+       className={`relative h-[42px] px-6 border-none rounded-[10px] z-[1] font-semibold text-sm shadow-md transition-all duration-[250ms] ease-out overflow-hidden bg-muted text-foreground before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:z-[-1] before:shadow-md before:transition-all before:duration-[250ms] before:ease-out before:bg-foreground hover:before:w-full hover:text-background active:scale-95 ${isSubmitting || !name.trim() ? 'opacity-50 cursor-not-allowed hover:before:w-0 active:scale-100' : ''}`}
       >
        {isSubmitting ? (
         <span className="flex items-center gap-2">

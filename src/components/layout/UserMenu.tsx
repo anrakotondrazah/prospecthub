@@ -10,6 +10,7 @@ interface UserMenuProps {
   id?: string
   email?: string
   full_name?: string
+  avatar_url?: string | null
  }
  organizationName?: string
 }
@@ -17,7 +18,12 @@ interface UserMenuProps {
 export function UserMenu({ user, organizationName }: UserMenuProps) {
  const [isOpen, setIsOpen] = useState(false)
  const [isLoggingOut, setIsLoggingOut] = useState(false)
+ const [avatarError, setAvatarError] = useState(false)
  const [focusedIndex, setFocusedIndex] = useState(-1)
+
+ useEffect(() => {
+  setAvatarError(false)
+ }, [user.avatar_url])
  const menuRef = useRef<HTMLDivElement>(null)
  const buttonRef = useRef<HTMLButtonElement>(null)
  const menuItemsRef = useRef<(HTMLAnchorElement | HTMLButtonElement | null)[]>([])
@@ -136,9 +142,18 @@ export function UserMenu({ user, organizationName }: UserMenuProps) {
     aria-haspopup="menu"
     aria-label={`Menu de ${displayName}`}
    >
-    <div className="w-8 h-8 rounded-full bg-[#7C3AED] dark:from-[#58A6FF] dark:to-[#1F6FEB] flex items-center justify-center text-white text-sm font-medium shadow-sm">
-     {initials}
-    </div>
+    {user.avatar_url && !avatarError ? (
+     <img
+      src={user.avatar_url}
+      alt=""
+      className="w-8 h-8 rounded-full object-cover shadow-sm"
+      onError={() => setAvatarError(true)}
+     />
+    ) : (
+     <div className="w-8 h-8 rounded-full bg-[#7C3AED] dark:from-[#58A6FF] dark:to-[#1F6FEB] flex items-center justify-center text-white text-sm font-medium shadow-sm">
+      {initials}
+     </div>
+    )}
     <div className="flex-1 min-w-0">
      <p className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] truncate">
       {displayName}

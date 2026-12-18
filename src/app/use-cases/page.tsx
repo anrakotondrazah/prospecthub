@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { Mascot } from '@/components/ui/Mascot'
 import { Phone, Calendar, Users, Target, PieChart, Briefcase, Rocket, Building2, MapPin, Mail } from 'lucide-react'
+import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
+import { MarketingFooter } from '@/components/layout/MarketingFooter'
 
 export const metadata = {
  title: 'Cas d\'usage | urcrm',
@@ -43,6 +45,7 @@ const otherProfessions = [
 export default function UseCasesPage() {
  return (
   <main className="min-h-screen bg-background">
+   <MarketingNavbar />
    {/* Hero */}
    <section className="pt-24 pb-16 px-4">
     <div className="max-w-6xl mx-auto text-center">
@@ -224,6 +227,8 @@ export default function UseCasesPage() {
      </div>
     </div>
    </section>
+
+   <MarketingFooter />
   </main>
  )
 }

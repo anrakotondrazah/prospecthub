@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { ModernStepper } from '@/components/ui/modern-stepper'
 import { ModernSelect } from '@/components/ui/modern-select'
 
@@ -48,6 +48,7 @@ export function QuoteLineItem({
  disabled = false,
 }: QuoteLineItemProps) {
  const [isExpanded, setIsExpanded] = useState(false)
+ const lineId = useId()
 
  const calculateLine = (updates: Partial<QuoteLine>): QuoteLine => {
   const updated = { ...line, ...updates }
@@ -85,7 +86,7 @@ export function QuoteLineItem({
  }
 
  return (
-  <div className="bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] p-4 hover:border-[#17191F]/20 dark:hover:border-[#58A6FF]/30 transition-colors">
+  <div className="bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] p-4 hover:border-[#17191F]/20 dark:hover:border-[#9F7AEA]/30 transition-colors">
    {/* Main row */}
    <div className="flex items-start gap-4">
     {/* Drag handle & order */}
@@ -96,7 +97,8 @@ export function QuoteLineItem({
        type="button"
        onClick={() => onMoveUp?.(index)}
        disabled={disabled || isFirst}
-       className="w-6 h-5 rounded flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+       aria-label={`Déplacer la ligne ${index + 1} vers le haut`}
+       className="w-8 h-8 rounded flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
       >
        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <polyline points="18 15 12 9 6 15" />
@@ -106,7 +108,8 @@ export function QuoteLineItem({
        type="button"
        onClick={() => onMoveDown?.(index)}
        disabled={disabled || isLast}
-       className="w-6 h-5 rounded flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+       aria-label={`Déplacer la ligne ${index + 1} vers le bas`}
+       className="w-8 h-8 rounded flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
       >
        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <polyline points="6 9 12 15 18 9" />
@@ -121,6 +124,7 @@ export function QuoteLineItem({
       type="text"
       value={line.name}
       onChange={(e) => handleChange('name', e.target.value)}
+      aria-label={`Nom du produit — ligne ${index + 1}`}
       placeholder="Nom du produit"
       disabled={disabled}
       className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] placeholder:text-[#9BA0A6] dark:placeholder:text-[#8B949E] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#9F7AEA] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
@@ -129,6 +133,7 @@ export function QuoteLineItem({
       <textarea
        value={line.description || ''}
        onChange={(e) => handleChange('description', e.target.value)}
+       aria-label={`Description du produit — ligne ${index + 1}`}
        placeholder="Description (optionnel)"
        disabled={disabled}
        rows={2}
@@ -139,14 +144,14 @@ export function QuoteLineItem({
 
     {/* Quantity */}
     <div className="w-32">
-     <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Quantite</label>
+     <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Quantité</label>
      <ModernStepper
       value={line.quantity}
       onChange={(val) => handleChange('quantity', val)}
       min={0}
       step={0.1}
       disabled={disabled}
-      ariaLabel="Quantite"
+      ariaLabel={`Quantité — ligne ${index + 1}`}
      />
     </div>
 
@@ -160,7 +165,7 @@ export function QuoteLineItem({
       step={0.01}
       currency
       disabled={disabled}
-      ariaLabel="Prix unitaire"
+      ariaLabel={`Prix unitaire — ligne ${index + 1}`}
      />
     </div>
 
@@ -177,7 +182,10 @@ export function QuoteLineItem({
      <button
       type="button"
       onClick={() => setIsExpanded(!isExpanded)}
-      className="w-8 h-8 rounded-[10px] flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
+      aria-label={isExpanded ? `Réduire la ligne ${index + 1}` : `Développer la ligne ${index + 1}`}
+      aria-expanded={isExpanded}
+      aria-controls={`${lineId}-details`}
+      className="w-8 h-8 rounded-[10px] flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] transition-colors"
       title={isExpanded ? 'Réduire' : 'Étendre'}
      >
       <svg
@@ -196,7 +204,8 @@ export function QuoteLineItem({
       type="button"
       onClick={() => onRemove(index)}
       disabled={disabled}
-      className="w-8 h-8 rounded-[10px] flex items-center justify-center text-[#B42318] dark:text-[#F87171] hover:bg-[#FDE8E5] dark:hover:bg-[#B42318]/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      aria-label={`Supprimer la ligne ${index + 1}${line.name ? ` : ${line.name}` : ''}`}
+      className="w-8 h-8 rounded-[10px] flex items-center justify-center text-[#B42318] dark:text-[#F87171] hover:bg-[#FDE8E5] dark:hover:bg-[#B42318]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       title="Supprimer"
      >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -208,11 +217,15 @@ export function QuoteLineItem({
    </div>
 
    {/* Expanded details */}
-   {isExpanded && (
-    <div className="mt-4 pt-4 border-t border-[#EFF1F3] dark:border-[#30363D] grid grid-cols-4 gap-4">
-     <div>
-      <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Référence/SKU</label>
+   <div
+    id={`${lineId}-details`}
+    hidden={!isExpanded}
+    className={isExpanded ? 'mt-4 pt-4 border-t border-[#EFF1F3] dark:border-[#30363D] grid grid-cols-4 gap-4' : 'hidden'}
+   >
+     <div className="min-w-0">
+      <label htmlFor={`${lineId}-sku`} className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Référence/SKU</label>
       <input
+       id={`${lineId}-sku`}
        type="text"
        value={line.sku || ''}
        onChange={(e) => handleChange('sku', e.target.value)}
@@ -221,7 +234,7 @@ export function QuoteLineItem({
        className="w-full px-3 py-2 bg-[#F5F7F9] dark:bg-[#21262D] border border-transparent rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#9F7AEA] focus:bg-white dark:focus:bg-[#161B22] transition-colors disabled:opacity-50"
       />
      </div>
-     <div>
+     <div className="relative z-30 min-w-0">
       <ModernSelect
        value={line.unit}
        onChange={(val) => handleChange('unit', val)}
@@ -238,10 +251,10 @@ export function QuoteLineItem({
        disabled={disabled}
       />
      </div>
-     <div>
+     <div className="min-w-0">
       <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Remise</label>
       <div className="flex gap-2 items-start">
-       <div className="flex-1 min-w-0">
+       <div className="flex-1 min-w-0 flex-shrink">
         <ModernStepper
          value={line.discount_value}
          onChange={(val) => handleChange('discount_value', val)}
@@ -249,10 +262,10 @@ export function QuoteLineItem({
          step={line.discount_type === 'percentage' ? 1 : 0.01}
          max={line.discount_type === 'percentage' ? 100 : undefined}
          disabled={disabled}
-         ariaLabel="Valeur de remise"
+         ariaLabel={`Valeur de remise — ligne ${index + 1}`}
         />
        </div>
-       <div className="w-24 flex-shrink-0">
+       <div className="w-20 flex-shrink-0 relative z-20">
         <ModernSelect
          value={line.discount_type}
          onChange={(val) => handleChange('discount_type', val)}
@@ -261,12 +274,12 @@ export function QuoteLineItem({
           { value: 'fixed', label: 'EUR' },
          ]}
          disabled={disabled}
-         ariaLabel="Type de remise"
+         ariaLabel={`Type de remise — ligne ${index + 1}`}
         />
        </div>
       </div>
      </div>
-     <div>
+     <div className="relative z-40 min-w-0">
       <ModernSelect
        value={line.tax_rate.toString()}
        onChange={(val) => handleChange('tax_rate', parseFloat(val))}
@@ -280,8 +293,7 @@ export function QuoteLineItem({
        disabled={disabled}
       />
      </div>
-    </div>
-   )}
+   </div>
   </div>
  )
 }

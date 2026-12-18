@@ -1,7 +1,16 @@
 'use client'
 
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useRef, useState, useCallback, useSyncExternalStore } from 'react'
 import { motion, MotionConfig } from 'framer-motion'
+import {
+ Timeline,
+ TimelineItem,
+ TimelineHeader,
+ TimelineSeparator,
+ TimelineIndicator,
+ TimelineDate,
+ TimelineContent,
+} from '@/components/reui/timeline'
 
 interface Milestone {
  year: string
@@ -13,81 +22,69 @@ interface TimelineProps {
 }
 
 export function AnimatedTimeline({ milestones }: TimelineProps) {
- const [activeIndex, setActiveIndex] = useState(0)
+ const [activeStep, setActiveStep] = useState(1)
 
  return (
   <MotionConfig reducedMotion="user">
-  <div className="space-y-0">
-   {milestones.map((milestone, i) => (
+   <Timeline
+    role="group"
+    aria-label="Chronologie de l’histoire d’urcrm"
+    value={activeStep}
+    onValueChange={setActiveStep}
+    className="w-full max-w-2xl"
+   >
+    {milestones.map((milestone, i) => (
+     <motion.div
+      key={i}
+      initial={{ opacity: 0, x: -20 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{ duration: 0.5, delay: i * 0.1 }}
+     >
+      <TimelineItem
+       step={i + 1}
+       className="cursor-pointer group-data-[orientation=vertical]/timeline:ms-32"
+      >
+       <TimelineHeader>
+        <TimelineSeparator />
+        <TimelineDate className="absolute -left-32 w-24 text-right">
+         {milestone.year}
+        </TimelineDate>
+        <TimelineIndicator />
+       </TimelineHeader>
+       <TimelineContent className="pb-8 pl-6 pt-0.5">
+        <p className="leading-relaxed break-words">
+         {milestone.event}
+        </p>
+       </TimelineContent>
+      </TimelineItem>
+     </motion.div>
+    ))}
+
     <motion.div
-     key={i}
      initial={{ opacity: 0, x: -20 }}
      whileInView={{ opacity: 1, x: 0 }}
-     viewport={{ once: true, margin: '-50px' }}
-     transition={{ duration: 0.5, delay: i * 0.1 }}
-     className="relative"
+     viewport={{ once: true }}
+     transition={{ duration: 0.5, delay: milestones.length * 0.1 }}
     >
-     <button
-      onClick={() => setActiveIndex(i)}
-      className="w-full text-left group"
+     <TimelineItem
+      step={milestones.length + 1}
+      className="cursor-pointer group-data-[orientation=vertical]/timeline:ms-32"
      >
-      <div className="flex gap-6 items-start py-4">
-       <div className="flex-shrink-0 w-24 pt-0.5">
-        <span className={`text-sm font-bold transition-colors ${activeIndex === i ? 'text-[#7C3AED]' : 'text-muted-foreground'}`}>
-         {milestone.year}
-        </span>
-       </div>
-       <div className="relative flex-shrink-0">
-        <motion.div
-         animate={{
-          scale: activeIndex === i ? 1.2 : 1,
-          backgroundColor: activeIndex === i ? '#7C3AED' : '#7C3AED',
-         }}
-         className="w-4 h-4 rounded-full bg-[#7C3AED] ring-4 ring-[#7C3AED]/20 z-10 relative"
-        />
-        {i < milestones.length - 1 && (
-         <div className="absolute top-4 left-1/2 -translate-x-1/2 w-0.5 h-16 bg-border" />
-        )}
-       </div>
-       <motion.div
-        animate={{
-         paddingLeft: activeIndex === i ? '1rem' : '0.5rem',
-        }}
-        className="flex-1 min-w-0 pb-8"
-       >
-        <motion.p
-         animate={{
-          color: activeIndex === i ? 'var(--foreground)' : 'var(--muted-foreground)',
-          fontWeight: activeIndex === i ? 600 : 400,
-         }}
-         className="leading-relaxed break-words"
-        >
-         {milestone.event}
-        </motion.p>
-       </motion.div>
-      </div>
-     </button>
+      <TimelineHeader>
+       <TimelineDate className="absolute -left-32 w-24 text-right">
+        À venir
+       </TimelineDate>
+       <TimelineIndicator />
+      </TimelineHeader>
+      <TimelineContent className="pb-0 pl-6 pt-0.5">
+       <p className="leading-relaxed">
+        Votre feedback façonne notre roadmap. Contactez-nous pour nous dire ce que vous attendez d&apos;urcrm.
+       </p>
+      </TimelineContent>
+     </TimelineItem>
     </motion.div>
-   ))}
-
-   <motion.div
-    initial={{ opacity: 0, x: -20 }}
-    whileInView={{ opacity: 1, x: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5, delay: milestones.length * 0.1 }}
-    className="flex gap-6 items-start py-4"
-   >
-    <div className="flex-shrink-0 w-24 pt-0.5">
-     <span className="text-sm font-bold text-muted-foreground">A venir</span>
-    </div>
-    <div className="flex-shrink-0 w-4 h-4 rounded-full border-2 border-[#7C3AED] bg-background ring-4 ring-[#7C3AED]/10" />
-    <div className="flex-1 pl-2">
-     <p className="text-muted-foreground leading-relaxed">
-      Votre feedback faconne notre roadmap. Contactez-nous pour nous dire ce que vous attendez d&apos;urcrm.
-     </p>
-    </div>
-   </motion.div>
-  </div>
+   </Timeline>
   </MotionConfig>
  )
 }
@@ -100,14 +97,34 @@ interface StatCardProps {
  index: number
 }
 
+function subscribeToReducedMotion(callback: () => void) {
+ const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+ mediaQuery.addEventListener('change', callback)
+ return () => mediaQuery.removeEventListener('change', callback)
+}
+
+function getReducedMotionPreference() {
+ return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+function getServerReducedMotionPreference() {
+ return false
+}
+
+function easeOutExpo(progress: number) {
+ return progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress)
+}
+
 function useCountAnimation(target: number, decimals: number = 0, isVisible: boolean) {
+ const prefersReducedMotion = useSyncExternalStore(
+  subscribeToReducedMotion,
+  getReducedMotionPreference,
+  getServerReducedMotionPreference
+ )
  const [count, setCount] = useState(0)
  const animationRef = useRef<number | null>(null)
  const startTimeRef = useRef<number | null>(null)
-
- const easeOutExpo = (x: number): number => {
-  return x === 1 ? 1 : 1 - Math.pow(2, -10 * x)
- }
+ const animateRef = useRef<(timestamp: number) => void>(() => {})
 
  const animate = useCallback((timestamp: number) => {
   if (!startTimeRef.current) startTimeRef.current = timestamp
@@ -119,35 +136,32 @@ function useCountAnimation(target: number, decimals: number = 0, isVisible: bool
   setCount(Number((target * easedProgress).toFixed(decimals)))
 
   if (progress < 1) {
-   animationRef.current = requestAnimationFrame(animate)
+   animationRef.current = requestAnimationFrame((nextTimestamp) => animateRef.current(nextTimestamp))
   }
  }, [target, decimals])
 
  useEffect(() => {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-  if (isVisible) {
-   if (prefersReducedMotion) {
-    setCount(target)
-   } else {
-    startTimeRef.current = null
-    animationRef.current = requestAnimationFrame(animate)
-   }
-  } else {
-   setCount(0)
-   if (animationRef.current) {
+  animateRef.current = animate
+  if (!isVisible || prefersReducedMotion) {
+   if (animationRef.current !== null) {
     cancelAnimationFrame(animationRef.current)
+    animationRef.current = null
    }
+   return
   }
+
+  startTimeRef.current = null
+  animationRef.current = requestAnimationFrame((timestamp) => animateRef.current(timestamp))
 
   return () => {
-   if (animationRef.current) {
+   if (animationRef.current !== null) {
     cancelAnimationFrame(animationRef.current)
+    animationRef.current = null
    }
   }
- }, [isVisible, animate, target])
+ }, [isVisible, animate, prefersReducedMotion])
 
- return count
+ return prefersReducedMotion ? (isVisible ? target : 0) : (isVisible ? count : 0)
 }
 
 function StatCard({ target, suffix, decimals = 0, label, index }: StatCardProps) {

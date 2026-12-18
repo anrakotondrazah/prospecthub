@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { ModernSelect } from '@/components/ui/modern-select'
 import type {
@@ -18,8 +18,8 @@ interface ConditionRowProps {
  isFirst: boolean
  onChange: (condition: ConditionData) => void
  onRemove: () => void
- /** Callback pour modifier le logic_operator de la condition PRECEDENTE */
- onPreviousLogicChange?: (logicOperator: LogicOperator) => void
+ /** Callback pour modifier l’opérateur reliant cette condition à la précédente. */
+ onLogicChange?: (logicOperator: LogicOperator) => void
 }
 
 /**
@@ -72,7 +72,7 @@ export function ConditionRow({
  isFirst,
  onChange,
  onRemove,
- onPreviousLogicChange,
+ onLogicChange,
 }: ConditionRowProps) {
  const triggerDefinition = TRIGGER_DEFINITIONS[triggerType]
  const availableFields = triggerDefinition?.availableFields || []
@@ -80,12 +80,13 @@ export function ConditionRow({
  const needsValue = operatorDefinition?.needsValue ?? true
 
  // Local state for value input to preserve decimal typing (e.g., "1.0", "1.05")
- const [localValueText, setLocalValueText] = useState(String(condition.value ?? ''))
-
- // Sync local state when external value changes (e.g., parent reset)
- useEffect(() => {
-  setLocalValueText(String(condition.value ?? ''))
- }, [condition.value])
+ const [valueDraft, setValueDraft] = useState({
+  sourceValue: condition.value,
+  text: String(condition.value ?? ''),
+ })
+ const localValueText = valueDraft.sourceValue === condition.value
+  ? valueDraft.text
+  : String(condition.value ?? '')
 
  const handleFieldChange = (key: keyof ConditionData, value: unknown) => {
   onChange({
@@ -102,19 +103,20 @@ export function ConditionRow({
 
  return (
   <div className="flex items-start gap-3 group">
-   {/* Logic Operator - modifie la condition PRECEDENTE si callback fourni */}
-   <div className="flex-shrink-0 w-28 min-w-[112px]">
+   {/* Opérateur reliant cette condition à la précédente. */}
+   <div className="flex-shrink-0 w-[88px]">
     {!isFirst ? (
      <ModernSelect
       value={condition.logic_operator}
       onChange={(val) => {
        const newLogicOp = val as LogicOperator
-       if (onPreviousLogicChange) {
-        onPreviousLogicChange(newLogicOp)
+       if (onLogicChange) {
+        onLogicChange(newLogicOp)
        } else {
         handleFieldChange('logic_operator', newLogicOp)
        }
       }}
+      ariaLabel="Opérateur logique avec la condition précédente"
       options={logicOptions.map((op) => ({
        value: op,
        label: op === 'AND' ? 'ET' : 'OU',
@@ -132,6 +134,7 @@ export function ConditionRow({
     <ModernSelect
      value={condition.field_path || ''}
      onChange={(val) => handleFieldChange('field_path', val)}
+     ariaLabel="Champ de condition"
      options={[
       { value: '', label: 'Champ' },
       ...availableFields.map((field) => ({
@@ -148,6 +151,7 @@ export function ConditionRow({
     <ModernSelect
      value={condition.operator}
      onChange={(val) => handleFieldChange('operator', val as ConditionOperator)}
+     ariaLabel="Opérateur de comparaison"
      options={operatorOptions.map((op) => ({
       value: op,
       label: OPERATOR_DEFINITIONS[op].label,
@@ -161,8 +165,9 @@ export function ConditionRow({
      <input
       type="text"
       value={localValueText}
-      onChange={(e) => setLocalValueText(e.target.value)}
+      onChange={(e) => setValueDraft({ sourceValue: condition.value, text: e.target.value })}
       onBlur={handleValueBlur}
+      aria-label="Valeur de la condition"
       placeholder="Valeur"
       className="w-full px-3 py-2 bg-white dark:bg-[#161B22] border border-black/[0.08] dark:border-[#30363D] rounded-[10px] text-sm text-[#0D0F14] dark:text-[#E6EDF3] placeholder-[#9BA0A6] dark:placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] transition-all"
      />
@@ -173,8 +178,9 @@ export function ConditionRow({
 
    {/* Remove Button */}
    <button
+    type="button"
     onClick={onRemove}
-    className="flex-shrink-0 p-2 rounded-[10px] opacity-0 group-hover:opacity-100 hover:bg-[#FDE8E5] transition-all"
+    className="flex-shrink-0 w-11 h-11 flex items-center justify-center rounded-[10px] opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] hover:bg-[#FDE8E5] transition-all"
     aria-label="Supprimer la condition"
    >
     <Trash2 className="w-4 h-4 text-[#B42318]" />

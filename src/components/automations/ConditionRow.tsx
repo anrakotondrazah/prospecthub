@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Trash2 } from 'lucide-react'
 import { ModernSelect } from '@/components/ui/modern-select'
 import type {
@@ -84,9 +84,18 @@ export function ConditionRow({
   sourceValue: condition.value,
   text: String(condition.value ?? ''),
  })
- const localValueText = valueDraft.sourceValue === condition.value
-  ? valueDraft.text
-  : String(condition.value ?? '')
+
+ // Sync valueDraft when external value changes (e.g., condition removed and row reused)
+ useEffect(() => {
+  if (valueDraft.sourceValue !== condition.value) {
+   setValueDraft({
+    sourceValue: condition.value,
+    text: String(condition.value ?? ''),
+   })
+  }
+ }, [condition.value, valueDraft.sourceValue])
+
+ const localValueText = valueDraft.text
 
  const handleFieldChange = (key: keyof ConditionData, value: unknown) => {
   onChange({

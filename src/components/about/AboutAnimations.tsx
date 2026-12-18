@@ -28,62 +28,60 @@ export function AnimatedTimeline({ milestones }: TimelineProps) {
   <MotionConfig reducedMotion="user">
    <Timeline
     role="group"
-    aria-label="Chronologie de l’histoire d’urcrm"
+    aria-label="Chronologie de l'histoire d'urcrm"
     value={activeStep}
     onValueChange={setActiveStep}
     className="w-full max-w-2xl"
    >
     {milestones.map((milestone, i) => (
-     <motion.div
-      key={i}
-      initial={{ opacity: 0, x: -20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.5, delay: i * 0.1 }}
-     >
-      <TimelineItem
-       step={i + 1}
-       className="cursor-pointer group-data-[orientation=vertical]/timeline:ms-32"
-      >
-       <TimelineHeader>
-        <TimelineSeparator />
-        <TimelineDate className="absolute -left-32 w-24 text-right">
-         {milestone.year}
-        </TimelineDate>
-        <TimelineIndicator />
-       </TimelineHeader>
-       <TimelineContent className="pb-8 pl-6 pt-0.5">
-        <p className="leading-relaxed break-words">
-         {milestone.event}
-        </p>
-       </TimelineContent>
-      </TimelineItem>
-     </motion.div>
-    ))}
-
-    <motion.div
-     initial={{ opacity: 0, x: -20 }}
-     whileInView={{ opacity: 1, x: 0 }}
-     viewport={{ once: true }}
-     transition={{ duration: 0.5, delay: milestones.length * 0.1 }}
-    >
      <TimelineItem
-      step={milestones.length + 1}
+      key={i}
+      step={i + 1}
       className="cursor-pointer group-data-[orientation=vertical]/timeline:ms-32"
      >
       <TimelineHeader>
+       <TimelineSeparator />
        <TimelineDate className="absolute -left-32 w-24 text-right">
-        À venir
+        {milestone.year}
        </TimelineDate>
        <TimelineIndicator />
       </TimelineHeader>
-      <TimelineContent className="pb-0 pl-6 pt-0.5">
-       <p className="leading-relaxed">
-        Votre feedback façonne notre roadmap. Contactez-nous pour nous dire ce que vous attendez d&apos;urcrm.
-       </p>
+      <TimelineContent className="pb-8 pl-6 pt-0.5">
+       <motion.p
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, margin: '-50px' }}
+        transition={{ duration: 0.5, delay: i * 0.1 }}
+        className="leading-relaxed break-words"
+       >
+        {milestone.event}
+       </motion.p>
       </TimelineContent>
      </TimelineItem>
-    </motion.div>
+    ))}
+
+    <TimelineItem
+     step={milestones.length + 1}
+     className="cursor-pointer group-data-[orientation=vertical]/timeline:ms-32"
+    >
+     <TimelineHeader>
+      <TimelineDate className="absolute -left-32 w-24 text-right">
+       À venir
+      </TimelineDate>
+      <TimelineIndicator />
+     </TimelineHeader>
+     <TimelineContent className="pb-0 pl-6 pt-0.5">
+      <motion.p
+       initial={{ opacity: 0, x: -20 }}
+       whileInView={{ opacity: 1, x: 0 }}
+       viewport={{ once: true }}
+       transition={{ duration: 0.5, delay: milestones.length * 0.1 }}
+       className="leading-relaxed"
+      >
+       Votre feedback façonne notre roadmap. Contactez-nous pour nous dire ce que vous attendez d&apos;urcrm.
+      </motion.p>
+     </TimelineContent>
+    </TimelineItem>
    </Timeline>
   </MotionConfig>
  )

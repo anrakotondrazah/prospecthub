@@ -51,7 +51,10 @@ export function ProductPicker({
 
   return () => {
    document.body.style.overflow = previousOverflow
-   previousFocusRef.current?.focus()
+   // Only restore focus if element is still in the document
+   if (previousFocusRef.current && document.body.contains(previousFocusRef.current)) {
+    previousFocusRef.current.focus()
+   }
    previousFocusRef.current = null
   }
  }, [isOpen])

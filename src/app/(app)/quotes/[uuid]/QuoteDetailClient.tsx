@@ -230,7 +230,16 @@ export function QuoteDetailClient({
    // Open default mail client
    window.open(`mailto:${recipientEmail}?subject=${subject}&body=${body}`, '_blank')
 
-   // Update status to sent
+   // Ask for confirmation before marking as sent
+   const confirmed = window.confirm(
+    'Avez-vous bien envoye l\'email avec le devis en piece jointe?\n\nCliquez OK pour marquer le devis comme envoye, ou Annuler pour garder le statut brouillon.'
+   )
+
+   if (!confirmed) {
+    return
+   }
+
+   // Update status to sent only after confirmation
    const supabase = createClient()
    const { error } = await supabase
     .from('quotes')

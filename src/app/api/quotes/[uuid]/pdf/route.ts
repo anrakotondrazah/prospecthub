@@ -75,6 +75,7 @@ export async function POST(request: NextRequest, { params }: Props) {
       `)
       .eq('uuid', uuid)
       .eq('organization_id', profile.organization_id)
+      .is('deleted_at', null)
       .single()
 
     if (fetchError || !quote) {

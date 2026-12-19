@@ -33,12 +33,7 @@ const INTEGRATIONS: Integration[] = [
   id: 'resend',
   name: 'Resend',
   description: 'Envoyez des emails transactionnels',
-  icon: (
-   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z" stroke="currentColor" strokeWidth="2"/>
-    <path d="M22 6l-10 7L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-   </svg>
-  ),
+  icon: <Image src="/logos/resend.svg" alt="" width={24} height={24} className="w-6 h-6" aria-hidden="true" />,
   status: 'disconnected',
   category: 'email',
   href: '/settings/integrations/email',
@@ -56,18 +51,7 @@ const INTEGRATIONS: Integration[] = [
   id: 'google_calendar',
   name: 'Google Calendar',
   description: 'Synchronisez vos réunions et disponibilités',
-  icon: (
-   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <rect x="3" y="4" width="18" height="18" rx="2" fill="#4285F4"/>
-    <rect x="3" y="4" width="18" height="4" fill="#1967D2"/>
-    <path d="M7 2v4M17 2v4" stroke="#1967D2" strokeWidth="2" strokeLinecap="round"/>
-    <rect x="6" y="11" width="3" height="3" rx="0.5" fill="white"/>
-    <rect x="10.5" y="11" width="3" height="3" rx="0.5" fill="white"/>
-    <rect x="15" y="11" width="3" height="3" rx="0.5" fill="white"/>
-    <rect x="6" y="15.5" width="3" height="3" rx="0.5" fill="white"/>
-    <rect x="10.5" y="15.5" width="3" height="3" rx="0.5" fill="white"/>
-   </svg>
-  ),
+  icon: <Image src="/logos/google-calendar.svg" alt="" width={24} height={24} className="w-6 h-6" aria-hidden="true" />,
   status: 'disconnected',
   category: 'calendar',
   href: '/settings/integrations/calendar',
@@ -76,13 +60,7 @@ const INTEGRATIONS: Integration[] = [
   id: 'outlook_calendar',
   name: 'Outlook Calendar',
   description: 'Intégrez votre calendrier Microsoft',
-  icon: (
-   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M22 6v12a2 2 0 0 1-2 2H9V4h11a2 2 0 0 1 2 2z" fill="#0078D4"/>
-    <path d="M9 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5V4z" fill="#0364B8"/>
-    <ellipse cx="6" cy="12" rx="3" ry="4" fill="white"/>
-   </svg>
-  ),
+  icon: <Image src="/logos/outlook.svg" alt="" width={24} height={24} className="w-6 h-6" aria-hidden="true" />,
   status: 'coming_soon',
   category: 'calendar',
   href: '/settings/integrations/calendar',

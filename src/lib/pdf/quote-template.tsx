@@ -5,22 +5,11 @@ import {
   Text,
   View,
   StyleSheet,
-  Font,
 } from '@react-pdf/renderer'
-
-Font.register({
-  family: 'Inter',
-  fonts: [
-    { src: 'https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2', fontWeight: 400 },
-    { src: 'https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuI6fAZ9hiJ-Ek-_EeA.woff2', fontWeight: 500 },
-    { src: 'https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuGKYAZ9hiJ-Ek-_EeA.woff2', fontWeight: 600 },
-    { src: 'https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuFuYAZ9hiJ-Ek-_EeA.woff2', fontWeight: 700 },
-  ],
-})
 
 const styles = StyleSheet.create({
   page: {
-    fontFamily: 'Inter',
+    fontFamily: 'Helvetica',
     fontSize: 10,
     padding: 40,
     color: '#0D0F14',
@@ -265,15 +254,22 @@ function formatDate(dateString: string): string {
   })
 }
 
+function sanitizeText(text: string | null | undefined): string {
+  if (!text) return ''
+  return text
+    .replace(/\u2212/g, '-')
+    .replace(/\u00A0/g, ' ')
+}
+
 export function QuotePDF({ quote, organization }: QuotePDFProps) {
   return (
     <Document>
       <Page size="A4" style={styles.page}>
         <View style={styles.header}>
           <View style={styles.companyInfo}>
-            <Text style={styles.companyName}>{organization.name}</Text>
+            <Text style={styles.companyName}>{sanitizeText(organization.name)}</Text>
             {organization.billing_address && (
-              <Text style={styles.companyDetail}>{organization.billing_address}</Text>
+              <Text style={styles.companyDetail}>{sanitizeText(organization.billing_address)}</Text>
             )}
             {organization.billing_email && (
               <Text style={styles.companyDetail}>{organization.billing_email}</Text>
@@ -298,23 +294,23 @@ export function QuotePDF({ quote, organization }: QuotePDFProps) {
           <View style={styles.recipientSection}>
             <Text style={styles.sectionLabel}>Destinataire</Text>
             {quote.recipient_name && (
-              <Text style={styles.recipientName}>{quote.recipient_name}</Text>
+              <Text style={styles.recipientName}>{sanitizeText(quote.recipient_name)}</Text>
             )}
             {quote.recipient_company && (
-              <Text style={styles.recipientDetail}>{quote.recipient_company}</Text>
+              <Text style={styles.recipientDetail}>{sanitizeText(quote.recipient_company)}</Text>
             )}
             {quote.recipient_email && (
               <Text style={styles.recipientDetail}>{quote.recipient_email}</Text>
             )}
             {quote.recipient_address && (
-              <Text style={styles.recipientDetail}>{quote.recipient_address}</Text>
+              <Text style={styles.recipientDetail}>{sanitizeText(quote.recipient_address)}</Text>
             )}
           </View>
         )}
 
         {quote.introduction && (
           <View style={styles.introduction}>
-            <Text style={styles.introText}>{quote.introduction}</Text>
+            <Text style={styles.introText}>{sanitizeText(quote.introduction)}</Text>
           </View>
         )}
 
@@ -340,9 +336,9 @@ export function QuotePDF({ quote, organization }: QuotePDFProps) {
           {quote.quote_lines.map((line, index) => (
             <View key={index} style={styles.tableRow}>
               <View style={styles.colDescription}>
-                <Text style={styles.itemName}>{line.name}</Text>
+                <Text style={styles.itemName}>{sanitizeText(line.name)}</Text>
                 {line.description && (
-                  <Text style={styles.itemDesc}>{line.description}</Text>
+                  <Text style={styles.itemDesc}>{sanitizeText(line.description)}</Text>
                 )}
               </View>
               <View style={styles.colQty}>
@@ -399,12 +395,12 @@ export function QuotePDF({ quote, organization }: QuotePDFProps) {
         {quote.terms && (
           <View style={styles.terms}>
             <Text style={styles.sectionLabel}>Conditions</Text>
-            <Text style={styles.termsText}>{quote.terms}</Text>
+            <Text style={styles.termsText}>{sanitizeText(quote.terms)}</Text>
           </View>
         )}
 
         <Text style={styles.footer}>
-          {organization.name} - {quote.quote_number}
+          {sanitizeText(organization.name)} - {quote.quote_number}
         </Text>
       </Page>
     </Document>

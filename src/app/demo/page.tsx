@@ -83,6 +83,7 @@ function DemoContent() {
 
   const handleDelete = (id: number) => {
     deleteLead(id)
+    setSelectedLeads(prev => prev.filter(leadId => leadId !== id))
   }
 
   const stats = {
@@ -226,7 +227,7 @@ function DemoContent() {
                 <tbody>
                   {filteredLeads.map((lead) => {
                     const statusStyle = STATUS_COLORS[lead.status] || STATUS_COLORS.new
-                    const initials = `${lead.first_name[0]}${lead.last_name[0]}`
+                    const initials = `${lead.first_name[0] || ''}${lead.last_name?.[0] || ''}`
                     const scoreColor = lead.score >= 8 ? 'bg-[#E8F5E9] text-[#147A3A]' : lead.score >= 5 ? 'bg-[#FFF3E0] text-[#E65100]' : 'bg-[#FFEBEE] text-[#C62828]'
 
                     return (
@@ -339,6 +340,7 @@ function DemoContent() {
                   type="text"
                   placeholder="Prenom"
                   aria-label="Prenom du lead"
+                  autoFocus
                   value={newLead.first_name}
                   onChange={(e) => setNewLead({ ...newLead, first_name: e.target.value })}
                   className="px-3 py-2 border border-border rounded-[10px] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"

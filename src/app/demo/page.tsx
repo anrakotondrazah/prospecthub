@@ -325,8 +325,14 @@ function DemoContent() {
       {/* Add Lead Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm" onClick={() => setShowAddModal(false)}>
-          <div className="bg-white dark:bg-[#161B22] rounded-[14px] p-6 max-w-md w-full mx-4 shadow-xl border border-border" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-lg font-semibold mb-4">Nouveau lead (demo)</h3>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="add-lead-modal-title"
+            className="bg-white dark:bg-[#161B22] rounded-[14px] p-6 max-w-md w-full mx-4 shadow-xl border border-border"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 id="add-lead-modal-title" className="text-lg font-semibold mb-4">Nouveau lead (demo)</h3>
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <input

@@ -101,35 +101,40 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     setIsHydrated(true)
   }, [])
 
-  const saveData = useCallback((newData: DemoData) => {
-    setData(newData)
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(newData))
-    } catch {
-      // Ignore storage errors
-    }
+  const saveData = useCallback((updater: (prev: DemoData) => DemoData) => {
+    setData(prev => {
+      const newData = updater(prev)
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(newData))
+      } catch {
+        // Ignore storage errors
+      }
+      return newData
+    })
   }, [])
 
   const updateLeads = useCallback((leads: DemoLead[]) => {
-    saveData({ ...data, leads })
-  }, [data, saveData])
+    saveData(prev => ({ ...prev, leads }))
+  }, [saveData])
 
   const updateDeals = useCallback((deals: DemoDeal[]) => {
-    saveData({ ...data, deals })
-  }, [data, saveData])
+    saveData(prev => ({ ...prev, deals }))
+  }, [saveData])
 
   const updateTasks = useCallback((tasks: DemoTask[]) => {
-    saveData({ ...data, tasks })
-  }, [data, saveData])
+    saveData(prev => ({ ...prev, tasks }))
+  }, [saveData])
 
   const addLead = useCallback((lead: Omit<DemoLead, 'id'>) => {
-    const newId = Math.max(0, ...data.leads.map(l => l.id)) + 1
-    saveData({ ...data, leads: [...data.leads, { ...lead, id: newId }] })
-  }, [data, saveData])
+    saveData(prev => {
+      const newId = Math.max(0, ...prev.leads.map(l => l.id)) + 1
+      return { ...prev, leads: [...prev.leads, { ...lead, id: newId }] }
+    })
+  }, [saveData])
 
   const deleteLead = useCallback((id: number) => {
-    saveData({ ...data, leads: data.leads.filter(l => l.id !== id) })
-  }, [data, saveData])
+    saveData(prev => ({ ...prev, leads: prev.leads.filter(l => l.id !== id) }))
+  }, [saveData])
 
   const resetData = useCallback(() => {
     setData(DEMO_INITIAL_DATA)
@@ -141,12 +146,12 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const setTourStep = useCallback((step: number) => {
-    saveData({ ...data, tourStep: step })
-  }, [data, saveData])
+    saveData(prev => ({ ...prev, tourStep: step }))
+  }, [saveData])
 
   const completeTour = useCallback(() => {
-    saveData({ ...data, tourCompleted: true })
-  }, [data, saveData])
+    saveData(prev => ({ ...prev, tourCompleted: true }))
+  }, [saveData])
 
   const triggerAction = useCallback((action: string) => {
     setPendingAction(action)

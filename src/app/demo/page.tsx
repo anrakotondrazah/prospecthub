@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
 import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
@@ -30,14 +30,38 @@ function DemoContent() {
   const [searchQuery, setSearchQuery] = useState('')
   const [showAddModal, setShowAddModal] = useState(false)
   const [newLead, setNewLead] = useState({ first_name: '', last_name: '', email: '', company: '' })
+  const modalRef = useRef<HTMLDivElement>(null)
+  const previousFocusRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     if (!showAddModal) return
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setShowAddModal(false)
+    previousFocusRef.current = document.activeElement as HTMLElement
+    const firstInput = modalRef.current?.querySelector('input')
+    firstInput?.focus()
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowAddModal(false)
+        return
+      }
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusable = modalRef.current.querySelectorAll<HTMLElement>('input, button')
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
     }
-    document.addEventListener('keydown', handleEscape)
-    return () => document.removeEventListener('keydown', handleEscape)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      previousFocusRef.current?.focus()
+    }
   }, [showAddModal])
 
   const leads = data.leads
@@ -336,6 +360,7 @@ function DemoContent() {
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm" onClick={() => setShowAddModal(false)}>
           <div
+            ref={modalRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="add-lead-modal-title"
@@ -349,7 +374,6 @@ function DemoContent() {
                   type="text"
                   placeholder="Prenom"
                   aria-label="Prenom du lead"
-                  autoFocus
                   value={newLead.first_name}
                   onChange={(e) => setNewLead({ ...newLead, first_name: e.target.value })}
                   className="px-3 py-2 border border-border rounded-[10px] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"

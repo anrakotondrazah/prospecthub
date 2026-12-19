@@ -400,7 +400,7 @@ export function QuotePDF({ quote, organization }: QuotePDFProps) {
         )}
 
         <Text style={styles.footer}>
-          {organization.name} - {quote.quote_number}
+          {sanitizeText(organization.name)} - {quote.quote_number}
         </Text>
       </Page>
     </Document>

@@ -99,6 +99,7 @@ export function ProductTour() {
       if (data.tourCompleted) return
       const step = TOUR_STEPS.find(s => s.trigger === event.detail.trigger)
       if (step) {
+        setHasShownWelcome(true)
         showStep(step)
       }
     }

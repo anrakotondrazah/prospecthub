@@ -254,6 +254,20 @@ function formatDate(dateString: string): string {
   })
 }
 
+function sanitizeText(text: string | null | undefined): string {
+  if (!text) return ''
+  return text
+    .replace(/\u2212/g, '-')
+    .replace(/\u2013/g, '-')
+    .replace(/\u2014/g, '-')
+    .replace(/\u2018/g, "'")
+    .replace(/\u2019/g, "'")
+    .replace(/\u201C/g, '"')
+    .replace(/\u201D/g, '"')
+    .replace(/\u2026/g, '...')
+    .replace(/\u00A0/g, ' ')
+}
+
 export function QuotePDF({ quote, organization }: QuotePDFProps) {
   return (
     <Document>
@@ -303,7 +317,7 @@ export function QuotePDF({ quote, organization }: QuotePDFProps) {
 
         {quote.introduction && (
           <View style={styles.introduction}>
-            <Text style={styles.introText}>{quote.introduction}</Text>
+            <Text style={styles.introText}>{sanitizeText(quote.introduction)}</Text>
           </View>
         )}
 
@@ -329,9 +343,9 @@ export function QuotePDF({ quote, organization }: QuotePDFProps) {
           {quote.quote_lines.map((line, index) => (
             <View key={index} style={styles.tableRow}>
               <View style={styles.colDescription}>
-                <Text style={styles.itemName}>{line.name}</Text>
+                <Text style={styles.itemName}>{sanitizeText(line.name)}</Text>
                 {line.description && (
-                  <Text style={styles.itemDesc}>{line.description}</Text>
+                  <Text style={styles.itemDesc}>{sanitizeText(line.description)}</Text>
                 )}
               </View>
               <View style={styles.colQty}>
@@ -388,7 +402,7 @@ export function QuotePDF({ quote, organization }: QuotePDFProps) {
         {quote.terms && (
           <View style={styles.terms}>
             <Text style={styles.sectionLabel}>Conditions</Text>
-            <Text style={styles.termsText}>{quote.terms}</Text>
+            <Text style={styles.termsText}>{sanitizeText(quote.terms)}</Text>
           </View>
         )}
 

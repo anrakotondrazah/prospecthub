@@ -95,7 +95,13 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         if (stored) {
           const parsed: unknown = JSON.parse(stored)
           if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-            const validData = parsed as Partial<DemoData>
+            const raw = parsed as Record<string, unknown>
+            const validData: Partial<DemoData> = {}
+            if (Array.isArray(raw.leads)) validData.leads = raw.leads as DemoLead[]
+            if (Array.isArray(raw.deals)) validData.deals = raw.deals as DemoDeal[]
+            if (Array.isArray(raw.tasks)) validData.tasks = raw.tasks as DemoTask[]
+            if (typeof raw.tourCompleted === 'boolean') validData.tourCompleted = raw.tourCompleted
+            if (typeof raw.tourStep === 'number') validData.tourStep = raw.tourStep
             setData(prev => ({ ...prev, ...validData }))
           }
         }

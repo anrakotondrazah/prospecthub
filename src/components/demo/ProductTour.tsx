@@ -111,7 +111,11 @@ export function ProductTour() {
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && currentStep) {
-        setIsMinimized(true)
+        const otherModals = document.querySelectorAll('[role="dialog"][aria-modal="true"]')
+        const hasOtherModal = Array.from(otherModals).some(el => !el.closest('[data-tour-dialog]'))
+        if (!hasOtherModal) {
+          setIsMinimized(true)
+        }
       }
     }
     document.addEventListener('keydown', handleEscape)
@@ -167,6 +171,7 @@ export function ProductTour() {
   return (
     <div
       className={`z-50 ${positionClasses[currentStep.position]}`}
+      data-tour-dialog
       role="dialog"
       aria-modal={currentStep.position === 'center'}
       aria-labelledby="tour-title"

@@ -267,9 +267,9 @@ export function QuotePDF({ quote, organization }: QuotePDFProps) {
       <Page size="A4" style={styles.page}>
         <View style={styles.header}>
           <View style={styles.companyInfo}>
-            <Text style={styles.companyName}>{organization.name}</Text>
+            <Text style={styles.companyName}>{sanitizeText(organization.name)}</Text>
             {organization.billing_address && (
-              <Text style={styles.companyDetail}>{organization.billing_address}</Text>
+              <Text style={styles.companyDetail}>{sanitizeText(organization.billing_address)}</Text>
             )}
             {organization.billing_email && (
               <Text style={styles.companyDetail}>{organization.billing_email}</Text>
@@ -294,16 +294,16 @@ export function QuotePDF({ quote, organization }: QuotePDFProps) {
           <View style={styles.recipientSection}>
             <Text style={styles.sectionLabel}>Destinataire</Text>
             {quote.recipient_name && (
-              <Text style={styles.recipientName}>{quote.recipient_name}</Text>
+              <Text style={styles.recipientName}>{sanitizeText(quote.recipient_name)}</Text>
             )}
             {quote.recipient_company && (
-              <Text style={styles.recipientDetail}>{quote.recipient_company}</Text>
+              <Text style={styles.recipientDetail}>{sanitizeText(quote.recipient_company)}</Text>
             )}
             {quote.recipient_email && (
               <Text style={styles.recipientDetail}>{quote.recipient_email}</Text>
             )}
             {quote.recipient_address && (
-              <Text style={styles.recipientDetail}>{quote.recipient_address}</Text>
+              <Text style={styles.recipientDetail}>{sanitizeText(quote.recipient_address)}</Text>
             )}
           </View>
         )}

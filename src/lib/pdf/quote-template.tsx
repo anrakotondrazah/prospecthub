@@ -258,13 +258,6 @@ function sanitizeText(text: string | null | undefined): string {
   if (!text) return ''
   return text
     .replace(/\u2212/g, '-')
-    .replace(/\u2013/g, '-')
-    .replace(/\u2014/g, '-')
-    .replace(/\u2018/g, "'")
-    .replace(/\u2019/g, "'")
-    .replace(/\u201C/g, '"')
-    .replace(/\u201D/g, '"')
-    .replace(/\u2026/g, '...')
     .replace(/\u00A0/g, ' ')
 }
 

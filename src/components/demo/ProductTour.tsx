@@ -107,7 +107,17 @@ export function ProductTour() {
     return () => window.removeEventListener('demo-tour-trigger', handleTourTrigger as EventListener)
   }, [data.tourCompleted, showStep])
 
-  if (!currentStep || data.tourCompleted) {
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && currentStep) {
+        setIsMinimized(true)
+      }
+    }
+    document.addEventListener('keydown', handleEscape)
+    return () => document.removeEventListener('keydown', handleEscape)
+  }, [currentStep])
+
+  if (!currentStep) {
     return (
       <button
         onClick={() => {
@@ -133,7 +143,7 @@ export function ProductTour() {
     return (
       <button
         onClick={() => setIsMinimized(false)}
-        className="fixed bottom-4 right-4 z-40 w-14 h-14 rounded-full bg-[#7C3AED] shadow-lg hover:bg-[#6D28D9] transition-all hover:scale-105 flex items-center justify-center animate-bounce"
+        className="fixed bottom-4 right-4 z-40 w-14 h-14 rounded-full bg-[#7C3AED] shadow-lg hover:bg-[#6D28D9] transition-all hover:scale-105 flex items-center justify-center animate-bounce motion-reduce:animate-none"
         aria-label="Afficher Max"
       >
         <Image

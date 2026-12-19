@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { useDemo } from './DemoProvider'
 
@@ -41,6 +42,17 @@ const ACTION_MESSAGES: Record<string, { title: string; description: string }> = 
 export function DemoPopup() {
   const router = useRouter()
   const { pendingAction, clearPendingAction } = useDemo()
+  const firstButtonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!pendingAction) return
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') clearPendingAction()
+    }
+    document.addEventListener('keydown', handleEscape)
+    firstButtonRef.current?.focus()
+    return () => document.removeEventListener('keydown', handleEscape)
+  }, [pendingAction, clearPendingAction])
 
   if (!pendingAction) return null
 
@@ -77,6 +89,7 @@ export function DemoPopup() {
 
         <div className="flex gap-3">
           <button
+            ref={firstButtonRef}
             onClick={() => {
               clearPendingAction()
               router.push('/auth/register')

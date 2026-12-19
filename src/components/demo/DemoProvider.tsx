@@ -89,16 +89,22 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const [pendingAction, setPendingAction] = useState<string | null>(null)
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY)
-      if (stored) {
-        const parsed = JSON.parse(stored)
-        setData({ ...DEMO_INITIAL_DATA, ...parsed })
+    const hydrate = () => {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY)
+        if (stored) {
+          const parsed: unknown = JSON.parse(stored)
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            const validData = parsed as Partial<DemoData>
+            setData(prev => ({ ...prev, ...validData }))
+          }
+        }
+      } catch {
+        // Ignore parse errors - corrupted localStorage
       }
-    } catch {
-      // Ignore parse errors
+      setIsHydrated(true)
     }
-    setIsHydrated(true)
+    hydrate()
   }, [])
 
   const saveData = useCallback((updater: (prev: DemoData) => DemoData) => {

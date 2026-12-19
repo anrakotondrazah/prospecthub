@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
 import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
@@ -30,6 +30,15 @@ function DemoContent() {
   const [searchQuery, setSearchQuery] = useState('')
   const [showAddModal, setShowAddModal] = useState(false)
   const [newLead, setNewLead] = useState({ first_name: '', last_name: '', email: '', company: '' })
+
+  useEffect(() => {
+    if (!showAddModal) return
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowAddModal(false)
+    }
+    document.addEventListener('keydown', handleEscape)
+    return () => document.removeEventListener('keydown', handleEscape)
+  }, [showAddModal])
 
   const leads = data.leads
   const tabs = [

@@ -116,7 +116,7 @@ export function DemoSidebar() {
 
       {/* Header */}
       <div className="p-5 border-b border-black/[0.06] dark:border-[#30363D]">
-        <Link href="/demo/dashboard" className="flex items-center gap-3 group" data-demo-nav aria-label={isCollapsed ? 'Dashboard' : undefined} onClick={() => setIsMobileMenuOpen(false)}>
+        <Link href="/demo/dashboard" className="flex items-center gap-3 group" data-demo-nav aria-label={isCollapsed ? 'Dashboard' : undefined} onClick={closeMobileMenu}>
           <div className="w-9 h-9 bg-[#7C3AED] rounded-[10px] flex items-center justify-center flex-shrink-0 shadow-lg group-hover:shadow-xl transition-all duration-300">
             <Logo size="sm" color="white" animated />
           </div>
@@ -166,7 +166,7 @@ export function DemoSidebar() {
                   }`}
                   aria-current={active ? 'page' : undefined}
                   aria-label={isCollapsed ? item.label : undefined}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={closeMobileMenu}
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d={item.icon} />
@@ -196,7 +196,7 @@ export function DemoSidebar() {
                   }`}
                   aria-current={active ? 'page' : undefined}
                   aria-label={isCollapsed ? item.label : undefined}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={closeMobileMenu}
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d={item.icon} />

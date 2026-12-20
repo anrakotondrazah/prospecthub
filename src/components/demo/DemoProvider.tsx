@@ -104,6 +104,9 @@ export function DemoProvider({ children }: { children: ReactNode }) {
             if (typeof raw.tourStep === 'number') validData.tourStep = raw.tourStep
             setData(prev => ({ ...prev, ...validData }))
           }
+        } else {
+          // Storage was cleared (reset) - restore initial data
+          setData(DEMO_INITIAL_DATA)
         }
       } catch {
         // Ignore parse errors - corrupted localStorage
@@ -111,6 +114,36 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       setIsHydrated(true)
     }
     hydrate()
+
+    // Sync state across browser tabs when storage changes
+    const handleStorageChange = (event: StorageEvent) => {
+      if (event.key !== STORAGE_KEY) return
+
+      if (event.newValue === null) {
+        // Storage was cleared in another tab - reset to initial data
+        setData(DEMO_INITIAL_DATA)
+        return
+      }
+
+      try {
+        const parsed: unknown = JSON.parse(event.newValue)
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          const raw = parsed as Record<string, unknown>
+          const validData: Partial<DemoData> = {}
+          if (Array.isArray(raw.leads)) validData.leads = raw.leads as DemoLead[]
+          if (Array.isArray(raw.deals)) validData.deals = raw.deals as DemoDeal[]
+          if (Array.isArray(raw.tasks)) validData.tasks = raw.tasks as DemoTask[]
+          if (typeof raw.tourCompleted === 'boolean') validData.tourCompleted = raw.tourCompleted
+          if (typeof raw.tourStep === 'number') validData.tourStep = raw.tourStep
+          setData(prev => ({ ...prev, ...validData }))
+        }
+      } catch {
+        // Ignore parse errors from other tabs
+      }
+    }
+
+    window.addEventListener('storage', handleStorageChange)
+    return () => window.removeEventListener('storage', handleStorageChange)
   }, [])
 
   const saveData = useCallback((updater: (prev: DemoData) => DemoData) => {

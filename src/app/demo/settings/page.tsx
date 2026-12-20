@@ -82,6 +82,7 @@ export default function DemoSettingsPage() {
             </p>
             <button
               onClick={resetData}
+              data-demo-safe
               className="px-4 py-2 text-sm font-medium text-[#B42318] border border-[#B42318]/30 rounded-[10px] hover:bg-[#FFEBEE] dark:hover:bg-[#B42318]/10 transition-colors"
             >
               Reinitialiser les donnees

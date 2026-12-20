@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   quoteNumber: {
     fontSize: 11,
     color: '#4E525A',
-    marginTop: 3,
+    marginTop: 8,
   },
   quoteDates: {
     marginTop: 8,

@@ -119,7 +119,7 @@ export function QuoteLineItem({
     </div>
 
     {/* Product info */}
-    <div className="flex-1 min-w-0">
+    <div className="flex-1 min-w-[200px]">
      <input
       type="text"
       value={line.name}
@@ -143,8 +143,8 @@ export function QuoteLineItem({
     </div>
 
     {/* Quantity */}
-    <div className="w-32">
-     <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Quantité</label>
+    <div className="w-24">
+     <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Qté</label>
      <ModernStepper
       value={line.quantity}
       onChange={(val) => handleChange('quantity', val)}
@@ -156,14 +156,15 @@ export function QuoteLineItem({
     </div>
 
     {/* Unit price */}
-    <div className="w-44">
-     <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Prix unitaire</label>
+    <div className="w-36">
+     <label className="block text-xs font-medium text-[#9BA0A6] dark:text-[#8B949E] uppercase mb-1">Prix HT</label>
      <ModernStepper
       value={line.unit_price}
       onChange={(val) => handleChange('unit_price', val)}
       min={0}
       step={0.01}
       currency
+      showQuickPills={false}
       disabled={disabled}
       ariaLabel={`Prix unitaire — ligne ${index + 1}`}
      />

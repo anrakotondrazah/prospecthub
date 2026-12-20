@@ -193,22 +193,22 @@ export default function DemoDocumentsPage() {
                 return (
                   <tr
                     key={doc.id}
-                    onClick={() => triggerAction('view_document')}
-                    onKeyDown={(e) => e.key === 'Enter' && triggerAction('view_document')}
-                    tabIndex={0}
-                    role="button"
-                    aria-label={`Voir le document ${doc.name}`}
-                    className="border-b border-[#E2E4E6] dark:border-[#30363D] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+                    className="border-b border-[#E2E4E6] dark:border-[#30363D] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors"
                   >
                     <td className="px-4 py-3">
-                      <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => triggerAction('view_document')}
+                        className="flex items-center gap-3 text-left w-full focus:outline-none focus:ring-2 focus:ring-[#7C3AED] rounded"
+                        aria-label={`Voir le document ${doc.name}`}
+                      >
                         <div className={`w-8 h-8 ${fileStyle.bg} rounded-[8px] flex items-center justify-center flex-shrink-0`}>
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={fileStyle.color} strokeWidth="2" aria-hidden="true">
                             <path d={fileStyle.icon} />
                           </svg>
                         </div>
                         <span className="font-medium text-[#0D0F14] dark:text-[#E6EDF3] truncate">{doc.name}</span>
-                      </div>
+                      </button>
                     </td>
                     <td className="px-4 py-3 text-sm text-[#4E525A] dark:text-[#8B949E] hidden md:table-cell">{formatFileSize(doc.file_size)}</td>
                     <td className="px-4 py-3 text-sm text-[#4E525A] dark:text-[#8B949E] hidden lg:table-cell">{doc.created_at.split('-').reverse().join('/')}</td>

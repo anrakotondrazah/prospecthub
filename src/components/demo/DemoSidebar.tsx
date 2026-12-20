@@ -81,6 +81,7 @@ export function DemoSidebar() {
         } ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}
         role="navigation"
         aria-label="Navigation demo"
+        {...(!isMobileMenuOpen ? { 'aria-hidden': true, inert: true } : {})}
       >
       {/* Mobile close button */}
       <button
@@ -96,7 +97,7 @@ export function DemoSidebar() {
 
       {/* Header */}
       <div className="p-5 border-b border-black/[0.06] dark:border-[#30363D]">
-        <Link href="/demo/dashboard" className="flex items-center gap-3 group" data-demo-nav aria-label={isCollapsed ? 'Dashboard' : undefined}>
+        <Link href="/demo/dashboard" className="flex items-center gap-3 group" data-demo-nav aria-label={isCollapsed ? 'Dashboard' : undefined} onClick={() => setIsMobileMenuOpen(false)}>
           <div className="w-9 h-9 bg-[#7C3AED] rounded-[10px] flex items-center justify-center flex-shrink-0 shadow-lg group-hover:shadow-xl transition-all duration-300">
             <Logo size="sm" color="white" animated />
           </div>

@@ -138,7 +138,7 @@ export default function DemoQuotesPage() {
       {/* Info */}
       <div className="mt-6 p-4 bg-[#7C3AED]/5 border border-[#7C3AED]/20 rounded-[14px]">
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-          En mode demo, la creation de devis n'est pas disponible.
+          En mode demo, la creation de devis n&apos;est pas disponible.
           <Link href="/auth/register" className="text-[#7C3AED] hover:underline ml-1">
             Creez un compte
           </Link> pour generer des devis PDF professionnels.

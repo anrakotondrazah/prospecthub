@@ -91,7 +91,7 @@ function WorkflowPreview({ steps }: { steps: WorkflowStep[] }) {
         return (
           <div key={step.id} className="flex items-center">
             <div
-              className={`w-8 h-8 ${style.bg} rounded-lg flex items-center justify-center flex-shrink-0`}
+              className={`w-8 h-8 ${style.bg} rounded-[10px] flex items-center justify-center flex-shrink-0`}
               title={step.label}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

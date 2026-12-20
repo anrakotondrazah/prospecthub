@@ -25,7 +25,7 @@ export default function DemoDashboardPage() {
           Dashboard
         </h1>
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-          Vue d'ensemble de votre activite (mode demo)
+          Vue d&apos;ensemble de votre activite (mode demo)
         </p>
       </div>
 

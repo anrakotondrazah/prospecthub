@@ -104,7 +104,7 @@ export default function DemoDealsPage() {
       {/* Info */}
       <div className="mt-6 p-4 bg-[#7C3AED]/5 border border-[#7C3AED]/20 rounded-[14px]">
         <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-          En mode demo, le drag-and-drop n'est pas actif. Creez un compte pour acceder a toutes les fonctionnalites du pipeline.
+          En mode demo, le drag-and-drop n&apos;est pas actif. Creez un compte pour acceder a toutes les fonctionnalites du pipeline.
         </p>
       </div>
     </div>

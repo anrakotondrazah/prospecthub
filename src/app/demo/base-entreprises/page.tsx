@@ -128,7 +128,7 @@ export default function DemoBaseEntreprisesPage() {
             <line x1="12" y1="8" x2="12.01" y2="8" />
           </svg>
           <span className="text-sm">
-            Cette page affiche la marketplace d'entreprises enrichies. Pour voir vos propres entreprises, consultez{' '}
+            Cette page affiche la marketplace d&apos;entreprises enrichies. Pour voir vos propres entreprises, consultez{' '}
             <Link href="/demo/companies" className="font-semibold underline hover:no-underline" data-demo-nav>Entreprises</Link>.
           </span>
         </div>

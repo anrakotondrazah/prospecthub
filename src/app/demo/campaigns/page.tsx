@@ -308,7 +308,7 @@ export default function DemoCampaignsPage() {
             {campaign.status === 'sent' && (
               <div className="space-y-2 mb-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#4E525A] dark:text-[#8B949E]">Taux d'ouverture</span>
+                  <span className="text-[#4E525A] dark:text-[#8B949E]">Taux d&apos;ouverture</span>
                   <span className="font-medium text-[#0D0F14] dark:text-[#E6EDF3]">{getOpenRate(campaign)}%</span>
                 </div>
                 <div className="h-2 bg-[#F5F7F9] dark:bg-[#21262D] rounded-full overflow-hidden">

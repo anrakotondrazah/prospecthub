@@ -118,7 +118,7 @@ export default function DemoReportsPage() {
 
         {/* Revenue Over Time */}
         <div className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5">
-          <h2 className="font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">Chiffre d'affaires</h2>
+          <h2 className="font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">Chiffre d&apos;affaires</h2>
           <div className="flex items-end gap-2 h-40">
             {MONTHLY_DATA.map((d) => (
               <div key={d.month} className="flex-1 flex flex-col items-center gap-1">

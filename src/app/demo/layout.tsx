@@ -4,14 +4,17 @@ import { DemoProvider } from '@/components/demo/DemoProvider'
 import { DemoSidebar } from '@/components/demo/DemoSidebar'
 import { DemoPopup } from '@/components/demo/DemoPopup'
 import { ProductTour } from '@/components/demo/ProductTour'
+import { DemoActionInterceptor } from '@/components/demo/DemoActionInterceptor'
 
 export default function DemoLayout({ children }: { children: React.ReactNode }) {
   return (
     <DemoProvider>
-      <div className="flex min-h-screen bg-[#F5F7F9] dark:bg-[#0D1117]">
+      <div className="min-h-screen bg-[#F5F7F9] dark:bg-[#0D1117]">
         <DemoSidebar />
-        <main className="flex-1 overflow-auto">
-          {children}
+        <main className="lg:ml-[260px] p-4 lg:p-6">
+          <DemoActionInterceptor>
+            {children}
+          </DemoActionInterceptor>
         </main>
       </div>
       <DemoPopup />

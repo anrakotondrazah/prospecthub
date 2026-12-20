@@ -29,6 +29,16 @@ export default function DemoLeadsPage() {
   const modalRef = useRef<HTMLDivElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
 
+  // Clear selection when data resets (e.g., resetData called)
+  const leadIdsRef = useRef(data.leads.map(l => l.id).join(','))
+  useEffect(() => {
+    const currentIds = data.leads.map(l => l.id).join(',')
+    if (currentIds !== leadIdsRef.current) {
+      setSelectedLeads([])
+      leadIdsRef.current = currentIds
+    }
+  }, [data.leads])
+
   useEffect(() => {
     if (!showAddModal) return
     previousFocusRef.current = document.activeElement as HTMLElement

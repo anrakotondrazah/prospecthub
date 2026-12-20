@@ -125,7 +125,7 @@ export default function DemoQuotesPage() {
                   </td>
                   <td className="px-4 py-3 hidden lg:table-cell">
                     <span className="text-sm text-[#4E525A] dark:text-[#8B949E]">
-                      {new Date(quote.date).toLocaleDateString('fr-FR')}
+                      {quote.date.split('-').reverse().join('/')}
                     </span>
                   </td>
                 </tr>

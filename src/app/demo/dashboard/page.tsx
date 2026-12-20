@@ -15,7 +15,7 @@ export default function DemoDashboardPage() {
     tasksToday: data.tasks.filter(t => t.status === 'todo').length,
   }
 
-  const recentLeads = data.leads.slice(0, 5)
+  const recentLeads = data.leads.slice(-5).reverse()
   const upcomingTasks = data.tasks.filter(t => t.status === 'todo').slice(0, 3)
 
   return (

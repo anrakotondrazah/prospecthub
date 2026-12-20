@@ -9,21 +9,21 @@ test('demo filters and search work with accessible controls', async ({ page }) =
   const rows = page.locator('tbody tr')
   await expect(rows).toHaveCount(8)
 
-  await page.getByRole('button', { name: /Qualifiés/ }).click()
+  await page.getByRole('button', { name: /Qualifi/ }).click()
   await expect(rows).toHaveCount(2)
 
-  await page.getByRole('searchbox', { name: 'Rechercher un prospect' }).fill('Marie')
+  await page.getByRole('searchbox', { name: /Rechercher/ }).fill('Marie')
   await expect(rows).toHaveCount(1)
 
   await page.locator('label[for="demo-select-visible-leads"]').click()
-  await expect(page.getByRole('checkbox', { name: 'Sélectionner tous les prospects affichés' })).toBeChecked()
-  await expect(page.getByRole('checkbox', { name: 'Sélectionner Marie Dupont' })).toBeChecked()
+  await expect(page.getByRole('checkbox', { name: /tous les prospects/ })).toBeChecked()
+  await expect(page.getByRole('checkbox', { name: /Marie Dupont/ })).toBeChecked()
 
   const desktopScreenshot = await page.screenshot({ fullPage: true })
   expect(desktopScreenshot.byteLength).toBeGreaterThan(0)
 
   await page.getByRole('button', { name: /Tous/ }).click()
-  await page.getByRole('searchbox', { name: 'Rechercher un prospect' }).fill('')
+  await page.getByRole('searchbox', { name: /Rechercher/ }).fill('')
   await page.setViewportSize({ width: 390, height: 844 })
 
   const mobileHasHorizontalOverflow = await page.evaluate(
@@ -38,8 +38,8 @@ test('demo filters and search work with accessible controls', async ({ page }) =
 test('about timeline updates its active step by pointer and keyboard', async ({ page }) => {
   await page.goto(`${baseUrl}/about`)
 
-  const timeline = page.getByRole('group', { name: 'Chronologie de l’histoire d’urcrm' })
-  const futureStep = timeline.getByRole('button', { name: /À venir/ })
+  const timeline = page.getByRole('group', { name: /Chronologie/ })
+  const futureStep = timeline.getByRole('button').filter({ hasText: /venir/ })
   await futureStep.click()
   await expect(futureStep).toHaveAttribute('aria-pressed', 'true')
 

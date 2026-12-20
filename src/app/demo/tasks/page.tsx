@@ -88,9 +88,11 @@ export default function DemoTasksPage() {
                     const overdue = isOverdue(task.due_date, task.status)
 
                     return (
-                      <div
+                      <button
                         key={task.id}
-                        className="bg-white dark:bg-[#161B22] rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] p-4 hover:shadow-md transition-shadow cursor-pointer"
+                        type="button"
+                        aria-label={`Voir tache ${task.title}`}
+                        className="bg-white dark:bg-[#161B22] rounded-[10px] border border-[#E2E4E6] dark:border-[#30363D] p-4 hover:shadow-md transition-shadow cursor-pointer text-left w-full"
                         onClick={() => triggerAction('edit')}
                       >
                         {/* Title */}
@@ -125,7 +127,7 @@ export default function DemoTasksPage() {
                             {formatDate(task.due_date)}
                           </span>
                         </div>
-                      </div>
+                      </button>
                     )
                   })
                 ) : (

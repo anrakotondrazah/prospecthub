@@ -179,6 +179,7 @@ export default function DemoTemplatesPage() {
                 </div>
                 <button
                   className="p-1 rounded hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] text-[#4E525A] dark:text-[#8B949E] opacity-0 group-hover:opacity-100 transition-opacity"
+                  aria-label={`Options du template ${template.name}`}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="1" />

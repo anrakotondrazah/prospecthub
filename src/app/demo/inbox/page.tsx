@@ -75,6 +75,16 @@ const DEMO_CONVERSATIONS: Conversation[] = [
 
 export default function DemoInboxPage() {
   const [selectedId, setSelectedId] = useState(1)
+  const [searchQuery, setSearchQuery] = useState('')
+
+  const filteredConversations = DEMO_CONVERSATIONS.filter(conv => {
+    if (!searchQuery.trim()) return true
+    const query = searchQuery.toLowerCase()
+    return conv.contact.name.toLowerCase().includes(query) ||
+           conv.lastMessage.toLowerCase().includes(query) ||
+           conv.contact.company.toLowerCase().includes(query)
+  })
+
   const selected = DEMO_CONVERSATIONS.find(c => c.id === selectedId) || DEMO_CONVERSATIONS[0]
 
   return (
@@ -84,8 +94,11 @@ export default function DemoInboxPage() {
         <div className="p-4 border-b border-[#E2E4E6] dark:border-[#30363D]">
           <div className="flex items-center justify-between mb-3">
             <h1 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">Messages</h1>
-            <button className="p-2 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#161B22] transition-colors">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]">
+            <button
+              className="p-2 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#161B22] transition-colors"
+              aria-label="Nouveau message"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
                 <line x1="5" y1="12" x2="19" y2="12" />
               </svg>
@@ -99,12 +112,18 @@ export default function DemoInboxPage() {
             <input
               type="text"
               placeholder="Rechercher..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full h-9 pl-9 pr-3 text-sm bg-[#F5F7F9] dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] text-[#0D0F14] dark:text-[#E6EDF3]"
             />
           </div>
         </div>
         <div className="flex-1 overflow-y-auto">
-          {DEMO_CONVERSATIONS.map((conv) => (
+          {filteredConversations.length === 0 ? (
+            <div className="p-8 text-center">
+              <p className="text-sm text-[#4E525A] dark:text-[#8B949E]">Aucune conversation trouvee</p>
+            </div>
+          ) : filteredConversations.map((conv) => (
             <button
               key={conv.id}
               onClick={() => setSelectedId(conv.id)}

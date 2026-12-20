@@ -177,10 +177,11 @@ export default function DemoFormsPage() {
           {filteredForms.map((form) => {
             const style = STATUS_STYLES[form.status]
             return (
-              <div
+              <button
                 key={form.id}
-                className="bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] p-4 border border-[#E2E4E6] dark:border-[#30363D] hover:border-[#7C3AED] transition-colors cursor-pointer"
+                className="bg-[#F5F7F9] dark:bg-[#0D1117] rounded-[14px] p-4 border border-[#E2E4E6] dark:border-[#30363D] hover:border-[#7C3AED] transition-colors cursor-pointer text-left w-full"
                 onClick={() => triggerAction('edit_form')}
+                aria-label={`Voir formulaire ${form.name}`}
               >
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-3">
@@ -210,7 +211,7 @@ export default function DemoFormsPage() {
                   <span>{form.submissions} soumissions</span>
                   <span>Cree le {form.created_at.split('-').reverse().join('/')}</span>
                 </div>
-              </div>
+              </button>
             )
           })}
         </div>

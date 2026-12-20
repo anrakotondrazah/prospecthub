@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 
 const STATS = [
@@ -36,6 +37,7 @@ const ACTIVITIES = [
 ]
 
 export default function DemoReportsPage() {
+  const [selectedPeriod, setSelectedPeriod] = useState(1)
   const maxLeads = Math.max(...MONTHLY_DATA.map(d => d.leads))
   const maxRevenue = Math.max(...MONTHLY_DATA.map(d => d.revenue))
   const maxPipelineValue = Math.max(...PIPELINE_STAGES.map(s => s.value))
@@ -59,8 +61,9 @@ export default function DemoReportsPage() {
               <button
                 key={period}
                 data-demo-safe
+                onClick={() => setSelectedPeriod(i)}
                 className={`px-3 py-1.5 text-sm font-medium rounded-[8px] transition-colors ${
-                  i === 1
+                  i === selectedPeriod
                     ? 'bg-white dark:bg-[#161B22] text-[#0D0F14] dark:text-[#E6EDF3] shadow-sm'
                     : 'text-[#4E525A] dark:text-[#8B949E] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]'
                 }`}
@@ -106,10 +109,12 @@ export default function DemoReportsPage() {
           <div className="flex items-end gap-2 h-40">
             {MONTHLY_DATA.map((d) => (
               <div key={d.month} className="flex-1 flex flex-col items-center gap-1">
-                <div
-                  className="w-full bg-[#7C3AED] rounded-t-sm transition-all"
-                  style={{ height: `${(d.leads / maxLeads) * 100}%` }}
-                />
+                <div className="w-full h-32 flex items-end">
+                  <div
+                    className="w-full bg-[#7C3AED] rounded-t-sm transition-all"
+                    style={{ height: `${(d.leads / maxLeads) * 100}%` }}
+                  />
+                </div>
                 <span className="text-xs text-[#4E525A] dark:text-[#8B949E]">{d.month}</span>
               </div>
             ))}
@@ -122,10 +127,12 @@ export default function DemoReportsPage() {
           <div className="flex items-end gap-2 h-40">
             {MONTHLY_DATA.map((d) => (
               <div key={d.month} className="flex-1 flex flex-col items-center gap-1">
-                <div
-                  className="w-full bg-[#147A3A] rounded-t-sm transition-all"
-                  style={{ height: `${(d.revenue / maxRevenue) * 100}%` }}
-                />
+                <div className="w-full h-32 flex items-end">
+                  <div
+                    className="w-full bg-[#147A3A] rounded-t-sm transition-all"
+                    style={{ height: `${(d.revenue / maxRevenue) * 100}%` }}
+                  />
+                </div>
                 <span className="text-xs text-[#4E525A] dark:text-[#8B949E]">{d.month}</span>
               </div>
             ))}

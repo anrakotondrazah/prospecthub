@@ -43,6 +43,7 @@ const DEMO_USER = {
 export function DemoSidebar() {
   const pathname = usePathname()
   const [isCollapsed, setIsCollapsed] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const { resetData, triggerAction } = useDemo()
 
   const isActive = (href: string) => {
@@ -51,16 +52,51 @@ export function DemoSidebar() {
   }
 
   return (
-    <aside
-      className={`fixed left-0 top-0 bottom-0 bg-white dark:bg-[#0D1117] border-r border-black/[0.08] dark:border-[#30363D] flex flex-col transition-all duration-200 z-50 hidden lg:flex shadow-sm ${
-        isCollapsed ? 'w-[72px]' : 'w-[260px]'
-      }`}
-      role="navigation"
-      aria-label="Navigation demo"
-    >
+    <>
+      {/* Mobile hamburger button */}
+      <button
+        onClick={() => setIsMobileMenuOpen(true)}
+        className="fixed top-4 left-4 z-50 lg:hidden w-10 h-10 flex items-center justify-center bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] shadow-sm"
+        aria-label="Ouvrir le menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      {/* Mobile overlay */}
+      {isMobileMenuOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        className={`fixed left-0 top-0 bottom-0 bg-white dark:bg-[#0D1117] border-r border-black/[0.08] dark:border-[#30363D] flex flex-col transition-all duration-300 z-50 shadow-sm ${
+          isCollapsed ? 'w-[72px]' : 'w-[260px]'
+        } ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}
+        role="navigation"
+        aria-label="Navigation demo"
+      >
+      {/* Mobile close button */}
+      <button
+        onClick={() => setIsMobileMenuOpen(false)}
+        className="absolute top-4 right-4 lg:hidden w-8 h-8 flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]"
+        aria-label="Fermer le menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
       {/* Header */}
       <div className="p-5 border-b border-black/[0.06] dark:border-[#30363D]">
-        <Link href="/demo/dashboard" className="flex items-center gap-3 group" data-demo-nav>
+        <Link href="/demo/dashboard" className="flex items-center gap-3 group" data-demo-nav aria-label={isCollapsed ? 'Dashboard' : undefined}>
           <div className="w-9 h-9 bg-[#7C3AED] rounded-[10px] flex items-center justify-center flex-shrink-0 shadow-lg group-hover:shadow-xl transition-all duration-300">
             <Logo size="sm" color="white" animated />
           </div>
@@ -109,6 +145,8 @@ export function DemoSidebar() {
                       : 'text-[#4E525A] dark:text-[#8B949E] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] active:scale-[0.98]'
                   }`}
                   aria-current={active ? 'page' : undefined}
+                  aria-label={isCollapsed ? item.label : undefined}
+                  onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d={item.icon} />
@@ -137,6 +175,8 @@ export function DemoSidebar() {
                       : 'text-[#4E525A] dark:text-[#8B949E] hover:bg-[#F5F7F9] dark:hover:bg-white/[0.05] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]'
                   }`}
                   aria-current={active ? 'page' : undefined}
+                  aria-label={isCollapsed ? item.label : undefined}
+                  onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d={item.icon} />
@@ -200,5 +240,6 @@ export function DemoSidebar() {
         </svg>
       </button>
     </aside>
+    </>
   )
 }

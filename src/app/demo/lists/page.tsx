@@ -236,6 +236,7 @@ export default function DemoListsPage() {
                   <button
                     onClick={() => triggerAction('view_list')}
                     className="text-[#4E525A] dark:text-[#8B949E] hover:text-[#7C3AED] transition-colors"
+                    aria-label={`Ouvrir la liste ${list.name}`}
                   >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                       <polyline points="9 18 15 12 9 6" />

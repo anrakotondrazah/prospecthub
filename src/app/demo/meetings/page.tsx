@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { useDemo } from '@/components/demo/DemoProvider'
 
 const DEMO_MEETINGS = [
   {
@@ -72,8 +73,10 @@ function formatTime(dateString: string) {
 
 function MiniCalendar({ meetings }: { meetings: typeof DEMO_MEETINGS }) {
   const today = new Date()
-  const currentMonth = today.getMonth()
-  const currentYear = today.getFullYear()
+  const [displayedMonth, setDisplayedMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1))
+
+  const currentMonth = displayedMonth.getMonth()
+  const currentYear = displayedMonth.getFullYear()
 
   const firstDay = new Date(currentYear, currentMonth, 1)
   const lastDay = new Date(currentYear, currentMonth + 1, 0)
@@ -90,22 +93,31 @@ function MiniCalendar({ meetings }: { meetings: typeof DEMO_MEETINGS }) {
              meetingDate.getMonth() === currentMonth &&
              meetingDate.getFullYear() === currentYear
     })
-    days.push({ day: d, hasMeeting, isToday: d === today.getDate() })
+    const isToday = d === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear()
+    days.push({ day: d, hasMeeting, isToday })
   }
 
-  const monthName = today.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
+  const monthName = displayedMonth.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
+
+  const goToPrevMonth = () => {
+    setDisplayedMonth(new Date(currentYear, currentMonth - 1, 1))
+  }
+
+  const goToNextMonth = () => {
+    setDisplayedMonth(new Date(currentYear, currentMonth + 1, 1))
+  }
 
   return (
     <div className="bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] p-4">
       <div className="flex items-center justify-between mb-4">
         <h3 className="font-semibold text-[#0D0F14] dark:text-[#E6EDF3] capitalize">{monthName}</h3>
         <div className="flex gap-1">
-          <button className="p-1.5 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D]" data-demo-safe aria-label="Mois precedent">
+          <button onClick={goToPrevMonth} className="p-1.5 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D]" data-demo-safe aria-label="Mois precedent">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]" aria-hidden="true">
               <polyline points="15 18 9 12 15 6" />
             </svg>
           </button>
-          <button className="p-1.5 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D]" data-demo-safe aria-label="Mois suivant">
+          <button onClick={goToNextMonth} className="p-1.5 rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D]" data-demo-safe aria-label="Mois suivant">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#4E525A] dark:text-[#8B949E]" aria-hidden="true">
               <polyline points="9 18 15 12 9 6" />
             </svg>
@@ -143,7 +155,7 @@ function MiniCalendar({ meetings }: { meetings: typeof DEMO_MEETINGS }) {
 }
 
 export default function DemoMeetingsPage() {
-  const [, setSelectedMeeting] = useState<number | null>(null)
+  const { triggerAction } = useDemo()
 
   return (
     <div className="p-6 lg:p-8">
@@ -189,7 +201,7 @@ export default function DemoMeetingsPage() {
               {DEMO_MEETINGS.map((meeting) => (
                 <div
                   key={meeting.id}
-                  onClick={() => setSelectedMeeting(meeting.id)}
+                  onClick={() => triggerAction('view_meeting')}
                   className="p-4 bg-[#F5F7F9] dark:bg-[#0D1117] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] hover:border-[#7C3AED] transition-colors cursor-pointer"
                 >
                   <div className="flex items-start gap-4">

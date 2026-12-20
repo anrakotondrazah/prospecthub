@@ -205,10 +205,11 @@ export default function DemoWorkflowsPage() {
         {filteredWorkflows.map((workflow) => {
           const statusStyle = STATUS_STYLES[workflow.status]
           return (
-            <div
+            <button
               key={workflow.id}
-              className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5 hover:border-[#7C3AED] transition-colors cursor-pointer"
+              className="bg-white dark:bg-[#161B22] rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] p-5 hover:border-[#7C3AED] transition-colors cursor-pointer text-left w-full"
               onClick={() => triggerAction('edit_workflow')}
+              aria-label={`Voir workflow ${workflow.name}`}
             >
               <div className="flex flex-col lg:flex-row lg:items-center gap-4">
                 {/* Info */}
@@ -240,7 +241,7 @@ export default function DemoWorkflowsPage() {
                   <WorkflowPreview steps={workflow.steps} />
                 </div>
               </div>
-            </div>
+            </button>
           )
         })}
       </div>

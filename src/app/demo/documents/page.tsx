@@ -110,6 +110,7 @@ export default function DemoDocumentsPage() {
             <button
               onClick={() => setViewMode('grid')}
               data-demo-safe
+              aria-label="Vue grille"
               className={`p-2.5 ${viewMode === 'grid' ? 'bg-[#7C3AED] text-white' : 'bg-white dark:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E]'}`}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -122,6 +123,7 @@ export default function DemoDocumentsPage() {
             <button
               onClick={() => setViewMode('list')}
               data-demo-safe
+              aria-label="Vue liste"
               className={`p-2.5 ${viewMode === 'list' ? 'bg-[#7C3AED] text-white' : 'bg-white dark:bg-[#0D1117] text-[#4E525A] dark:text-[#8B949E]'}`}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -143,10 +145,11 @@ export default function DemoDocumentsPage() {
           {filteredDocuments.map((doc) => {
             const fileStyle = FILE_ICONS[doc.file_type] || FILE_ICONS.other
             return (
-              <div
+              <button
                 key={doc.id}
                 onClick={() => triggerAction('view_document')}
-                className="bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] p-4 hover:shadow-md hover:border-[#7C3AED]/30 transition-all cursor-pointer"
+                aria-label={`Voir le document ${doc.name}`}
+                className="bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[14px] p-4 hover:shadow-md hover:border-[#7C3AED]/30 transition-all cursor-pointer text-left w-full"
               >
                 <div className={`w-12 h-12 ${fileStyle.bg} rounded-[10px] flex items-center justify-center mb-3`}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={fileStyle.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -169,7 +172,7 @@ export default function DemoDocumentsPage() {
                     {VISIBILITY_LABELS[doc.visibility]}
                   </span>
                 </div>
-              </div>
+              </button>
             )
           })}
         </div>
@@ -191,7 +194,11 @@ export default function DemoDocumentsPage() {
                   <tr
                     key={doc.id}
                     onClick={() => triggerAction('view_document')}
-                    className="border-b border-[#E2E4E6] dark:border-[#30363D] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] cursor-pointer transition-colors"
+                    onKeyDown={(e) => e.key === 'Enter' && triggerAction('view_document')}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`Voir le document ${doc.name}`}
+                    className="border-b border-[#E2E4E6] dark:border-[#30363D] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
                   >
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">

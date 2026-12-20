@@ -237,6 +237,7 @@ export default function DemoAutomationsPage() {
                       }`}
                       role="switch"
                       aria-checked={automation.status === 'active'}
+                      aria-label={`Activer ou desactiver ${automation.name}`}
                     >
                       <span
                         className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${

@@ -221,7 +221,11 @@ export default function DemoTicketsPage() {
                 return (
                   <tr
                     key={ticket.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Voir ticket ${ticket.subject}`}
                     onClick={() => triggerAction('view_ticket')}
+                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerAction('view_ticket'); } }}
                     className="border-b border-[#E2E4E6] dark:border-[#30363D] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-colors cursor-pointer"
                   >
                     <td className="px-4 py-3">

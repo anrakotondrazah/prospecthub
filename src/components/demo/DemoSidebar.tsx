@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useDemo } from './DemoProvider'
@@ -44,7 +44,22 @@ export function DemoSidebar() {
   const pathname = usePathname()
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
+  const hamburgerRef = useRef<HTMLButtonElement>(null)
   const { resetData, triggerAction } = useDemo()
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1023px)')
+    setIsMobile(mq.matches)
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches)
+    mq.addEventListener('change', handler)
+    return () => mq.removeEventListener('change', handler)
+  }, [])
+
+  const closeMobileMenu = useCallback(() => {
+    setIsMobileMenuOpen(false)
+    hamburgerRef.current?.focus()
+  }, [])
 
   const isActive = (href: string) => {
     if (href === '/demo/dashboard') return pathname === '/demo' || pathname === '/demo/dashboard'
@@ -55,9 +70,12 @@ export function DemoSidebar() {
     <>
       {/* Mobile hamburger button */}
       <button
+        ref={hamburgerRef}
         onClick={() => setIsMobileMenuOpen(true)}
         className="fixed top-4 left-4 z-50 lg:hidden w-10 h-10 flex items-center justify-center bg-white dark:bg-[#161B22] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] shadow-sm"
         aria-label="Ouvrir le menu"
+        aria-expanded={isMobileMenuOpen}
+        aria-controls="demo-sidebar"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <line x1="3" y1="12" x2="21" y2="12" />
@@ -70,22 +88,23 @@ export function DemoSidebar() {
       {isMobileMenuOpen && (
         <div
           className="fixed inset-0 bg-black/50 z-40 lg:hidden"
-          onClick={() => setIsMobileMenuOpen(false)}
+          onClick={closeMobileMenu}
           aria-hidden="true"
         />
       )}
 
       <aside
+        id="demo-sidebar"
         className={`fixed left-0 top-0 bottom-0 bg-white dark:bg-[#0D1117] border-r border-black/[0.08] dark:border-[#30363D] flex flex-col transition-all duration-300 z-50 shadow-sm ${
           isCollapsed ? 'w-[72px]' : 'w-[260px]'
         } ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}
         role="navigation"
         aria-label="Navigation demo"
-        {...(!isMobileMenuOpen ? { 'aria-hidden': true, inert: true } : {})}
+        {...(isMobile && !isMobileMenuOpen ? { 'aria-hidden': true, inert: true } : {})}
       >
       {/* Mobile close button */}
       <button
-        onClick={() => setIsMobileMenuOpen(false)}
+        onClick={closeMobileMenu}
         className="absolute top-4 right-4 lg:hidden w-8 h-8 flex items-center justify-center text-[#4E525A] dark:text-[#8B949E] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3]"
         aria-label="Fermer le menu"
       >

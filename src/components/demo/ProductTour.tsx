@@ -20,7 +20,7 @@ const TOUR_STEPS: TourStep[] = [
     id: 'welcome',
     pose: 'coucou',
     title: 'Bienvenue dans ProspectHub!',
-    message: 'Je suis Max, ton assistant. Tu es en mode demo - toutes les donnees ici sont fictives. Explore librement: clique partout, teste les filtres, cree des leads... tu ne peux rien casser!',
+    message: 'Je suis Max, ton assistant. Tu es en mode demo - toutes les donnees ici sont fictives. Explore librement: clique partout, teste les filtres, decouvre les fonctionnalites... tu ne peux rien casser!',
     position: 'center',
     delay: 30000,
   },
@@ -35,10 +35,9 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: 'success',
     pose: 'celebration',
-    title: 'Bravo! Tu maitrises deja ProspectHub',
-    message: 'Tu viens de creer ton premier lead fictif. Imagine pouvoir faire ca avec tes vrais prospects! Pret a passer en production?',
+    title: 'Tu as explore ProspectHub!',
+    message: 'Tu as decouvert les principales fonctionnalites. En mode production, tu pourras creer tes leads, automatiser tes sequences et bien plus. Pret a commencer?',
     position: 'center',
-    trigger: 'lead-created',
   },
 ]
 

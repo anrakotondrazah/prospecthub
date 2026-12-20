@@ -113,7 +113,6 @@ export default function DemoLeadsPage() {
     })
     setNewLead({ first_name: '', last_name: '', email: '', company: '' })
     setShowAddModal(false)
-    triggerTourStep('lead-created')
   }
 
   const handleExport = () => {

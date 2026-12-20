@@ -44,7 +44,7 @@ export function DemoSidebar() {
   const pathname = usePathname()
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
+  const [isMobile, setIsMobile] = useState(true)
   const hamburgerRef = useRef<HTMLButtonElement>(null)
   const { resetData, triggerAction } = useDemo()
 

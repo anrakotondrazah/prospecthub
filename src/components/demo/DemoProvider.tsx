@@ -117,7 +117,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
 
     // Sync state across browser tabs when storage changes
     const handleStorageChange = (event: StorageEvent) => {
-      if (event.key !== STORAGE_KEY) return
+      if (event.key !== null && event.key !== STORAGE_KEY) return
 
       // Re-read current storage to get the most up-to-date value
       // This avoids race conditions with deferred notifications
@@ -134,9 +134,9 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
           const raw = parsed as Record<string, unknown>
           const validData: Partial<DemoData> = {}
-          if (Array.isArray(raw.leads)) validData.leads = raw.leads as DemoLead[]
-          if (Array.isArray(raw.deals)) validData.deals = raw.deals as DemoDeal[]
-          if (Array.isArray(raw.tasks)) validData.tasks = raw.tasks as DemoTask[]
+          if (Array.isArray(raw.leads)) validData.leads = raw.leads.filter((l): l is DemoLead => l != null && typeof l === 'object')
+          if (Array.isArray(raw.deals)) validData.deals = raw.deals.filter((d): d is DemoDeal => d != null && typeof d === 'object')
+          if (Array.isArray(raw.tasks)) validData.tasks = raw.tasks.filter((t): t is DemoTask => t != null && typeof t === 'object')
           if (typeof raw.tourCompleted === 'boolean') validData.tourCompleted = raw.tourCompleted
           if (typeof raw.tourStep === 'number') validData.tourStep = raw.tourStep
           setData(prev => ({ ...prev, ...validData }))

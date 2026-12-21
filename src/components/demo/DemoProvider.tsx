@@ -119,14 +119,18 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     const handleStorageChange = (event: StorageEvent) => {
       if (event.key !== STORAGE_KEY) return
 
-      if (event.newValue === null) {
+      // Re-read current storage to get the most up-to-date value
+      // This avoids race conditions with deferred notifications
+      const currentValue = localStorage.getItem(STORAGE_KEY)
+
+      if (currentValue === null) {
         // Storage was cleared in another tab - reset to initial data
         setData(DEMO_INITIAL_DATA)
         return
       }
 
       try {
-        const parsed: unknown = JSON.parse(event.newValue)
+        const parsed: unknown = JSON.parse(currentValue)
         if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
           const raw = parsed as Record<string, unknown>
           const validData: Partial<DemoData> = {}

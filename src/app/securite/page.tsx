@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Mascot } from '@/components/ui/Mascot'
 import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
 import { MarketingFooter } from '@/components/layout/MarketingFooter'
+import { entity } from '@/config/entity'
 
 export const metadata = {
  title: 'Sécurité et Confidentialité | urcrm',
@@ -72,7 +73,7 @@ const securitySections = [
    'Bloctel vérifié avant appels',
    'Désinscription intégrée aux emails',
   ],
-  link: { text: 'En savoir plus sur la conformité', href: '/conformite' },
+  link: { text: 'En savoir plus sur la conformite', href: '/legal' },
  },
  {
   id: 'droits',
@@ -88,7 +89,7 @@ const securitySections = [
    'Export de vos données à tout moment',
    'Suppression sur demande',
   ],
-  contact: '[dpo@prospecthub.fr]',
+  showPrivacyContact: true,
  },
  {
   id: 'incidents',
@@ -110,7 +111,7 @@ const securitySections = [
 
 export default function SecurityPage() {
  return (
-  <div className="min-h-screen">
+  <main className="min-h-screen">
    <MarketingNavbar />
 
    {/* Hero - clean, no mascot */}
@@ -140,18 +141,21 @@ export default function SecurityPage() {
        <Mascot type="security" size="2xl" animate={false} />
       </div>
      </div>
+     <h2 className="text-2xl font-semibold text-[#0D0F14] dark:text-white mb-8">
+      Nos engagements
+     </h2>
      <div className="grid md:grid-cols-2 gap-6">
       {securitySections.map((section) => (
        <div
         key={section.id}
-        className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#0066FF] dark:hover:border-[#0066FF] transition-all hover:shadow-lg hover:shadow-[#0066FF]/10"
+        className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-all hover:shadow-lg hover:shadow-[#7C3AED]/10"
        >
         {/* Glass effect overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
         <div className="relative">
          {/* Icon */}
-         <div className="mb-6 text-[#0066FF] dark:text-[#0066FF]">
+         <div className="mb-6 text-[#7C3AED] dark:text-[#7C3AED]">
           {section.icon}
          </div>
 
@@ -164,14 +168,14 @@ export default function SecurityPage() {
          <ul className="space-y-3 mb-6">
           {section.features.map((feature, idx) => (
            <li key={idx} className="flex items-start gap-3">
-            <svg 
+            <svg
              width="20"
              height="20"
              viewBox="0 0 24 24"
              fill="none"
              stroke="currentColor"
              strokeWidth="2"
-             className="flex-shrink-0 mt-0.5 text-[#0066FF]"
+             className="flex-shrink-0 mt-0.5 text-[#7C3AED]"
              aria-hidden="true">
              <polyline points="20 6 9 17 4 12" />
             </svg>
@@ -183,16 +187,16 @@ export default function SecurityPage() {
          </ul>
 
          {/* Contact or Link */}
-         {section.contact && (
+         {'showPrivacyContact' in section && section.showPrivacyContact && (
           <p className="text-sm text-[#9BA0A6] dark:text-[#4E525A]">
-           Contact DPO : <span className="text-[#0066FF] font-medium">{section.contact}</span>
+           Contact : <a href={`mailto:${entity.privacyContactEmail}`} className="text-[#7C3AED] font-medium hover:underline">{entity.privacyContactEmail}</a>
           </p>
          )}
 
          {section.link && (
           <Link
            href={section.link.href}
-           className="inline-flex items-center gap-2 text-sm font-medium text-[#0066FF] hover:underline"
+           className="inline-flex items-center gap-2 text-sm font-medium text-[#7C3AED] hover:underline"
           >
            {section.link.text}
            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -211,7 +215,7 @@ export default function SecurityPage() {
    {/* CTA Section */}
    <section className="pb-24 px-6">
     <div className="max-w-4xl mx-auto">
-     <div className="relative overflow-hidden rounded-[20px] border border-[#E2E4E6] dark:border-[#2D3039] bg-gradient-to-br from-[#0066FF] to-[#0052CC] p-12 text-center">
+     <div className="relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] p-12 text-center">
       {/* Glass overlay */}
       <div className="absolute inset-0 bg-white/5 backdrop-blur-sm" />
 
@@ -224,7 +228,7 @@ export default function SecurityPage() {
        </p>
        <Link
         href="/contact"
-        className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#0066FF] bg-white rounded-[10px] hover:bg-[#F5F7F9] transition-all shadow-lg"
+        className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#7C3AED] bg-white rounded-[10px] hover:bg-[#F5F7F9] transition-all shadow-lg"
        >
         Contactez-nous
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -238,6 +242,6 @@ export default function SecurityPage() {
    </section>
 
    <MarketingFooter />
-  </div>
+  </main>
  )
 }

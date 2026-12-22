@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { Mascot } from '@/components/ui/Mascot'
 import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
 import { MarketingFooter } from '@/components/layout/MarketingFooter'
-import { entity, LEGAL_DOCUMENTS_VERSION } from '@/config/entity'
 
 export const metadata = {
  title: 'Politique Cookies | urcrm',
@@ -11,7 +10,7 @@ export const metadata = {
 
 export default function CookiesPage() {
  return (
-  <main className="min-h-screen">
+  <div className="min-h-screen">
    {/* Navigation */}
    <MarketingNavbar />
 
@@ -22,7 +21,7 @@ export default function CookiesPage() {
       Politique Cookies
      </h1>
      <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl mx-auto leading-relaxed">
-      Dernière mise à jour : {LEGAL_DOCUMENTS_VERSION.lastUpdate}
+      Dernière mise à jour : 5 décembre 2026
      </p>
     </div>
    </section>
@@ -70,7 +69,7 @@ export default function CookiesPage() {
           <polyline points="20 6 9 17 4 12" />
          </svg>
          <span className="text-[#4E525A] dark:text-[#9BA0A6]">
-          <strong className="text-[#0D0F14] dark:text-white">Cookies d&apos;authentification :</strong> maintiennent votre connexion (conservés jusqu&apos;à 400 jours ou jusqu&apos;à déconnexion)
+          <strong className="text-[#0D0F14] dark:text-white">Cookies d&apos;authentification :</strong> maintiennent votre connexion (conserves jusqu&apos;a 400 jours ou jusqu&apos;a deconnexion)
          </span>
         </li>
         <li className="flex items-start gap-3">
@@ -230,7 +229,7 @@ export default function CookiesPage() {
        </p>
        <div className="bg-[#F5F7F9] dark:bg-[#0D0F14] rounded-[14px] p-6 border border-[#E2E4E6] dark:border-[#2D3039]">
         <p className="text-[#0D0F14] dark:text-white font-medium mb-2">Email</p>
-        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">{entity.privacyContactEmail}</p>
+        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">dpo@prospecthub.fr</p>
        </div>
       </div>
      </div>
@@ -240,7 +239,7 @@ export default function CookiesPage() {
    {/* CTA Section */}
    <section className="pb-24 px-6">
     <div className="max-w-4xl mx-auto">
-     <div className="relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-[#7C3AED] p-12 text-center">
+     <div className="relative overflow-hidden rounded-[20px] border border-[#E2E4E6] dark:border-[#2D3039] bg-[#7C3AED] p-12 text-center">
       <div className="absolute inset-0 bg-white/5 backdrop-blur-sm" />
       <div className="relative">
        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
@@ -266,6 +265,6 @@ export default function CookiesPage() {
 
    {/* Footer */}
    <MarketingFooter />
-  </main>
+  </div>
  )
 }

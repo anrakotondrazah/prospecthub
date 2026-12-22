@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { Mascot } from '@/components/ui/Mascot'
 import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
 import { MarketingFooter } from '@/components/layout/MarketingFooter'
-import { entity, LEGAL_DOCUMENTS_VERSION } from '@/config/entity'
 
 export const metadata = {
  title: 'Mentions Légales | urcrm',
@@ -11,7 +10,7 @@ export const metadata = {
 
 export default function LegalPage() {
  return (
-  <main className="min-h-screen">
+  <div className="min-h-screen">
    <MarketingNavbar />
 
    {/* Hero - clean, no mascot */}
@@ -21,7 +20,7 @@ export default function LegalPage() {
       Mentions Légales
      </h1>
      <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl mx-auto leading-relaxed">
-      Dernière mise à jour : {LEGAL_DOCUMENTS_VERSION.lastUpdate}
+      Dernière mise à jour : 5 décembre 2026
      </p>
     </div>
    </section>
@@ -51,14 +50,12 @@ export default function LegalPage() {
         Le site urcrm (accessible à l&apos;adresse app.prospecthub.fr) est édité par :
        </p>
        <div className="bg-[#F5F7F9] dark:bg-[#0D0F14] rounded-[14px] p-6 border border-[#E2E4E6] dark:border-[#2D3039]">
-        <p className="text-[#0D0F14] dark:text-white font-medium mb-3">{entity.commercialName}</p>
+        <p className="text-[#0D0F14] dark:text-white font-medium mb-3">urcrm SAS</p>
         <ul className="space-y-1">
-         <li className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Statut : {entity.status}</li>
-         <li className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Éditeur : {entity.legalFullName}</li>
-         <li className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Email : {entity.email}</li>
-         {!entity.phone.includes('[A COMPLETER]') && (
-          <li className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Téléphone : {entity.phone}</li>
-         )}
+         <li className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Forme juridique : Société par Actions Simplifiée (SAS)</li>
+         <li className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Siège social : Antananarivo, Madagascar</li>
+         <li className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Email : contact@prospecthub.fr</li>
+         <li className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Téléphone : +261 34 00 000 00</li>
         </ul>
        </div>
       </div>
@@ -72,9 +69,9 @@ export default function LegalPage() {
         Le directeur de la publication est :
        </p>
        <div className="bg-[#F5F7F9] dark:bg-[#0D0F14] rounded-[14px] p-6 border border-[#E2E4E6] dark:border-[#2D3039]">
-        <p className="text-[#0D0F14] dark:text-white font-medium mb-2">{entity.publicationDirector}</p>
-        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">{entity.title}</p>
-        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm mt-2">Email : {entity.email}</p>
+        <p className="text-[#0D0F14] dark:text-white font-medium mb-2">Andry Eudes RAHARISON</p>
+        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Président de urcrm SAS</p>
+        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm mt-2">Email : andry@prospecthub.fr</p>
        </div>
       </div>
 
@@ -111,7 +108,7 @@ export default function LegalPage() {
         4. Propriété intellectuelle
        </h2>
        <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed mb-4">
-        L&apos;ensemble du contenu de ce site (textes, images, graphismes, logo, icônes, sons, logiciels) est la propriété exclusive de {entity.commercialName}, à l&apos;exception des marques, logos ou contenus appartenant à d&apos;autres sociétés partenaires ou auteurs.
+        L&apos;ensemble du contenu de ce site (textes, images, graphismes, logo, icônes, sons, logiciels) est la propriété exclusive de urcrm SAS, à l&apos;exception des marques, logos ou contenus appartenant à d&apos;autres sociétés partenaires ou auteurs.
        </p>
        <ul className="space-y-3">
         <li className="flex items-start gap-3">
@@ -119,7 +116,7 @@ export default function LegalPage() {
           <polyline points="20 6 9 17 4 12" />
          </svg>
          <span className="text-[#4E525A] dark:text-[#9BA0A6]">
-          Toute reproduction, représentation, modification, publication, adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite, sauf autorisation écrite préalable de {entity.commercialName}.
+          Toute reproduction, représentation, modification, publication, adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite, sauf autorisation écrite préalable de urcrm SAS.
          </span>
         </li>
         <li className="flex items-start gap-3">
@@ -139,14 +136,14 @@ export default function LegalPage() {
         5. Données personnelles
        </h2>
        <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed mb-4">
-        {entity.commercialName} attache une grande importance à la protection de vos données personnelles.
+        urcrm SAS attache une grande importance à la protection de vos données personnelles.
        </p>
        <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
         Pour en savoir plus sur la collecte et le traitement de vos données, consultez notre <Link href="/privacy" className="text-[#7C3AED] dark:text-[#A78BFA] hover:underline">Politique de Confidentialité</Link>.
        </p>
        <div className="mt-4 bg-[#F5F7F9] dark:bg-[#0D0F14] rounded-[14px] p-6 border border-[#E2E4E6] dark:border-[#2D3039]">
-        <p className="text-[#0D0F14] dark:text-white font-medium mb-2">Contact protection des données</p>
-        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Email : {entity.privacyContactEmail}</p>
+        <p className="text-[#0D0F14] dark:text-white font-medium mb-2">Délégué à la Protection des Données (DPO)</p>
+        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Email : dpo@prospecthub.fr</p>
        </div>
       </div>
 
@@ -173,7 +170,7 @@ export default function LegalPage() {
           <line x1="12" y1="16" x2="12.01" y2="16" />
          </svg>
          <span className="text-[#4E525A] dark:text-[#9BA0A6]">
-          {entity.commercialName} ne pourra être tenu responsable des dommages directs et indirects causés au matériel de l&apos;utilisateur lors de l&apos;accès au site urcrm, et résultant soit de l&apos;utilisation d&apos;un matériel ne répondant pas aux spécifications, soit de l&apos;apparition d&apos;un bug ou d&apos;une incompatibilité.
+          urcrm SAS ne pourra être tenu responsable des dommages directs et indirects causés au matériel de l&apos;utilisateur lors de l&apos;accès au site urcrm, et résultant soit de l&apos;utilisation d&apos;un matériel ne répondant pas aux spécifications, soit de l&apos;apparition d&apos;un bug ou d&apos;une incompatibilité.
          </span>
         </li>
         <li className="flex items-start gap-3">
@@ -183,7 +180,7 @@ export default function LegalPage() {
           <line x1="12" y1="16" x2="12.01" y2="16" />
          </svg>
          <span className="text-[#4E525A] dark:text-[#9BA0A6]">
-          {entity.commercialName} ne pourra également être tenu responsable des dommages indirects (tels par exemple qu&apos;une perte de marché ou perte d&apos;une chance) consécutifs à l&apos;utilisation du site.
+          urcrm SAS ne pourra également être tenu responsable des dommages indirects (tels par exemple qu&apos;une perte de marché ou perte d&apos;une chance) consécutifs à l&apos;utilisation du site.
          </span>
         </li>
         <li className="flex items-start gap-3">
@@ -193,7 +190,7 @@ export default function LegalPage() {
           <line x1="12" y1="16" x2="12.01" y2="16" />
          </svg>
          <span className="text-[#4E525A] dark:text-[#9BA0A6]">
-          Des espaces interactifs (possibilité de poser des questions dans l&apos;espace contact) sont à la disposition des utilisateurs. {entity.commercialName} se réserve le droit de supprimer, sans mise en demeure préalable, tout contenu déposé dans cet espace qui contreviendrait à la législation applicable en France, en particulier aux dispositions relatives à la protection des données.
+          Des espaces interactifs (possibilité de poser des questions dans l&apos;espace contact) sont à la disposition des utilisateurs. urcrm SAS se réserve le droit de supprimer, sans mise en demeure préalable, tout contenu déposé dans cet espace qui contreviendrait à la législation applicable en France, en particulier aux dispositions relatives à la protection des données.
          </span>
         </li>
        </ul>
@@ -208,7 +205,7 @@ export default function LegalPage() {
         Le site urcrm peut contenir des liens hypertextes vers d&apos;autres sites présents sur le réseau Internet.
        </p>
        <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
-        Les liens vers d&apos;autres ressources présentes sur le réseau Internet ne sauraient engager la responsabilité de {entity.commercialName}.
+        Les liens vers d&apos;autres ressources présentes sur le réseau Internet ne sauraient engager la responsabilité de urcrm SAS.
        </p>
       </div>
 
@@ -235,7 +232,7 @@ export default function LegalPage() {
        </p>
        <div className="bg-[#F5F7F9] dark:bg-[#0D0F14] rounded-[14px] p-6 border border-[#E2E4E6] dark:border-[#2D3039]">
         <p className="text-[#0D0F14] dark:text-white font-medium mb-2">Email</p>
-        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">{entity.email}</p>
+        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">contact@prospecthub.fr</p>
        </div>
       </div>
      </div>
@@ -245,7 +242,7 @@ export default function LegalPage() {
    {/* CTA Section */}
    <section className="pb-24 px-6">
     <div className="max-w-4xl mx-auto">
-     <div className="relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-[#7C3AED] p-12 text-center">
+     <div className="relative overflow-hidden rounded-[20px] border border-[#E2E4E6] dark:border-[#2D3039] bg-[#7C3AED] p-12 text-center">
       <div className="absolute inset-0 bg-white/5 backdrop-blur-sm" />
       <div className="relative">
        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
@@ -270,6 +267,6 @@ export default function LegalPage() {
    </section>
 
    <MarketingFooter />
-  </main>
+  </div>
  )
 }

@@ -175,7 +175,7 @@ export default function OnboardingPage() {
     .single()
 
    if (orgError) {
-    setError('Erreur lors de la création de l\'organisation. Veuillez réessayer.')
+    setError('Erreur lors de la creation de l\'organisation. Veuillez réessayer.')
     setIsLoading(false)
     isSubmittingRef.current = false
     return
@@ -192,7 +192,7 @@ export default function OnboardingPage() {
     .select()
 
    if (profileError) {
-    setError('Erreur lors de la mise à jour du profil. Veuillez réessayer.')
+    setError('Erreur lors de la mise a jour du profil. Veuillez réessayer.')
     setIsLoading(false)
     isSubmittingRef.current = false
     return
@@ -266,7 +266,7 @@ export default function OnboardingPage() {
        </div>
 
        <div>
-        <Label>Taille de l&apos;équipe</Label>
+        <Label>Taille de l&apos;equipe</Label>
         <div className="grid grid-cols-2 gap-2 mt-2">
          {COMPANY_SIZES.map((item) => (
           <button
@@ -325,7 +325,7 @@ export default function OnboardingPage() {
        </div>
 
        <div>
-        <Label className="text-base font-semibold mb-3 block">Régions cibles</Label>
+        <Label className="text-base font-semibold mb-3 block">Regions cibles</Label>
         <div className="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto">
          {REGIONS.map((item) => (
           <button
@@ -442,7 +442,7 @@ export default function OnboardingPage() {
          onClick={() => setStep(4)}
          className="text-sm text-[#9BA0A6] hover:text-[#4E525A] transition-colors"
         >
-         Passer cette étape
+         Passer cette etape
         </button>
        </div>
       )}

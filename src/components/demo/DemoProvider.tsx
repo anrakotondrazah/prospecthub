@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react'
+import { createContext, useContext, useState, useEffect, useCallback, useMemo, type ReactNode } from 'react'
 
 export type DemoLead = {
   id: number
@@ -32,12 +32,41 @@ export type DemoTask = {
 }
 
 type DemoData = {
-  leads: DemoLead[]
-  deals: DemoDeal[]
-  tasks: DemoTask[]
-  tourCompleted: boolean
-  tourStep: number
+  readonly leads: readonly DemoLead[]
+  readonly deals: readonly DemoDeal[]
+  readonly tasks: readonly DemoTask[]
+  readonly tourCompleted: boolean
+  readonly tourStep: number
 }
+
+// Mutable version for internal hydration from localStorage
+type MutableDemoData = {
+  -readonly [K in keyof DemoData]: DemoData[K] extends readonly (infer U)[] ? U[] : DemoData[K]
+}
+
+export type DemoAction =
+  | 'create_automation'
+  | 'edit_automation'
+  | 'unlock_lead'
+  | 'upload'
+  | 'view_document'
+  | 'create_form'
+  | 'edit_form'
+  | 'create_article'
+  | 'view_article'
+  | 'export'
+  | 'create_list'
+  | 'view_list'
+  | 'view_meeting'
+  | 'create'
+  | 'edit'
+  | 'create_ticket'
+  | 'view_ticket'
+  | 'create_workflow'
+  | 'edit_workflow'
+  | 'create_account'
+  | 'demo_tour'
+  | 'search'
 
 const DEMO_INITIAL_DATA: DemoData = {
   leads: [
@@ -74,19 +103,25 @@ type DemoContextType = {
   resetData: () => void
   setTourStep: (step: number) => void
   completeTour: () => void
-  triggerAction: (action: string) => void
-  pendingAction: string | null
+  triggerAction: (action: DemoAction) => void
+  pendingAction: DemoAction | null
   clearPendingAction: () => void
 }
 
 const DemoContext = createContext<DemoContextType | null>(null)
 
 const STORAGE_KEY = 'prospecthub_demo_data'
+const EXPIRATION_MS = 7 * 24 * 60 * 60 * 1000 // 7 days
+
+type StoredData = {
+  data: DemoData
+  timestamp: number
+}
 
 export function DemoProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<DemoData>(DEMO_INITIAL_DATA)
   const [isHydrated, setIsHydrated] = useState(false)
-  const [pendingAction, setPendingAction] = useState<string | null>(null)
+  const [pendingAction, setPendingAction] = useState<DemoAction | null>(null)
 
   useEffect(() => {
     const hydrate = () => {
@@ -95,15 +130,29 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         if (stored) {
           const parsed: unknown = JSON.parse(stored)
           if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-            const raw = parsed as Record<string, unknown>
-            const validData: Partial<DemoData> = {}
-            if (Array.isArray(raw.leads)) validData.leads = raw.leads as DemoLead[]
-            if (Array.isArray(raw.deals)) validData.deals = raw.deals as DemoDeal[]
-            if (Array.isArray(raw.tasks)) validData.tasks = raw.tasks as DemoTask[]
+            const wrapper = parsed as { data?: unknown; timestamp?: number }
+
+            // Check expiration (7 days)
+            if (typeof wrapper.timestamp === 'number' && Date.now() - wrapper.timestamp > EXPIRATION_MS) {
+              localStorage.removeItem(STORAGE_KEY)
+              setData(DEMO_INITIAL_DATA)
+              setIsHydrated(true)
+              return
+            }
+
+            // Extract data from wrapper (or use parsed directly for legacy format)
+            const raw = (wrapper.data && typeof wrapper.data === 'object' ? wrapper.data : parsed) as Record<string, unknown>
+            const validData: Partial<MutableDemoData> = {}
+            if (Array.isArray(raw.leads)) validData.leads = raw.leads.filter((l): l is DemoLead => l != null && typeof l === 'object')
+            if (Array.isArray(raw.deals)) validData.deals = raw.deals.filter((d): d is DemoDeal => d != null && typeof d === 'object')
+            if (Array.isArray(raw.tasks)) validData.tasks = raw.tasks.filter((t): t is DemoTask => t != null && typeof t === 'object')
             if (typeof raw.tourCompleted === 'boolean') validData.tourCompleted = raw.tourCompleted
             if (typeof raw.tourStep === 'number') validData.tourStep = raw.tourStep
             setData(prev => ({ ...prev, ...validData }))
           }
+        } else {
+          // Storage was cleared (reset) - restore initial data
+          setData(DEMO_INITIAL_DATA)
         }
       } catch {
         // Ignore parse errors - corrupted localStorage
@@ -111,19 +160,72 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       setIsHydrated(true)
     }
     hydrate()
+
+    // Sync state across browser tabs when storage changes
+    const handleStorageChange = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== STORAGE_KEY) return
+
+      // Re-read current storage to get the most up-to-date value
+      // This avoids race conditions with deferred notifications
+      let currentValue: string | null
+      try {
+        currentValue = localStorage.getItem(STORAGE_KEY)
+      } catch {
+        return
+      }
+
+      if (currentValue === null) {
+        // Storage was cleared in another tab - reset to initial data
+        setData(DEMO_INITIAL_DATA)
+        return
+      }
+
+      try {
+        const parsed: unknown = JSON.parse(currentValue)
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          const wrapper = parsed as { data?: unknown; timestamp?: number }
+
+          // Check expiration (7 days)
+          if (typeof wrapper.timestamp === 'number' && Date.now() - wrapper.timestamp > EXPIRATION_MS) {
+            localStorage.removeItem(STORAGE_KEY)
+            setData(DEMO_INITIAL_DATA)
+            return
+          }
+
+          // Extract data from wrapper (or use parsed directly for legacy format)
+          const raw = (wrapper.data && typeof wrapper.data === 'object' ? wrapper.data : parsed) as Record<string, unknown>
+          const validData: Partial<MutableDemoData> = {}
+          if (Array.isArray(raw.leads)) validData.leads = raw.leads.filter((l): l is DemoLead => l != null && typeof l === 'object')
+          if (Array.isArray(raw.deals)) validData.deals = raw.deals.filter((d): d is DemoDeal => d != null && typeof d === 'object')
+          if (Array.isArray(raw.tasks)) validData.tasks = raw.tasks.filter((t): t is DemoTask => t != null && typeof t === 'object')
+          if (typeof raw.tourCompleted === 'boolean') validData.tourCompleted = raw.tourCompleted
+          if (typeof raw.tourStep === 'number') validData.tourStep = raw.tourStep
+          setData(prev => ({ ...prev, ...validData }))
+        }
+      } catch {
+        // Ignore parse errors from other tabs
+      }
+    }
+
+    window.addEventListener('storage', handleStorageChange)
+    return () => window.removeEventListener('storage', handleStorageChange)
   }, [])
 
   const saveData = useCallback((updater: (prev: DemoData) => DemoData) => {
-    setData(prev => {
-      const newData = updater(prev)
+    setData(prev => updater(prev))
+  }, [])
+
+  // Persist data to localStorage after hydration (pure effect, not in setState updater)
+  useEffect(() => {
+    if (isHydrated) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(newData))
+        const wrapper: StoredData = { data, timestamp: Date.now() }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(wrapper))
       } catch {
         // Ignore storage errors
       }
-      return newData
-    })
-  }, [])
+    }
+  }, [data, isHydrated])
 
   const updateLeads = useCallback((leads: DemoLead[]) => {
     saveData(prev => ({ ...prev, leads }))
@@ -139,7 +241,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
 
   const addLead = useCallback((lead: Omit<DemoLead, 'id'>) => {
     saveData(prev => {
-      const newId = Math.max(0, ...prev.leads.map(l => l.id)) + 1
+      const newId = Math.max(0, ...prev.leads.map(l => typeof l.id === 'number' && !Number.isNaN(l.id) ? l.id : 0)) + 1
       return { ...prev, leads: [...prev.leads, { ...lead, id: newId }] }
     })
   }, [saveData])
@@ -165,7 +267,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     saveData(prev => ({ ...prev, tourCompleted: true }))
   }, [saveData])
 
-  const triggerAction = useCallback((action: string) => {
+  const triggerAction = useCallback((action: DemoAction) => {
     setPendingAction(action)
   }, [])
 
@@ -173,25 +275,27 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     setPendingAction(null)
   }, [])
 
+  const contextValue = useMemo(() => ({
+    data,
+    updateLeads,
+    updateDeals,
+    updateTasks,
+    addLead,
+    deleteLead,
+    resetData,
+    setTourStep,
+    completeTour,
+    triggerAction,
+    pendingAction,
+    clearPendingAction,
+  }), [data, updateLeads, updateDeals, updateTasks, addLead, deleteLead, resetData, setTourStep, completeTour, triggerAction, pendingAction, clearPendingAction])
+
   if (!isHydrated) {
     return null
   }
 
   return (
-    <DemoContext.Provider value={{
-      data,
-      updateLeads,
-      updateDeals,
-      updateTasks,
-      addLead,
-      deleteLead,
-      resetData,
-      setTourStep,
-      completeTour,
-      triggerAction,
-      pendingAction,
-      clearPendingAction,
-    }}>
+    <DemoContext.Provider value={contextValue}>
       {children}
     </DemoContext.Provider>
   )

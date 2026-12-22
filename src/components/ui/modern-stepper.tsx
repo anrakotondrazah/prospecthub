@@ -10,6 +10,7 @@ interface ModernStepperProps {
   max?: number
   step?: number
   currency?: boolean
+  showQuickPills?: boolean
   disabled?: boolean
   label?: string
   ariaLabel?: string
@@ -23,6 +24,7 @@ export function ModernStepper({
   max = Infinity,
   step = 1,
   currency = false,
+  showQuickPills = true,
   disabled = false,
   label,
   ariaLabel,
@@ -273,7 +275,7 @@ export function ModernStepper({
         </button>
       </div>
 
-      {currency && (
+      {currency && showQuickPills && (
         <div className="flex gap-2 flex-wrap">
           <button type="button" onClick={() => addAmount(100)} disabled={disabled} className={quickPillClasses}>
             +100 EUR

@@ -14,10 +14,10 @@ export function OnboardingStep({ title, description, children }: OnboardingStepP
   <div className="w-full max-w-2xl mx-auto px-6 py-8 animate-in fade-in slide-in-from-bottom-4 duration-200">
    {/* En-tête de l'étape */}
    <div className="text-center mb-10">
-    <h1 className="text-[32px] font-bold text-[#0D0F14] mb-3">
+    <h1 className="text-[32px] font-bold text-[#0D0F14] dark:text-[#E6EDF3] mb-3">
      {title}
     </h1>
-    <p className="text-lg text-[#4E525A] max-w-xl mx-auto">
+    <p className="text-lg text-[#4E525A] dark:text-[#8B949E] max-w-xl mx-auto">
      {description}
     </p>
    </div>

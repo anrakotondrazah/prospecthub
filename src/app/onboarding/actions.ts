@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { redirect } from 'next/navigation'
 
 export type CompanySize = '1-10' | '11-50' | '51-200' | '201-500' | '501-1000' | '1000+'
@@ -20,7 +21,9 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
     return { error: 'Non authentifie' }
   }
 
-  const { data: existingProfile, error: profileError } = await supabase
+  const adminClient = createAdminClient()
+
+  const { data: existingProfile, error: profileError } = await adminClient
     .from('profiles')
     .select('organization_id')
     .eq('id', user.id)
@@ -34,7 +37,7 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
     redirect('/dashboard')
   }
 
-  const { data: org, error: orgError } = await supabase
+  const { data: org, error: orgError } = await adminClient
     .from('organizations')
     .insert({
       name: data.companyName.trim(),
@@ -49,7 +52,7 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
     return { error: 'Erreur lors de la creation de l\'espace' }
   }
 
-  const { error: updateProfileError } = await supabase
+  const { error: updateProfileError } = await adminClient
     .from('profiles')
     .update({
       organization_id: org.id,

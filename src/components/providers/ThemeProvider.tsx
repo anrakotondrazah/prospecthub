@@ -20,7 +20,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // Charger le theme depuis localStorage
   const stored = localStorage.getItem('theme') as Theme | null
   if (stored) {
-   // eslint-disable-next-line react-hooks/set-state-in-effect -- Necessaire pour init SSR-safe
    setThemeState(stored)
   }
  }, [])
@@ -39,13 +38,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
    setResolvedTheme(resolved)
 
-   // Appliquer les classes - .light override le media query prefers-color-scheme
+   // Appliquer la classe
    if (resolved === 'dark') {
     root.classList.add('dark')
-    root.classList.remove('light')
    } else {
     root.classList.remove('dark')
-    root.classList.add('light')
    }
   }
 

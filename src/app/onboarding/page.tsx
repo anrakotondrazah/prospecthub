@@ -1,14 +1,14 @@
 'use client'
 
-import { useState, useRef, useMemo } from 'react'
+import { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { OnboardingStep } from '@/components/onboarding/OnboardingStep'
 import { ProgressBar } from '@/components/onboarding/ProgressBar'
 import { Logo, LogoText } from '@/components/ui/Logo'
+import { completeOnboarding, type CompanySize } from './actions'
 
 const INDUSTRIES = [
  { id: 'tech', label: 'Technologie / SaaS', icon: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5' },
@@ -88,7 +88,6 @@ export default function OnboardingPage() {
  const [error, setError] = useState<string | null>(null)
  const isSubmittingRef = useRef(false)
  const router = useRouter()
- const supabase = useMemo(() => createClient(), [])
 
  const toggleIndustry = (id: string) => {
   setSelectedIndustries(prev =>
@@ -135,69 +134,19 @@ export default function OnboardingPage() {
   setError(null)
 
   try {
-   const { data: { user } } = await supabase.auth.getUser()
-   if (!user) {
-    router.push('/auth/login')
-    return
-   }
-
-   // Check if user already has an organization
-   const { data: existingProfile, error: profileError } = await supabase
-    .from('profiles')
-    .select('organization_id')
-    .eq('id', user.id)
-    .maybeSingle()
-
-   if (profileError) {
-    setError('Erreur lors de la vérification du profil. Veuillez réessayer.')
-    setIsLoading(false)
-    isSubmittingRef.current = false
-    return
-   }
-
-   if (existingProfile?.organization_id) {
-    router.push('/dashboard')
-    return
-   }
-
-   // Create organization
-   const { data: org, error: orgError } = await supabase
-    .from('organizations')
-    .insert({
-     uuid: crypto.randomUUID(),
-     name: companyName,
-     industry: selectedIndustries[0] || 'other',
-     company_size: companySize as '1-10' | '11-50' | '51-200' | '201-500' | '501-1000' | '1000+',
-    })
-    .select()
-    .single()
-
-   if (orgError) {
-    setError('Erreur lors de la création de l\'organisation. Veuillez réessayer.')
-    setIsLoading(false)
-    isSubmittingRef.current = false
-    return
-   }
-
-   // Update user profile
-   const { error: updateProfileError } = await supabase
-    .from('profiles')
-    .update({
-     organization_id: org.id,
-     onboarding_completed: true,
-    })
-    .eq('id', user.id)
-    .select()
-
-   if (updateProfileError) {
-    setError('Erreur lors de la mise à jour du profil. Veuillez réessayer.')
-    setIsLoading(false)
-    isSubmittingRef.current = false
-    return
-   }
-
    saveOnboardingData()
-   router.push('/dashboard')
+
+   const result = await completeOnboarding({
+    companyName: companyName.trim(),
+    companySize: (companySize || '1-10') as CompanySize,
+    industry: selectedIndustries[0] || 'other',
+    regions: selectedRegions,
+   })
+
+   if (result?.error) {
+    setError(result.error)
+    return
+   }
   } catch {
    setError('Une erreur inattendue s\'est produite. Veuillez réessayer.')
   } finally {
@@ -211,7 +160,6 @@ export default function OnboardingPage() {
    case 1:
     return (
      <OnboardingStep
-      step={1}
       title="Bienvenue! Configurons votre espace en 2 minutes."
       description="Parlez-nous de votre activité pour personnaliser vos suggestions."
      >
@@ -308,7 +256,6 @@ export default function OnboardingPage() {
    case 2:
     return (
      <OnboardingStep
-      step={2}
       title="Qui prospectez-vous?"
       description="Sélectionnez vos secteurs et zones pour des leads pertinents."
      >
@@ -381,7 +328,6 @@ export default function OnboardingPage() {
    case 3:
     return (
      <OnboardingStep
-      step={3}
       title="Votre premier lead vous attend!"
       description={`Voici ${MOCK_LEADS.length} entreprises qui correspondent. Révélez-en une pour tester.`}
      >
@@ -471,7 +417,6 @@ export default function OnboardingPage() {
    case 4:
     return (
      <OnboardingStep
-      step={4}
       title="Prêt à contacter?"
       description="Choisissez un modèle et envoyez votre premier email."
      >

@@ -3,7 +3,6 @@
 import { ReactNode } from 'react'
 
 interface OnboardingStepProps {
- step: 1 | 2 | 3 | 4
  title: string
  description: string
  children: ReactNode

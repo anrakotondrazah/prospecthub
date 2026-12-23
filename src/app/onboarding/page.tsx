@@ -140,7 +140,6 @@ export default function OnboardingPage() {
     companyName: companyName.trim(),
     companySize: (companySize || '1-10') as CompanySize,
     industry: selectedIndustries[0] || 'other',
-    regions: selectedRegions,
    })
 
    if (result?.error) {

@@ -9,7 +9,6 @@ interface CompleteOnboardingData {
   companyName: string
   companySize: CompanySize
   industry: string
-  regions: string[]
 }
 
 export async function completeOnboarding(data: CompleteOnboardingData) {
@@ -35,29 +34,25 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
     redirect('/dashboard')
   }
 
-  const orgUuid = crypto.randomUUID()
-
-  const { error: orgError } = await supabase
+  const { data: org, error: orgError } = await supabase
     .from('organizations')
     .insert({
-      uuid: orgUuid,
       name: data.companyName.trim(),
-      size: data.companySize,
+      company_size: data.companySize,
       industry: data.industry,
-      target_regions: data.regions,
+      onboarding_completed: true,
     })
-    .select('uuid')
+    .select('id')
     .single()
 
-  if (orgError) {
+  if (orgError || !org) {
     return { error: 'Erreur lors de la creation de l\'espace' }
   }
 
   const { error: updateProfileError } = await supabase
     .from('profiles')
     .update({
-      organization_id: orgUuid,
-      onboarding_completed: true,
+      organization_id: org.id,
     })
     .eq('id', user.id)
 

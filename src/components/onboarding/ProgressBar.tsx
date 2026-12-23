@@ -22,8 +22,8 @@ export function ProgressBar({ currentStep, totalSteps = 4 }: ProgressBarProps) {
        className={`
         w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300
         ${isCompleted ? 'bg-[#147A3A] text-white' : ''}
-        ${isActive ? 'bg-[#17191F] text-white ring-4 ring-[#17191F]/10' : ''}
-        ${isFuture ? 'bg-white border-2 border-[#E2E4E6] text-[#9BA0A6]' : ''}
+        ${isActive ? 'bg-[#17191F] dark:bg-[#E6EDF3] text-white dark:text-[#0D0F14] ring-4 ring-[#17191F]/10 dark:ring-[#E6EDF3]/10' : ''}
+        ${isFuture ? 'bg-white dark:bg-[#21262D] border-2 border-[#E2E4E6] dark:border-[#30363D] text-[#9BA0A6] dark:text-[#8B949E]' : ''}
        `}
       >
        {isCompleted ? (
@@ -40,7 +40,7 @@ export function ProgressBar({ currentStep, totalSteps = 4 }: ProgressBarProps) {
        <div
         className={`
          w-16 h-1 mx-1 transition-all duration-300
-         ${step < currentStep ? 'bg-[#147A3A]' : 'bg-[#E2E4E6]'}
+         ${step < currentStep ? 'bg-[#147A3A]' : 'bg-[#E2E4E6] dark:bg-[#30363D]'}
         `}
        />
       )}

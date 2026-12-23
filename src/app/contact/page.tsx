@@ -270,8 +270,8 @@ export default function ContactPage() {
            Téléphone
           </h3>
           <p className="text-[#4E525A] dark:text-[#9BA0A6]">
-           +33 1 83 62 40 00<br />
-           <span className="text-xs">(Numéro non surtaxé, horaires de bureau)</span>
+           {entity.phone}<br />
+           <span className="text-xs">(Horaires de bureau)</span>
           </p>
          </div>
         </div>

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Mascot } from '@/components/ui/Mascot'
 import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
 import { MarketingFooter } from '@/components/layout/MarketingFooter'
+import { entity, LEGAL_DOCUMENTS_VERSION } from '@/config/entity'
 
 export const metadata = {
  title: 'Politique de Confidentialité | urcrm',
@@ -10,7 +11,7 @@ export const metadata = {
 
 export default function PrivacyPage() {
  return (
-  <div className="min-h-screen">
+  <main className="min-h-screen">
    <MarketingNavbar />
 
    {/* Hero - clean, no mascot */}
@@ -20,7 +21,7 @@ export default function PrivacyPage() {
       Politique de Confidentialité
      </h1>
      <p className="text-xl text-[#4E525A] dark:text-[#9BA0A6] max-w-2xl mx-auto leading-relaxed">
-      Dernière mise à jour : 26 novembre 2026
+      Dernière mise à jour : {LEGAL_DOCUMENTS_VERSION.lastUpdate}
      </p>
     </div>
    </section>
@@ -47,12 +48,12 @@ export default function PrivacyPage() {
         1. Responsable du traitement
        </h2>
        <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed mb-4">
-        Le responsable du traitement des données personnelles collectées sur urcrm est :
+        Le responsable du traitement des données personnelles collectées sur {entity.commercialName} est :
        </p>
        <div className="bg-[#F5F7F9] dark:bg-[#0D0F14] rounded-[14px] p-6 border border-[#E2E4E6] dark:border-[#2D3039]">
-        <p className="text-[#0D0F14] dark:text-white font-medium mb-2">urcrm SAS</p>
-        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm mb-1">Antananarivo, Madagascar</p>
-        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Email : contact@prospecthub.fr</p>
+        <p className="text-[#0D0F14] dark:text-white font-medium mb-2">{entity.legalFullName}</p>
+        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm mb-1">{entity.status}</p>
+        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Email : {entity.email}</p>
        </div>
       </div>
 
@@ -113,7 +114,7 @@ export default function PrivacyPage() {
          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]" aria-hidden="true">
           <polyline points="20 6 9 17 4 12" />
          </svg>
-         <span className="text-[#4E525A] dark:text-[#9BA0A6]">Fournir et améliorer le service urcrm</span>
+         <span className="text-[#4E525A] dark:text-[#9BA0A6]">Fournir et améliorer le service {entity.commercialName}</span>
         </li>
         <li className="flex items-start gap-3">
          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0 mt-0.5 text-[#7C3AED] dark:text-[#A78BFA]" aria-hidden="true">
@@ -296,7 +297,7 @@ export default function PrivacyPage() {
        </ul>
        <div className="mt-6 bg-[#F5F7F9] dark:bg-[#0D0F14] rounded-[14px] p-6 border border-[#E2E4E6] dark:border-[#2D3039]">
         <p className="text-[#0D0F14] dark:text-white font-medium mb-2">Pour exercer vos droits :</p>
-        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Email : dpo@prospecthub.fr</p>
+        <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm">Email : {entity.privacyContactEmail}</p>
         <p className="text-[#4E525A] dark:text-[#9BA0A6] text-sm mt-2">Délai de réponse : 1 mois maximum</p>
        </div>
       </div>
@@ -346,7 +347,7 @@ export default function PrivacyPage() {
         9. Cookies
        </h2>
        <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed mb-4">
-        urcrm utilise uniquement des cookies essentiels au fonctionnement du service (session, préférences).
+        {entity.commercialName} utilise uniquement des cookies essentiels au fonctionnement du service (session, préférences).
        </p>
        <p className="text-[#4E525A] dark:text-[#9BA0A6] leading-relaxed">
         Nous n&apos;utilisons pas de cookies de tracking publicitaire ou de réseaux sociaux.
@@ -379,20 +380,20 @@ export default function PrivacyPage() {
    {/* CTA Section */}
    <section className="pb-24 px-6">
     <div className="max-w-4xl mx-auto">
-     <div className="relative overflow-hidden rounded-[20px] border border-[#E2E4E6] dark:border-[#2D3039] bg-[#7C3AED] p-12 text-center">
+     <div className="relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-[#7C3AED] p-12 text-center">
       <div className="absolute inset-0 bg-white/5 backdrop-blur-sm" />
       <div className="relative">
        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
         Questions sur vos données ?
        </h2>
        <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-        Contactez notre DPO pour toute question relative à la protection de vos données.
+        Nous sommes à votre écoute pour toute question relative à la protection de vos données.
        </p>
        <Link
         href="/contact"
         className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-[#7C3AED] dark:text-[#A78BFA] bg-white dark:bg-[#161B22] rounded-[10px] hover:bg-[#F5F7F9] dark:hover:bg-[#21262D] transition-all shadow-lg"
        >
-        Contacter le DPO
+        Contactez-nous
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
          <line x1="5" y1="12" x2="19" y2="12" />
          <polyline points="12 5 19 12 12 19" />
@@ -404,6 +405,6 @@ export default function PrivacyPage() {
    </section>
 
    <MarketingFooter />
-  </div>
+  </main>
  )
 }

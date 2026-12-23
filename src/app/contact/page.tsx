@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Mascot } from '@/components/ui/Mascot'
 import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
 import { MarketingFooter } from '@/components/layout/MarketingFooter'
+import { entity } from '@/config/entity'
 
 export const metadata = {
  title: 'Contact | urcrm',
@@ -10,7 +11,7 @@ export const metadata = {
 
 export default function ContactPage() {
  return (
-  <div className="min-h-screen">
+  <main className="min-h-screen">
    {/* Navigation */}
    <MarketingNavbar />
 
@@ -223,10 +224,10 @@ export default function ContactPage() {
         </p>
 
         <a
-         href="mailto:dpo@prospecthub.fr"
+         href={`mailto:${entity.privacyContactEmail}`}
          className="inline-flex items-center gap-2 text-sm font-medium text-[#7C3AED] hover:underline"
         >
-         dpo@prospecthub.fr
+         {entity.privacyContactEmail}
          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <line x1="5" y1="12" x2="19" y2="12" />
           <polyline points="12 5 19 12 12 19" />
@@ -269,8 +270,8 @@ export default function ContactPage() {
            Téléphone
           </h3>
           <p className="text-[#4E525A] dark:text-[#9BA0A6]">
-           +33 1 83 62 40 00<br />
-           <span className="text-xs">(Numéro non surtaxé, horaires de bureau)</span>
+           {entity.phone}<br />
+           <span className="text-xs">(Horaires de bureau)</span>
           </p>
          </div>
         </div>
@@ -302,7 +303,7 @@ export default function ContactPage() {
            Localisation
           </h3>
           <p className="text-[#4E525A] dark:text-[#9BA0A6]">
-           urcrm SAS<br />
+           {entity.commercialName}<br />
            Antananarivo, Madagascar<br />
            Service clients basé en France
           </p>
@@ -413,6 +414,6 @@ export default function ContactPage() {
 
    {/* Footer */}
    <MarketingFooter />
-  </div>
+  </main>
  )
 }

@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { Clock } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { useInactivityLogout, useSecuritySettings } from '@/hooks'
 
@@ -57,19 +58,7 @@ export function InactivityProvider({ children }: InactivityProviderProps) {
           <div className="bg-white dark:bg-[#161B22] rounded-[14px] p-6 max-w-md mx-4 shadow-xl">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center">
-                <svg
-                  className="w-5 h-5 text-amber-600 dark:text-amber-400"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
+                <Clock className="w-5 h-5 text-amber-600 dark:text-amber-400" />
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">

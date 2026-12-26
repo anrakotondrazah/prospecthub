@@ -78,12 +78,6 @@ INSERT INTO permissions (code, module, action, name, description, category) VALU
 ('deals.edit', 'deals', 'edit', 'Modifier les deals', 'Permet de modifier les opportunites', 'crm'),
 ('deals.delete', 'deals', 'delete', 'Supprimer des deals', 'Permet de supprimer des opportunites', 'crm'),
 
--- CONTACTS
-('contacts.view', 'contacts', 'view', 'Voir les contacts', 'Permet de consulter les contacts', 'crm'),
-('contacts.create', 'contacts', 'create', 'Creer des contacts', 'Permet de creer des contacts', 'crm'),
-('contacts.edit', 'contacts', 'edit', 'Modifier les contacts', 'Permet de modifier les contacts', 'crm'),
-('contacts.delete', 'contacts', 'delete', 'Supprimer des contacts', 'Permet de supprimer des contacts', 'crm'),
-
 -- TASKS
 ('tasks.view', 'tasks', 'view', 'Voir les taches', 'Permet de consulter les taches', 'productivity'),
 ('tasks.create', 'tasks', 'create', 'Creer des taches', 'Permet de creer des taches', 'productivity'),
@@ -207,7 +201,7 @@ SELECT r.id, p.id, true
 FROM roles r, permissions p
 WHERE r.code = 'manager' AND r.organization_id IS NULL
 AND (
-  p.module IN ('leads', 'companies', 'deals', 'contacts', 'tasks', 'activities', 'pipelines', 'quotes', 'documents', 'templates', 'reports', 'teams')
+  p.module IN ('leads', 'companies', 'deals', 'tasks', 'activities', 'pipelines', 'quotes', 'documents', 'templates', 'reports', 'teams')
   OR p.code IN ('users.view', 'users.edit', 'settings.view')
 );
 
@@ -217,7 +211,7 @@ SELECT r.id, p.id, true
 FROM roles r, permissions p
 WHERE r.code = 'sales_rep' AND r.organization_id IS NULL
 AND (
-  (p.module IN ('leads', 'companies', 'deals', 'contacts', 'tasks', 'activities', 'quotes') AND p.action IN ('view', 'create', 'edit'))
+  (p.module IN ('leads', 'companies', 'deals', 'tasks', 'activities', 'quotes') AND p.action IN ('view', 'create', 'edit'))
   OR p.code IN ('templates.view', 'documents.view', 'pipelines.view', 'reports.view')
 );
 
@@ -228,7 +222,7 @@ FROM roles r, permissions p
 WHERE r.code = 'marketing' AND r.organization_id IS NULL
 AND (
   p.module IN ('campaigns', 'forms', 'automations', 'templates')
-  OR p.code IN ('leads.view', 'contacts.view', 'reports.view', 'reports.export')
+  OR p.code IN ('leads.view', 'reports.view', 'reports.export')
 );
 
 -- VIEWER: Uniquement lecture sur tout
@@ -344,42 +338,7 @@ CREATE POLICY "deals_delete"
   );
 
 -- =============================================
--- 7. MAJ POLITIQUES RLS - CONTACTS
--- =============================================
-DROP POLICY IF EXISTS "contacts_select" ON contacts;
-CREATE POLICY "contacts_select"
-  ON contacts FOR SELECT
-  USING (
-    organization_id = get_user_org_id(auth.uid())
-    AND check_permission(auth.uid(), 'contacts.view')
-  );
-
-DROP POLICY IF EXISTS "contacts_insert" ON contacts;
-CREATE POLICY "contacts_insert"
-  ON contacts FOR INSERT
-  WITH CHECK (
-    organization_id = get_user_org_id(auth.uid())
-    AND check_permission(auth.uid(), 'contacts.create')
-  );
-
-DROP POLICY IF EXISTS "contacts_update" ON contacts;
-CREATE POLICY "contacts_update"
-  ON contacts FOR UPDATE
-  USING (
-    organization_id = get_user_org_id(auth.uid())
-    AND check_permission(auth.uid(), 'contacts.edit')
-  );
-
-DROP POLICY IF EXISTS "contacts_delete" ON contacts;
-CREATE POLICY "contacts_delete"
-  ON contacts FOR DELETE
-  USING (
-    organization_id = get_user_org_id(auth.uid())
-    AND check_permission(auth.uid(), 'contacts.delete')
-  );
-
--- =============================================
--- 8. MAJ POLITIQUES RLS - TASKS
+-- 7. MAJ POLITIQUES RLS - TASKS
 -- =============================================
 DROP POLICY IF EXISTS "tasks_select" ON tasks;
 CREATE POLICY "tasks_select"

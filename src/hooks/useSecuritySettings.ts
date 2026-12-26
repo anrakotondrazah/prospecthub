@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 interface SecuritySettings {
   inactivityLogoutEnabled: boolean
@@ -28,9 +28,12 @@ export function useSecuritySettings() {
   const [settings, setSettings] = useState<SecuritySettings>(DEFAULT_SETTINGS)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const isMountedRef = useRef(true)
+  const updateControllerRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
     const controller = new AbortController()
+    isMountedRef.current = true
 
     async function fetchSettings() {
       try {
@@ -39,7 +42,7 @@ export function useSecuritySettings() {
         })
         const data = await response.json()
 
-        if (data.success && data.settings) {
+        if (data.success && data.settings && isMountedRef.current) {
           setSettings({
             inactivityLogoutEnabled:
               data.settings.inactivityLogoutEnabled ?? DEFAULT_SETTINGS.inactivityLogoutEnabled,
@@ -60,37 +63,51 @@ export function useSecuritySettings() {
         }
       } catch (err) {
         if (err instanceof Error && err.name === 'AbortError') return
+        if (!isMountedRef.current) return
         console.error('Failed to fetch security settings:', err)
         setError('Failed to load security settings')
       } finally {
-        setIsLoading(false)
+        if (isMountedRef.current) {
+          setIsLoading(false)
+        }
       }
     }
 
     fetchSettings()
 
-    return () => controller.abort()
+    return () => {
+      isMountedRef.current = false
+      controller.abort()
+    }
   }, [])
 
-  const updateSettings = async (newSettings: Partial<SecuritySettings>) => {
-    try {
-      const response = await fetch('/api/settings/organization/security', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...settings, ...newSettings }),
-      })
-      const data = await response.json()
+  const updateSettings = useCallback(
+    async (newSettings: Partial<SecuritySettings>) => {
+      updateControllerRef.current?.abort()
+      updateControllerRef.current = new AbortController()
 
-      if (data.success) {
-        setSettings((prev) => ({ ...prev, ...newSettings }))
-        return true
+      try {
+        const response = await fetch('/api/settings/organization/security', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...settings, ...newSettings }),
+          signal: updateControllerRef.current.signal,
+        })
+        const data = await response.json()
+
+        if (data.success && isMountedRef.current) {
+          setSettings((prev) => ({ ...prev, ...newSettings }))
+          return true
+        }
+        return false
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') return false
+        console.error('Failed to update security settings:', err)
+        return false
       }
-      return false
-    } catch (err) {
-      console.error('Failed to update security settings:', err)
-      return false
-    }
-  }
+    },
+    [settings]
+  )
 
   return {
     settings,

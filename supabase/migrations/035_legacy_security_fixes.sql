@@ -131,6 +131,9 @@ SET search_path = public;
 -- =============================================
 -- 3. get_entity_associations() from 005_associations.sql
 -- =============================================
+-- Drop to ensure clean replacement
+DROP FUNCTION IF EXISTS get_entity_associations(INT, VARCHAR, INT);
+
 CREATE OR REPLACE FUNCTION get_entity_associations(
   p_org_id INT,
   p_entity_type VARCHAR,
@@ -350,6 +353,11 @@ $$;
 -- =============================================
 -- 8. log_presence_change() from 017_workforce_management.sql
 -- =============================================
+-- Drop all possible signatures to avoid ambiguity
+DROP FUNCTION IF EXISTS log_presence_change(UUID, INT, VARCHAR);
+DROP FUNCTION IF EXISTS log_presence_change(UUID, INT, VARCHAR(20));
+DROP FUNCTION IF EXISTS log_presence_change(UUID, INT, TEXT);
+
 CREATE OR REPLACE FUNCTION log_presence_change(
   p_user_id UUID,
   p_organization_id INT,
@@ -415,6 +423,10 @@ $$;
 -- =============================================
 -- 9. start_user_session() from 017_workforce_management.sql
 -- =============================================
+-- Drop all possible signatures to avoid ambiguity
+DROP FUNCTION IF EXISTS start_user_session(UUID, INT, VARCHAR, VARCHAR, VARCHAR);
+DROP FUNCTION IF EXISTS start_user_session(UUID, INT, VARCHAR(45), VARCHAR(500), VARCHAR(50));
+
 CREATE OR REPLACE FUNCTION start_user_session(
   p_user_id UUID,
   p_organization_id INT,

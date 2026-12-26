@@ -3,16 +3,29 @@
 -- Purpose: Fix issues identified by CodeRabbit review on PR #64
 -- IDEMPOTENT: Safe to run multiple times
 
--- NOTE: forms_select policy from 019_forms.sql is already correct:
--- - Allows viewing published forms (status = 'published') for everyone
--- - Allows org members to view their org's forms
--- No modification needed here.
+-- =============================================
+-- 1. FIX: Restore anonymous access to published forms
+-- =============================================
+-- Migration 031 replaced forms_select and BROKE anonymous access.
+-- This restores the original behavior from 019 + RBAC for authenticated users.
+
+DROP POLICY IF EXISTS "forms_select" ON forms;
+CREATE POLICY "forms_select"
+  ON forms FOR SELECT
+  USING (
+    -- Anonymous access to published forms (restore 019 behavior)
+    (status = 'published')
+    OR
+    -- Authenticated org members with RBAC permission
+    (organization_id = get_user_org_id(auth.uid())
+     AND check_permission(auth.uid(), 'forms.view'))
+  );
 
 -- NOTE: form_submissions_insert_public policy from 019_forms.sql already allows
 -- anonymous submissions to published forms. No modification needed.
 
 -- =============================================
--- 1. Protect role_permissions table with RLS
+-- 2. Protect role_permissions table with RLS
 -- =============================================
 -- Prevent direct writes to role_permissions bypassing API checks
 
@@ -73,7 +86,7 @@ CREATE POLICY "role_permissions_delete"
   );
 
 -- =============================================
--- 2. Inactivity settings accessible to all org members
+-- 3. Inactivity settings accessible to all org members
 -- =============================================
 -- Create a dedicated function that doesn't require settings.view
 -- Inactivity timeout MUST apply to ALL users, not just admins
@@ -115,14 +128,14 @@ GRANT EXECUTE ON FUNCTION get_inactivity_settings() TO authenticated;
 COMMENT ON FUNCTION get_inactivity_settings IS 'Returns inactivity settings for current user org - accessible to ALL org members (no settings.view required)';
 
 -- =============================================
--- 3. Clarify get_user_org_id function signature
+-- 4. Clarify get_user_org_id function signature
 -- =============================================
 -- Fix ambiguous comment by specifying exact signature
 
 COMMENT ON FUNCTION get_user_org_id(UUID) IS 'Returns organization_id for a given user UUID';
 
 -- =============================================
--- 4. Secure authorization functions
+-- 5. Secure authorization functions
 -- =============================================
 -- Add search_path to prevent search_path injection
 
@@ -165,6 +178,6 @@ $$ LANGUAGE plpgsql SECURITY DEFINER STABLE
 SET search_path = public;
 
 -- =============================================
--- 5. GRANTS
+-- 6. GRANTS
 -- =============================================
 GRANT SELECT, INSERT, UPDATE, DELETE ON role_permissions TO authenticated;

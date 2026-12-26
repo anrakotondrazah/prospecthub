@@ -2,73 +2,79 @@
 
 import { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { OnboardingStep } from '@/components/onboarding/OnboardingStep'
 import { ProgressBar } from '@/components/onboarding/ProgressBar'
 import { Logo, LogoText } from '@/components/ui/Logo'
+import { completeOnboarding, type CompanySize } from './actions'
 
 const INDUSTRIES = [
  { id: 'tech', label: 'Technologie / SaaS', icon: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5' },
- { id: 'consulting', label: 'Conseil / Services', icon: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2' },
+ { id: 'consulting', label: 'Conseil / Services', icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75' },
  { id: 'marketing', label: 'Marketing / Communication', icon: 'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z' },
  { id: 'finance', label: 'Finance / Assurance', icon: 'M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6' },
  { id: 'construction', label: 'BTP / Construction', icon: 'M2 20h20M5 20V8h3v12M10 20V4h4v16M18 20v-6h3v6' },
- { id: 'energy', label: 'Énergie / Environnement', icon: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z' },
- { id: 'health', label: 'Santé / Pharma', icon: 'M22 12h-4l-3 9L9 3l-3 9H2' },
+ { id: 'energy', label: 'Energie / Environnement', icon: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z' },
+ { id: 'health', label: 'Sante / Pharma', icon: 'M22 12h-4l-3 9L9 3l-3 9H2' },
  { id: 'retail', label: 'Commerce / Distribution', icon: 'M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z' },
  { id: 'other', label: 'Autre secteur', icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z' },
 ]
 
 const REGIONS = [
- { id: 'ile-de-france', label: 'Île-de-France' },
- { id: 'auvergne-rhone-alpes', label: 'Auvergne-Rhône-Alpes' },
+ { id: 'ile-de-france', label: 'Ile-de-France' },
+ { id: 'auvergne-rhone-alpes', label: 'Auvergne-Rhone-Alpes' },
  { id: 'nouvelle-aquitaine', label: 'Nouvelle-Aquitaine' },
  { id: 'occitanie', label: 'Occitanie' },
  { id: 'hauts-de-france', label: 'Hauts-de-France' },
  { id: 'grand-est', label: 'Grand Est' },
- { id: 'provence-alpes-cote-azur', label: 'Provence-Alpes-Côte d\'Azur' },
+ { id: 'provence-alpes-cote-azur', label: 'Provence-Alpes-Cote d\'Azur' },
  { id: 'bretagne', label: 'Bretagne' },
  { id: 'pays-de-la-loire', label: 'Pays de la Loire' },
  { id: 'normandie', label: 'Normandie' },
- { id: 'bourgogne-franche-comte', label: 'Bourgogne-Franche-Comté' },
+ { id: 'bourgogne-franche-comte', label: 'Bourgogne-Franche-Comte' },
  { id: 'centre-val-de-loire', label: 'Centre-Val de Loire' },
  { id: 'corse', label: 'Corse' },
 ]
 
 const COMPANY_SIZES = [
- { id: '1-10', label: '1-10 employés' },
- { id: '11-50', label: '11-50 employés' },
- { id: '51-200', label: '51-200 employés' },
- { id: '201-500', label: '201-500 employés' },
- { id: '501-1000', label: '501-1000 employés' },
- { id: '1000+', label: '1000+ employés' },
+ { id: '1-10', label: '1-10 employes' },
+ { id: '11-50', label: '11-50 employes' },
+ { id: '51-200', label: '51-200 employes' },
+ { id: '201-500', label: '201-500 employes' },
+ { id: '501-1000', label: '501-1000 employes' },
+ { id: '1000+', label: '1000+ employes' },
 ]
 
 const EMAIL_TEMPLATES = [
  {
   id: 'intro',
   name: 'Introduction simple',
-  subject: 'Bonjour [Prénom]',
-  preview: 'Bonjour [Prénom],\n\nJe me permets de vous contacter car...'
+  subject: 'Bonjour [Prenom]',
+  preview: 'Bonjour [Prenom],\n\nJe me permets de vous contacter car...'
  },
  {
   id: 'value',
   name: 'Proposition de valeur',
   subject: '[Entreprise] : augmentez votre chiffre d\'affaires',
-  preview: 'Bonjour [Prénom],\n\nNous aidons des entreprises comme [Entreprise] à...'
+  preview: 'Bonjour [Prenom],\n\nNous aidons des entreprises comme [Entreprise] a...'
  },
  {
   id: 'question',
   name: 'Question ouverte',
   subject: 'Question rapide pour [Entreprise]',
-  preview: 'Bonjour [Prénom],\n\nAvez-vous déjà envisagé de...'
+  preview: 'Bonjour [Prenom],\n\nAvez-vous deja envisage de...'
  },
 ]
 
 type Step = 1 | 2 | 3 | 4
+
+const MOCK_LEADS = [
+ { id: 1, name: 'TechCorp Solutions', sector: 'Technologie', region: 'Ile-de-France', employees: '50-200' },
+ { id: 2, name: 'Conseil Plus', sector: 'Conseil', region: 'Auvergne-Rhone-Alpes', employees: '11-50' },
+ { id: 3, name: 'Marketing Pro', sector: 'Marketing', region: 'Nouvelle-Aquitaine', employees: '1-10' },
+]
 
 export default function OnboardingPage() {
  const [step, setStep] = useState<Step>(1)
@@ -82,14 +88,6 @@ export default function OnboardingPage() {
  const [error, setError] = useState<string | null>(null)
  const isSubmittingRef = useRef(false)
  const router = useRouter()
- const supabase = createClient()
-
- // Mock leads data pour l'étape 3
- const mockLeads = [
-  { id: 1, name: 'TechCorp Solutions', sector: 'Technologie', region: 'Ile-de-France', employees: '50-200' },
-  { id: 2, name: 'Conseil Plus', sector: 'Conseil', region: 'Auvergne-Rhone-Alpes', employees: '11-50' },
-  { id: 3, name: 'Marketing Pro', sector: 'Marketing', region: 'Nouvelle-Aquitaine', employees: '1-10' },
- ]
 
  const toggleIndustry = (id: string) => {
   setSelectedIndustries(prev =>
@@ -107,33 +105,27 @@ export default function OnboardingPage() {
   setRevealedLead(true)
  }
 
- const handleSendEmail = () => {
-  try {
-   saveOnboardingData()
-  } catch {
-   // localStorage error - continue anyway, data is not critical
-  }
-  router.push('/dashboard')
+ const handleSendEmail = async () => {
+  await handleComplete()
  }
 
- const handleSkipEmail = () => {
-  try {
-   saveOnboardingData()
-  } catch {
-   // localStorage error - continue anyway, data is not critical
-  }
-  router.push('/dashboard')
+ const handleSkipEmail = async () => {
+  await handleComplete()
  }
 
  const saveOnboardingData = () => {
-  const onboardingData = {
-   companyName,
-   selectedIndustries,
-   companySize,
-   selectedRegions,
-   completedAt: new Date().toISOString(),
+  try {
+   const onboardingData = {
+    companyName,
+    selectedIndustries,
+    companySize,
+    selectedRegions,
+    completedAt: new Date().toISOString(),
+   }
+   localStorage.setItem('onboarding_data', JSON.stringify(onboardingData))
+  } catch {
+   // localStorage error - continue anyway, data is not critical
   }
-  localStorage.setItem('onboarding_data', JSON.stringify(onboardingData))
  }
 
  const handleComplete = async () => {
@@ -143,65 +135,20 @@ export default function OnboardingPage() {
   setError(null)
 
   try {
-   const { data: { user } } = await supabase.auth.getUser()
-   if (!user) {
-    router.push('/auth/login')
-    return
-   }
-
-   // Check if user already has an organization
-   const { data: existingProfile } = await supabase
-    .from('profiles')
-    .select('organization_id')
-    .eq('id', user.id)
-    .single()
-
-   if (existingProfile?.organization_id) {
-    router.push('/dashboard')
-    return
-   }
-
-   // Create organization
-   const { data: org, error: orgError } = await supabase
-    .from('organizations')
-    .insert({
-     uuid: crypto.randomUUID(),
-     name: companyName,
-     industry: selectedIndustries[0] || 'other',
-     company_size: companySize as '1-10' | '11-50' | '51-200' | '201-500' | '501-1000' | '1000+',
-    })
-    .select()
-    .single()
-
-   if (orgError) {
-    setError('Erreur lors de la création de l\'organisation. Veuillez réessayer.')
-    setIsLoading(false)
-    isSubmittingRef.current = false
-    return
-   }
-
-   // Update user profile
-   const { error: profileError } = await supabase
-    .from('profiles')
-    .update({
-     organization_id: org.id,
-     onboarding_completed: true,
-    })
-    .eq('id', user.id)
-    .select()
-
-   if (profileError) {
-    setError('Erreur lors de la mise a jour du profil. Veuillez réessayer.')
-    setIsLoading(false)
-    isSubmittingRef.current = false
-    return
-   }
-
    saveOnboardingData()
-   router.push('/dashboard')
-  } catch (err: unknown) {
-   console.error('Erreur onboarding completion:', err)
-   setError('Une erreur inattendue s\'est produite. Veuillez réessayer.')
+
+   const result = await completeOnboarding({
+    companyName: companyName.trim(),
+    companySize: (companySize || '1-10') as CompanySize,
+    industry: selectedIndustries[0] || 'other',
+   })
+
+   if (result?.error) {
+    setError(result.error)
+    return
+   }
+  } catch {
+   setError('Une erreur inattendue s\'est produite. Veuillez reessayer.')
   } finally {
    setIsLoading(false)
    isSubmittingRef.current = false
@@ -213,12 +160,11 @@ export default function OnboardingPage() {
    case 1:
     return (
      <OnboardingStep
-      step={1}
       title="Bienvenue! Configurons votre espace en 2 minutes."
-      description="Parlez-nous de votre activité pour personnaliser vos suggestions."
+      description="Parlez-nous de votre activite pour personnaliser vos suggestions."
      >
       {error && (
-       <div className="p-3 mb-6 rounded-[10px] bg-[#FDE8E5] text-[#B42318] text-sm">
+       <div role="alert" className="p-3 mb-6 rounded-[10px] bg-[#FDE8E5] dark:bg-[#3D1E1A] text-[#B42318] dark:text-[#F97066] text-sm">
         {error}
        </div>
       )}
@@ -228,7 +174,7 @@ export default function OnboardingPage() {
         <Label htmlFor="companyName">Nom de votre entreprise</Label>
         <Input
          id="companyName"
-         placeholder="Ma Société SAS"
+         placeholder="Ma Societe SAS"
          value={companyName}
          onChange={(e) => { setCompanyName(e.target.value); setError(null) }}
          className="mt-2"
@@ -236,20 +182,21 @@ export default function OnboardingPage() {
        </div>
 
        <div>
-        <Label>Secteur d&apos;activité</Label>
+        <Label>Secteur d&apos;activite</Label>
         <div className="grid grid-cols-1 gap-2 mt-2">
          {INDUSTRIES.slice(0, 6).map((item) => (
           <button
            key={item.id}
            onClick={() => toggleIndustry(item.id)}
-           className={`flex items-center gap-3 p-3 rounded-[10px] border-2 transition-all text-left ${
+           aria-pressed={selectedIndustries.includes(item.id)}
+           className={`flex items-center gap-3 p-3 rounded-[10px] border-2 transition-all text-left focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 ${
             selectedIndustries.includes(item.id)
-             ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#1C2128]'
-             : 'border-[#E2E4E6] hover:border-[#C9CCD0]'
+             ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#21262D]'
+             : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#C9CCD0] dark:hover:border-[#484F58]'
            }`}
           >
-           <div className="w-8 h-8 rounded-[10px] bg-white dark:bg-[#161B22] flex items-center justify-center flex-shrink-0">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#17191F] dark:text-[#E6EDF3]" aria-hidden="true">
+           <div className="w-8 h-8 rounded-[10px] bg-white dark:bg-[#21262D] flex items-center justify-center flex-shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-[#17191F] dark:text-[#E6EDF3]" strokeWidth="2" aria-hidden="true">
              <path d={item.icon} />
             </svg>
            </div>
@@ -271,10 +218,11 @@ export default function OnboardingPage() {
           <button
            key={item.id}
            onClick={() => { setCompanySize(item.id); setError(null) }}
-           className={`p-3 rounded-[14px] border text-sm transition-all ${
+           aria-pressed={companySize === item.id}
+           className={`p-3 rounded-[10px] border text-sm transition-all focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 ${
             companySize === item.id
-             ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#1C2128] font-medium'
-             : 'border-[#E2E4E6] hover:border-[#C9CCD0]'
+             ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#21262D] font-medium text-[#0D0F14] dark:text-[#E6EDF3]'
+             : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#C9CCD0] dark:hover:border-[#484F58] text-[#0D0F14] dark:text-[#E6EDF3]'
            }`}
           >
            {item.label}
@@ -284,7 +232,16 @@ export default function OnboardingPage() {
        </div>
       </div>
 
-      <div className="flex justify-center mt-8">
+      <div className="text-center mt-4">
+       <a
+        href="/help"
+        className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#7C3AED] transition-colors"
+       >
+        Besoin d&apos;aide?
+       </a>
+      </div>
+
+      <div className="flex justify-center mt-4">
        <Button
         onClick={() => setStep(2)}
         disabled={!companyName || selectedIndustries.length === 0 || !companySize}
@@ -299,9 +256,8 @@ export default function OnboardingPage() {
    case 2:
     return (
      <OnboardingStep
-      step={2}
       title="Qui prospectez-vous?"
-      description="Sélectionnez vos secteurs et zones pour des leads pertinents."
+      description="Selectionnez vos secteurs et zones pour des leads pertinents."
      >
       <div className="space-y-6">
        <div>
@@ -311,10 +267,11 @@ export default function OnboardingPage() {
           <button
            key={item.id}
            onClick={() => toggleIndustry(item.id)}
-           className={`p-3 rounded-[14px] border text-sm transition-all text-left ${
+           aria-pressed={selectedIndustries.includes(item.id)}
+           className={`p-3 rounded-[10px] border text-sm transition-all text-left focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 ${
             selectedIndustries.includes(item.id)
-             ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#1C2128] font-medium'
-             : 'border-[#E2E4E6] hover:border-[#C9CCD0]'
+             ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#21262D] font-medium text-[#0D0F14] dark:text-[#E6EDF3]'
+             : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#C9CCD0] dark:hover:border-[#484F58] text-[#0D0F14] dark:text-[#E6EDF3]'
            }`}
           >
            {item.label}
@@ -324,16 +281,17 @@ export default function OnboardingPage() {
        </div>
 
        <div>
-        <Label className="text-base font-semibold mb-3 block">Régions cibles</Label>
+        <Label className="text-base font-semibold mb-3 block">Regions cibles</Label>
         <div className="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto">
          {REGIONS.map((item) => (
           <button
            key={item.id}
            onClick={() => toggleRegion(item.id)}
-           className={`p-3 rounded-[14px] border text-sm transition-all ${
+           aria-pressed={selectedRegions.includes(item.id)}
+           className={`p-3 rounded-[10px] border text-sm transition-all focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 ${
             selectedRegions.includes(item.id)
-             ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#1C2128] font-medium'
-             : 'border-[#E2E4E6] hover:border-[#C9CCD0]'
+             ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#21262D] font-medium text-[#0D0F14] dark:text-[#E6EDF3]'
+             : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#C9CCD0] dark:hover:border-[#484F58] text-[#0D0F14] dark:text-[#E6EDF3]'
            }`}
           >
            {item.label}
@@ -343,7 +301,16 @@ export default function OnboardingPage() {
        </div>
       </div>
 
-      <div className="flex justify-center gap-3 mt-8">
+      <div className="text-center mt-4">
+       <a
+        href="/docs"
+        className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#7C3AED] transition-colors"
+       >
+        Besoin d&apos;aide?
+       </a>
+      </div>
+
+      <div className="flex justify-center gap-3 mt-4">
        <Button variant="outline" onClick={() => setStep(1)}>
         Retour
        </Button>
@@ -361,24 +328,23 @@ export default function OnboardingPage() {
    case 3:
     return (
      <OnboardingStep
-      step={3}
       title="Votre premier lead vous attend!"
-      description={`Voici ${mockLeads.length} entreprises qui correspondent. Révélez-en une pour tester.`}
+      description={`Voici ${MOCK_LEADS.length} entreprises qui correspondent. Revelez-en une pour tester.`}
      >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-       {mockLeads.map((lead) => (
+       {MOCK_LEADS.map((lead) => (
         <div
          key={lead.id}
-         className="p-5 rounded-[14px] border-2 border-[#E2E4E6] bg-white dark:bg-[#161B22] hover:border-[#C9CCD0] transition-all"
+         className="p-5 rounded-[14px] border-2 border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] hover:border-[#C9CCD0] dark:hover:border-[#484F58] transition-all"
         >
          <div className="flex items-start justify-between mb-3">
-          <div className="w-10 h-10 rounded-[10px] bg-[#F5F7F9] dark:bg-[#1C2128] flex items-center justify-center">
-           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#17191F] dark:text-[#E6EDF3]" aria-hidden="true">
+          <div className="w-10 h-10 rounded-[10px] bg-[#F5F7F9] dark:bg-[#21262D] flex items-center justify-center">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-[#17191F] dark:text-[#E6EDF3]" strokeWidth="2" aria-hidden="true">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
            </svg>
           </div>
-          <span className="text-xs bg-[#E8F5E9] text-[#147A3A] px-2 py-1 rounded-full font-medium">
-           Vérifié
+          <span className="text-xs bg-[#E8F5E9] dark:bg-[#1A3D2A] text-[#147A3A] dark:text-[#4ADE80] px-2 py-1 rounded-full font-medium">
+           Verifie
           </span>
          </div>
          <h3 className="font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">{lead.name}</h3>
@@ -391,26 +357,38 @@ export default function OnboardingPage() {
           </div>
           <div className="flex items-center gap-2">
            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
            </svg>
-           {lead.employees} employés
+           {lead.employees} employes
           </div>
          </div>
         </div>
        ))}
       </div>
 
+      <div className="text-center mb-4">
+       <a
+        href="/help"
+        className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#7C3AED] transition-colors"
+       >
+        Besoin d&apos;aide sur les leads?
+       </a>
+      </div>
+
       {!revealedLead ? (
        <div className="text-center">
         <Button onClick={handleRevealLead} size="lg" className="px-10">
-         Révéler un lead
+         Reveler un lead
         </Button>
-        <p className="text-sm text-[#9BA0A6] mt-3">1 crédit sera utilisé</p>
+        <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E] mt-3">1 credit sera utilise</p>
        </div>
       ) : (
        <div className="text-center space-y-4">
-        <div className="p-4 rounded-[14px] bg-[#E8F5E9] text-[#147A3A] font-medium">
-         Lead révélé! Vous pouvez maintenant voir toutes les coordonnées.
+        <div className="p-4 rounded-[14px] bg-[#E8F5E9] dark:bg-[#1A3D2A] text-[#147A3A] dark:text-[#4ADE80] font-medium">
+         Lead revele! Vous pouvez maintenant voir toutes les coordonnees.
         </div>
         <div className="flex justify-center gap-3">
          <Button variant="outline" onClick={() => setStep(2)}>
@@ -427,9 +405,9 @@ export default function OnboardingPage() {
        <div className="text-center mt-6">
         <button
          onClick={() => setStep(4)}
-         className="text-sm text-[#9BA0A6] hover:text-[#4E525A] transition-colors"
+         className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#4E525A] dark:hover:text-[#E6EDF3] transition-colors"
         >
-         Passer cette étape
+         Passer cette etape
         </button>
        </div>
       )}
@@ -439,19 +417,25 @@ export default function OnboardingPage() {
    case 4:
     return (
      <OnboardingStep
-      step={4}
-      title="Prêt à contacter?"
-      description="Choisissez un modèle et envoyez votre premier email."
+      title="Pret a contacter?"
+      description="Choisissez un modele et envoyez votre premier email."
      >
+      {error && (
+       <div role="alert" className="p-3 mb-6 rounded-[10px] bg-[#FDE8E5] dark:bg-[#3D1E1A] text-[#B42318] dark:text-[#F97066] text-sm">
+        {error}
+       </div>
+      )}
+
       <div className="space-y-4 mb-8">
        {EMAIL_TEMPLATES.map((template) => (
         <button
          key={template.id}
          onClick={() => setSelectedTemplate(template.id)}
-         className={`w-full text-left p-5 rounded-[14px] border-2 transition-all ${
+         aria-pressed={selectedTemplate === template.id}
+         className={`w-full text-left p-5 rounded-[14px] border-2 transition-all focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 ${
           selectedTemplate === template.id
-           ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#1C2128]'
-           : 'border-[#E2E4E6] hover:border-[#C9CCD0]'
+           ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#21262D]'
+           : 'border-[#E2E4E6] dark:border-[#30363D] hover:border-[#C9CCD0] dark:hover:border-[#484F58]'
          }`}
         >
          <div className="flex items-start justify-between mb-2">
@@ -463,9 +447,18 @@ export default function OnboardingPage() {
           )}
          </div>
          <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-2">Objet: {template.subject}</p>
-         <p className="text-xs text-[#9BA0A6] whitespace-pre-line">{template.preview}</p>
+         <p className="text-xs text-[#9BA0A6] dark:text-[#8B949E] whitespace-pre-line">{template.preview}</p>
         </button>
        ))}
+      </div>
+
+      <div className="text-center mb-4">
+       <a
+        href="/help"
+        className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#7C3AED] transition-colors"
+       >
+        Besoin d&apos;aide sur les emails?
+       </a>
       </div>
 
       <div className="flex justify-center gap-3">
@@ -485,7 +478,7 @@ export default function OnboardingPage() {
       <div className="text-center mt-6">
        <button
         onClick={handleComplete}
-        className="text-sm text-[#9BA0A6] hover:text-[#4E525A] transition-colors"
+        className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#4E525A] dark:hover:text-[#E6EDF3] transition-colors"
        >
         Terminer plus tard
        </button>
@@ -503,7 +496,7 @@ export default function OnboardingPage() {
      <Logo size="md" color="white" animated />
     </div>
     <LogoText className="text-2xl" forceDark />
-    <span className="text-xs text-[#6B7280]">Our CRM is Your CRM.</span>
+    <span className="text-xs text-[#6B7280] dark:text-[#8B949E]">Our CRM is Your CRM.</span>
    </div>
 
    {/* Progress Bar */}
@@ -517,8 +510,8 @@ export default function OnboardingPage() {
    </div>
 
    {/* Footer info */}
-   <div className="text-center pb-8 text-sm text-[#9BA0A6]">
-    Étape {step} sur 4
+   <div className="text-center pb-8 text-sm text-[#9BA0A6] dark:text-[#8B949E]">
+    Etape {step} sur 4
    </div>
   </div>
  )

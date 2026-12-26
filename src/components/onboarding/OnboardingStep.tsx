@@ -3,7 +3,6 @@
 import { ReactNode } from 'react'
 
 interface OnboardingStepProps {
- step: 1 | 2 | 3 | 4
  title: string
  description: string
  children: ReactNode
@@ -17,7 +16,7 @@ export function OnboardingStep({ title, description, children }: OnboardingStepP
     <h1 className="text-[32px] font-bold text-[#0D0F14] dark:text-[#E6EDF3] mb-3">
      {title}
     </h1>
-    <p className="text-lg text-[#4E525A] max-w-xl mx-auto">
+    <p className="text-lg text-[#4E525A] dark:text-[#8B949E] max-w-xl mx-auto">
      {description}
     </p>
    </div>

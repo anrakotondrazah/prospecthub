@@ -10,6 +10,7 @@ interface UseInactivityLogoutOptions {
   onLogout?: () => void
   warningMinutes?: number
   onWarning?: (remainingSeconds: number) => void
+  onWarningDismiss?: () => void
 }
 
 export function useInactivityLogout({
@@ -18,6 +19,7 @@ export function useInactivityLogout({
   onLogout,
   warningMinutes = 1,
   onWarning,
+  onWarningDismiss,
 }: UseInactivityLogoutOptions) {
   const router = useRouter()
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -42,18 +44,18 @@ export function useInactivityLogout({
   const handleLogout = useCallback(async () => {
     clearAllTimers()
 
-    try {
-      const supabase = createClient()
-      await supabase.auth.signOut()
+    const supabase = createClient()
+    const { error } = await supabase.auth.signOut()
 
-      if (onLogout) {
-        onLogout()
-      }
-    } catch {
-      // Logout failed silently - redirect anyway
-    } finally {
-      router.push('/auth/login?reason=inactivity')
+    if (error) {
+      await supabase.auth.signOut({ scope: 'local' })
     }
+
+    if (onLogout) {
+      onLogout()
+    }
+
+    router.push('/auth/login?reason=inactivity')
   }, [clearAllTimers, onLogout, router])
 
   const startWarningCountdown = useCallback(() => {
@@ -76,6 +78,10 @@ export function useInactivityLogout({
 
     clearAllTimers()
 
+    if (onWarningDismiss) {
+      onWarningDismiss()
+    }
+
     const timeoutMs = timeoutMinutes * 60 * 1000
     const warningMs = warningMinutes * 60 * 1000
 
@@ -95,6 +101,7 @@ export function useInactivityLogout({
     clearAllTimers,
     handleLogout,
     onWarning,
+    onWarningDismiss,
     startWarningCountdown,
   ])
 

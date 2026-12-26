@@ -108,7 +108,7 @@ export async function PUT(
     })
 
     if (error) {
-      if (error.message?.includes('permission')) {
+      if (error.message?.toLowerCase().includes('permission')) {
         return NextResponse.json(
           { success: false, message: 'Permissions insuffisantes pour modifier les parametres' },
           { status: 403 }

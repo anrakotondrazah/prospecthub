@@ -108,18 +108,24 @@ export default function OnboardingPage() {
  }
 
  const handleSendEmail = () => {
-  // Logique d'envoi d'email
-  saveOnboardingData()
+  try {
+   saveOnboardingData()
+  } catch {
+   // localStorage error - continue anyway, data is not critical
+  }
   router.push('/dashboard')
  }
 
  const handleSkipEmail = () => {
-  saveOnboardingData()
+  try {
+   saveOnboardingData()
+  } catch {
+   // localStorage error - continue anyway, data is not critical
+  }
   router.push('/dashboard')
  }
 
  const saveOnboardingData = () => {
-  // Sauvegarde dans localStorage
   const onboardingData = {
    companyName,
    selectedIndustries,
@@ -243,7 +249,7 @@ export default function OnboardingPage() {
            }`}
           >
            <div className="w-8 h-8 rounded-[10px] bg-white dark:bg-[#161B22] flex items-center justify-center flex-shrink-0">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#17191F" strokeWidth="2" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#17191F] dark:text-[#E6EDF3]" aria-hidden="true">
              <path d={item.icon} />
             </svg>
            </div>
@@ -367,7 +373,7 @@ export default function OnboardingPage() {
         >
          <div className="flex items-start justify-between mb-3">
           <div className="w-10 h-10 rounded-[10px] bg-[#F5F7F9] dark:bg-[#1C2128] flex items-center justify-center">
-           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17191F" strokeWidth="2" aria-hidden="true">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#17191F] dark:text-[#E6EDF3]" aria-hidden="true">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
            </svg>
           </div>

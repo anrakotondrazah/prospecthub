@@ -1,6 +1,6 @@
 -- Migration: Revoke execute permissions on sensitive functions
 -- Date: 2026-12-26
--- Description: Security fix - Remove public/anon access to 18 sensitive functions
+-- Description: Security fix - Remove public/anon access to 13 sensitive functions
 -- Reference: Supabase security audit
 
 DO $$
@@ -31,8 +31,9 @@ BEGIN
     -- Revoke from public and anon for all functions
     EXECUTE format('REVOKE EXECUTE ON FUNCTION %s FROM public, anon', f.sig);
 
-    -- handle_new_user and rls_auto_enable should only be called by triggers (service_role)
-    IF f.proname IN ('handle_new_user', 'rls_auto_enable') THEN
+    -- handle_new_user, rls_auto_enable, and expire_pending_bookings should only be called by service_role
+    -- expire_pending_bookings is a global function for cron jobs, not for authenticated users
+    IF f.proname IN ('handle_new_user', 'rls_auto_enable', 'expire_pending_bookings') THEN
       EXECUTE format('REVOKE EXECUTE ON FUNCTION %s FROM authenticated', f.sig);
       EXECUTE format('GRANT EXECUTE ON FUNCTION %s TO service_role', f.sig);
     ELSE

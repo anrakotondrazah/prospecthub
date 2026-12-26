@@ -16,35 +16,35 @@ const INDUSTRIES = [
  { id: 'marketing', label: 'Marketing / Communication', icon: 'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z' },
  { id: 'finance', label: 'Finance / Assurance', icon: 'M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6' },
  { id: 'construction', label: 'BTP / Construction', icon: 'M2 20h20M5 20V8h3v12M10 20V4h4v16M18 20v-6h3v6' },
- { id: 'energy', label: 'Energie / Environnement', icon: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z' },
- { id: 'health', label: 'Sante / Pharma', icon: 'M22 12h-4l-3 9L9 3l-3 9H2' },
+ { id: 'energy', label: 'Énergie / Environnement', icon: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z' },
+ { id: 'health', label: 'Santé / Pharma', icon: 'M22 12h-4l-3 9L9 3l-3 9H2' },
  { id: 'retail', label: 'Commerce / Distribution', icon: 'M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z' },
  { id: 'other', label: 'Autre secteur', icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z' },
 ]
 
 const REGIONS = [
- { id: 'ile-de-france', label: 'Ile-de-France' },
- { id: 'auvergne-rhone-alpes', label: 'Auvergne-Rhone-Alpes' },
+ { id: 'ile-de-france', label: 'Île-de-France' },
+ { id: 'auvergne-rhone-alpes', label: 'Auvergne-Rhône-Alpes' },
  { id: 'nouvelle-aquitaine', label: 'Nouvelle-Aquitaine' },
  { id: 'occitanie', label: 'Occitanie' },
  { id: 'hauts-de-france', label: 'Hauts-de-France' },
  { id: 'grand-est', label: 'Grand Est' },
- { id: 'provence-alpes-cote-azur', label: 'Provence-Alpes-Cote d\'Azur' },
+ { id: 'provence-alpes-cote-azur', label: 'Provence-Alpes-Côte d\'Azur' },
  { id: 'bretagne', label: 'Bretagne' },
  { id: 'pays-de-la-loire', label: 'Pays de la Loire' },
  { id: 'normandie', label: 'Normandie' },
- { id: 'bourgogne-franche-comte', label: 'Bourgogne-Franche-Comte' },
+ { id: 'bourgogne-franche-comte', label: 'Bourgogne-Franche-Comté' },
  { id: 'centre-val-de-loire', label: 'Centre-Val de Loire' },
  { id: 'corse', label: 'Corse' },
 ]
 
 const COMPANY_SIZES = [
- { id: '1-10', label: '1-10 employes' },
- { id: '11-50', label: '11-50 employes' },
- { id: '51-200', label: '51-200 employes' },
- { id: '201-500', label: '201-500 employes' },
- { id: '501-1000', label: '501-1000 employes' },
- { id: '1000+', label: '1000+ employes' },
+ { id: '1-10', label: '1-10 employés' },
+ { id: '11-50', label: '11-50 employés' },
+ { id: '51-200', label: '51-200 employés' },
+ { id: '201-500', label: '201-500 employés' },
+ { id: '501-1000', label: '501-1000 employés' },
+ { id: '1000+', label: '1000+ employés' },
 ]
 
 const EMAIL_TEMPLATES = [
@@ -109,10 +109,12 @@ export default function OnboardingPage() {
 
  const handleSendEmail = () => {
   // Logique d'envoi d'email
+  saveOnboardingData()
   router.push('/dashboard')
  }
 
  const handleSkipEmail = () => {
+  saveOnboardingData()
   router.push('/dashboard')
  }
 
@@ -166,7 +168,7 @@ export default function OnboardingPage() {
     .single()
 
    if (orgError) {
-    setError('Erreur lors de la creation de l\'organisation. Veuillez réessayer.')
+    setError('Erreur lors de la création de l\'organisation. Veuillez réessayer.')
     setIsLoading(false)
     isSubmittingRef.current = false
     return
@@ -236,16 +238,16 @@ export default function OnboardingPage() {
            onClick={() => toggleIndustry(item.id)}
            className={`flex items-center gap-3 p-3 rounded-[10px] border-2 transition-all text-left ${
             selectedIndustries.includes(item.id)
-             ? 'border-[#17191F] bg-[#F5F7F9]'
+             ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#1C2128]'
              : 'border-[#E2E4E6] hover:border-[#C9CCD0]'
            }`}
           >
-           <div className="w-8 h-8 rounded-[10px] bg-white flex items-center justify-center flex-shrink-0">
+           <div className="w-8 h-8 rounded-[10px] bg-white dark:bg-[#161B22] flex items-center justify-center flex-shrink-0">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#17191F" strokeWidth="2" aria-hidden="true">
              <path d={item.icon} />
             </svg>
            </div>
-           <span className="text-sm font-medium text-[#0D0F14]">{item.label}</span>
+           <span className="text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3]">{item.label}</span>
            {selectedIndustries.includes(item.id) && (
             <svg className="ml-auto w-5 h-5 text-[#147A3A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
              <polyline points="20 6 9 17 4 12" />
@@ -265,7 +267,7 @@ export default function OnboardingPage() {
            onClick={() => { setCompanySize(item.id); setError(null) }}
            className={`p-3 rounded-[14px] border text-sm transition-all ${
             companySize === item.id
-             ? 'border-[#17191F] bg-[#F5F7F9] font-medium'
+             ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#1C2128] font-medium'
              : 'border-[#E2E4E6] hover:border-[#C9CCD0]'
            }`}
           >
@@ -305,7 +307,7 @@ export default function OnboardingPage() {
            onClick={() => toggleIndustry(item.id)}
            className={`p-3 rounded-[14px] border text-sm transition-all text-left ${
             selectedIndustries.includes(item.id)
-             ? 'border-[#17191F] bg-[#F5F7F9] font-medium'
+             ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#1C2128] font-medium'
              : 'border-[#E2E4E6] hover:border-[#C9CCD0]'
            }`}
           >
@@ -316,7 +318,7 @@ export default function OnboardingPage() {
        </div>
 
        <div>
-        <Label className="text-base font-semibold mb-3 block">Regions cibles</Label>
+        <Label className="text-base font-semibold mb-3 block">Régions cibles</Label>
         <div className="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto">
          {REGIONS.map((item) => (
           <button
@@ -324,7 +326,7 @@ export default function OnboardingPage() {
            onClick={() => toggleRegion(item.id)}
            className={`p-3 rounded-[14px] border text-sm transition-all ${
             selectedRegions.includes(item.id)
-             ? 'border-[#17191F] bg-[#F5F7F9] font-medium'
+             ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#1C2128] font-medium'
              : 'border-[#E2E4E6] hover:border-[#C9CCD0]'
            }`}
           >
@@ -361,10 +363,10 @@ export default function OnboardingPage() {
        {mockLeads.map((lead) => (
         <div
          key={lead.id}
-         className="p-5 rounded-[14px] border-2 border-[#E2E4E6] bg-white hover:border-[#C9CCD0] transition-all"
+         className="p-5 rounded-[14px] border-2 border-[#E2E4E6] bg-white dark:bg-[#161B22] hover:border-[#C9CCD0] transition-all"
         >
          <div className="flex items-start justify-between mb-3">
-          <div className="w-10 h-10 rounded-[10px] bg-[#F5F7F9] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-[10px] bg-[#F5F7F9] dark:bg-[#1C2128] flex items-center justify-center">
            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17191F" strokeWidth="2" aria-hidden="true">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
            </svg>
@@ -373,7 +375,7 @@ export default function OnboardingPage() {
            Vérifié
           </span>
          </div>
-         <h3 className="font-semibold text-[#0D0F14] mb-2">{lead.name}</h3>
+         <h3 className="font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">{lead.name}</h3>
          <div className="space-y-1 text-sm text-[#4E525A]">
           <div className="flex items-center gap-2">
            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -385,7 +387,7 @@ export default function OnboardingPage() {
            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
            </svg>
-           {lead.employees} employes
+           {lead.employees} employés
           </div>
          </div>
         </div>
@@ -395,9 +397,9 @@ export default function OnboardingPage() {
       {!revealedLead ? (
        <div className="text-center">
         <Button onClick={handleRevealLead} size="lg" className="px-10">
-         Reveler un lead
+         Révéler un lead
         </Button>
-        <p className="text-sm text-[#9BA0A6] mt-3">1 credit sera utilise</p>
+        <p className="text-sm text-[#9BA0A6] mt-3">1 crédit sera utilisé</p>
        </div>
       ) : (
        <div className="text-center space-y-4">
@@ -421,7 +423,7 @@ export default function OnboardingPage() {
          onClick={() => setStep(4)}
          className="text-sm text-[#9BA0A6] hover:text-[#4E525A] transition-colors"
         >
-         Passer cette etape
+         Passer cette étape
         </button>
        </div>
       )}
@@ -442,12 +444,12 @@ export default function OnboardingPage() {
          onClick={() => setSelectedTemplate(template.id)}
          className={`w-full text-left p-5 rounded-[14px] border-2 transition-all ${
           selectedTemplate === template.id
-           ? 'border-[#17191F] bg-[#F5F7F9]'
+           ? 'border-[#17191F] dark:border-[#E6EDF3] bg-[#F5F7F9] dark:bg-[#1C2128]'
            : 'border-[#E2E4E6] hover:border-[#C9CCD0]'
          }`}
         >
          <div className="flex items-start justify-between mb-2">
-          <h4 className="font-semibold text-[#0D0F14]">{template.name}</h4>
+          <h4 className="font-semibold text-[#0D0F14] dark:text-[#E6EDF3]">{template.name}</h4>
           {selectedTemplate === template.id && (
            <svg className="w-5 h-5 text-[#147A3A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <polyline points="20 6 9 17 4 12" />
@@ -479,7 +481,7 @@ export default function OnboardingPage() {
         onClick={handleComplete}
         className="text-sm text-[#9BA0A6] hover:text-[#4E525A] transition-colors"
        >
-        Terminér plus tard
+        Terminer plus tard
        </button>
       </div>
      </OnboardingStep>
@@ -488,7 +490,7 @@ export default function OnboardingPage() {
  }
 
  return (
-  <div className="min-h-screen bg-[#F5F7F9] flex flex-col">
+  <div className="min-h-screen bg-[#F5F7F9] dark:bg-[#0D1117] flex flex-col">
    {/* Logo */}
    <div className="flex flex-col items-center justify-center gap-2 pt-8 pb-4">
     <div className="w-12 h-12 bg-[#7C3AED] rounded-[14px] flex items-center justify-center shadow-lg shadow-gray-200 dark:shadow-gray-800">

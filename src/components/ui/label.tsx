@@ -10,7 +10,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(
   return (
    <label
     className={cn(
-     'block text-sm font-medium text-[#0D0F14] mb-2',
+     'block text-sm font-medium text-[#0D0F14] dark:text-[#E6EDF3] mb-2',
      className
     )}
     ref={ref}

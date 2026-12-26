@@ -63,7 +63,7 @@ export function LogoText({ className, forceDark = false }: LogoTextProps) {
  return (
   <span className={cn('text-lg font-semibold tracking-tight', className)}>
    <span className="text-[#7C3AED]">ur</span>
-   <span className={forceDark ? 'text-[#0D0F14]' : 'text-foreground dark:text-white'}>crm</span>
+   <span className={forceDark ? 'text-[#0D0F14] dark:text-[#E6EDF3]' : 'text-foreground dark:text-white'}>crm</span>
   </span>
  )
 }

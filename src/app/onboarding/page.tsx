@@ -16,63 +16,63 @@ const INDUSTRIES = [
  { id: 'marketing', label: 'Marketing / Communication', icon: 'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z' },
  { id: 'finance', label: 'Finance / Assurance', icon: 'M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6' },
  { id: 'construction', label: 'BTP / Construction', icon: 'M2 20h20M5 20V8h3v12M10 20V4h4v16M18 20v-6h3v6' },
- { id: 'energy', label: 'Énergie / Environnement', icon: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z' },
- { id: 'health', label: 'Santé / Pharma', icon: 'M22 12h-4l-3 9L9 3l-3 9H2' },
+ { id: 'energy', label: 'Energie / Environnement', icon: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z' },
+ { id: 'health', label: 'Sante / Pharma', icon: 'M22 12h-4l-3 9L9 3l-3 9H2' },
  { id: 'retail', label: 'Commerce / Distribution', icon: 'M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z' },
  { id: 'other', label: 'Autre secteur', icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z' },
 ]
 
 const REGIONS = [
- { id: 'ile-de-france', label: 'Île-de-France' },
- { id: 'auvergne-rhone-alpes', label: 'Auvergne-Rhône-Alpes' },
+ { id: 'ile-de-france', label: 'Ile-de-France' },
+ { id: 'auvergne-rhone-alpes', label: 'Auvergne-Rhone-Alpes' },
  { id: 'nouvelle-aquitaine', label: 'Nouvelle-Aquitaine' },
  { id: 'occitanie', label: 'Occitanie' },
  { id: 'hauts-de-france', label: 'Hauts-de-France' },
  { id: 'grand-est', label: 'Grand Est' },
- { id: 'provence-alpes-cote-azur', label: 'Provence-Alpes-Côte d\'Azur' },
+ { id: 'provence-alpes-cote-azur', label: 'Provence-Alpes-Cote d\'Azur' },
  { id: 'bretagne', label: 'Bretagne' },
  { id: 'pays-de-la-loire', label: 'Pays de la Loire' },
  { id: 'normandie', label: 'Normandie' },
- { id: 'bourgogne-franche-comte', label: 'Bourgogne-Franche-Comté' },
+ { id: 'bourgogne-franche-comte', label: 'Bourgogne-Franche-Comte' },
  { id: 'centre-val-de-loire', label: 'Centre-Val de Loire' },
  { id: 'corse', label: 'Corse' },
 ]
 
 const COMPANY_SIZES = [
- { id: '1-10', label: '1-10 employés' },
- { id: '11-50', label: '11-50 employés' },
- { id: '51-200', label: '51-200 employés' },
- { id: '201-500', label: '201-500 employés' },
- { id: '501-1000', label: '501-1000 employés' },
- { id: '1000+', label: '1000+ employés' },
+ { id: '1-10', label: '1-10 employes' },
+ { id: '11-50', label: '11-50 employes' },
+ { id: '51-200', label: '51-200 employes' },
+ { id: '201-500', label: '201-500 employes' },
+ { id: '501-1000', label: '501-1000 employes' },
+ { id: '1000+', label: '1000+ employes' },
 ]
 
 const EMAIL_TEMPLATES = [
  {
   id: 'intro',
   name: 'Introduction simple',
-  subject: 'Bonjour [Prénom]',
-  preview: 'Bonjour [Prénom],\n\nJe me permets de vous contacter car...'
+  subject: 'Bonjour [Prenom]',
+  preview: 'Bonjour [Prenom],\n\nJe me permets de vous contacter car...'
  },
  {
   id: 'value',
   name: 'Proposition de valeur',
   subject: '[Entreprise] : augmentez votre chiffre d\'affaires',
-  preview: 'Bonjour [Prénom],\n\nNous aidons des entreprises comme [Entreprise] à...'
+  preview: 'Bonjour [Prenom],\n\nNous aidons des entreprises comme [Entreprise] a...'
  },
  {
   id: 'question',
   name: 'Question ouverte',
   subject: 'Question rapide pour [Entreprise]',
-  preview: 'Bonjour [Prénom],\n\nAvez-vous déjà envisagé de...'
+  preview: 'Bonjour [Prenom],\n\nAvez-vous deja envisage de...'
  },
 ]
 
 type Step = 1 | 2 | 3 | 4
 
 const MOCK_LEADS = [
- { id: 1, name: 'TechCorp Solutions', sector: 'Technologie', region: 'Île-de-France', employees: '50-200' },
- { id: 2, name: 'Conseil Plus', sector: 'Conseil', region: 'Auvergne-Rhône-Alpes', employees: '11-50' },
+ { id: 1, name: 'TechCorp Solutions', sector: 'Technologie', region: 'Ile-de-France', employees: '50-200' },
+ { id: 2, name: 'Conseil Plus', sector: 'Conseil', region: 'Auvergne-Rhone-Alpes', employees: '11-50' },
  { id: 3, name: 'Marketing Pro', sector: 'Marketing', region: 'Nouvelle-Aquitaine', employees: '1-10' },
 ]
 
@@ -106,25 +106,26 @@ export default function OnboardingPage() {
  }
 
  const handleSendEmail = async () => {
-  // Creer l'organisation puis rediriger
   await handleComplete()
  }
 
  const handleSkipEmail = async () => {
-  // Creer l'organisation puis rediriger
   await handleComplete()
  }
 
  const saveOnboardingData = () => {
-  // Sauvegarde dans localStorage
-  const onboardingData = {
-   companyName,
-   selectedIndustries,
-   companySize,
-   selectedRegions,
-   completedAt: new Date().toISOString(),
+  try {
+   const onboardingData = {
+    companyName,
+    selectedIndustries,
+    companySize,
+    selectedRegions,
+    completedAt: new Date().toISOString(),
+   }
+   localStorage.setItem('onboarding_data', JSON.stringify(onboardingData))
+  } catch {
+   // localStorage error - continue anyway, data is not critical
   }
-  localStorage.setItem('onboarding_data', JSON.stringify(onboardingData))
  }
 
  const handleComplete = async () => {
@@ -147,7 +148,7 @@ export default function OnboardingPage() {
     return
    }
   } catch {
-   setError('Une erreur inattendue s\'est produite. Veuillez réessayer.')
+   setError('Une erreur inattendue s\'est produite. Veuillez reessayer.')
   } finally {
    setIsLoading(false)
    isSubmittingRef.current = false
@@ -160,7 +161,7 @@ export default function OnboardingPage() {
     return (
      <OnboardingStep
       title="Bienvenue! Configurons votre espace en 2 minutes."
-      description="Parlez-nous de votre activité pour personnaliser vos suggestions."
+      description="Parlez-nous de votre activite pour personnaliser vos suggestions."
      >
       {error && (
        <div role="alert" className="p-3 mb-6 rounded-[10px] bg-[#FDE8E5] dark:bg-[#3D1E1A] text-[#B42318] dark:text-[#F97066] text-sm">
@@ -173,7 +174,7 @@ export default function OnboardingPage() {
         <Label htmlFor="companyName">Nom de votre entreprise</Label>
         <Input
          id="companyName"
-         placeholder="Ma Société SAS"
+         placeholder="Ma Societe SAS"
          value={companyName}
          onChange={(e) => { setCompanyName(e.target.value); setError(null) }}
          className="mt-2"
@@ -181,7 +182,7 @@ export default function OnboardingPage() {
        </div>
 
        <div>
-        <Label>Secteur d&apos;activité</Label>
+        <Label>Secteur d&apos;activite</Label>
         <div className="grid grid-cols-1 gap-2 mt-2">
          {INDUSTRIES.slice(0, 6).map((item) => (
           <button
@@ -211,7 +212,7 @@ export default function OnboardingPage() {
        </div>
 
        <div>
-        <Label>Taille de l&apos;équipe</Label>
+        <Label>Taille de l&apos;equipe</Label>
         <div className="grid grid-cols-2 gap-2 mt-2">
          {COMPANY_SIZES.map((item) => (
           <button
@@ -256,7 +257,7 @@ export default function OnboardingPage() {
     return (
      <OnboardingStep
       title="Qui prospectez-vous?"
-      description="Sélectionnez vos secteurs et zones pour des leads pertinents."
+      description="Selectionnez vos secteurs et zones pour des leads pertinents."
      >
       <div className="space-y-6">
        <div>
@@ -280,7 +281,7 @@ export default function OnboardingPage() {
        </div>
 
        <div>
-        <Label className="text-base font-semibold mb-3 block">Régions cibles</Label>
+        <Label className="text-base font-semibold mb-3 block">Regions cibles</Label>
         <div className="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto">
          {REGIONS.map((item) => (
           <button
@@ -328,7 +329,7 @@ export default function OnboardingPage() {
     return (
      <OnboardingStep
       title="Votre premier lead vous attend!"
-      description={`Voici ${MOCK_LEADS.length} entreprises qui correspondent. Révélez-en une pour tester.`}
+      description={`Voici ${MOCK_LEADS.length} entreprises qui correspondent. Revelez-en une pour tester.`}
      >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
        {MOCK_LEADS.map((lead) => (
@@ -343,7 +344,7 @@ export default function OnboardingPage() {
            </svg>
           </div>
           <span className="text-xs bg-[#E8F5E9] dark:bg-[#1A3D2A] text-[#147A3A] dark:text-[#4ADE80] px-2 py-1 rounded-full font-medium">
-           Vérifié
+           Verifie
           </span>
          </div>
          <h3 className="font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">{lead.name}</h3>
@@ -361,7 +362,7 @@ export default function OnboardingPage() {
             <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
             <path d="M16 3.13a4 4 0 0 1 0 7.75" />
            </svg>
-           {lead.employees} employés
+           {lead.employees} employes
           </div>
          </div>
         </div>
@@ -380,21 +381,21 @@ export default function OnboardingPage() {
       {!revealedLead ? (
        <div className="text-center">
         <Button onClick={handleRevealLead} size="lg" className="px-10">
-         Révéler un lead
+         Reveler un lead
         </Button>
-        <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E] mt-3">1 crédit sera utilisé</p>
+        <p className="text-sm text-[#9BA0A6] dark:text-[#8B949E] mt-3">1 credit sera utilise</p>
        </div>
       ) : (
        <div className="text-center space-y-4">
         <div className="p-4 rounded-[14px] bg-[#E8F5E9] dark:bg-[#1A3D2A] text-[#147A3A] dark:text-[#4ADE80] font-medium">
-         Lead révélé! Vous pouvez maintenant voir toutes les coordonnées.
+         Lead revele! Vous pouvez maintenant voir toutes les coordonnees.
         </div>
         <div className="flex justify-center gap-3">
          <Button variant="outline" onClick={() => setStep(2)}>
           Retour
          </Button>
          <Button onClick={() => setStep(4)} className="px-8">
-          Passer à l&apos;email
+          Passer a l&apos;email
          </Button>
         </div>
        </div>
@@ -406,7 +407,7 @@ export default function OnboardingPage() {
          onClick={() => setStep(4)}
          className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#4E525A] dark:hover:text-[#E6EDF3] transition-colors"
         >
-         Passer cette étape
+         Passer cette etape
         </button>
        </div>
       )}
@@ -416,8 +417,8 @@ export default function OnboardingPage() {
    case 4:
     return (
      <OnboardingStep
-      title="Prêt à contacter?"
-      description="Choisissez un modèle et envoyez votre premier email."
+      title="Pret a contacter?"
+      description="Choisissez un modele et envoyez votre premier email."
      >
       {error && (
        <div role="alert" className="p-3 mb-6 rounded-[10px] bg-[#FDE8E5] dark:bg-[#3D1E1A] text-[#B42318] dark:text-[#F97066] text-sm">
@@ -510,7 +511,7 @@ export default function OnboardingPage() {
 
    {/* Footer info */}
    <div className="text-center pb-8 text-sm text-[#9BA0A6] dark:text-[#8B949E]">
-    Étape {step} sur 4
+    Etape {step} sur 4
    </div>
   </div>
  )

@@ -382,7 +382,7 @@ export default function OnboardingPage() {
           </span>
          </div>
          <h3 className="font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-2">{lead.name}</h3>
-         <div className="space-y-1 text-sm text-[#4E525A]">
+         <div className="space-y-1 text-sm text-[#4E525A] dark:text-[#8B949E]">
           <div className="flex items-center gap-2">
            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
@@ -462,7 +462,7 @@ export default function OnboardingPage() {
            </svg>
           )}
          </div>
-         <p className="text-sm text-[#4E525A] mb-2">Objet: {template.subject}</p>
+         <p className="text-sm text-[#4E525A] dark:text-[#8B949E] mb-2">Objet: {template.subject}</p>
          <p className="text-xs text-[#9BA0A6] whitespace-pre-line">{template.preview}</p>
         </button>
        ))}

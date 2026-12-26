@@ -31,9 +31,11 @@ BEGIN
     -- Revoke from public and anon for all functions
     EXECUTE format('REVOKE EXECUTE ON FUNCTION %s FROM public, anon', f.sig);
 
-    -- handle_new_user, rls_auto_enable, and expire_pending_bookings should only be called by service_role
-    -- expire_pending_bookings is a global function for cron jobs, not for authenticated users
-    IF f.proname IN ('handle_new_user', 'rls_auto_enable', 'expire_pending_bookings') THEN
+    -- These functions should only be called by service_role:
+    -- - handle_new_user, rls_auto_enable: trigger functions
+    -- - expire_pending_bookings: global cron function
+    -- - get_entity_associations, increment_template_usage: SECURITY DEFINER without org check
+    IF f.proname IN ('handle_new_user', 'rls_auto_enable', 'expire_pending_bookings', 'get_entity_associations', 'increment_template_usage') THEN
       EXECUTE format('REVOKE EXECUTE ON FUNCTION %s FROM authenticated', f.sig);
       EXECUTE format('GRANT EXECUTE ON FUNCTION %s TO service_role', f.sig);
     ELSE

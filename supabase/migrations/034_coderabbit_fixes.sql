@@ -21,20 +21,6 @@ CREATE POLICY "forms_select"
     (status = 'published' AND auth.uid() IS NULL)
   );
 
--- Form responses can be inserted by anonymous users on published forms
-DROP POLICY IF EXISTS "form_responses_public_insert" ON form_responses;
-CREATE POLICY "form_responses_public_insert"
-  ON form_responses FOR INSERT
-  WITH CHECK (
-    -- Authenticated users with form create permission
-    (auth.uid() IS NOT NULL AND check_permission(auth.uid(), 'forms.create'))
-    OR
-    -- Anonymous users can submit to published forms
-    (auth.uid() IS NULL AND EXISTS (
-      SELECT 1 FROM forms WHERE id = form_id AND status = 'published'
-    ))
-  );
-
 -- =============================================
 -- 2. FIX: Protect role_permissions table with RLS
 -- =============================================

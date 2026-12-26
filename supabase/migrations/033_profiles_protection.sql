@@ -30,7 +30,8 @@ BEGIN
 
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER
+SET search_path = public;
 
 -- Drop et recree le trigger
 DROP TRIGGER IF EXISTS trigger_protect_profile_sensitive_fields ON profiles;

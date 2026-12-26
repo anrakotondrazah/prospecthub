@@ -99,7 +99,8 @@ BEGIN
 
   RETURN v_result;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER
+SET search_path = public;
 
 -- =============================================
 -- 4. FONCTION get_organization_settings
@@ -132,7 +133,8 @@ BEGIN
 
   RETURN COALESCE(v_settings, '{}'::JSONB);
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER STABLE;
+$$ LANGUAGE plpgsql SECURITY DEFINER STABLE
+SET search_path = public;
 
 -- =============================================
 -- 5. CATEGORIES VALIDES

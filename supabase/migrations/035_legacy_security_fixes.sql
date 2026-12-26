@@ -590,17 +590,5 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER
 SET search_path = public;
 
--- =============================================
--- DOCUMENTATION (with explicit signatures)
--- =============================================
-COMMENT ON FUNCTION handle_new_user() IS 'Creates profile on user signup - secured with search_path';
-COMMENT ON FUNCTION unlock_lead(INT, INT, UUID) IS 'Unlocks a lead atomically - secured with search_path';
-COMMENT ON FUNCTION get_entity_associations(INT, VARCHAR, INT) IS 'Gets associations for an entity - secured with search_path';
-COMMENT ON FUNCTION increment_template_usage(INT) IS 'Increments template usage counter - secured with search_path';
-COMMENT ON FUNCTION get_user_org_id() IS 'Returns org_id for current user (no params) - secured with search_path';
-COMMENT ON FUNCTION reorder_sequence_steps(INTEGER, INTEGER[]) IS 'Reorders sequence steps atomically - secured with search_path';
-COMMENT ON FUNCTION close_user_session(UUID) IS 'Closes user session - secured with search_path';
-COMMENT ON FUNCTION log_presence_change(UUID, INT, VARCHAR) IS 'Logs presence change - secured with search_path';
-COMMENT ON FUNCTION start_user_session(UUID, INT, VARCHAR, VARCHAR, VARCHAR) IS 'Starts new user session - secured with search_path';
-COMMENT ON FUNCTION get_active_subscription(INT) IS 'Gets active subscription for org - secured with search_path';
-COMMENT ON FUNCTION get_current_usage(INT) IS 'Gets usage for current period - secured with search_path';
+-- Note: COMMENT ON FUNCTION statements removed to avoid signature ambiguity errors.
+-- The security fix (SET search_path = public) is applied regardless of comments.

@@ -52,7 +52,6 @@ export async function GET(
     })
 
     if (error) {
-      console.error('Error fetching settings:', error)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la recuperation des parametres' },
         { status: 500 }
@@ -64,8 +63,7 @@ export async function GET(
       category,
       settings: data || {},
     })
-  } catch (error: unknown) {
-    console.error('Settings GET error:', error)
+  } catch {
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }
@@ -110,8 +108,7 @@ export async function PUT(
     })
 
     if (error) {
-      console.error('Error saving settings:', error)
-      if (error.message.includes('permission')) {
+      if (error.message?.includes('permission')) {
         return NextResponse.json(
           { success: false, message: 'Permissions insuffisantes pour modifier les parametres' },
           { status: 403 }
@@ -129,8 +126,7 @@ export async function PUT(
       category,
       settings: data?.settings || body,
     })
-  } catch (error: unknown) {
-    console.error('Settings PUT error:', error)
+  } catch {
     return NextResponse.json({ success: false, message: 'Erreur serveur' }, { status: 500 })
   }
 }

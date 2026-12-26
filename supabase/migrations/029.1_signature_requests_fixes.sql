@@ -150,8 +150,8 @@ CREATE POLICY "Service role can manage signature usage"
 -- P1-4: Index FK manquants
 -- =====================================================
 
--- Index sur contact_id pour signature_requests
-CREATE INDEX IF NOT EXISTS idx_signature_requests_contact ON signature_requests(contact_id);
+-- Index sur lead_id pour signature_requests
+CREATE INDEX IF NOT EXISTS idx_signature_requests_lead ON signature_requests(lead_id);
 
 -- Index sur quote_id pour signature_requests
 CREATE INDEX IF NOT EXISTS idx_signature_requests_quote ON signature_requests(quote_id);

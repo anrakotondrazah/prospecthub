@@ -64,7 +64,6 @@ export function useSecuritySettings() {
       } catch (err) {
         if (err instanceof Error && err.name === 'AbortError') return
         if (!isMountedRef.current) return
-        console.error('Failed to fetch security settings:', err)
         setError('Failed to load security settings')
       } finally {
         if (isMountedRef.current) {
@@ -102,7 +101,6 @@ export function useSecuritySettings() {
         return false
       } catch (err) {
         if (err instanceof Error && err.name === 'AbortError') return false
-        console.error('Failed to update security settings:', err)
         return false
       }
     },

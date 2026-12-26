@@ -49,10 +49,9 @@ export function useInactivityLogout({
       if (onLogout) {
         onLogout()
       }
-
-      router.push('/auth/login?reason=inactivity')
-    } catch (error) {
-      console.error('Error during inactivity logout:', error)
+    } catch {
+      // Logout failed silently - redirect anyway
+    } finally {
       router.push('/auth/login?reason=inactivity')
     }
   }, [clearAllTimers, onLogout, router])

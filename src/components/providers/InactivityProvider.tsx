@@ -43,9 +43,9 @@ export function InactivityProvider({ children }: InactivityProviderProps) {
     try {
       const supabase = createClient()
       await supabase.auth.signOut()
-      router.push('/auth/login')
-    } catch (error) {
-      console.error('Logout error:', error)
+    } catch {
+      // Logout failed silently - redirect anyway
+    } finally {
       router.push('/auth/login')
     }
   }, [router])

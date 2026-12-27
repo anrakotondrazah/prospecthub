@@ -56,14 +56,15 @@ export function Logo({ size = 'md', animated = false, color = 'primary', classNa
 
 interface LogoTextProps {
  className?: string
- forceDark?: boolean
+ /** Force le texte en blanc pour les fonds sombres (onboarding, etc.) */
+ forceWhite?: boolean
 }
 
-export function LogoText({ className, forceDark = false }: LogoTextProps) {
+export function LogoText({ className, forceWhite = false }: LogoTextProps) {
  return (
   <span className={cn('text-lg font-semibold tracking-tight', className)}>
    <span className="text-[#7C3AED]">ur</span>
-   <span className={forceDark ? 'text-[#0D0F14]' : 'text-foreground dark:text-white'}>crm</span>
+   <span className={forceWhite ? 'text-white' : 'text-foreground dark:text-white'}>crm</span>
   </span>
  )
 }

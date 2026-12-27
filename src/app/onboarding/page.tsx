@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useRef } from 'react'
-import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -87,7 +86,6 @@ export default function OnboardingPage() {
  const [isLoading, setIsLoading] = useState(false)
  const [error, setError] = useState<string | null>(null)
  const isSubmittingRef = useRef(false)
- const router = useRouter()
 
  const toggleIndustry = (id: string) => {
   setSelectedIndustries(prev =>
@@ -405,7 +403,7 @@ export default function OnboardingPage() {
        <div className="text-center mt-6">
         <button
          onClick={() => setStep(4)}
-         className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#4E525A] dark:hover:text-[#E6EDF3] transition-colors"
+         className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#4E525A] dark:hover:text-[#E6EDF3] transition-colors focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 rounded"
         >
          Passer cette etape
         </button>
@@ -478,7 +476,7 @@ export default function OnboardingPage() {
       <div className="text-center mt-6">
        <button
         onClick={handleComplete}
-        className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#4E525A] dark:hover:text-[#E6EDF3] transition-colors"
+        className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#4E525A] dark:hover:text-[#E6EDF3] transition-colors focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 rounded"
        >
         Terminer plus tard
        </button>
@@ -495,7 +493,7 @@ export default function OnboardingPage() {
     <div className="w-12 h-12 bg-[#7C3AED] rounded-[14px] flex items-center justify-center shadow-lg shadow-gray-200 dark:shadow-gray-800">
      <Logo size="md" color="white" animated />
     </div>
-    <LogoText className="text-2xl" forceDark />
+    <LogoText className="text-2xl" />
     <span className="text-xs text-[#6B7280] dark:text-[#8B949E]">Our CRM is Your CRM.</span>
    </div>
 

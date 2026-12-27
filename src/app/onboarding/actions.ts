@@ -18,7 +18,7 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
   const { data: { user }, error: authError } = await supabase.auth.getUser()
 
   if (authError || !user) {
-    return { error: 'Non authentifie' }
+    return { error: 'Session expiree. Veuillez vous reconnecter.' }
   }
 
   const adminClient = createAdminClient()
@@ -30,7 +30,7 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
     .maybeSingle()
 
   if (profileError) {
-    return { error: 'Erreur lors de la verification du profil' }
+    return { error: 'Impossible de charger votre profil. Veuillez vous reconnecter.' }
   }
 
   if (existingProfile?.organization_id) {
@@ -49,18 +49,20 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
     .single()
 
   if (orgError || !org) {
-    return { error: 'Erreur lors de la creation de l\'espace' }
+    return { error: 'Impossible de creer votre espace. Veuillez reessayer.' }
   }
 
   const { error: updateProfileError } = await adminClient
     .from('profiles')
     .update({
       organization_id: org.id,
+      onboarding_completed: true,
     })
     .eq('id', user.id)
 
   if (updateProfileError) {
-    return { error: 'Erreur lors de la mise a jour du profil' }
+    await adminClient.from('organizations').delete().eq('id', org.id)
+    return { error: 'Impossible de finaliser votre compte. Veuillez reessayer.' }
   }
 
   redirect('/dashboard')

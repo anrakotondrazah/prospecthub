@@ -18,7 +18,7 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
   const { data: { user }, error: authError } = await supabase.auth.getUser()
 
   if (authError || !user) {
-    return { error: 'Non authentifie' }
+    return { error: 'Session expiree. Veuillez vous reconnecter.' }
   }
 
   const adminClient = createAdminClient()
@@ -30,7 +30,7 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
     .maybeSingle()
 
   if (profileError) {
-    return { error: 'Erreur lors de la verification du profil' }
+    return { error: `Erreur profil: ${profileError.message}` }
   }
 
   if (existingProfile?.organization_id) {
@@ -49,18 +49,19 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
     .single()
 
   if (orgError || !org) {
-    return { error: 'Erreur lors de la creation de l\'espace' }
+    return { error: `Erreur creation espace: ${orgError?.message || 'Organisation non creee'}` }
   }
 
   const { error: updateProfileError } = await adminClient
     .from('profiles')
     .update({
       organization_id: org.id,
+      onboarding_completed: true,
     })
     .eq('id', user.id)
 
   if (updateProfileError) {
-    return { error: 'Erreur lors de la mise a jour du profil' }
+    return { error: `Erreur mise a jour profil: ${updateProfileError.message}` }
   }
 
   redirect('/dashboard')

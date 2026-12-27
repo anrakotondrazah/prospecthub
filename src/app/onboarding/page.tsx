@@ -403,7 +403,7 @@ export default function OnboardingPage() {
        <div className="text-center mt-6">
         <button
          onClick={() => setStep(4)}
-         className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#4E525A] dark:hover:text-[#E6EDF3] transition-colors"
+         className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#4E525A] dark:hover:text-[#E6EDF3] transition-colors focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 rounded"
         >
          Passer cette etape
         </button>
@@ -476,7 +476,7 @@ export default function OnboardingPage() {
       <div className="text-center mt-6">
        <button
         onClick={handleComplete}
-        className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#4E525A] dark:hover:text-[#E6EDF3] transition-colors"
+        className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#4E525A] dark:hover:text-[#E6EDF3] transition-colors focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 rounded"
        >
         Terminer plus tard
        </button>

@@ -30,7 +30,6 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
     .maybeSingle()
 
   if (profileError) {
-    console.error('Profile read failed:', profileError)
     return { error: 'Impossible de charger votre profil. Veuillez vous reconnecter.' }
   }
 
@@ -50,7 +49,6 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
     .single()
 
   if (orgError || !org) {
-    console.error('Organization creation failed:', orgError)
     return { error: 'Impossible de creer votre espace. Veuillez reessayer.' }
   }
 
@@ -63,8 +61,6 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
     .eq('id', user.id)
 
   if (updateProfileError) {
-    console.error('Profile update failed:', updateProfileError)
-    // Rollback: delete the orphaned organization
     await adminClient.from('organizations').delete().eq('id', org.id)
     return { error: 'Impossible de finaliser votre compte. Veuillez reessayer.' }
   }

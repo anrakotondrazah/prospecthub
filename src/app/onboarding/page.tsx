@@ -495,7 +495,7 @@ export default function OnboardingPage() {
     <div className="w-12 h-12 bg-[#7C3AED] rounded-[14px] flex items-center justify-center shadow-lg shadow-gray-200 dark:shadow-gray-800">
      <Logo size="md" color="white" animated />
     </div>
-    <LogoText className="text-2xl" forceWhite />
+    <LogoText className="text-2xl" />
     <span className="text-xs text-[#6B7280] dark:text-[#8B949E]">Our CRM is Your CRM.</span>
    </div>
 

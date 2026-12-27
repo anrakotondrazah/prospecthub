@@ -16,11 +16,16 @@ export default async function OnboardingLayout({
  }
 
  // Check if user already completed onboarding
- const { data: profile } = await supabase
+ const { data: profile, error: profileError } = await supabase
   .from('profiles')
   .select('organization_id, onboarding_completed')
   .eq('id', user.id)
   .maybeSingle()
+
+ // If profile read fails, redirect to login for safety
+ if (profileError) {
+  redirect('/auth/login')
+ }
 
  // If already completed, redirect to dashboard
  if (profile?.organization_id && profile?.onboarding_completed) {

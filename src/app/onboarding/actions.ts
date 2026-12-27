@@ -30,7 +30,8 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
     .maybeSingle()
 
   if (profileError) {
-    return { error: `Erreur profil: ${profileError.message}` }
+    console.error('Profile read failed:', profileError)
+    return { error: 'Impossible de charger votre profil. Veuillez vous reconnecter.' }
   }
 
   if (existingProfile?.organization_id) {
@@ -49,7 +50,8 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
     .single()
 
   if (orgError || !org) {
-    return { error: `Erreur creation espace: ${orgError?.message || 'Organisation non creee'}` }
+    console.error('Organization creation failed:', orgError)
+    return { error: 'Impossible de creer votre espace. Veuillez reessayer.' }
   }
 
   const { error: updateProfileError } = await adminClient
@@ -61,7 +63,10 @@ export async function completeOnboarding(data: CompleteOnboardingData) {
     .eq('id', user.id)
 
   if (updateProfileError) {
-    return { error: `Erreur mise a jour profil: ${updateProfileError.message}` }
+    console.error('Profile update failed:', updateProfileError)
+    // Rollback: delete the orphaned organization
+    await adminClient.from('organizations').delete().eq('id', org.id)
+    return { error: 'Impossible de finaliser votre compte. Veuillez reessayer.' }
   }
 
   redirect('/dashboard')

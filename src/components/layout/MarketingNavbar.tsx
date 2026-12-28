@@ -9,11 +9,11 @@ import { ThemeToggle } from '@/components/landing/ThemeToggle'
 export function MarketingNavbar() {
  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
- const mobileLinks = [
+ const mobileLinks: Array<{ href: string; label: string; external?: boolean }> = [
   { href: '/features', label: 'Fonctionnalites' },
   { href: '/pricing', label: 'Tarifs' },
   { href: '/integrations', label: 'Integrations' },
-  { href: '/docs', label: 'Documentation' },
+  { href: 'https://prospecthub-docs-new.vercel.app/', label: 'Documentation', external: true },
   { href: '/demo', label: 'Demo' },
   { href: '/about', label: 'A propos' },
  ]
@@ -78,16 +78,29 @@ export function MarketingNavbar() {
   {mobileMenuOpen && (
    <div className="md:hidden fixed inset-0 z-40 bg-background/95 backdrop-blur-sm pt-[72px]">
     <div className="p-6 space-y-2">
-     {mobileLinks.map((link) => (
-      <Link
-       key={link.href}
-       href={link.href}
-       onClick={() => setMobileMenuOpen(false)}
-       className="block px-4 py-3 text-lg font-medium text-foreground hover:bg-muted rounded-[10px] transition-colors"
-      >
-       {link.label}
-      </Link>
-     ))}
+     {mobileLinks.map((link) =>
+      link.external ? (
+       <a
+        key={link.href}
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => setMobileMenuOpen(false)}
+        className="block px-4 py-3 text-lg font-medium text-foreground hover:bg-muted rounded-[10px] transition-colors"
+       >
+        {link.label}
+       </a>
+      ) : (
+       <Link
+        key={link.href}
+        href={link.href}
+        onClick={() => setMobileMenuOpen(false)}
+        className="block px-4 py-3 text-lg font-medium text-foreground hover:bg-muted rounded-[10px] transition-colors"
+       >
+        {link.label}
+       </Link>
+      )
+     )}
      <div className="pt-4 border-t border-border mt-4 space-y-2">
       <Link
        href="/auth/login"

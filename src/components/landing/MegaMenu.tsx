@@ -42,8 +42,8 @@ const menuData: Record<string, MenuSection> = {
  ressources: {
   title: 'Ressources',
   items: [
-   { label: 'Documentation', href: '/docs', description: 'Guides et tutoriels complets', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
-   { label: 'Guides', href: '/guides', description: 'Tutoriels pas à pas', icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' },
+   { label: 'Documentation', href: 'https://prospecthub-docs-new.vercel.app/', description: 'Guides et tutoriels complets', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
+   { label: 'Guides', href: 'https://prospecthub-docs-new.vercel.app/guides', description: 'Tutoriels pas à pas', icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' },
    { label: 'Blog', href: '/blog', description: 'Actualités et conseils', icon: 'M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z' },
    { label: 'Webinars', href: '/webinars', description: 'Formations en direct', icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z' },
   ],
@@ -51,8 +51,8 @@ const menuData: Record<string, MenuSection> = {
  support: {
   title: 'Support',
   items: [
-   { label: 'Centre d\'aide', href: '/help', description: 'Réponses à vos questions', icon: 'M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z' },
-   { label: 'FAQ', href: '/faq', description: 'Questions fréquentes', icon: 'M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' },
+   { label: 'Centre d\'aide', href: 'https://prospecthub-docs-new.vercel.app/help', description: 'Réponses à vos questions', icon: 'M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z' },
+   { label: 'FAQ', href: 'https://prospecthub-docs-new.vercel.app/faq', description: 'Questions fréquentes', icon: 'M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' },
    { label: 'Support technique', href: '/support', description: 'Assistance personnalisée', icon: 'M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z' },
    { label: 'Statut', href: '/status', description: 'Disponibilité des services', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' },
   ],
@@ -146,10 +146,16 @@ export function MegaMenu() {
 
           {/* Menu Items */}
           <div className={`flex-1 grid ${section.featured ? 'grid-cols-1' : 'grid-cols-2'} gap-1`}>
-           {section.items.map((item) => (
-            <Link
+           {section.items.map((item) => {
+            const isExternal = item.href.startsWith('http')
+            const LinkComponent = isExternal ? 'a' : Link
+            const linkProps = isExternal
+             ? { href: item.href, target: '_blank', rel: 'noopener noreferrer' }
+             : { href: item.href }
+            return (
+            <LinkComponent
              key={item.href}
-             href={item.href}
+             {...linkProps}
              className="flex items-start gap-3 p-3 rounded-[10px] hover:bg-muted transition-colors group"
             >
              {item.icon && (
@@ -179,8 +185,8 @@ export function MegaMenu() {
                </div>
               )}
              </div>
-            </Link>
-           ))}
+            </LinkComponent>
+           )})}
           </div>
          </div>
         </motion.div>

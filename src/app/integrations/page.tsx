@@ -254,13 +254,15 @@ export default function IntegrationsPage() {
          API complete pour acceder a toutes vos donnees : leads, entreprises, activites, utilisateurs.
          Documentation OpenAPI disponible.
         </p>
-        <Link
-         href="/docs"
+        <a
+         href="https://prospecthub-docs-new.vercel.app/api"
+         target="_blank"
+         rel="noopener noreferrer"
          className="inline-flex items-center gap-2 text-[#7C3AED] hover:underline"
         >
          Voir la documentation
          <ArrowRight className="w-4 h-4" />
-        </Link>
+        </a>
        </div>
        <div className="p-8 rounded-[14px] border border-border bg-card">
         <Webhook className="w-8 h-8 text-[#7C3AED] mb-4" />
@@ -269,13 +271,15 @@ export default function IntegrationsPage() {
          Recevez des notifications en temps reel sur les evenements : nouveau lead,
          changement de statut, enrichissement complete.
         </p>
-        <Link
-         href="/docs"
+        <a
+         href="https://prospecthub-docs-new.vercel.app/api/webhooks"
+         target="_blank"
+         rel="noopener noreferrer"
          className="inline-flex items-center gap-2 text-[#7C3AED] hover:underline"
         >
          Configurer les webhooks
          <ArrowRight className="w-4 h-4" />
-        </Link>
+        </a>
        </div>
       </div>
      </div>

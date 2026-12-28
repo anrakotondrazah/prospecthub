@@ -50,14 +50,14 @@ export function Footer() {
       <h3 className="font-semibold text-foreground mb-4">Ressources</h3>
       <ul className="space-y-3">
        <li>
-        <Link href="/docs" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <a href="https://prospecthub-docs-new.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
          Documentation
-        </Link>
+        </a>
        </li>
        <li>
-        <Link href="/guides" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <a href="https://prospecthub-docs-new.vercel.app/guides" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
          Guides
-        </Link>
+        </a>
        </li>
        <li>
         <Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -77,14 +77,14 @@ export function Footer() {
       <h3 className="font-semibold text-foreground mb-4">Support</h3>
       <ul className="space-y-3">
        <li>
-        <Link href="/help" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <a href="https://prospecthub-docs-new.vercel.app/help" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
          Centre d'aide
-        </Link>
+        </a>
        </li>
        <li>
-        <Link href="/faq" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <a href="https://prospecthub-docs-new.vercel.app/faq" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
          FAQ
-        </Link>
+        </a>
        </li>
        <li>
         <Link href="/support" className="text-sm text-muted-foreground hover:text-foreground transition-colors">

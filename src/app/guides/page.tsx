@@ -131,13 +131,15 @@ export default function GuidesPage() {
        Notre équipe support est là pour répondre à toutes vos questions sur l&apos;utilisation d&apos;urcrm et la mise en place de vos campagnes de prospection.
       </p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-       <Link
-        href="/help"
+       <a
+        href="https://prospecthub-docs-new.vercel.app/help"
+        target="_blank"
+        rel="noopener noreferrer"
         className="relative w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-white bg-[#7C3AED] rounded-[10px] shadow-xl overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-[#6D28D9] before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:shadow-2xl active:scale-95"
        >
         <span>Centre d&apos;aide</span>
         <ArrowRight className="w-5 h-5" />
-       </Link>
+       </a>
        <Link
         href="/contact"
         className="relative w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-foreground border-2 border-border rounded-[10px] backdrop-blur-sm overflow-hidden z-[1] transition-all duration-[250ms] ease-out before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:rounded-[10px] before:bg-muted before:z-[-1] before:transition-all before:duration-[250ms] before:ease-out hover:before:w-full hover:border-[#7C3AED] active:scale-95"

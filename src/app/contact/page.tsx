@@ -377,9 +377,9 @@ export default function ContactPage() {
      <div className="mt-8 text-center">
       <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6]">
        Vous ne trouvez pas votre réponse ?{' '}
-       <Link href="/help" className="text-[#7C3AED] font-medium hover:underline">
+       <a href="https://prospecthub-docs-new.vercel.app/help" target="_blank" rel="noopener noreferrer" className="text-[#7C3AED] font-medium hover:underline">
         Consultez notre centre d&apos;aide complet
-       </Link>
+       </a>
       </p>
      </div>
     </div>

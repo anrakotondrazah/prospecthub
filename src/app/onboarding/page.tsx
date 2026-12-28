@@ -232,7 +232,9 @@ export default function OnboardingPage() {
 
       <div className="text-center mt-4">
        <a
-        href="/help"
+        href="https://prospecthub-docs-new.vercel.app/help"
+        target="_blank"
+        rel="noopener noreferrer"
         className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#7C3AED] transition-colors"
        >
         Besoin d&apos;aide?
@@ -301,7 +303,9 @@ export default function OnboardingPage() {
 
       <div className="text-center mt-4">
        <a
-        href="/docs"
+        href="https://prospecthub-docs-new.vercel.app/getting-started"
+        target="_blank"
+        rel="noopener noreferrer"
         className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#7C3AED] transition-colors"
        >
         Besoin d&apos;aide?
@@ -369,7 +373,9 @@ export default function OnboardingPage() {
 
       <div className="text-center mb-4">
        <a
-        href="/help"
+        href="https://prospecthub-docs-new.vercel.app/help/prospects"
+        target="_blank"
+        rel="noopener noreferrer"
         className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#7C3AED] transition-colors"
        >
         Besoin d&apos;aide sur les leads?
@@ -452,7 +458,9 @@ export default function OnboardingPage() {
 
       <div className="text-center mb-4">
        <a
-        href="/help"
+        href="https://prospecthub-docs-new.vercel.app/help/campagnes"
+        target="_blank"
+        rel="noopener noreferrer"
         className="text-sm text-[#9BA0A6] dark:text-[#8B949E] hover:text-[#7C3AED] transition-colors"
        >
         Besoin d&apos;aide sur les emails?

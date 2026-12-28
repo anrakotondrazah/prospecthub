@@ -224,8 +224,10 @@ export default function SupportPage() {
       <p className="text-sm text-[#4E525A] dark:text-[#9BA0A6] mb-4">
        Vous ne trouvez pas votre réponse ?
       </p>
-      <Link
-       href="/help"
+      <a
+       href="https://prospecthub-docs-new.vercel.app/help"
+       target="_blank"
+       rel="noopener noreferrer"
        className="inline-flex items-center gap-2 text-sm font-medium text-[#7C3AED] hover:text-[#6D28D9] transition-colors"
       >
        Consultez le centre d&apos;aide complet
@@ -233,7 +235,7 @@ export default function SupportPage() {
         <line x1="5" y1="12" x2="19" y2="12" />
         <polyline points="12 5 19 12 12 19" />
        </svg>
-      </Link>
+      </a>
      </div>
     </div>
    </section>
@@ -252,8 +254,10 @@ export default function SupportPage() {
 
      <div className="grid md:grid-cols-3 gap-6">
       {/* Centre d'aide */}
-      <Link
-       href="/help"
+      <a
+       href="https://prospecthub-docs-new.vercel.app/help"
+       target="_blank"
+       rel="noopener noreferrer"
        className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-6 hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-all hover:shadow-lg hover:shadow-sm"
       >
        <div className="flex items-start gap-4">
@@ -269,11 +273,13 @@ export default function SupportPage() {
          </p>
         </div>
        </div>
-      </Link>
+      </a>
 
       {/* Documentation */}
-      <Link
-       href="/docs"
+      <a
+       href="https://prospecthub-docs-new.vercel.app/"
+       target="_blank"
+       rel="noopener noreferrer"
        className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-6 hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-all hover:shadow-lg hover:shadow-sm"
       >
        <div className="flex items-start gap-4">
@@ -289,7 +295,7 @@ export default function SupportPage() {
          </p>
         </div>
        </div>
-      </Link>
+      </a>
 
       {/* Statut services */}
       <Link

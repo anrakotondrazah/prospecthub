@@ -327,12 +327,14 @@ export default function HelpPage() {
           <polyline points="12 5 19 12 12 19" />
          </svg>
         </Link>
-        <Link
-         href="/faq"
+        <a
+         href="https://prospecthub-docs-new.vercel.app/faq"
+         target="_blank"
+         rel="noopener noreferrer"
          className="inline-flex items-center gap-2 px-8 py-4 text-base font-semibold text-white border-2 border-white/30 hover:border-white/50 rounded-[10px] transition-all backdrop-blur-sm"
         >
          Voir la FAQ
-        </Link>
+        </a>
        </div>
       </div>
      </div>

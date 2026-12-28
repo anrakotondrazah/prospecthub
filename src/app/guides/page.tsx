@@ -107,7 +107,7 @@ export default function GuidesPage() {
 
          {/* Guide link */}
          <Link
-          href={`/docs/guides/${guide.slug}`}
+          href={`https://prospecthub-docs-new.vercel.app/guides/${guide.slug}`}
           className="w-full flex items-center justify-center gap-2 px-6 py-3 text-base font-semibold text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
          >
           <span>Consulter le guide</span>

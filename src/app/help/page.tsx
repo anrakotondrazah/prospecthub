@@ -13,7 +13,7 @@ const categories = [
   title: 'Premiers pas',
   description: 'Créez votre compte, configurez votre espace et lancez votre première campagne',
   articles: 12,
-  href: '/docs/help/premiers-pas',
+  href: 'https://prospecthub-docs-new.vercel.app/help/premiers-pas',
   icon: (
    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <path d="M12 2L2 7l10 5 10-5-10-5z" />
@@ -25,7 +25,7 @@ const categories = [
   title: 'Gestion des contacts',
   description: 'Importez, organisez et enrichissez votre base de prospects',
   articles: 18,
-  href: '/docs/help/contacts',
+  href: 'https://prospecthub-docs-new.vercel.app/help/contacts',
   icon: (
    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
@@ -38,7 +38,7 @@ const categories = [
   title: 'Campagnes email',
   description: 'Créez des campagnes personnalisées et suivez vos performances',
   articles: 15,
-  href: '/docs/help/campagnes',
+  href: 'https://prospecthub-docs-new.vercel.app/help/campagnes',
   icon: (
    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -50,7 +50,7 @@ const categories = [
   title: 'Automatisation',
   description: 'Configurez des workflows intelligents pour gagner du temps',
   articles: 10,
-  href: '/docs/help/automatisation',
+  href: 'https://prospecthub-docs-new.vercel.app/help/automatisation',
   icon: (
    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
@@ -61,7 +61,7 @@ const categories = [
   title: 'Pipeline commercial',
   description: 'Gérez vos opportunités et suivez vos ventes',
   articles: 14,
-  href: '/docs/help/pipeline',
+  href: 'https://prospecthub-docs-new.vercel.app/help/pipeline',
   icon: (
    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <line x1="12" y1="2" x2="12" y2="22" />
@@ -73,7 +73,7 @@ const categories = [
   title: 'Rapports et analyses',
   description: 'Créez des tableaux de bord et analysez vos KPIs',
   articles: 11,
-  href: '/docs/help/rapports',
+  href: 'https://prospecthub-docs-new.vercel.app/help/rapports',
   icon: (
    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <line x1="18" y1="20" x2="18" y2="10" />
@@ -86,7 +86,7 @@ const categories = [
   title: 'Intégrations',
   description: 'Connectez urcrm à vos outils préférés',
   articles: 20,
-  href: '/docs/help/integrations',
+  href: 'https://prospecthub-docs-new.vercel.app/help/integrations',
   icon: (
    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <circle cx="12" cy="12" r="3" />
@@ -98,7 +98,7 @@ const categories = [
   title: 'Sécurité et conformité',
   description: 'RGPD, sécurité des données et bonnes pratiques',
   articles: 8,
-  href: '/docs/help/securite',
+  href: 'https://prospecthub-docs-new.vercel.app/help/securite',
   icon: (
    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -109,7 +109,7 @@ const categories = [
   title: 'API et développeurs',
   description: 'Documentation technique pour intégrer urcrm',
   articles: 16,
-  href: '/docs/api',
+  href: 'https://prospecthub-docs-new.vercel.app/api/overview',
   icon: (
    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <polyline points="16 18 22 12 16 6" />
@@ -122,27 +122,27 @@ const categories = [
 const popularArticles = [
  {
   title: 'Comment importer mes contacts depuis un fichier CSV',
-  href: '/docs/help/contacts/importer-csv',
+  href: 'https://prospecthub-docs-new.vercel.app/help/contacts/importer-csv',
  },
  {
   title: 'Créer ma première campagne d\'emailing',
-  href: '/docs/help/campagnes/premiere-campagne',
+  href: 'https://prospecthub-docs-new.vercel.app/help/campagnes/premiere-campagne',
  },
  {
   title: 'Configurer les intégrations Gmail et Google Calendar',
-  href: '/docs/help/integrations/gmail',
+  href: 'https://prospecthub-docs-new.vercel.app/help/integrations/gmail',
  },
  {
   title: 'Personnaliser mon pipeline de vente',
-  href: '/docs/help/pipeline/personnaliser',
+  href: 'https://prospecthub-docs-new.vercel.app/help/pipeline/personnaliser',
  },
  {
   title: 'Utiliser les variables de personnalisation dans mes emails',
-  href: '/docs/help/campagnes/variables',
+  href: 'https://prospecthub-docs-new.vercel.app/help/campagnes/variables',
  },
  {
   title: 'Exporter mes données au format CSV',
-  href: '/docs/help/contacts/exporter',
+  href: 'https://prospecthub-docs-new.vercel.app/help/contacts/exporter',
  },
 ]
 

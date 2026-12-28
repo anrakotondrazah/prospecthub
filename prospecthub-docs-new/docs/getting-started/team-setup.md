@@ -2,163 +2,178 @@
 sidebar_position: 6
 ---
 
-# Configurer votre equipe
+# Inviter votre equipe
 
-> Invitez vos collaborateurs, definissez les roles et organisez votre equipe pour une collaboration efficace.
+## Objectif
+
+A la fin de cette page, vous aurez invite vos collegues a rejoindre ProspectHub et configure leurs roles.
 
 ## Prerequis
 
-- Droits administrateur sur le compte
-- Emails professionnels des membres a inviter
+- Avoir un compte ProspectHub avec les droits **Administrateur**
+- Connaitre les adresses email de vos collegues
 
-## Structure d'equipe dans ProspectHub
+## Temps estime
 
-ProspectHub organise votre equipe selon trois niveaux:
+5 minutes par personne invitee
 
-```
-Organisation
-├── Equipe A (ex: Ventes France)
-│   ├── Manager
-│   ├── Commercial 1
-│   └── Commercial 2
-└── Equipe B (ex: Ventes Export)
-    ├── Manager
-    └── Commercial 3
-```
+---
 
-## Roles disponibles
+## Pourquoi inviter votre equipe?
 
-| Role | Permissions | Cas d'usage |
-|------|-------------|-------------|
-| **Admin** | Acces complet, facturation, parametres | Dirigeant, DSI |
-| **Manager** | Supervision equipe, rapports, reassignation | Directeur commercial |
-| **Commercial** | Leads, deals, campagnes assignees | Account Executive |
-| **Viewer** | Lecture seule, tableaux de bord | Direction, partenaires |
+Travailler a plusieurs sur ProspectHub permet de:
 
-### Detail des permissions
+- **Partager les leads** entre commerciaux
+- **Voir qui fait quoi** sur chaque opportunite
+- **Eviter les doublons** (deux personnes qui contactent le meme prospect)
+- **Suivre les performances** de l'equipe
 
-**Admin:**
-- Gerer les membres et roles
-- Acceder a la facturation
-- Modifier les parametres globaux
-- Supprimer des donnees
+---
 
-**Manager:**
-- Voir les leads/deals de son equipe
-- Reassigner les opportunites
-- Acceder aux rapports d'equipe
-- Creer des workflows
+## Les differents roles
 
-**Commercial:**
-- Gerer ses leads et deals
-- Envoyer des campagnes
-- Creer des taches
-- Voir ses propres rapports
+Avant d'inviter quelqu'un, vous devez choisir son role:
 
-## Inviter un nouveau membre
+| Role | Ce qu'il peut faire | Pour qui? |
+|------|---------------------|-----------|
+| **Admin** | Tout faire + gerer les parametres et la facturation | Le patron, le DSI |
+| **Manager** | Voir toute l'equipe + reassigner les leads + voir les rapports | Le directeur commercial |
+| **Commercial** | Gerer ses propres leads et deals + envoyer des emails | Les vendeurs |
+| **Viewer** | Voir sans modifier (lecture seule) | La direction, les partenaires |
 
-### Etape 1: Acceder a la gestion des utilisateurs
+---
 
-1. Allez dans **Parametres** (icone engrenage)
-2. Selectionnez **Utilisateurs > Membres**
+## Guide pas-a-pas
 
-![Gestion utilisateurs](/img/screenshots/settings-users.png)
+### Etape 1: Acceder aux parametres utilisateurs
 
-### Etape 2: Envoyer une invitation
+1. En bas a gauche, cliquez sur **Parametres** (icone engrenage)
+2. Dans le menu qui s'ouvre, cliquez sur **Utilisateurs**
+3. Cliquez sur **Membres**
+4. La liste des membres de votre equipe s'affiche
 
-1. Cliquez sur **+ Inviter un membre**
-2. Renseignez:
-   - **Email** du collaborateur
-   - **Role** (Admin, Manager, Commercial, Viewer)
-   - **Equipe** (optionnel)
-3. Cliquez sur **Envoyer l'invitation**
+![Gestion des utilisateurs](/img/screenshots/settings-users.png)
 
-### Etape 3: Activation par le collaborateur
+### Etape 2: Ouvrir le formulaire d'invitation
 
-Le nouveau membre recoit un email avec:
-- Lien d'activation (valide 7 jours)
-- Instructions de connexion
-- Acces a un guide de demarrage
+1. En haut a droite, cliquez sur le bouton **+ Inviter un membre**
+2. Un formulaire s'ouvre
 
-:::tip Conseil
-Envoyez un message interne pour prevenir vos collegues de l'invitation et accelerer l'adoption.
-:::
+### Etape 3: Remplir les informations
 
-## Creer une equipe
+| Champ | Ce qu'il faut ecrire | Exemple |
+|-------|---------------------|---------|
+| **Email** | L'adresse email professionnelle du collegue | pierre.martin@votreentreprise.fr |
+| **Role** | Choisissez dans la liste | Commercial |
+| **Equipe** | Choisissez une equipe (optionnel) | Ventes France |
 
-Les equipes permettent de:
-- Regrouper les commerciaux par territoire/produit
-- Faciliter le reporting
-- Gerer les assignations automatiques
+### Etape 4: Envoyer l'invitation
 
-### Creer une nouvelle equipe
+1. Verifiez que l'email est correct
+2. Cliquez sur le bouton **Envoyer l'invitation**
+3. Un message vert confirme: "Invitation envoyee!"
 
-1. Allez dans **Parametres > Utilisateurs > Equipes**
+### Etape 5: Ce qui se passe ensuite pour votre collegue
+
+Votre collegue recevra un email avec:
+
+1. Un message d'invitation de votre part
+2. Un lien pour creer son compte
+3. Des instructions pour se connecter
+
+**Le lien est valable 7 jours.** Si votre collegue ne clique pas dans les 7 jours, vous devrez renvoyer l'invitation.
+
+**Conseil:** Prevenez votre collegue par message ou de vive voix qu'il va recevoir une invitation. Beaucoup de gens ignorent les emails inattendus!
+
+---
+
+## Creer une equipe (optionnel mais utile)
+
+Les equipes permettent de regrouper les commerciaux par region, produit, ou specialite.
+
+### Pour creer une equipe:
+
+1. Dans **Parametres > Utilisateurs**, cliquez sur **Equipes**
 2. Cliquez sur **+ Nouvelle equipe**
-3. Renseignez:
-   - **Nom** (ex: "Ventes France")
-   - **Description** (optionnel)
-   - **Manager** responsable
-4. Ajoutez les membres
+3. Remplissez:
 
-### Assignation automatique par equipe
+| Champ | Ce qu'il faut ecrire | Exemple |
+|-------|---------------------|---------|
+| **Nom** | Le nom de l'equipe | Ventes France |
+| **Description** | Une description courte | Equipe commerciale France metropolitaine |
+| **Manager** | Choisissez le responsable | Marie Dupont |
 
-Configurez des regles pour router les leads:
+4. Cliquez sur **Creer**
+5. Ajoutez les membres en cliquant sur **Ajouter des membres**
 
-| Critere | Equipe assignee |
-|---------|-----------------|
-| Pays = France | Ventes France |
-| Pays = Allemagne | Ventes DACH |
-| Source = Inbound | SDR Team |
-| Montant > 50k EUR | Enterprise |
+---
 
-## Gerer les presets utilisateur
+## Gerer un membre existant
 
-Les presets permettent de preconfigurer l'experience des nouveaux membres:
+### Changer le role d'un membre:
 
-**Parametres configurables:**
-- Dashboard par defaut
-- Filtres pre-enregistres
-- Notifications activees
-- Vues personnalisees
+1. Dans la liste des membres, trouvez la personne
+2. Cliquez sur les **...** a droite de son nom
+3. Cliquez sur **Modifier le role**
+4. Choisissez le nouveau role
+5. Cliquez sur **Enregistrer**
 
-### Creer un preset
+### Desactiver un membre (quand il quitte l'entreprise):
 
-1. Allez dans **Parametres > Utilisateurs > Presets**
-2. Cliquez sur **+ Nouveau preset**
-3. Configurez les parametres par defaut
-4. Assignez aux nouveaux membres
+1. Dans la liste des membres, trouvez la personne
+2. Cliquez sur les **...** a droite de son nom
+3. Cliquez sur **Desactiver**
+4. Choisissez a qui reassigner ses leads et deals:
+   - **A un autre commercial** (selectionnez qui)
+   - **Au manager de l'equipe**
+   - **Laisser non assigne**
+5. Cliquez sur **Confirmer**
 
-## Desactiver un membre
+**Note:** Un membre desactive ne peut plus se connecter, mais son historique est conserve.
 
-Quand un collaborateur quitte l'equipe:
+---
 
-1. Allez dans **Parametres > Utilisateurs > Membres**
-2. Trouvez le membre et cliquez sur `...`
-3. Selectionnez **Desactiver**
-4. Choisissez le reassignation des leads/deals:
-   - Vers un autre commercial
-   - Vers le manager
-   - Laisser non assigne
+## Comment savoir si ca a marche?
 
-:::warning Attention
-Un utilisateur desactive ne peut plus se connecter mais ses donnees sont conservees pour l'historique.
-:::
+Vous devez voir:
 
-## Points importants
+- Le nouveau membre dans la liste avec le statut **"Invitation en attente"**
+- Quand il accepte: le statut passe a **"Actif"**
+- Votre collegue peut se connecter et voir le tableau de bord
 
-:::tip Bonnes pratiques
-- Limitez le nombre d'administrateurs (1-2 max)
-- Revoyez les acces chaque trimestre
-- Documentez les responsabilites par role
-:::
+Pour verifier:
+1. Demandez a votre collegue de se connecter
+2. Allez dans **Parametres > Utilisateurs > Membres**
+3. Verifiez que son statut est "Actif"
 
-:::warning Securite
-Ne partagez jamais les identifiants. Chaque utilisateur doit avoir son propre compte.
-:::
+---
 
-## Prochaines etapes
+## Problemes courants
 
-- [Configurer les permissions avancees](/settings/security)
-- [Creer des rapports d'equipe](/features/reports)
-- [Automatiser les assignations](/features/automations)
+| Probleme | Solution |
+|----------|----------|
+| Mon collegue ne recoit pas l'email d'invitation | 1. Verifiez que l'email est correct. 2. Demandez-lui de regarder dans ses spams. 3. Renvoyez l'invitation. |
+| L'invitation a expire (plus de 7 jours) | Dans la liste des membres, trouvez la personne, cliquez sur ... puis "Renvoyer l'invitation" |
+| Je ne peux pas inviter de membres | Verifiez que vous avez le role Admin. Seuls les admins peuvent inviter. |
+| Je ne trouve pas le bouton "Inviter" | Verifiez que vous etes bien dans Parametres > Utilisateurs > Membres |
+| Mon collegue ne peut pas voir certains leads | Verifiez son role: un Commercial ne voit que SES leads. Un Manager voit ceux de son equipe. |
+| Je veux limiter le nombre d'utilisateurs | Verifiez votre plan d'abonnement dans Parametres > Facturation. Chaque plan a une limite. |
+
+---
+
+## Bonnes pratiques
+
+| Conseil | Pourquoi |
+|---------|----------|
+| Limitez les Admins a 1-2 personnes | Moins de risques d'erreurs de configuration |
+| Revoyez les acces chaque trimestre | Pour retirer les anciens employes oublies |
+| Chaque personne = un compte | Ne partagez jamais les identifiants |
+| Prevenez avant d'inviter | Les gens cliquent plus souvent sur les liens attendus |
+
+---
+
+## Prochaine etape
+
+Votre equipe est prete!
+
+Continuez avec: [Importer vos donnees](/getting-started/import-data) pour ajouter tous vos contacts existants.

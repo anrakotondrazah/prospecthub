@@ -1,10 +1,28 @@
 ---
 sidebar_position: 10
+title: Users API
+description: Gerer les utilisateurs et equipes de votre organisation via l'API ProspectHub
 ---
 
 # API Utilisateurs
 
-Gerez les utilisateurs et les equipes de votre organisation.
+## C'est quoi un utilisateur?
+
+Un **utilisateur** est une personne de votre equipe qui utilise ProspectHub. Chaque utilisateur a:
+- Son propre compte et mot de passe
+- Un role (admin, manager, membre, lecteur)
+- Des leads et deals qui lui sont assignes
+
+## A quoi sert l'API Users?
+
+| Situation | Comment l'API aide |
+|-----------|-------------------|
+| Synchronisation annuaire | Importer les utilisateurs depuis votre Active Directory |
+| Onboarding automatique | Inviter les nouveaux employes automatiquement |
+| Gestion des droits | Changer les roles en masse |
+| Rapports | Suivre l'activite de chaque commercial |
+
+---
 
 ## Endpoints
 

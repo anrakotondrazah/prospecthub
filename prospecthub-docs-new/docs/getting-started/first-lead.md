@@ -4,130 +4,174 @@ sidebar_position: 4
 
 # Creer votre premier lead
 
-> Apprenez a creer, qualifier et enrichir un lead pour maximiser vos chances de conversion.
+## Objectif
+
+A la fin de cette page, vous saurez creer un lead complet, l'enrichir avec des informations automatiques, et le qualifier pour savoir s'il est un bon prospect.
 
 ## Prerequis
 
-- Acces au module Leads
-- Informations de base du prospect (nom, email)
+- Avoir un compte ProspectHub actif ([Creer un compte](/getting-started/onboarding))
+- Etre connecte a l'application
+- Avoir les informations d'un contact (au minimum son email)
 
-## Qu'est-ce qu'un lead ?
+## Temps estime
 
-Un **lead** est un prospect potentiel qui a montre un interet pour votre offre. Dans ProspectHub, un lead contient:
+10 minutes
 
-- Informations de contact (nom, email, telephone)
-- Informations professionnelles (entreprise, poste)
-- Statut et qualification
-- Historique des interactions
+---
 
-## Creer un lead manuellement
+## Qu'est-ce qu'un lead?
 
-### Etape 1: Acceder au formulaire
+Un **lead** (prononce "lide") est une personne qui pourrait devenir votre client. C'est un prospect, quelqu'un qui a montre un interet pour ce que vous vendez.
 
-1. Cliquez sur **Leads** dans la sidebar
-2. Cliquez sur **+ Nouveau lead** (bouton violet en haut a droite)
+**Exemples:**
+- Quelqu'un qui a rempli un formulaire sur votre site
+- Une personne rencontree lors d'un salon
+- Un contact recommande par un client
 
-![Liste des leads](/img/screenshots/app-leads.png)
+---
 
-### Etape 2: Remplir les informations
+## Guide pas-a-pas
 
-**Champs obligatoires:**
+### Etape 1: Acceder a la section Leads
 
-| Champ | Description | Exemple |
-|-------|-------------|---------|
-| Prenom | Prenom du contact | Marie |
-| Nom | Nom de famille | Dupont |
-| Email | Email professionnel | marie@entreprise.fr |
+1. Regardez le menu a gauche de votre ecran
+2. Trouvez et cliquez sur **Leads**
+3. La liste des leads s'affiche (elle peut etre vide si vous debutez)
 
-**Champs recommandes:**
+### Etape 2: Ouvrir le formulaire de creation
 
-| Champ | Description | Exemple |
-|-------|-------------|---------|
-| Entreprise | Nom de la societe | Acme Corp |
-| Poste | Fonction occupee | Directrice Marketing |
-| Telephone | Numero professionnel | +33 1 23 45 67 89 |
-| Source | Origine du lead | Site web, Salon, Referral |
+1. Regardez en haut a droite de l'ecran
+2. Trouvez le bouton violet **+ Nouveau lead**
+3. Cliquez dessus
+4. Un formulaire apparait
 
-### Etape 3: Assigner et qualifier
+### Etape 3: Remplir les informations obligatoires
 
-- **Proprietaire**: Selectionnez le commercial responsable
-- **Statut**: Nouveau, Contacte, Qualifie, Non qualifie
-- **Score**: Attribue automatiquement ou manuellement (0-100)
+Ces informations sont **indispensables** pour creer le lead:
 
-### Etape 4: Enregistrer
+| Champ | Comment le remplir | Exemple |
+|-------|-------------------|---------|
+| **Prenom** | Tapez le prenom de la personne | Marie |
+| **Nom** | Tapez le nom de famille | Dupont |
+| **Email** | Tapez l'adresse email complete | marie.dupont@acme.fr |
 
-Cliquez sur **Creer le lead**. Vous etes redirige vers la fiche complete.
+**Attention:** L'email doit etre au bon format: quelquechose@quelquechose.quelquechose
 
-## Enrichir automatiquement
+### Etape 4: Ajouter des informations supplementaires (recommande)
 
-ProspectHub peut completer les informations manquantes:
+Ces informations ne sont pas obligatoires mais tres utiles:
 
-1. Ouvrez la fiche du lead
-2. Cliquez sur **Enrichir** (icone eclair)
-3. Attendez quelques secondes
+| Champ | Comment le remplir | Exemple |
+|-------|-------------------|---------|
+| **Telephone** | Tapez le numero avec l'indicatif | +33 6 12 34 56 78 |
+| **Entreprise** | Tapez le nom de son entreprise | Acme Corporation |
+| **Poste** | Tapez son titre/fonction | Directrice Marketing |
+| **Source** | Choisissez comment vous l'avez trouve | Site web, Salon, Recommandation... |
 
-**Donnees enrichies automatiquement:**
-- Poste actuel (via LinkedIn)
-- Numero de telephone
+### Etape 5: Choisir le proprietaire
+
+Le proprietaire est la personne responsable de ce lead dans votre equipe:
+
+1. Trouvez le champ **Proprietaire**
+2. Par defaut, c'est vous
+3. Si vous voulez l'assigner a un collegue, cliquez et choisissez son nom
+
+### Etape 6: Enregistrer le lead
+
+1. Verifiez que toutes les informations sont correctes
+2. Trouvez le bouton **Creer** en bas du formulaire
+3. Cliquez dessus
+4. Attendez 1-2 secondes
+
+**Felicitations!** Votre lead est cree. Vous etes automatiquement redirige vers sa fiche complete.
+
+---
+
+## Enrichir automatiquement les informations
+
+ProspectHub peut completer les informations manquantes automatiquement grace a l'intelligence artificielle.
+
+### Comment enrichir un lead:
+
+1. Ouvrez la fiche du lead (cliquez sur son nom dans la liste)
+2. En haut a droite, trouvez le bouton **Enrichir** (icone eclair)
+3. Cliquez dessus
+4. Attendez quelques secondes (un cercle tourne pendant la recherche)
+5. Les informations se remplissent:
+
+**Informations trouvees automatiquement:**
+- Poste actuel (via LinkedIn et autres sources)
+- Numero de telephone professionnel
 - Taille de l'entreprise
-- Secteur d'activite
+- Secteur d'activite de l'entreprise
 - Chiffre d'affaires estime
-- Technologies utilisees
+- Technologies utilisees par l'entreprise
 
-:::tip Conseil
-L'enrichissement fonctionne mieux avec un email professionnel (@entreprise.fr) qu'un email personnel (@gmail.com).
-:::
+**Important:** L'enrichissement fonctionne mieux avec un email professionnel (@entreprise.fr) qu'un email personnel (@gmail.com).
 
-## Qualifier un lead (methode BANT)
+---
 
-Utilisez les champs personnalises pour qualifier selon BANT:
+## Qualifier un lead
 
-| Critere | Question | Champ |
-|---------|----------|-------|
-| **B**udget | A-t-il le budget ? | Budget estime |
-| **A**utorite | Est-ce le decideur ? | Role decisionnaire |
-| **N**eed | A-t-il un besoin reel ? | Probleme identifie |
-| **T**imeline | Quand veut-il decider ? | Echeance projet |
+Qualifier un lead, c'est determiner s'il est un bon prospect ou non. Utilisez la methode BANT:
 
-Un lead qualifie BANT a 4x plus de chances de convertir.
+| Lettre | Question a se poser | Bon signe |
+|--------|--------------------| ----------|
+| **B** (Budget) | A-t-il l'argent pour acheter? | Oui, budget confirme |
+| **A** (Autorite) | Est-ce lui qui decide? | Oui, c'est le decideur |
+| **N** (Need/Besoin) | A-t-il vraiment besoin de notre solution? | Oui, probleme identifie |
+| **T** (Timeline) | Quand veut-il acheter? | Dans les 3 prochains mois |
 
-## Associer a une entreprise
+**Pour qualifier dans ProspectHub:**
 
-Si l'entreprise existe deja dans ProspectHub:
+1. Sur la fiche du lead, trouvez la section **Qualification**
+2. Renseignez les champs BANT
+3. Le score de qualification se calcule automatiquement (0 a 100)
+4. Un lead avec un score > 70 est considere comme "chaud"
 
-1. Dans le champ **Entreprise**, commencez a taper
-2. Selectionnez l'entreprise dans la liste
-3. Le lead est automatiquement associe
+---
 
-Sinon, creez l'entreprise:
-1. Cliquez sur **+ Creer entreprise**
-2. Renseignez les informations
-3. L'association est automatique
+## Comment savoir si ca a marche?
 
-## Points importants
+Vous devez voir:
 
-:::warning Attention aux doublons
-Avant de creer un lead, utilisez la recherche pour verifier qu'il n'existe pas deja. ProspectHub detecte les doublons par email.
-:::
+- Un message vert **"Lead cree avec succes"** en haut de l'ecran
+- Votre nouveau lead dans la liste des leads
+- Le compteur de leads qui augmente de 1
+- Sur la fiche: toutes les informations que vous avez saisies
 
-:::tip Bonnes pratiques
-- Toujours renseigner la source du lead
-- Ajouter des notes sur le premier contact
-- Planifier une tache de suivi immediate
-:::
+---
 
-## Actions suivantes sur un lead
+## Problemes courants
 
-Une fois le lead cree, vous pouvez:
+| Probleme | Solution |
+|----------|----------|
+| Le bouton **Creer** est grise et ne fonctionne pas | Verifiez que vous avez rempli au moins le prenom et l'email |
+| Message "Email invalide" | Verifiez le format de l'email: il doit contenir @ et un point (exemple: nom@domaine.fr) |
+| Message "Ce lead existe deja" | Un lead avec cet email existe deja. Utilisez la recherche pour le trouver. |
+| L'enrichissement ne trouve rien | Essayez avec un email professionnel (@entreprise.fr) au lieu d'un email personnel |
+| Le lead n'apparait pas dans la liste | Rafraichissez la page (touche F5) ou verifiez les filtres actifs |
+| Je me suis trompe dans les informations | Ouvrez la fiche du lead et cliquez sur **Modifier** pour corriger |
 
-- **Envoyer un email** - Directement depuis la fiche
-- **Planifier un appel** - Avec rappel automatique
-- **Ajouter une note** - Documenter les echanges
-- **Convertir en deal** - Quand le lead est qualifie
-- **Ajouter a une campagne** - Pour le nurturing
+---
 
-## Prochaines etapes
+## Ce que vous pouvez faire ensuite avec ce lead
 
-- [Importer des leads en masse](/getting-started/import-data)
-- [Lancer une campagne de nurturing](/getting-started/first-campaign)
-- [Comprendre le scoring des leads](/features/leads#scoring)
+Une fois votre lead cree, vous pouvez:
+
+| Action | Comment faire |
+|--------|--------------|
+| **Lui envoyer un email** | Sur la fiche, cliquez sur l'icone enveloppe |
+| **Lui ajouter une note** | Onglet Activites > + Note |
+| **Planifier un appel** | Onglet Activites > + Tache > Type: Appel |
+| **Le convertir en deal** | Bouton "Convertir en deal" quand il est qualifie |
+| **L'ajouter a une campagne email** | Actions > Ajouter a une campagne |
+
+---
+
+## Prochaine etape
+
+Vous savez maintenant creer et enrichir un lead!
+
+Continuez avec: [Importer des leads en masse](/getting-started/import-data) pour ajouter tous vos contacts existants depuis Excel.

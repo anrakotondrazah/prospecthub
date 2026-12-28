@@ -1,10 +1,25 @@
 ---
 sidebar_position: 8
+title: Forms API
+description: Creer et gerer vos formulaires de capture de leads via l'API ProspectHub
 ---
 
 # API Formulaires
 
-Creez des formulaires de capture de leads integres a votre site.
+## C'est quoi un formulaire?
+
+Un **formulaire** est une page ou un widget que vous integrez sur votre site web pour capturer les informations de vos visiteurs (email, nom, entreprise, etc.). Quand quelqu'un le remplit, un lead est automatiquement cree dans ProspectHub!
+
+## A quoi sert l'API Forms?
+
+| Situation | Comment l'API aide |
+|-----------|-------------------|
+| Site web personnalise | Creer des formulaires avec votre propre design |
+| Multi-sites | Gerer plusieurs formulaires pour differents sites |
+| Integration CMS | Connecter WordPress, Webflow, etc. |
+| Analytics | Recuperer les stats de conversion de vos formulaires |
+
+---
 
 ## Endpoints
 

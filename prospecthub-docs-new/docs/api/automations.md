@@ -1,10 +1,27 @@
 ---
 sidebar_position: 7
+title: Automations API
+description: Creer et gerer vos workflows automatises via l'API ProspectHub
 ---
 
 # API Automations
 
-Creez et gerez vos workflows d'automatisation.
+## C'est quoi une automation?
+
+Une **automation** (ou workflow automatise) execute des actions automatiquement quand quelque chose se passe. C'est comme avoir un assistant qui travaille 24h/24!
+
+**Exemple:** Quand un nouveau lead arrive → Envoyer un email de bienvenue → Creer une tache de suivi pour le commercial.
+
+## A quoi sert l'API Automations?
+
+| Situation | Comment l'API aide |
+|-----------|-------------------|
+| Integration CRM | Creer des automations quand des evenements arrivent dans un autre outil |
+| Workflows complexes | Programmer des automations avec plusieurs conditions |
+| Synchronisation | Activer/desactiver des workflows selon des regles externes |
+| Monitoring | Surveiller l'execution de vos automations |
+
+---
 
 ## Concepts
 

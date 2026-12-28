@@ -1,10 +1,22 @@
 ---
 sidebar_position: 12
+title: Limites et quotas
+description: Comprendre les limites de requetes et comment les gerer
 ---
 
 # Limites et quotas
 
-Comprendre les limites de l'API urcrm pour optimiser vos integrations.
+## C'est quoi une limite de requetes?
+
+Une **limite de requetes** (ou rate limit) est le nombre maximum de demandes que vous pouvez faire a l'API par minute ou par jour. C'est comme une file d'attente - si vous en faites trop d'un coup, l'API vous demande d'attendre.
+
+## Pourquoi il y a des limites?
+
+- **Proteger les serveurs**: Eviter qu'une application bugguee ne surcharge tout le systeme
+- **Equite**: Garantir que tous les clients ont un acces correct
+- **Securite**: Detecter les comportements anormaux (attaques, etc.)
+
+---
 
 ## Limites de requetes
 

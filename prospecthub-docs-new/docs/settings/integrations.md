@@ -4,252 +4,363 @@ sidebar_position: 3
 
 # Integrations
 
-Connectez ProspectHub a vos outils favoris pour centraliser vos donnees et automatiser vos workflows.
+## C'est quoi une integration ?
 
-![Integrations](/img/screenshots/settings-integrations.png)
+Une integration, c'est quand on **connecte ProspectHub a un autre outil** que vous utilisez deja.
 
-## Vue d'ensemble
+**Exemple concret :**
+- Vous utilisez Gmail pour vos emails ? Connectez Gmail a ProspectHub
+- Resultat : Vous pouvez envoyer des emails DEPUIS ProspectHub, et tout est automatiquement enregistre
 
-ProspectHub propose des integrations natives avec les outils les plus populaires. Accedez a **Parametres** > **Integrations** pour gerer vos connexions.
+**Pourquoi c'est utile ?**
+- Plus besoin de copier-coller entre les outils
+- Tout est centralise au meme endroit
+- Gain de temps enorme !
 
-### Statuts des integrations
+---
 
-| Statut | Description |
-|--------|-------------|
-| **Connecte** | Integration active et fonctionnelle |
-| **A configurer** | Connexion etablie, configuration requise |
-| **Deconnecte** | Integration disponible mais non active |
-| **Erreur** | Probleme de connexion a resoudre |
+## Comment y acceder ?
 
-## Configuration email
+1. Cliquez sur l'icone d'engrenage (roue dentee) en bas a gauche
+2. Cliquez sur **Integrations**
 
-Connectez votre messagerie pour envoyer et recevoir des emails directement depuis ProspectHub.
+Vous verrez la liste de tous les outils que vous pouvez connecter.
 
-### Gmail / Google Workspace
+---
 
-**Fonctionnalites :**
-- Envoi d'emails depuis ProspectHub
-- Synchronisation bidirectionnelle
-- Tracking des ouvertures et clics
-- Acces a l'historique des conversations
+## Comprendre les statuts
 
-**Configuration :**
-1. Cliquez sur **Connecter Gmail**
-2. Autorisez l'acces a votre compte Google
-3. Selectionnez les boites a synchroniser
+Chaque integration affiche un statut :
 
-:::tip
-Utilisez un compte Google Workspace pour une meilleure delivrabilite professionnelle.
-:::
+| Statut | Ce que ca veut dire | Quoi faire |
+|--------|---------------------|------------|
+| **Connecte** (vert) | Tout fonctionne ! | Rien, c'est parfait |
+| **A configurer** (orange) | Connexion faite mais il manque des reglages | Cliquez dessus et finissez la configuration |
+| **Deconnecte** (gris) | Pas encore connecte | Cliquez sur "Connecter" si vous voulez l'utiliser |
+| **Erreur** (rouge) | Il y a un probleme | Cliquez dessus pour voir le probleme et le resoudre |
 
-### Microsoft Outlook / Office 365
+---
 
-**Fonctionnalites :**
-- Integration complete avec Outlook
-- Synchronisation des emails
-- Acces au calendrier
-- Support des alias d'email
+## Connecter votre email
 
-**Configuration :**
-1. Cliquez sur **Connecter Outlook**
-2. Authentifiez-vous avec votre compte Microsoft
-3. Accordez les permissions requises
+### Pourquoi connecter votre email ?
 
-### SMTP personnalise
+Quand vous connectez votre email (Gmail, Outlook...) a ProspectHub :
 
-Pour les configurations avancees ou les serveurs email proprietaires.
+- Vous pouvez **envoyer des emails** directement depuis ProspectHub
+- Les emails que vous envoyez sont **automatiquement enregistres** dans la fiche du contact
+- Vous pouvez voir les **emails recus** de vos contacts
+- Vous savez quand quelqu'un **ouvre** votre email ou **clique** sur un lien
 
-**Parametres requis :**
-- Serveur SMTP (ex: smtp.votredomaine.com)
-- Port (587 pour TLS, 465 pour SSL)
-- Nom d'utilisateur et mot de passe
-- Methode de chiffrement (TLS recommande)
+---
 
-:::warning
-Testez votre configuration SMTP avant l'envoi en masse pour eviter les echecs de livraison.
-:::
+### Connecter Gmail
 
-## Calendrier
+**Ce dont vous avez besoin :** Un compte Gmail ou Google Workspace
 
-Synchronisez vos rendez-vous et reunions avec votre calendrier.
+**Etapes :**
 
-### Google Calendar
+1. Allez dans **Parametres** > **Integrations**
+2. Trouvez **Gmail** dans la liste
+3. Cliquez sur **Connecter**
+4. Une fenetre Google s'ouvre
+5. Connectez-vous a votre compte Google
+6. Cliquez sur **Autoriser** (ProspectHub vous demande la permission d'acceder a vos emails)
+7. Vous etes connecte !
 
-**Fonctionnalites :**
-- Synchronisation bidirectionnelle des evenements
-- Creation de reunions depuis ProspectHub
-- Affichage des disponibilites
-- Rappels automatiques
+**Que se passe-t-il ensuite ?**
+- ProspectHub synchronise vos emails recents
+- Quand vous ecrivez a un contact, l'email est enregistre automatiquement
+- Vous voyez les reponses directement dans ProspectHub
 
-:::info
-L'integration Google Calendar sera bientot disponible.
-:::
+**Conseil :** Utilisez un compte Google Workspace (professionnel) plutot qu'un compte Gmail personnel pour une meilleure delivrabilite.
 
-### Microsoft Outlook Calendar
+---
 
-**Fonctionnalites :**
-- Synchronisation avec Outlook
-- Integration Teams pour les reunions
-- Gestion des invitations
+### Connecter Outlook / Office 365
 
-:::info
-L'integration Outlook Calendar sera bientot disponible.
-:::
+**Ce dont vous avez besoin :** Un compte Microsoft (Outlook.com ou Office 365)
 
-### Calendly / Cal.com
+**Etapes :**
 
-Integrez vos outils de prise de rendez-vous pour :
-- Proposer des creneaux aux prospects
-- Creer automatiquement des activites
-- Mettre a jour le statut des leads
+1. Allez dans **Parametres** > **Integrations**
+2. Trouvez **Microsoft Outlook** dans la liste
+3. Cliquez sur **Connecter**
+4. Une fenetre Microsoft s'ouvre
+5. Connectez-vous a votre compte Microsoft
+6. Cliquez sur **Accepter** pour autoriser ProspectHub
+7. Vous etes connecte !
 
-## CRM externes
+---
 
-Synchronisez vos donnees avec d'autres CRM.
+### Connecter un serveur SMTP personnalise
 
-### HubSpot
+**C'est quoi SMTP ?** C'est la methode technique pour envoyer des emails. Utilisez cette option si vous avez un serveur email d'entreprise.
 
-**Synchronisation disponible :**
-- Contacts et entreprises
-- Deals et opportunites
-- Activites et notes
-- Proprietes personnalisees
+**Ce dont vous avez besoin :**
+- Adresse du serveur SMTP (ex: smtp.votreentreprise.com)
+- Port (souvent 587 ou 465)
+- Nom d'utilisateur (souvent votre email)
+- Mot de passe
 
-**Direction de sync :**
-- ProspectHub vers HubSpot
-- HubSpot vers ProspectHub
-- Bidirectionnelle
+**Etapes :**
 
-:::info
-L'integration HubSpot sera bientot disponible.
-:::
+1. Allez dans **Parametres** > **Integrations** > **SMTP**
+2. Cliquez sur **Configurer SMTP**
+3. Remplissez les champs :
+   - **Serveur** : smtp.votreentreprise.com
+   - **Port** : 587 (ou 465)
+   - **Chiffrement** : TLS (recommande)
+   - **Utilisateur** : votre.email@votreentreprise.com
+   - **Mot de passe** : votre mot de passe
+4. Cliquez sur **Tester la connexion**
+5. Si ca marche, cliquez sur **Enregistrer**
 
-### Salesforce
+**Si ca ne marche pas :** Verifiez les informations avec votre service informatique.
 
-**Objets synchronises :**
-- Leads et Contacts
-- Accounts (Entreprises)
-- Opportunities (Deals)
-- Tasks et Events
+---
 
-:::info
-L'integration Salesforce sera bientot disponible.
-:::
+## Connecter votre calendrier
 
-### Pipedrive
+### Pourquoi connecter votre calendrier ?
 
-Importez et synchronisez vos donnees Pipedrive pour une migration en douceur.
+Quand vous connectez votre calendrier a ProspectHub :
 
-## Communication
+- Vos reunions apparaissent dans ProspectHub
+- Vous pouvez creer des reunions directement depuis la fiche d'un contact
+- Vous voyez vos disponibilites quand vous planifiez un appel
+- Les rendez-vous sont automatiquement lies aux contacts
 
-Connectez vos outils de communication d'equipe.
+---
 
-### Slack
+### Connecter Google Calendar
 
-**Notifications disponibles :**
-- Nouveau lead assigne
-- Deal gagne ou perdu
-- Mention dans un commentaire
-- Rappel de tache
+**Etapes :**
 
-**Configuration :**
-1. Cliquez sur **Connecter Slack**
-2. Selectionnez votre workspace
-3. Choisissez le canal de notifications
+1. Allez dans **Parametres** > **Integrations**
+2. Trouvez **Google Calendar** dans la liste
+3. Cliquez sur **Connecter**
+4. Autorisez l'acces
+5. Choisissez quel(s) calendrier(s) synchroniser
+6. Cliquez sur **Enregistrer**
 
-:::info
-L'integration Slack sera bientot disponible.
-:::
+**Options de synchronisation :**
+- **Lecture seule** : ProspectHub voit vos evenements mais ne peut pas en creer
+- **Lecture et ecriture** : ProspectHub peut aussi creer des evenements
 
-### Microsoft Teams
+---
 
-**Fonctionnalites :**
-- Notifications dans les canaux
-- Creation de reunions Teams
-- Partage de fiches leads/deals
+### Connecter Outlook Calendar
 
-:::info
-L'integration Teams sera bientot disponible.
-:::
+**Etapes :**
 
-## Automatisation
+1. Allez dans **Parametres** > **Integrations**
+2. Trouvez **Outlook Calendar** dans la liste
+3. Cliquez sur **Connecter**
+4. Autorisez l'acces avec votre compte Microsoft
+5. Choisissez vos calendriers
+6. Cliquez sur **Enregistrer**
 
-Connectez des plateformes d'automatisation pour des workflows avances.
+---
 
-### Zapier
+## Connecter Slack
 
-Creez des automatisations sans code avec plus de 5000 applications.
+### Pourquoi connecter Slack ?
 
-**Triggers disponibles :**
-- Nouveau lead cree
-- Lead converti en deal
-- Deal gagne
-- Formulaire soumis
+Slack c'est l'outil de chat de beaucoup d'entreprises. Quand vous le connectez :
 
-**Actions disponibles :**
-- Creer un lead
-- Mettre a jour un contact
-- Ajouter une note
-- Assigner a un membre
+- Vous recevez des **notifications** dans Slack quand quelque chose d'important se passe
+- Exemple : "Nouveau lead assigne : Jean Dupont de Acme Corp"
+- Vous pouvez partager des fiches de leads dans les canaux Slack
 
-:::info
-L'integration Zapier sera bientot disponible.
-:::
+---
 
-### Make (ex-Integromat)
+### Comment connecter Slack
 
-Alternative a Zapier avec des scenarios visuels complexes.
+**Etapes :**
 
-### n8n
+1. Allez dans **Parametres** > **Integrations**
+2. Trouvez **Slack** dans la liste
+3. Cliquez sur **Connecter**
+4. Selectionnez votre workspace Slack
+5. Choisissez le canal ou envoyer les notifications (ex: #ventes)
+6. Cliquez sur **Autoriser**
 
-Pour les utilisateurs techniques, connectez votre instance n8n self-hosted.
+**Choisir quelles notifications envoyer :**
 
-## Signature electronique
+Apres la connexion, configurez les notifications :
+- Nouveau lead assigne : Oui / Non
+- Deal gagne : Oui / Non
+- Deal perdu : Oui / Non
+- Mention dans un commentaire : Oui / Non
 
-Faites signer vos devis et contrats directement depuis ProspectHub.
-
-### OpenSign
-
-**Fonctionnalites :**
-- Creation de documents a signer
-- Envoi pour signature
-- Suivi du statut
-- Stockage securise des documents signes
-
-**Configuration :**
-1. Creez un compte OpenSign
-2. Generez une cle API
-3. Collez la cle dans ProspectHub
-
-![OpenSign](/img/screenshots/settings-integrations.png)
-
-:::tip
-La signature electronique accelere considerablement le cycle de vente.
-:::
+---
 
 ## Cles API
 
-Gerez les acces API pour vos integrations personnalisees.
+### C'est quoi une cle API ?
+
+Une cle API, c'est comme un **mot de passe special** qui permet a d'autres programmes de communiquer avec ProspectHub.
+
+**A quoi ca sert ?**
+- Connecter des outils qui n'ont pas d'integration directe
+- Creer vos propres automatisations
+- Faire developper des integrations sur mesure
+
+**Qui en a besoin ?**
+- Les developpeurs
+- Les personnes qui utilisent des outils comme Zapier, Make, n8n...
+
+---
 
 ### Creer une cle API
 
-1. Accedez a **Parametres** > **Integrations** > **API**
+**Etapes :**
+
+1. Allez dans **Parametres** > **Integrations** > **API**
 2. Cliquez sur **Nouvelle cle API**
-3. Nommez votre cle (ex: "Integration interne")
-4. Selectionnez les permissions
-5. Copiez et stockez la cle de maniere securisee
+3. Donnez un nom a la cle (ex: "Integration Zapier" ou "Site web")
+4. Selectionnez les permissions (ce que cette cle peut faire)
+5. Cliquez sur **Creer**
+6. **IMPORTANT** : Copiez la cle immediatement ! Elle ne sera plus affichee apres.
 
-### Permissions disponibles
+---
 
-| Permission | Description |
-|------------|-------------|
-| **leads:read** | Lecture des leads |
-| **leads:write** | Creation/modification des leads |
-| **deals:read** | Lecture des deals |
-| **deals:write** | Creation/modification des deals |
-| **companies:read** | Lecture des entreprises |
-| **companies:write** | Creation/modification des entreprises |
+### Permissions des cles API
 
-:::warning
-Ne partagez jamais vos cles API. Regenerez-les immediatement en cas de compromission.
-:::
+Quand vous creez une cle, vous choisissez ce qu'elle peut faire :
+
+| Permission | Ce que ca permet |
+|------------|------------------|
+| **leads:read** | Voir les leads |
+| **leads:write** | Creer et modifier les leads |
+| **deals:read** | Voir les deals |
+| **deals:write** | Creer et modifier les deals |
+| **companies:read** | Voir les entreprises |
+| **companies:write** | Creer et modifier les entreprises |
+
+**Conseil de securite :** Ne donnez que les permissions necessaires. Si un outil a juste besoin de lire les leads, ne lui donnez pas la permission d'ecrire.
+
+---
+
+### Supprimer une cle API
+
+Si vous n'avez plus besoin d'une cle, ou si vous pensez qu'elle a ete compromise :
+
+1. Allez dans **Parametres** > **Integrations** > **API**
+2. Trouvez la cle dans la liste
+3. Cliquez sur **Supprimer**
+4. Confirmez
+
+**Attention :** Les outils qui utilisaient cette cle arreteront de fonctionner immediatement.
+
+---
+
+## Signature electronique (OpenSign)
+
+### C'est quoi ?
+
+OpenSign permet de faire signer des documents (devis, contrats) electroniquement, directement depuis ProspectHub.
+
+### Comment ca marche ?
+
+1. Vous creez un devis dans ProspectHub
+2. Vous cliquez sur "Envoyer pour signature"
+3. Le client recoit un email avec un lien
+4. Il clique et signe sur son ecran (avec sa souris ou son doigt)
+5. Vous recevez le document signe
+
+### Configurer OpenSign
+
+**Etapes :**
+
+1. Creez un compte sur [OpenSign](https://opensign.com)
+2. Dans OpenSign, allez dans Parametres > API
+3. Copiez votre cle API
+4. Dans ProspectHub, allez dans **Parametres** > **Integrations** > **OpenSign**
+5. Collez votre cle API
+6. Cliquez sur **Enregistrer**
+
+---
+
+## Zapier / Make / n8n
+
+### C'est quoi ces outils ?
+
+Ce sont des outils d'**automatisation** qui permettent de connecter ProspectHub a des milliers d'autres applications.
+
+**Exemple d'automatisation :**
+- Quand quelqu'un remplit un formulaire sur votre site web
+- Zapier cree automatiquement un lead dans ProspectHub
+- Et envoie une notification dans Slack
+
+### Comment les utiliser ?
+
+1. Creez une cle API dans ProspectHub (voir section ci-dessus)
+2. Dans Zapier/Make/n8n, recherchez "ProspectHub" ou "Webhook"
+3. Collez votre cle API
+4. Configurez vos automatisations
+
+**Besoin d'aide ?** Consultez notre guide sur les automatisations.
+
+---
+
+## Depannage
+
+### "Erreur de connexion" sur une integration
+
+**Causes possibles :**
+1. Votre mot de passe a change
+2. Vous avez revoque l'acces
+3. L'autre service a un probleme
+
+**Solution :**
+1. Cliquez sur l'integration
+2. Cliquez sur **Deconnecter**
+3. Cliquez sur **Connecter** a nouveau
+4. Refaites le processus d'autorisation
+
+---
+
+### Les emails ne se synchronisent pas
+
+**Verifiez :**
+1. L'integration email est-elle "Connecte" (vert) ?
+2. Avez-vous autorise l'acces aux emails ?
+3. L'email du contact est-il correct ?
+
+**Solution :**
+1. Allez dans l'integration email
+2. Cliquez sur **Synchroniser maintenant**
+3. Attendez quelques minutes
+
+---
+
+### Les notifications Slack n'arrivent pas
+
+**Verifiez :**
+1. L'integration Slack est-elle connectee ?
+2. Le canal choisi existe-t-il toujours ?
+3. ProspectHub est-il autorise dans le canal ?
+
+**Solution :**
+1. Dans Slack, invitez l'app ProspectHub dans le canal : `/invite @ProspectHub`
+
+---
+
+## Questions frequentes
+
+**Q: Mes donnees sont-elles en securite avec les integrations ?**
+Oui. Les integrations utilisent des protocoles securises (OAuth 2.0). Vos mots de passe ne sont jamais stockes dans ProspectHub.
+
+**Q: Puis-je connecter plusieurs comptes email ?**
+Oui, chaque utilisateur peut connecter son propre email.
+
+**Q: Une integration coute-t-elle de l'argent en plus ?**
+La plupart sont incluses dans votre plan. Certaines integrations premium (comme la signature electronique) peuvent avoir des couts supplementaires.
+
+**Q: Comment je deconnecte une integration ?**
+Allez dans Parametres > Integrations, cliquez sur l'integration, puis sur "Deconnecter".
+
+**Q: L'integration que je veux n'existe pas, comment faire ?**
+Utilisez Zapier, Make ou n8n, ou contactez-nous pour demander une nouvelle integration.

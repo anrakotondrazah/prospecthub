@@ -1,10 +1,30 @@
 ---
 sidebar_position: 11
+title: Webhooks API
+description: Recevoir des notifications en temps reel quand quelque chose se passe dans ProspectHub
 ---
 
 # Webhooks
 
-Recevez des notifications en temps reel sur les evenements de votre compte.
+## C'est quoi un webhook?
+
+Un **webhook** est une notification automatique envoyee a votre serveur quand quelque chose se passe. Au lieu de demander "y a-t-il du nouveau?" toutes les 5 secondes, ProspectHub vous previent instantanement!
+
+**Exemple concret:**
+1. Un nouveau lead est cree dans ProspectHub
+2. ProspectHub envoie immediatement un message a votre serveur
+3. Votre serveur recoit l'info et peut agir (envoyer un SMS, notifier Slack, etc.)
+
+## A quoi servent les webhooks?
+
+| Situation | Comment le webhook aide |
+|-----------|------------------------|
+| Notification Slack | Recevoir un message Slack quand un deal est gagne |
+| Synchronisation CRM | Mettre a jour votre autre CRM quand un lead change |
+| SMS automatique | Envoyer un SMS au commercial quand un formulaire est soumis |
+| Dashboard temps reel | Mettre a jour vos graphiques instantanement |
+
+---
 
 ## Configuration
 

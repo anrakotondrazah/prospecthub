@@ -2,165 +2,208 @@
 sidebar_position: 7
 ---
 
-# Importer vos donnees
+# Importer vos contacts existants
 
-> Migrez vos contacts existants vers ProspectHub via import CSV ou connexion directe avec vos outils actuels.
+## Objectif
+
+A la fin de cette page, vous aurez importe tous vos contacts depuis un fichier Excel ou CSV dans ProspectHub.
 
 ## Prerequis
 
-- Fichier CSV de vos contacts (ou acces API a votre CRM actuel)
-- Droits d'import sur le compte
+- Avoir un compte ProspectHub actif
+- Avoir vos contacts dans un fichier Excel (.xlsx) ou CSV (.csv)
+- Connaitre les colonnes de votre fichier (prenom, nom, email...)
 
-## Methodes d'import
+## Temps estime
 
-| Methode | Cas d'usage | Complexite |
-|---------|-------------|------------|
-| CSV | Export depuis Excel, autre CRM | Simple |
-| API | Integration automatisee | Avancee |
-| Integrations | HubSpot, Salesforce, Pipedrive | Moyenne |
+15 minutes (selon le nombre de contacts)
 
-## Import CSV
+---
+
+## Pourquoi importer vos contacts?
+
+Plutot que de creer chaque lead un par un, l'import vous permet d'ajouter des centaines ou milliers de contacts en quelques clics.
+
+**Vous pouvez importer depuis:**
+- Un fichier Excel
+- Un fichier CSV (exporte depuis un autre CRM)
+- Un export LinkedIn
+- Toute autre liste de contacts
+
+---
+
+## Guide pas-a-pas
 
 ### Etape 1: Preparer votre fichier
 
+Avant d'importer, votre fichier doit etre bien formate.
+
 **Format requis:**
-- Encodage: UTF-8
-- Separateur: Virgule (,) ou point-virgule (;)
-- Premiere ligne: En-tetes de colonnes
+- Type de fichier: **.xlsx** (Excel) ou **.csv**
+- Premiere ligne: Les noms des colonnes (en-tetes)
+- Une ligne = un contact
+- Encodage: UTF-8 (pour les accents)
 
 **Colonnes recommandees:**
 
-| Colonne | Obligatoire | Exemple |
+| Colonne | Obligatoire? | Exemple |
 |---------|-------------|---------|
-| email | Oui | marie@acme.fr |
-| prenom | Recommande | Marie |
-| nom | Recommande | Dupont |
-| entreprise | Recommande | Acme Corp |
-| telephone | Non | +33123456789 |
-| poste | Non | Directrice Marketing |
-| source | Non | Site web |
+| **email** | OUI | marie@acme.fr |
+| **prenom** | Recommande | Marie |
+| **nom** | Recommande | Dupont |
+| **entreprise** | Recommande | Acme Corp |
+| **telephone** | Optionnel | +33 6 12 34 56 78 |
+| **poste** | Optionnel | Directrice Marketing |
+| **source** | Optionnel | Site web |
 
-**Exemple de fichier:**
+**Exemple de fichier correct:**
 
-```csv
-email,prenom,nom,entreprise,telephone,poste
-marie@acme.fr,Marie,Dupont,Acme Corp,+33123456789,Directrice Marketing
-pierre@beta.com,Pierre,Martin,Beta SA,+33198765432,CEO
+```
+email,prenom,nom,entreprise,telephone
+marie@acme.fr,Marie,Dupont,Acme Corp,+33612345678
+pierre@beta.com,Pierre,Martin,Beta SA,+33698765432
 ```
 
-:::tip Conseil
-Nettoyez votre fichier avant l'import: supprimez les doublons, corrigez les emails invalides, standardisez les formats.
-:::
+**Conseil:** Ouvrez votre fichier dans Excel et verifiez qu'il ressemble a un tableau propre avec des en-tetes.
 
-### Etape 2: Lancer l'import
+### Etape 2: Acceder a l'outil d'import
 
-1. Allez dans **Parametres > Donnees > Import**
-2. Cliquez sur **+ Nouvel import**
-3. Selectionnez **Leads** (ou Companies)
-4. Glissez votre fichier CSV ou cliquez pour parcourir
+1. Cliquez sur **Parametres** (icone engrenage en bas a gauche)
+2. Cliquez sur **Donnees**
+3. Cliquez sur **Import**
+4. Cliquez sur le bouton **+ Nouvel import**
 
-### Etape 3: Mapper les colonnes
+### Etape 3: Choisir le type d'import
 
-ProspectHub detecte automatiquement les colonnes. Verifiez le mapping:
+1. On vous demande ce que vous voulez importer
+2. Choisissez **Leads** (ou **Companies** si ce sont des entreprises)
+3. Cliquez sur **Continuer**
 
-| Colonne CSV | Champ ProspectHub |
-|-------------|-------------------|
+### Etape 4: Charger votre fichier
+
+1. Vous voyez une zone avec ecrit "Glissez votre fichier ici"
+2. **Option A:** Faites glisser votre fichier depuis votre ordinateur vers cette zone
+3. **Option B:** Cliquez sur **Parcourir** et selectionnez votre fichier
+4. Attendez le chargement (une barre de progression s'affiche)
+5. Un apercu de vos donnees apparait
+
+### Etape 5: Mapper les colonnes
+
+Le "mapping", c'est dire a ProspectHub quelle colonne correspond a quoi.
+
+**Exemple:**
+- Votre colonne "mail" doit etre mappee vers le champ "Email"
+- Votre colonne "first_name" doit etre mappee vers le champ "Prenom"
+
+**Comment faire:**
+
+1. Vous voyez un tableau avec vos colonnes a gauche et les champs ProspectHub a droite
+2. Pour chaque colonne de votre fichier:
+   - Verifiez que le champ propose est correct
+   - Si non, cliquez sur le menu deroulant et choisissez le bon champ
+   - Si la colonne n'est pas utile, choisissez "Ignorer"
+
+**Exemple de mapping:**
+
+| Votre colonne | Champ ProspectHub |
+|---------------|-------------------|
 | email | Email |
 | prenom | Prenom |
 | nom | Nom |
-| entreprise | Entreprise > Nom |
-| telephone | Telephone |
-| poste | Poste |
+| societe | Entreprise > Nom |
+| tel | Telephone |
+| fonction | Poste |
 
-**Champs non reconnus:**
-- Ignorez-les
-- Ou mappez vers un champ personnalise
+Cliquez sur **Continuer**.
 
-### Etape 4: Configurer les options
+### Etape 6: Configurer les options d'import
 
-**Gestion des doublons:**
-- **Ignorer** - Ne pas importer si l'email existe
-- **Mettre a jour** - Ecraser les donnees existantes
-- **Creer quand meme** - Creer un doublon (non recommande)
+Plusieurs options importantes:
 
-**Options supplementaires:**
-- Assigner a un proprietaire par defaut
-- Appliquer un tag automatiquement
-- Definir le statut initial
+**Gestion des doublons (contacts qui existent deja):**
 
-### Etape 5: Lancer et verifier
+| Option | Ce que ca fait | Quand l'utiliser |
+|--------|---------------|------------------|
+| **Ignorer** | Ne pas importer si l'email existe deja | Pour eviter les doublons |
+| **Mettre a jour** | Remplacer les infos existantes par les nouvelles | Pour actualiser vos contacts |
+| **Creer quand meme** | Creer un doublon | Deconseille |
 
-1. Cliquez sur **Demarrer l'import**
-2. Suivez la progression en temps reel
-3. Consultez le rapport:
-   - Leads crees
-   - Leads mis a jour
-   - Lignes ignorees (avec raison)
-   - Erreurs
+**Conseil:** Choisissez **Ignorer** si vous n'etes pas sur.
 
-## Limites et quotas
+**Autres options:**
+- **Proprietaire par defaut:** A qui assigner les leads importes
+- **Tag automatique:** Ajouter un tag a tous les leads importes (ex: "Import Janvier")
+- **Statut initial:** Definir le statut de tous les leads (ex: "Nouveau")
 
-| Plan | Limite par import | Limite mensuelle |
-|------|-------------------|------------------|
-| Starter | 1 000 lignes | 5 000 lignes |
-| Pro | 10 000 lignes | 50 000 lignes |
-| Enterprise | 100 000 lignes | Illimite |
+Cliquez sur **Continuer**.
 
-## Import depuis d'autres CRM
+### Etape 7: Lancer l'import
 
-### HubSpot
+1. Vous voyez un resume:
+   - Nombre de lignes a importer
+   - Mapping des colonnes
+   - Options choisies
+2. Verifiez que tout est correct
+3. Cliquez sur **Demarrer l'import**
+4. Une barre de progression s'affiche
+5. Attendez la fin (quelques secondes a quelques minutes selon le volume)
 
-1. Allez dans **Parametres > Integrations > HubSpot**
-2. Connectez votre compte HubSpot
-3. Selectionnez les objets a synchroniser:
-   - Contacts → Leads
-   - Companies → Entreprises
-   - Deals → Deals
-4. Lancez la synchronisation initiale
+### Etape 8: Verifier le resultat
 
-### Salesforce
+Une fois l'import termine, vous voyez un rapport:
 
-1. Allez dans **Parametres > Integrations > Salesforce**
-2. Authentifiez-vous avec vos identifiants Salesforce
-3. Mappez les champs personnalises
-4. Configurez la synchronisation bidirectionnelle
+| Information | Ce que ca signifie |
+|-------------|-------------------|
+| **Leads crees** | Nouveaux contacts ajoutes |
+| **Leads mis a jour** | Contacts existants modifies |
+| **Lignes ignorees** | Contacts non importes (doublons, erreurs) |
+| **Erreurs** | Problemes rencontres |
 
-### Pipedrive
+**Pour voir les leads importes:**
+1. Allez dans **Leads**
+2. Filtrez par le tag que vous avez ajoute (ex: "Import Janvier")
+3. Verifiez quelques fiches au hasard
 
-1. Generez une cle API dans Pipedrive
-2. Collez-la dans **Parametres > Integrations > Pipedrive**
-3. Lancez l'import initial
+---
 
-## Gestion des erreurs
+## Comment savoir si ca a marche?
 
-**Erreurs courantes:**
+Vous devez voir:
 
-| Erreur | Cause | Solution |
-|--------|-------|----------|
-| Email invalide | Format incorrect | Corrigez le format (xxx@yyy.zz) |
-| Doublon detecte | Email deja present | Choisissez "Mettre a jour" |
-| Champ requis vide | Email manquant | Ajoutez l'email dans le CSV |
-| Encodage incorrect | Pas UTF-8 | Re-enregistrez en UTF-8 |
+- Le rapport d'import avec **X leads crees**
+- Vos nouveaux contacts dans la liste des Leads
+- Les informations correctement remplies sur les fiches
+- Le tag d'import sur tous les leads importes
 
-**Telecharger le rapport d'erreurs:**
-1. Apres l'import, cliquez sur **Voir le rapport**
-2. Telechargez le CSV des lignes en erreur
-3. Corrigez et re-importez
+---
 
-## Points importants
+## Problemes courants
 
-:::warning RGPD
-N'importez que des contacts ayant donne leur consentement. L'import de listes achetees est interdit.
-:::
+| Probleme | Solution |
+|----------|----------|
+| "Format de fichier non supporte" | Enregistrez votre fichier au format .xlsx ou .csv |
+| "Email invalide" sur plusieurs lignes | Verifiez le format des emails (il faut @ et un point) |
+| "Colonne non reconnue" | Mappez manuellement la colonne vers le bon champ |
+| Les accents sont mal affiches | Enregistrez votre fichier en UTF-8. Dans Excel: Enregistrer sous > Outils > Options web > Encodage > UTF-8 |
+| Beaucoup de doublons ignores | C'est normal! Ces contacts existaient deja. |
+| L'import est tres lent | Pour les gros fichiers (10 000+), l'import peut prendre plusieurs minutes. Ne fermez pas la page. |
+| "Quota atteint" | Votre plan a une limite d'import. Verifiez dans Parametres > Facturation. |
+| Je me suis trompe dans l'import | Vous pouvez supprimer les leads importes via le tag, puis reimporter. |
 
-:::tip Bonnes pratiques
-- Faites un import test avec 10-20 lignes d'abord
-- Sauvegardez votre fichier original
-- Verifiez quelques fiches apres l'import
-:::
+---
 
-## Prochaines etapes
+## Limites selon votre plan
 
-- [Enrichir automatiquement vos leads](/features/leads#enrichissement)
-- [Creer des segments dynamiques](/features/lists)
-- [Lancer votre premiere campagne](/getting-started/first-campaign)
+| Plan | Contacts par import | Imports par mois |
+|------|--------------------|--------------------|
+| **Starter** | 1 000 | 5 000 |
+| **Pro** | 10 000 | 50 000 |
+| **Enterprise** | 100 000 | Illimite |
+
+---
+
+## Prochaine etape
+
+Vos contacts sont importes!
+
+Continuez avec: [Personnaliser votre pipeline](/getting-started/customize-pipeline) pour adapter les etapes de vente a votre processus.

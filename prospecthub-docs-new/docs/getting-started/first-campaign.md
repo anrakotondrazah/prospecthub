@@ -2,159 +2,198 @@
 sidebar_position: 5
 ---
 
-# Votre premiere campagne
+# Creer votre premiere campagne email
 
-> Creez et lancez une campagne d'emailing pour engager vos prospects et generer des opportunites.
+## Objectif
+
+A la fin de cette page, vous aurez cree et envoye votre premiere campagne d'emailing pour contacter plusieurs prospects en meme temps.
 
 ## Prerequis
 
-- Au moins 10 leads dans votre base
-- Email d'envoi configure (Parametres > Integrations > Email)
-- Template d'email pret (optionnel)
+- Avoir au moins **10 leads** dans votre base ([Creer un lead](/getting-started/first-lead))
+- Avoir configure votre email d'envoi (voir etape 1 ci-dessous)
+- Etre connecte a l'application
 
-## Types de campagnes
+## Temps estime
 
-ProspectHub supporte plusieurs types de campagnes:
+15 minutes
 
-| Type | Description | Cas d'usage |
-|------|-------------|-------------|
-| Email unique | Un seul envoi | Annonces, newsletters |
-| Sequence | Serie d'emails programmes | Nurturing, onboarding |
-| A/B Test | Test de variantes | Optimiser les objets |
+---
 
-## Creer une campagne email
+## Qu'est-ce qu'une campagne email?
 
-### Etape 1: Acceder aux campagnes
+Une campagne email, c'est envoyer le meme message a plusieurs personnes en meme temps, mais en personnalisant automatiquement chaque email avec le prenom, le nom de l'entreprise, etc.
 
-1. Cliquez sur **Campaigns** dans la sidebar
-2. Cliquez sur **+ Nouvelle campagne**
+**Exemple:**
+- Vous ecrivez: "Bonjour prenom, j'ai vu que entreprise..."
+- Marie recoit: "Bonjour Marie, j'ai vu que Acme Corp..."
+- Pierre recoit: "Bonjour Pierre, j'ai vu que Beta SA..."
 
-![Campagnes](/img/screenshots/app-campaigns.png)
+---
 
-### Etape 2: Configurer la campagne
+## Guide pas-a-pas
 
-**Informations de base:**
+### Etape 1: Verifier que votre email d'envoi est configure
 
-| Champ | Description |
-|-------|-------------|
-| Nom | Nom interne (ex: "Relance Q1 2024") |
-| Type | Email unique ou Sequence |
-| Objectif | Sensibilisation, Conversion, Retention |
+Avant d'envoyer des emails, vous devez connecter votre boite email:
 
-### Etape 3: Selectionner l'audience
+1. Cliquez sur **Parametres** (icone engrenage en bas a gauche)
+2. Cliquez sur **Integrations**
+3. Cliquez sur **Email**
+4. Si vous voyez "Gmail connecte" ou "Outlook connecte", c'est bon!
+5. Sinon, cliquez sur **Connecter Gmail** ou **Connecter Outlook** et suivez les instructions
 
-Definissez qui recevra la campagne:
+### Etape 2: Acceder aux campagnes
 
-**Option 1: Liste existante**
-- Selectionnez une liste dynamique ou statique
+1. Dans le menu a gauche, cliquez sur **Campaigns**
+2. La liste des campagnes s'affiche (vide au debut)
 
-**Option 2: Filtres en direct**
-- Statut: Qualifie
-- Source: Site web
-- Score: > 50
-- Derniere activite: < 30 jours
+### Etape 3: Creer une nouvelle campagne
 
-:::tip Conseil
-Commencez par une audience reduite (50-100 contacts) pour tester avant d'elargir.
-:::
+1. Cliquez sur le bouton **+ Nouvelle campagne** en haut a droite
+2. Un formulaire s'ouvre
 
-### Etape 4: Creer le contenu
+### Etape 4: Configurer les informations de base
 
-**Editeur d'email:**
+Remplissez ces champs:
 
-1. **Objet** - Court et accrocheur (< 50 caracteres)
-2. **Preheader** - Apercu complementaire
-3. **Corps** - Votre message principal
-4. **CTA** - Bouton d'action clair
+| Champ | Ce qu'il faut ecrire | Exemple |
+|-------|---------------------|---------|
+| **Nom de la campagne** | Un nom pour vous y retrouver (vos contacts ne le voient pas) | Relance clients janvier |
+| **Type** | Choisissez "Email unique" pour commencer | Email unique |
 
-**Variables de personnalisation:**
+Cliquez sur **Continuer**.
+
+### Etape 5: Choisir qui va recevoir l'email
+
+Maintenant, selectionnez vos destinataires:
+
+**Option A: Choisir tous les leads**
+1. Cliquez sur **Tous les leads**
+2. Tous vos contacts recevront l'email
+
+**Option B: Filtrer les destinataires (recommande)**
+1. Cliquez sur **Filtrer**
+2. Choisissez des criteres:
+   - **Statut** = Qualifie (pour envoyer aux prospects qualifies)
+   - **Source** = Site web (pour envoyer aux gens venus de votre site)
+   - **Score** > 50 (pour envoyer aux meilleurs prospects)
+
+3. Verifiez le nombre de destinataires en bas: "X contacts selectionnes"
+
+**Conseil:** Commencez petit (50-100 contacts) pour tester votre email avant d'envoyer a tout le monde.
+
+Cliquez sur **Continuer**.
+
+### Etape 6: Rediger votre email
+
+C'est le moment d'ecrire votre message:
+
+**L'objet de l'email (ce que le destinataire voit en premier):**
+1. Dans le champ **Objet**, ecrivez un titre accrocheur
+2. Maximum 50 caracteres pour qu'il s'affiche completement
+3. Exemple: "Une question pour vous, prenom"
+
+**Le corps de l'email:**
+1. Dans l'editeur, ecrivez votre message
+2. Vous pouvez utiliser les **variables** pour personnaliser:
+
+| Variable | Sera remplace par | Exemple |
+|----------|------------------|---------|
+| prenom | Le prenom du contact | Marie |
+| nom | Le nom de famille | Dupont |
+| entreprise | Son entreprise | Acme Corp |
+| poste | Son poste | Directrice Marketing |
+
+**Exemple d'email:**
 
 ```
-Bonjour {{prenom}},
+Bonjour prenom,
 
-J'ai vu que {{entreprise}} travaille sur {{secteur}}.
-...
+Je me permets de vous contacter car j'ai vu que entreprise 
+travaille dans le secteur du digital.
 
-{{signature}}
+Auriez-vous 15 minutes cette semaine pour echanger?
+
+Bien cordialement,
+Votre nom
 ```
 
-Variables disponibles:
-- prenom - Prenom du contact
-- nom - Nom de famille
-- entreprise - Nom de l'entreprise
-- poste - Poste occupe
-- signature - Votre signature
+**Pour inserer une variable:**
+1. Placez votre curseur la ou vous voulez la variable
+2. Tapez le nom de la variable
+3. Elle sera automatiquement remplacee a l'envoi
 
-### Etape 5: Planifier l'envoi
+Cliquez sur **Continuer**.
 
-**Options de planification:**
+### Etape 7: Choisir quand envoyer
 
-- **Envoyer maintenant** - Lancement immediat
-- **Planifier** - Date et heure specifiques
-- **Fuseau horaire** - Envoyer a 9h locale du destinataire
+Deux options:
 
-**Bonnes pratiques horaires:**
-- B2B: Mardi-Jeudi, 9h-11h ou 14h-16h
-- Eviter: Lundi matin, Vendredi apres-midi
+**Option A: Envoyer maintenant**
+1. Selectionnez **Envoyer maintenant**
+2. L'email part immediatement apres validation
 
-### Etape 6: Tester et lancer
+**Option B: Planifier pour plus tard (recommande)**
+1. Selectionnez **Planifier**
+2. Choisissez une date et une heure
+3. **Conseil:** Mardi a Jeudi, entre 9h-11h ou 14h-16h = meilleur moment pour le B2B
+
+### Etape 8: Envoyer un email de test
+
+**Tres important:** Toujours tester avant d'envoyer!
 
 1. Cliquez sur **Envoyer un test**
-2. Verifiez l'email dans votre boite
-3. Validez l'affichage et les liens
-4. Cliquez sur **Lancer la campagne**
+2. Entrez votre propre adresse email
+3. Cliquez sur **Envoyer**
+4. Allez verifier dans votre boite email
+5. Verifiez que:
+   - L'objet est correct
+   - Le texte est bien formate
+   - Les variables sont remplacees (prenom, entreprise...)
+   - Les liens fonctionnent
 
-## Creer une sequence (multi-etapes)
+### Etape 9: Lancer la campagne
 
-Pour une campagne de nurturing sur plusieurs jours:
+Quand tout est bon:
 
-### Configuration de la sequence
+1. Cliquez sur le bouton **Lancer la campagne**
+2. Une confirmation apparait: "Etes-vous sur de vouloir envoyer a X contacts?"
+3. Cliquez sur **Confirmer**
+4. Un message vert apparait: "Campagne lancee avec succes!"
 
-1. Selectionnez **Type: Sequence**
-2. Definissez le nombre d'etapes (3-5 recommande)
-3. Configurez le delai entre chaque email
+---
 
-**Exemple de sequence de prospection:**
+## Comment savoir si ca a marche?
 
-| Etape | Delai | Objet |
-|-------|-------|-------|
-| 1 | J0 | Introduction et proposition de valeur |
-| 2 | J+3 | Partage d'une etude de cas |
-| 3 | J+7 | Question ouverte + CTA meeting |
-| 4 | J+14 | Derniere relance |
+Vous devez voir:
 
-### Conditions d'arret
+- La campagne dans la liste avec le statut **"En cours"** puis **"Terminee"**
+- Les statistiques qui s'affichent apres quelques heures:
 
-La sequence s'arrete automatiquement si:
-- Le contact repond a un email
-- Le contact clique sur un lien de desabonnement
-- Le contact est converti en deal
+| Metrique | Bon resultat | Tres bon resultat |
+|----------|-------------|-------------------|
+| **Taux d'ouverture** | Plus de 20% | Plus de 35% |
+| **Taux de clic** | Plus de 2% | Plus de 5% |
+| **Taux de reponse** | Plus de 1% | Plus de 3% |
 
-## Suivi des performances
+---
 
-Apres l'envoi, suivez les metriques:
+## Problemes courants
 
-| Metrique | Bon | Excellent |
-|----------|-----|-----------|
-| Taux d'ouverture | > 20% | > 35% |
-| Taux de clic | > 2% | > 5% |
-| Taux de reponse | > 1% | > 3% |
-| Taux de desabonnement | < 1% | < 0.5% |
+| Probleme | Solution |
+|----------|----------|
+| Je ne peux pas creer de campagne | Verifiez que vous avez connecte votre email dans Parametres > Integrations > Email |
+| "Aucun destinataire selectionne" | Verifiez vos filtres - ils sont peut-etre trop restrictifs. Essayez "Tous les leads" |
+| L'email de test n'arrive pas | 1. Verifiez vos spams. 2. Attendez 5 minutes. 3. Verifiez que votre email est bien connecte |
+| Les variables ne sont pas remplacees dans le test | C'est normal pour le test - elles seront remplacees pour les vrais envois |
+| Beaucoup de mes emails sont marques spam | Verifiez que vous avez configure SPF/DKIM pour votre domaine (demandez a votre informaticien) |
+| Le bouton Lancer est grise | Verifiez que vous avez complete toutes les etapes: destinataires, contenu, et planification |
 
-## Points importants
+---
 
-:::warning Conformite RGPD
-- N'envoyez qu'aux contacts ayant donne leur consentement
-- Incluez toujours un lien de desabonnement
-- Identifiez clairement l'expediteur
-:::
+## Prochaine etape
 
-:::tip Optimisation
-Testez systematiquement vos objets avec l'A/B testing. Une difference de 2 mots peut doubler votre taux d'ouverture.
-:::
+Felicitations! Vous avez envoye votre premiere campagne.
 
-## Prochaines etapes
-
-- [Automatiser avec les workflows](/features/automations)
-- [Analyser vos rapports](/features/reports)
-- [Templates d'emails efficaces](/features/templates)
+Continuez avec: [Configurer votre equipe](/getting-started/team-setup) pour inviter vos collegues a utiliser ProspectHub.

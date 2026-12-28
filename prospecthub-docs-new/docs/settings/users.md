@@ -4,192 +4,343 @@ sidebar_position: 4
 
 # Utilisateurs et equipes
 
-Gerez les membres de votre organisation, leurs roles et permissions dans ProspectHub.
+## C'est quoi ?
 
-![Utilisateurs](/img/screenshots/settings-users.png)
+Cette section permet de **gerer les personnes** qui utilisent ProspectHub dans votre entreprise :
+- Ajouter de nouveaux collegues
+- Leur donner des droits (ce qu'ils peuvent voir et faire)
+- Les organiser en equipes
 
-## Gestion des membres
+**Pensez-y comme le trombinoscope de votre entreprise dans ProspectHub, avec les cles d'acces de chacun.**
 
-Administrez les utilisateurs de votre espace de travail.
+---
 
-### Inviter un nouveau membre
+## Comment y acceder ?
 
-1. Accedez a **Parametres** > **Utilisateurs** > **Membres**
-2. Cliquez sur **Inviter un membre**
-3. Saisissez l'adresse email
-4. Selectionnez le role a attribuer
-5. (Optionnel) Assignez a une equipe
-6. Cliquez sur **Envoyer l'invitation**
+1. Cliquez sur l'icone d'engrenage (roue dentee) en bas a gauche
+2. Cliquez sur **Utilisateurs**
 
-L'utilisateur recevra un email avec un lien pour creer son compte.
+**Qui peut y acceder ?** Seulement les Administrateurs et le Proprietaire.
 
-:::tip
-Invitez plusieurs membres en une fois en separant les emails par des virgules.
-:::
+---
 
-### Statuts des membres
+## Inviter quelqu'un dans ProspectHub
 
-| Statut | Description |
-|--------|-------------|
-| **Actif** | Membre connecte et operationnel |
-| **Invite** | Invitation envoyee, en attente d'acceptation |
-| **Desactive** | Acces suspendu temporairement |
-| **Supprime** | Membre retire de l'organisation |
+### Methode pas-a-pas
 
-### Modifier un membre
+1. Allez dans **Parametres** > **Utilisateurs** > **Membres**
+2. Cliquez sur le bouton **Inviter un membre** (en haut a droite)
+3. Un formulaire s'ouvre :
 
-Cliquez sur un membre pour acceder a ses parametres :
-- Modifier son role
-- Changer d'equipe
-- Voir son historique d'activite
-- Reinitialiser son mot de passe
+| Champ | Ce qu'il faut faire |
+|-------|---------------------|
+| **Email** | Tapez l'adresse email de la personne |
+| **Role** | Choisissez ce qu'elle pourra faire (voir ci-dessous) |
+| **Equipe** | Selectionnez son equipe (optionnel) |
 
-### Desactiver un membre
+4. Cliquez sur **Envoyer l'invitation**
 
-La desactivation est reversible et conserve l'historique :
-1. Selectionnez le membre
-2. Cliquez sur **Desactiver**
-3. Confirmez l'action
+### Que se passe-t-il ensuite ?
 
-:::warning
-Un membre desactive perd immediatement l'acces mais ses donnees sont conservees.
-:::
+1. La personne recoit un email avec un lien
+2. Elle clique sur le lien
+3. Elle cree son mot de passe
+4. Elle peut se connecter a ProspectHub !
 
-### Supprimer un membre
+**L'invitation expire apres 7 jours.** Si elle n'a pas clique, vous devrez renvoyer l'invitation.
 
-La suppression est definitive :
-- Les leads/deals assignes doivent etre reassignes
-- L'historique des activites est anonymise
-- Les donnees personnelles sont supprimees
+### Inviter plusieurs personnes d'un coup
 
-## Roles et permissions
+1. Dans le champ email, tapez plusieurs adresses separees par des virgules
+2. Exemple : `jean@exemple.fr, marie@exemple.fr, paul@exemple.fr`
+3. Toutes les personnes recevront la meme invitation avec le meme role
 
-Controlez finement les acces de chaque membre.
+---
 
-### Roles predefinies
+## Les roles : qui peut faire quoi ?
 
-| Role | Description | Acces |
-|------|-------------|-------|
-| **Proprietaire** | Createur de l'organisation | Acces total, ne peut etre supprime |
-| **Administrateur** | Gestion complete | Parametres, utilisateurs, facturation |
-| **Manager** | Supervision d'equipe | Rapports, assignations, equipe |
-| **Commercial** | Utilisateur standard | Leads, deals, activites |
-| **Visualiseur** | Lecture seule | Consultation sans modification |
+### C'est quoi un role ?
 
-### Matrice des permissions
+Un role, c'est un **ensemble de permissions**. Ca determine ce qu'une personne peut voir et faire dans ProspectHub.
 
-| Permission | Proprio | Admin | Manager | Commercial | Visualiseur |
-|------------|---------|-------|---------|------------|-------------|
-| Voir leads | Oui | Oui | Equipe | Assignes | Oui |
-| Creer leads | Oui | Oui | Oui | Oui | Non |
-| Supprimer leads | Oui | Oui | Non | Non | Non |
-| Exporter donnees | Oui | Oui | Oui | Non | Non |
-| Gerer utilisateurs | Oui | Oui | Non | Non | Non |
-| Facturation | Oui | Oui | Non | Non | Non |
-| Parametres orga | Oui | Oui | Non | Non | Non |
+### Les roles disponibles
 
-### Creer un role personnalise
+| Role | C'est qui ? | Ce qu'il peut faire |
+|------|-------------|---------------------|
+| **Proprietaire** | Celui qui a cree le compte | TOUT. Ne peut pas etre supprime. |
+| **Administrateur** | Les responsables | Presque tout : parametres, utilisateurs, facturation |
+| **Manager** | Les chefs d'equipe | Voir les rapports, assigner des leads, gerer son equipe |
+| **Commercial** | Les utilisateurs normaux | Gerer ses leads et deals, envoyer des emails |
+| **Visualiseur** | Ceux qui regardent seulement | Voir les donnees mais ne rien modifier |
 
-1. Accedez a **Parametres** > **Utilisateurs** > **Roles**
-2. Cliquez sur **Nouveau role**
-3. Nommez le role
-4. Selectionnez les permissions souhaitees
-5. Enregistrez
+---
 
-:::tip
-Partez d'un role existant comme base pour gagner du temps.
-:::
+### Explication detaillee de chaque role
 
-## Equipes
+#### Proprietaire
 
-Organisez vos membres en equipes pour une meilleure collaboration.
+**C'est qui ?** La personne qui a cree le compte ProspectHub.
+
+**Ce qu'il peut faire :**
+- Absolument tout
+- Supprimer l'organisation
+- Transferer la propriete a quelqu'un d'autre
+
+**Attention :** Il n'y a qu'UN seul proprietaire. Si vous voulez changer, vous devez transferer la propriete.
+
+---
+
+#### Administrateur
+
+**C'est qui ?** Les personnes de confiance qui gerent ProspectHub.
+
+**Ce qu'il peut faire :**
+- Tout voir (tous les leads, tous les deals...)
+- Modifier les parametres de l'organisation
+- Inviter et supprimer des membres
+- Voir la facturation
+
+**Ce qu'il ne peut PAS faire :**
+- Supprimer l'organisation
+- Transferer la propriete
+
+**Conseil :** Ayez au moins 2 admins pour eviter les problemes si l'un est absent.
+
+---
+
+#### Manager
+
+**C'est qui ?** Les responsables d'equipe.
+
+**Ce qu'il peut faire :**
+- Voir les donnees de son equipe
+- Assigner des leads aux membres de son equipe
+- Voir les rapports de son equipe
+- Exporter des donnees
+
+**Ce qu'il ne peut PAS faire :**
+- Modifier les parametres
+- Inviter de nouveaux membres
+- Voir la facturation
+
+---
+
+#### Commercial
+
+**C'est qui ?** Les utilisateurs classiques (commerciaux, SDR, etc.)
+
+**Ce qu'il peut faire :**
+- Creer et modifier des leads/deals qui lui sont assignes
+- Envoyer des emails
+- Creer des taches
+
+**Ce qu'il ne peut PAS faire :**
+- Voir les leads des autres (selon les parametres)
+- Supprimer des donnees
+- Exporter des donnees
+- Acceder aux parametres
+
+---
+
+#### Visualiseur
+
+**C'est qui ?** Les personnes qui ont besoin de consulter sans modifier.
+
+**Ce qu'il peut faire :**
+- Voir les leads et deals
+- Voir les rapports
+
+**Ce qu'il ne peut PAS faire :**
+- Creer ou modifier quoi que ce soit
+- Envoyer des emails
+- Exporter des donnees
+
+**Exemple d'utilisation :** Un directeur qui veut juste suivre les chiffres sans toucher aux donnees.
+
+---
+
+## Modifier le role d'un membre
+
+1. Allez dans **Parametres** > **Utilisateurs** > **Membres**
+2. Trouvez la personne dans la liste
+3. Cliquez sur son nom
+4. Dans la section **Role**, cliquez sur le menu deroulant
+5. Selectionnez le nouveau role
+6. Cliquez sur **Enregistrer**
+
+**Le changement est immediat.** La personne verra ses acces changer la prochaine fois qu'elle rafraichit sa page.
+
+---
+
+## Desactiver un membre
+
+### C'est quoi "desactiver" ?
+
+Desactiver un membre, c'est lui **couper l'acces** temporairement, sans supprimer ses donnees.
+
+**Quand l'utiliser ?**
+- Quelqu'un part en conge longue duree
+- Vous avez un doute sur un compte
+- Quelqu'un quitte l'entreprise mais vous voulez garder son historique
+
+### Comment desactiver
+
+1. Allez dans **Parametres** > **Utilisateurs** > **Membres**
+2. Trouvez la personne
+3. Cliquez sur les 3 petits points (...) a droite
+4. Cliquez sur **Desactiver**
+5. Confirmez
+
+**Ce qui se passe :**
+- La personne ne peut plus se connecter
+- Ses leads/deals restent en place
+- Son historique est conserve
+- Vous ne payez plus de licence pour elle (selon votre plan)
+
+### Reactiver un membre
+
+1. Dans la liste des membres, activez le filtre **Afficher les desactives**
+2. Trouvez la personne
+3. Cliquez sur **Reactiver**
+4. Elle peut a nouveau se connecter
+
+---
+
+## Supprimer un membre
+
+### Attention !
+
+Supprimer un membre est **different de desactiver** :
+- Ses donnees personnelles sont supprimees
+- Ses leads/deals doivent etre reassignes
+- C'est irreversible
+
+### Avant de supprimer, faites ceci :
+
+1. Reassignez ses leads a quelqu'un d'autre
+2. Reassignez ses deals a quelqu'un d'autre
+3. Verifiez qu'il n'a pas de taches en cours
+
+### Comment supprimer
+
+1. Allez dans **Parametres** > **Utilisateurs** > **Membres**
+2. Trouvez la personne
+3. Cliquez sur les 3 petits points (...) a droite
+4. Cliquez sur **Supprimer**
+5. Choisissez a qui reassigner ses elements (ou "Aucun")
+6. Tapez "SUPPRIMER" pour confirmer
+7. Cliquez sur **Confirmer la suppression**
+
+---
+
+## Les equipes
+
+### C'est quoi une equipe ?
+
+Une equipe, c'est un **groupe de personnes** qui travaillent ensemble.
+
+**Exemples d'equipes :**
+- Equipe Ventes France
+- Equipe SDR
+- Equipe Account Managers
+- Equipe Support
+
+### Pourquoi creer des equipes ?
+
+- **Organisation** : Chaque equipe voit ses propres leads
+- **Rapports** : Voir les performances par equipe
+- **Attribution** : Assigner automatiquement les leads a une equipe
+- **Management** : Les managers voient uniquement leur equipe
+
+---
 
 ### Creer une equipe
 
-1. Accedez a **Parametres** > **Utilisateurs** > **Equipes**
+1. Allez dans **Parametres** > **Utilisateurs** > **Equipes**
 2. Cliquez sur **Nouvelle equipe**
-3. Nommez l'equipe (ex: "Ventes France", "SDR", "Account Managers")
-4. Selectionnez un responsable d'equipe
-5. Ajoutez les membres
+3. Remplissez le formulaire :
 
-### Hierarchie des equipes
+| Champ | Ce qu'il faut faire |
+|-------|---------------------|
+| **Nom** | Le nom de l'equipe (ex: "Ventes France") |
+| **Responsable** | Le manager de l'equipe |
+| **Membres** | Les personnes dans l'equipe |
 
-Creez des sous-equipes pour refleter votre organisation :
+4. Cliquez sur **Creer**
 
-```
-Commercial
-├── Ventes France
-│   ├── Paris
-│   └── Lyon
-├── Ventes International
-│   ├── EMEA
-│   └── Americas
-└── SDR
-```
+---
 
-### Parametres d'equipe
+### Ajouter quelqu'un a une equipe
 
-| Parametre | Description |
-|-----------|-------------|
-| **Pipeline** | Pipeline par defaut pour l'equipe |
-| **Territoire** | Zone geographique assignee |
-| **Quota** | Objectifs de vente mensuels |
-| **Visibilite** | Acces aux donnees des autres equipes |
+**Methode 1 : Depuis la fiche du membre**
+1. Allez dans **Parametres** > **Utilisateurs** > **Membres**
+2. Cliquez sur la personne
+3. Dans **Equipe**, selectionnez l'equipe
+4. Cliquez sur **Enregistrer**
 
-### Attribution automatique
+**Methode 2 : Depuis l'equipe**
+1. Allez dans **Parametres** > **Utilisateurs** > **Equipes**
+2. Cliquez sur l'equipe
+3. Cliquez sur **Ajouter un membre**
+4. Selectionnez la personne
+5. Cliquez sur **Ajouter**
 
-Configurez des regles d'attribution des leads par equipe :
-- **Round-robin** : Distribution equitable
-- **Charge de travail** : Selon la capacite disponible
-- **Territoire** : Par zone geographique
-- **Expertise** : Par secteur ou produit
+---
 
-## Presets utilisateur
+### Une personne peut-elle etre dans plusieurs equipes ?
 
-Definissez des configurations par defaut pour accelerer l'onboarding.
+Oui ! Une personne peut appartenir a plusieurs equipes.
 
-### Creer un preset
+**Exemple :** Marie peut etre dans "Ventes France" ET dans "Grands Comptes".
 
-1. Accedez a **Parametres** > **Utilisateurs** > **Presets**
-2. Cliquez sur **Nouveau preset**
-3. Configurez :
-   - Role par defaut
-   - Equipe par defaut
-   - Vues et filtres predefinis
-   - Notifications par defaut
-   - Signature email
-4. Enregistrez le preset
+---
 
-### Appliquer un preset
+## Attribution automatique des leads
 
-Lors de l'invitation d'un nouveau membre :
-1. Selectionnez le preset dans le menu deroulant
-2. Toutes les configurations sont automatiquement appliquees
+### C'est quoi ?
 
-:::tip
-Creez un preset par type de poste (SDR, AE, CSM) pour un onboarding rapide.
-:::
+L'attribution automatique, c'est quand ProspectHub **assigne automatiquement** les nouveaux leads aux membres de l'equipe.
 
-## Audit des utilisateurs
+### Les methodes d'attribution
 
-Suivez l'activite de vos membres pour la securite et la conformite.
+| Methode | Comment ca marche | Quand l'utiliser |
+|---------|-------------------|------------------|
+| **Round-robin** | Chacun son tour : Jean, Marie, Paul, Jean, Marie... | Repartition equitable |
+| **Charge de travail** | Celui qui a le moins de leads en cours | Equilibrer la charge |
+| **Territoire** | Selon la zone geographique du lead | Equipes regionales |
+| **Expertise** | Selon le secteur ou le produit | Equipes specialisees |
 
-### Journal d'activite
+### Configurer l'attribution automatique
 
-Visualisez les actions de chaque utilisateur :
-- Connexions et deconnexions
-- Modifications de donnees
-- Exports realises
-- Parametres modifies
+1. Allez dans **Parametres** > **Utilisateurs** > **Equipes**
+2. Cliquez sur l'equipe
+3. Trouvez la section **Attribution automatique**
+4. Activez-la
+5. Selectionnez la methode (round-robin, charge de travail...)
+6. Cliquez sur **Enregistrer**
 
-### Export des logs
+---
 
-Exportez les logs d'activite pour audit externe :
-- Format CSV ou JSON
-- Filtrage par periode
-- Filtrage par utilisateur
-- Filtrage par type d'action
+## Questions frequentes
 
-:::warning
-Conservez les logs d'audit selon les exigences de votre politique de securite.
-:::
+**Q: J'ai invite quelqu'un mais il n'a pas recu l'email ?**
+1. Verifiez l'adresse email
+2. Demandez-lui de regarder dans ses spams
+3. Renvoyez l'invitation : cliquez sur le membre, puis "Renvoyer l'invitation"
+
+**Q: Quelqu'un a quitte l'entreprise, que faire ?**
+1. Reassignez ses leads et deals a quelqu'un d'autre
+2. Desactivez ou supprimez son compte
+3. Si elle avait des reunions prevues, annulez-les ou reassignez-les
+
+**Q: Puis-je voir ce qu'un membre a fait ?**
+Oui ! Cliquez sur le membre, puis sur l'onglet "Activite". Vous verrez son historique : connexions, modifications, etc.
+
+**Q: Comment je sais combien de places il me reste ?**
+Allez dans Parametres > Facturation. Vous verrez "X utilisateurs sur Y".
+
+**Q: Les membres desactives comptent-ils dans ma limite ?**
+Non ! Les membres desactives ne consomment pas de licence.
+
+**Q: Quelqu'un voit des leads qu'il ne devrait pas voir ?**
+Verifiez son role et ses parametres de visibilite. Les Commerciaux ne voient normalement que leurs leads, sauf si vous avez active le partage.

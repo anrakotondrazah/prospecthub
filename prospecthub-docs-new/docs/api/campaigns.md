@@ -1,10 +1,25 @@
 ---
 sidebar_position: 6
+title: Campaigns API
+description: Creer et gerer vos campagnes d'emailing via l'API ProspectHub
 ---
 
 # API Campagnes
 
-Gerez vos campagnes d'emailing et de prospection.
+## C'est quoi une campagne?
+
+Une **campagne** est l'envoi d'un meme email a plusieurs personnes en meme temps, avec personnalisation automatique. C'est comme envoyer 1000 lettres individuelles en un clic!
+
+## A quoi sert l'API Campaigns?
+
+| Situation | Comment l'API aide |
+|-----------|-------------------|
+| Newsletter automatique | Envoyer chaque semaine sans intervention manuelle |
+| Integration site web | Declencher une campagne quand quelqu'un s'inscrit |
+| Synchronisation outils | Lier vos campagnes a un autre outil marketing |
+| Rapports personnalises | Recuperer les stats pour vos tableaux de bord |
+
+---
 
 ## Endpoints
 

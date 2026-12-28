@@ -1,10 +1,30 @@
 ---
 sidebar_position: 9
+title: Tasks API
+description: Creer et gerer les taches de votre equipe via l'API ProspectHub
 ---
 
 # API Taches
 
-Gerez les taches et rappels associes a vos leads et deals.
+## C'est quoi une tache?
+
+Une **tache** est une action a faire, avec une date limite et un responsable. C'est votre to-do list professionnelle integree a vos leads et deals!
+
+**Exemples:**
+- "Appeler Jean Dupont demain a 10h"
+- "Envoyer la proposition a Acme Corp avant vendredi"
+- "Faire le suivi du deal TechStartup"
+
+## A quoi sert l'API Tasks?
+
+| Situation | Comment l'API aide |
+|-----------|-------------------|
+| Synchronisation calendrier | Creer des taches depuis Google Calendar ou Outlook |
+| App mobile | Gerer les taches de votre equipe depuis une app |
+| Automatisation | Creer des taches automatiquement apres certains evenements |
+| Rapports | Suivre la productivite de votre equipe |
+
+---
 
 ## Endpoints
 

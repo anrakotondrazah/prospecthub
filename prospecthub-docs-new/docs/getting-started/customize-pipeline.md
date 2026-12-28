@@ -2,193 +2,233 @@
 sidebar_position: 8
 ---
 
-# Personnaliser votre pipeline
+# Personnaliser votre pipeline de vente
 
-> Adaptez les etapes de votre pipeline de vente a votre processus commercial pour un suivi optimal.
+## Objectif
+
+A la fin de cette page, vous aurez personnalise les etapes de votre pipeline pour qu'il corresponde exactement a votre processus de vente.
 
 ## Prerequis
 
-- Droits Admin ou Manager
-- Comprendre votre cycle de vente actuel
+- Avoir un compte ProspectHub avec les droits **Admin** ou **Manager**
+- Connaitre les etapes de votre processus de vente actuel
 
-## Qu'est-ce qu'un pipeline ?
+## Temps estime
 
-Le pipeline represente visuellement votre processus de vente. Chaque **deal** (opportunite) progresse a travers des **etapes** jusqu'a la conclusion (gagne ou perdu).
+10 minutes
 
-![Pipeline Kanban](/img/screenshots/app-deals.png)
+---
 
-## Pipeline par defaut
+## Qu'est-ce qu'un pipeline?
 
-ProspectHub propose un pipeline standard:
+Le pipeline, c'est comme un entonnoir qui montre ou en sont vos opportunites de vente. Imaginez des cartes qui se deplacent de gauche a droite:
 
-| Etape | Probabilite | Description |
-|-------|-------------|-------------|
-| Nouveau | 10% | Lead qualifie, premier contact |
-| Qualification | 20% | Besoin confirme, budget identifie |
-| Proposition | 40% | Devis envoye |
-| Negociation | 60% | Discussion en cours |
-| Engagement | 80% | Accord verbal, formalites |
-| Gagne | 100% | Deal signe |
-| Perdu | 0% | Opportunite fermee |
+```
++----------+    +----------+    +----------+    +----------+    +--------+
+|          |    |          |    |          |    |          |    |        |
+| NOUVEAU  | -> | QUALIFIE | -> | DEVIS    | -> | NEGOCIE  | -> | GAGNE! |
+|          |    |          |    | ENVOYE   |    |          |    |        |
+|  3 deals |    |  5 deals |    |  2 deals |    |  1 deal  |    | 4 deals|
++----------+    +----------+    +----------+    +----------+    +--------+
+```
 
-## Personnaliser les etapes
+Chaque colonne est une **etape**. Chaque carte est un **deal** (opportunite).
 
-### Acceder aux parametres du pipeline
+---
 
-1. Allez dans **Parametres > Donnees > Pipelines**
-2. Selectionnez le pipeline a modifier
-3. Cliquez sur **Modifier**
+## Le pipeline par defaut
 
-### Ajouter une etape
+ProspectHub propose un pipeline standard avec ces etapes:
+
+| Etape | Probabilite | Ce que ca veut dire |
+|-------|-------------|---------------------|
+| **Nouveau** | 10% | Premier contact, on ne sait pas encore |
+| **Qualification** | 20% | On verifie si c'est un bon prospect |
+| **Proposition** | 40% | Devis envoye, en attente de reponse |
+| **Negociation** | 60% | Discussion sur le prix ou les conditions |
+| **Engagement** | 80% | Accord verbal, on finalise |
+| **Gagne** | 100% | Bravo! Le client a signe |
+| **Perdu** | 0% | Dommage, ca n'a pas marche |
+
+**La probabilite** sert a calculer vos previsions de ventes. Si un deal de 10 000 EUR est en "Proposition" (40%), ProspectHub compte 4 000 EUR dans vos previsions.
+
+---
+
+## Guide pas-a-pas
+
+### Etape 1: Acceder aux parametres du pipeline
+
+1. Cliquez sur **Parametres** (icone engrenage en bas a gauche)
+2. Cliquez sur **Donnees**
+3. Cliquez sur **Pipelines**
+4. Vous voyez la liste des pipelines (il y en a un par defaut)
+
+### Etape 2: Modifier une etape existante
+
+Pour changer le nom ou la probabilite d'une etape:
+
+1. Cliquez sur le nom du pipeline pour l'ouvrir
+2. Trouvez l'etape a modifier
+3. Cliquez sur l'icone crayon (Modifier)
+4. Changez ce que vous voulez:
+
+| Champ | Ce que ca fait |
+|-------|---------------|
+| **Nom** | Le texte affiche sur la colonne |
+| **Probabilite** | Le % de chance de gagner a cette etape |
+| **Couleur** | La couleur de la colonne (pour reperer facilement) |
+
+5. Cliquez sur **Enregistrer**
+
+### Etape 3: Ajouter une nouvelle etape
+
+Si votre processus a une etape que ProspectHub n'a pas:
 
 1. Cliquez sur **+ Ajouter une etape**
-2. Renseignez:
-   - **Nom** (ex: "Demo planifiee")
-   - **Probabilite** (% de chance de gagner)
-   - **Position** (ordre dans le pipeline)
-3. Enregistrez
+2. Remplissez:
 
-### Modifier une etape
+| Champ | Exemple |
+|-------|---------|
+| **Nom** | Demo planifiee |
+| **Probabilite** | 30% |
+| **Couleur** | Bleu |
 
-1. Cliquez sur l'etape a modifier
-2. Changez le nom, la probabilite ou la couleur
-3. Enregistrez
+3. Cliquez sur **Enregistrer**
+4. L'etape apparait a la fin - vous pouvez la deplacer (voir etape suivante)
 
-### Supprimer une etape
+### Etape 4: Changer l'ordre des etapes
 
-1. Cliquez sur l'icone corbeille
-2. Choisissez ou deplacer les deals existants
-3. Confirmez la suppression
+Pour mettre les etapes dans le bon ordre:
 
-:::warning Attention
-La suppression d'une etape est irreversible. Deplacez d'abord les deals vers une autre etape.
-:::
+1. Trouvez l'etape a deplacer
+2. Cliquez sur les **6 points** a gauche de l'etape (icone de glissement)
+3. Maintenez le clic et faites glisser vers le haut ou le bas
+4. Relachez quand l'etape est a la bonne position
+5. Les changements sont enregistres automatiquement
+
+### Etape 5: Supprimer une etape
+
+**Attention:** Supprimer une etape est definitif!
+
+1. Trouvez l'etape a supprimer
+2. Cliquez sur l'icone corbeille (Supprimer)
+3. Si des deals sont dans cette etape, on vous demande ou les deplacer:
+   - Choisissez une autre etape
+   - Ou choisissez "Non assigne"
+4. Cliquez sur **Confirmer**
+
+**Conseil:** Plutot que supprimer, vous pouvez "cacher" une etape si vous n'en avez plus besoin temporairement.
+
+---
 
 ## Creer un nouveau pipeline
 
-Pour des cycles de vente differents (ex: vente rapide vs grand compte):
+Si vous avez plusieurs types de ventes differentes (ex: nouveaux clients vs renouvellements), creez des pipelines separes.
 
-### Etape 1: Creer le pipeline
+### Comment faire:
 
 1. Dans **Parametres > Donnees > Pipelines**
 2. Cliquez sur **+ Nouveau pipeline**
-3. Nommez-le (ex: "Enterprise", "Self-service")
+3. Donnez-lui un nom (ex: "Grands comptes", "Self-service", "Partenaires")
+4. Ajoutez les etapes une par une
+5. Cliquez sur **Creer**
 
-### Etape 2: Definir les etapes
+### Exemples de pipelines par type de vente:
 
-Ajoutez les etapes specifiques a ce cycle:
-
-**Exemple Pipeline Enterprise:**
+**Pipeline "Grands comptes" (vente longue):**
 
 | Etape | Probabilite |
 |-------|-------------|
 | Decouverte | 5% |
 | Qualification MEDDIC | 15% |
 | Demo technique | 25% |
-| POC | 40% |
+| Proof of Concept | 40% |
 | Proposition | 55% |
 | Revue juridique | 70% |
-| Negociation finale | 85% |
+| Negociation | 85% |
 | Signature | 95% |
 | Gagne | 100% |
 
-**Exemple Pipeline Self-service:**
+**Pipeline "Self-service" (vente rapide):**
 
 | Etape | Probabilite |
 |-------|-------------|
-| Trial active | 20% |
-| Engagement detecte | 40% |
+| Essai gratuit | 20% |
+| Utilisateur actif | 40% |
 | Contact commercial | 60% |
 | Conversion | 80% |
 | Gagne | 100% |
 
-### Etape 3: Definir le pipeline par defaut
+---
 
-Selectionnez quel pipeline s'applique aux nouveaux deals.
+## Choisir le pipeline par defaut
 
-## Regles d'automatisation par etape
+Quand vous creez un nouveau deal, quel pipeline utiliser par defaut?
 
-Configurez des actions automatiques:
+1. Dans **Parametres > Donnees > Pipelines**
+2. Trouvez le pipeline que vous voulez par defaut
+3. Cliquez sur les **...** a droite
+4. Cliquez sur **Definir par defaut**
+5. Une etoile apparait a cote du nom
 
-### Notifications
+---
 
-| Etape | Action |
-|-------|--------|
-| Deal cree | Notifier le commercial |
-| Proposition | Notifier le manager |
-| Negociation > 7j | Alerte de stagnation |
-| Gagne | Celebrer en equipe |
+## Bonnes pratiques
 
-### Taches automatiques
+| Conseil | Pourquoi |
+|---------|----------|
+| **5 a 7 etapes maximum** | Trop d'etapes = confusion et perte de temps |
+| **Des noms clairs** | "Demo faite" est mieux que "Etape 3" |
+| **Des criteres de sortie** | Definissez quand passer a l'etape suivante |
+| **Revoyez chaque trimestre** | Votre processus evolue, votre pipeline aussi |
 
-| Etape | Tache creee |
-|-------|-------------|
-| Qualification | "Appeler le decideur" |
-| Proposition | "Envoyer le devis" |
-| Negociation | "Planifier un call de closing" |
+### Exemple de criteres de sortie:
 
-## Champs personnalises par etape
-
-Certains champs peuvent etre requis selon l'etape:
-
-| Etape | Champs requis |
-|-------|---------------|
-| Qualification | Budget, Timeline, Decideur |
-| Proposition | Montant, Date de cloture |
-| Negociation | Conditions, Concurrence |
-
-## Bonnes pratiques pipeline
-
-### 1. Limitez le nombre d'etapes
-- **5-7 etapes** maximum pour un pipeline clair
-- Trop d'etapes = friction et confusion
-
-### 2. Definissez des criteres de sortie
-Pour chaque etape, listez les criteres pour passer a la suivante:
-
-**Exemple - Sortie de "Qualification":**
+Pour passer de "Qualification" a "Proposition", le deal doit avoir:
 - Budget confirme
 - Decideur identifie
+- Besoin compris
 - Timeline definie
-- Besoin articule
 
-### 3. Alignez les probabilites sur l'historique
-Analysez vos donnees passees:
-- Sur 100 deals en "Proposition", combien sont gagnes ?
-- Ajustez les probabilites en consequence
+---
 
-### 4. Revoyez regulierement
-Chaque trimestre:
-- Analysez le temps moyen par etape
-- Identifiez les goulots d'etranglement
-- Ajustez le pipeline
+## Comment savoir si ca a marche?
 
-## Metriques par etape
+Vous devez voir:
 
-Suivez la sante de votre pipeline:
+- Vos nouvelles etapes dans le pipeline (section **Deals**)
+- Les couleurs que vous avez choisies
+- Les deals qui se deplacent correctement entre les etapes
+- Les previsions de ventes qui se calculent avec vos probabilites
 
-| Metrique | Description |
-|----------|-------------|
-| Nombre de deals | Par etape |
-| Valeur totale | Montant cumule |
-| Age moyen | Jours dans l'etape |
-| Taux de conversion | % passant a l'etape suivante |
-| Vitesse | Temps moyen de traversee |
+Pour verifier:
+1. Allez dans **Deals**
+2. Regardez les colonnes: ce sont vos etapes
+3. Creez un deal de test et deplacez-le entre les etapes
 
-## Points importants
+---
 
-:::tip Pipeline efficace
-Un bon pipeline reflete votre realite terrain. Impliquez vos commerciaux dans sa conception.
-:::
+## Problemes courants
 
-:::warning Erreurs a eviter
-- Etapes sans criteres clairs ("En cours")
-- Trop d'etapes "parking" (> 2)
-- Probabilites non calibrees
-:::
+| Probleme | Solution |
+|----------|----------|
+| Je ne peux pas modifier le pipeline | Verifiez que vous avez les droits Admin ou Manager |
+| Une etape a disparu | Elle a peut-etre ete supprimee. Recreez-la. |
+| Je ne peux pas supprimer une etape | Deplacez d'abord tous les deals vers une autre etape |
+| Les previsions sont fausses | Verifiez les pourcentages de probabilite de chaque etape |
+| Je ne vois pas mon nouveau pipeline | Rafraichissez la page (F5). Verifiez qu'il est bien cree dans Parametres. |
+| Je ne sais pas quelle probabilite mettre | Regardez votre historique: sur 10 deals a cette etape, combien se concluent? |
 
-## Prochaines etapes
+---
 
-- [Automatiser les transitions](/features/automations)
-- [Analyser les performances du pipeline](/features/reports)
-- [Configurer les previsions de vente](/features/deals#previsions)
+## Prochaine etape
+
+Felicitations! Votre pipeline est personnalise.
+
+Vous avez termine le guide de demarrage! Voici les prochaines actions possibles:
+
+| Pour... | Allez sur... |
+|---------|--------------|
+| Automatiser les etapes | [Automations](/features/automations) |
+| Voir vos statistiques | [Reports](/features/reports) |
+| Explorer toutes les fonctionnalites | [Documentation complete](/intro) |

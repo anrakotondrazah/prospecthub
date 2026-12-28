@@ -2,93 +2,118 @@
 sidebar_position: 1
 ---
 
-# Onboarding
+# Creer votre compte ProspectHub
 
-> Configurez votre compte ProspectHub en 4 etapes simples et commencez a prospecter en moins de 5 minutes.
+## Objectif
+
+A la fin de cette page, vous aurez cree votre compte ProspectHub et configure votre espace de travail.
 
 ## Prerequis
 
-- Une adresse email professionnelle
-- Les informations de base de votre entreprise (nom, secteur)
+- Une adresse email (de preference professionnelle)
+- 10 minutes de votre temps
 
-## Etapes
+## Temps estime
 
-### 1. Creation de votre compte
+10 minutes
 
-![Inscription](/img/screenshots/onboarding-step1-light.png)
+---
 
-Rendez-vous sur [prospecthub-silk.vercel.app](https://prospecthub-silk.vercel.app) et cliquez sur **Commencer gratuitement**.
+## Guide pas-a-pas
 
-Renseignez:
-- Votre **email professionnel** (sera utilise pour les notifications)
-- Un **mot de passe securise** (minimum 8 caracteres, majuscule, chiffre)
-- Votre **nom complet**
+### Etape 1: Acceder a la page d'inscription
 
-:::tip Conseil
-Utilisez votre email professionnel pour faciliter les integrations avec Gmail ou Outlook.
-:::
+1. Ouvrez votre navigateur internet (Chrome, Firefox, Safari...)
+2. Tapez cette adresse dans la barre en haut: **prospecthub-silk.vercel.app**
+3. Appuyez sur la touche **Entree** de votre clavier
+4. La page d'accueil de ProspectHub s'affiche
 
-### 2. Configuration de votre organisation
+![Page d'accueil](/img/screenshots/onboarding-step1-light.png)
 
-![Configuration organisation](/img/screenshots/settings-organization.png)
+### Etape 2: Cliquer sur le bouton d'inscription
 
-Apres la verification de votre email, configurez votre espace de travail:
+1. Regardez en haut a droite de l'ecran
+2. Trouvez le bouton violet **Commencer gratuitement**
+3. Cliquez dessus avec votre souris
+4. Un formulaire apparait
 
-| Champ | Description |
-|-------|-------------|
-| Nom de l'organisation | Le nom de votre entreprise |
-| Secteur d'activite | Choisissez parmi SaaS, Services, E-commerce, etc. |
-| Taille de l'equipe | Nombre de commerciaux prevus |
-| Fuseau horaire | Pour la planification des campagnes |
+### Etape 3: Remplir vos informations personnelles
 
-### 3. Invitation de votre equipe
+Remplissez chaque champ un par un:
 
-![Gestion equipe](/img/screenshots/settings-users.png)
+| Champ | Ce qu'il faut ecrire | Exemple |
+|-------|---------------------|---------|
+| **Email** | Votre adresse email | marie.dupont@entreprise.fr |
+| **Mot de passe** | Un mot de passe secret (minimum 8 caracteres avec 1 majuscule et 1 chiffre) | MonMotDePasse123 |
+| **Confirmer mot de passe** | Le meme mot de passe une deuxieme fois | MonMotDePasse123 |
+| **Nom complet** | Votre prenom et nom | Marie Dupont |
 
-Cette etape est **optionnelle** mais recommandee pour les equipes.
+**Important:** Notez votre mot de passe quelque part en securite, vous en aurez besoin pour vous reconnecter.
 
-**Pour inviter un membre:**
-1. Cliquez sur **Ajouter un membre**
-2. Entrez l'email du collaborateur
-3. Selectionnez son **role** (Admin, Manager, Commercial)
-4. Cliquez sur **Envoyer l'invitation**
+### Etape 4: Accepter les conditions
 
-Les roles disponibles:
-- **Admin** - Acces complet, gestion des parametres
-- **Manager** - Supervision equipe, rapports
-- **Commercial** - Gestion leads et deals
+1. Lisez les conditions d'utilisation (cliquez sur le lien bleu pour les voir)
+2. Cochez la case **J'accepte les conditions d'utilisation**
+3. Cliquez sur le bouton **Creer mon compte**
 
-:::warning Attention
-Les invitations expirent apres 7 jours. Pensez a prevenir vos collegues.
-:::
+### Etape 5: Verifier votre email
 
-### 4. Configuration du pipeline
+1. Ouvrez votre boite email (Gmail, Outlook, etc.)
+2. Cherchez un email de **ProspectHub** (regardez aussi dans les spams)
+3. Ouvrez cet email
+4. Cliquez sur le bouton **Verifier mon email** dans l'email
+5. Une nouvelle page s'ouvre: votre email est confirme
 
-Personnalisez les etapes de votre pipeline de vente:
+### Etape 6: Configurer votre organisation
 
-**Etapes par defaut:**
-1. Nouveau - Lead entrant
-2. Qualification - En cours d'evaluation
-3. Proposition - Devis envoye
-4. Negociation - Discussion prix/conditions
-5. Gagne/Perdu - Conclusion
+Apres la verification, vous arrivez sur un formulaire. Remplissez-le:
 
-Vous pouvez modifier ces etapes dans **Parametres > Donnees > Pipelines**.
+| Champ | Ce qu'il faut ecrire | Exemple |
+|-------|---------------------|---------|
+| **Nom de l'organisation** | Le nom de votre entreprise | Ma Super Entreprise |
+| **Secteur d'activite** | Choisissez dans la liste | Services, SaaS, E-commerce... |
+| **Taille de l'equipe** | Combien de commerciaux utiliseront ProspectHub | 1-5, 6-20, 21-50... |
+| **Fuseau horaire** | Votre fuseau horaire | Europe/Paris |
 
-### 5. Terminer et acceder au tableau de bord
+Cliquez sur **Continuer**.
 
-Cliquez sur **Terminer la configuration** pour acceder a votre espace.
+### Etape 7: Terminer la configuration
 
-![Dashboard](/img/screenshots/app-dashboard.png)
+1. Vous pouvez inviter des collegues maintenant OU cliquer sur **Passer cette etape**
+2. Vous pouvez personnaliser votre pipeline OU cliquer sur **Utiliser le pipeline par defaut**
+3. Cliquez sur **Terminer la configuration**
 
-## Points importants
+**Felicitations!** Vous arrivez sur votre tableau de bord ProspectHub.
 
-:::tip Premier pas recommande
-Importez vos premiers contacts via CSV pour commencer a travailler immediatement. Voir [Importer vos donnees](/getting-started/import-data).
-:::
+![Tableau de bord](/img/screenshots/app-dashboard.png)
 
-## Prochaines etapes
+---
 
-- [Navigation dans l'interface](/getting-started/navigation)
-- [Creer votre premier lead](/getting-started/first-lead)
-- [Importer vos donnees](/getting-started/import-data)
+## Comment savoir si ca a marche?
+
+Vous devez voir:
+
+- Votre nom en bas a gauche de l'ecran
+- Le tableau de bord avec des graphiques (vides pour l'instant, c'est normal)
+- Le menu a gauche avec: Dashboard, Leads, Deals, etc.
+- Le message "Bienvenue sur ProspectHub!"
+
+---
+
+## Problemes courants
+
+| Probleme | Solution |
+|----------|----------|
+| Je ne recois pas l'email de verification | 1. Attendez 5 minutes. 2. Regardez dans vos spams. 3. Verifiez que vous avez bien tape votre email. 4. Cliquez sur "Renvoyer l'email". |
+| Mon mot de passe n'est pas accepte | Votre mot de passe doit avoir: au moins 8 caracteres, au moins 1 majuscule (A, B, C...), au moins 1 chiffre (1, 2, 3...). |
+| Le bouton "Creer mon compte" ne fonctionne pas | Verifiez que tous les champs sont remplis et que la case des conditions est cochee. |
+| La page ne charge pas | Verifiez votre connexion internet. Essayez un autre navigateur. Rafraichissez la page (touche F5). |
+| Je me suis trompe dans mes informations | Pas de panique! Vous pourrez modifier vos informations plus tard dans Parametres > Compte. |
+
+---
+
+## Prochaine etape
+
+Felicitations! Vous avez cree votre compte ProspectHub.
+
+Continuez avec: [Decouvrir l'interface](/getting-started/navigation) pour apprendre a naviguer dans l'application.

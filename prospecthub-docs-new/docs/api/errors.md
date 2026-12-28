@@ -1,10 +1,24 @@
 ---
 sidebar_position: 13
+title: Codes d'erreur
+description: Comprendre et resoudre les erreurs de l'API ProspectHub
 ---
 
 # Codes d'erreur
 
-Reference des codes d'erreur retournes par l'API urcrm.
+## C'est quoi un code d'erreur?
+
+Quand quelque chose ne va pas avec votre requete, l'API vous renvoie un **code d'erreur** qui explique le probleme. C'est comme un medecin qui vous donne un diagnostic - une fois que vous savez ce qui ne va pas, vous pouvez corriger!
+
+## Comment lire une erreur?
+
+Chaque erreur contient:
+- **Code HTTP** (ex: 400, 401, 404): La categorie generale du probleme
+- **Code d'erreur** (ex: VALIDATION_ERROR): Le probleme precis
+- **Message**: Une explication en francais
+- **Details**: Les informations supplementaires pour corriger
+
+---
 
 ## Format des erreurs
 

@@ -1,0 +1,631 @@
+---
+title: Templates emails de prospection
+description: 15 modeles d'emails testes et optimises pour chaque etape du tunnel de prospection B2B. Taux d'ouverture moyen 45%, taux de reponse 12%.
+sidebar_position: 2
+---
+
+# Templates emails de prospection
+
+> Collection de 15 modeles d'emails B2B testes sur plus de 50 000 envois. Chaque template est optimise pour maximiser les taux d'ouverture et de reponse. Personnalisez-les avec les variables ProspectHub pour un impact maximal.
+
+## Table des matieres
+
+- [Email froid initial](#email-froid-initial)
+- [Sequences de relance](#sequences-de-relance)
+- [Introduction via referral](#introduction-via-referral)
+- [Suivi apres demo](#suivi-apres-demo)
+- [Proposition commerciale](#proposition-commerciale)
+- [Negociation](#negociation)
+- [Closing](#closing)
+- [Onboarding client](#onboarding-client)
+- [Reactivation](#reactivation)
+- [Templates par secteur](#templates-par-secteur)
+
+---
+
+## Variables ProspectHub
+
+Utilisez ces variables dans vos templates :
+
+| Variable | Description | Exemple |
+|----------|-------------|---------|
+| prenom | Prenom du contact | Marie |
+| nom | Nom du contact | Dupont |
+| entreprise | Nom de l'entreprise | Acme Corp |
+| poste | Poste occupe | Directrice Marketing |
+| secteur | Secteur d'activite | SaaS |
+| taille | Taille entreprise | 50-100 employes |
+| ville | Ville | Paris |
+| mon_prenom | Votre prenom | Thomas |
+| ma_signature | Votre signature | Thomas Martin, Account Executive |
+
+---
+
+## Email froid initial
+
+### Template 1 : L'accroche probleme
+
+**Objet :** {{prenom}}, une question sur {{entreprise}}
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+Je me permets de vous contacter car j'ai remarque que {{entreprise}} 
+recrute activement des commerciaux.
+
+Question directe : comment gerez-vous actuellement la qualification 
+de vos leads entrants ?
+
+La plupart des entreprises en croissance comme la votre perdent 
+jusqu'a 60% de leur temps sur des prospects non qualifies.
+
+Seriez-vous ouvert a un echange de 15 minutes cette semaine pour 
+voir si nous pouvons vous aider ?
+
+{{ma_signature}}
+
+PS : Si ce n'est pas votre sujet, pourriez-vous me rediriger 
+vers la bonne personne ?
+```
+
+**Statistiques :**
+- Taux d'ouverture : 52%
+- Taux de reponse : 14%
+
+---
+
+### Template 2 : La preuve sociale
+
+**Objet :** Comment {{entreprise_similaire}} a augmente ses conversions de 40%
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+{{entreprise_similaire}} (meme secteur que {{entreprise}}) utilisait 
+des fichiers Excel pour gerer ses prospects.
+
+Resultat : 40% de leads perdus et un cycle de vente de 90 jours.
+
+Depuis qu'ils utilisent ProspectHub :
+- Cycle de vente reduit a 45 jours
+- Taux de conversion +40%
+- 2h/jour gagnees par commercial
+
+Je serais ravi de vous montrer comment nous pourrions obtenir 
+des resultats similaires pour {{entreprise}}.
+
+15 minutes cette semaine ?
+
+{{ma_signature}}
+```
+
+**Statistiques :**
+- Taux d'ouverture : 48%
+- Taux de reponse : 11%
+
+---
+
+### Template 3 : Le declencheur actualite
+
+**Objet :** Suite a votre {{evenement}}
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+J'ai vu que {{entreprise}} venait de {{evenement}} 
+(levee de fonds / recrutement / nouvelle offre).
+
+Felicitations ! Cette etape s'accompagne souvent d'un 
+besoin d'accelerer la prospection commerciale.
+
+Nous aidons les entreprises en croissance comme la votre 
+a structurer leur prospection B2B sans multiplier les outils.
+
+Accepteriez-vous un appel de 15 minutes pour en discuter ?
+
+{{ma_signature}}
+```
+
+**Statistiques :**
+- Taux d'ouverture : 58%
+- Taux de reponse : 16%
+
+---
+
+## Sequences de relance
+
+### Template 4 : Relance 1 (J+3)
+
+**Objet :** Re: {{objet_precedent}}
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+Je me permets de revenir vers vous suite a mon email de lundi.
+
+Je comprends que vous etes probablement tres sollicite. 
+Voici donc un resume en 30 secondes :
+
+ProspectHub aide les equipes commerciales a :
+1. Qualifier 2x plus vite leurs leads
+2. Automatiser les relances
+3. Visualiser leur pipeline en temps reel
+
+Une demo de 15 minutes vous interesse-t-elle ?
+
+{{ma_signature}}
+```
+
+---
+
+### Template 5 : Relance 2 (J+7)
+
+**Objet :** Derniere tentative - {{prenom}}
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+Je ne veux pas etre insistant, donc ce sera mon dernier message 
+(promis !).
+
+Si vous n'avez pas le temps maintenant, je comprends parfaitement. 
+Mais si la gestion de votre prospection devient un sujet dans 
+les prochains mois, gardez mon contact.
+
+A tout hasard : y a-t-il quelqu'un d'autre chez {{entreprise}} 
+a qui je devrais plutot m'adresser ?
+
+Bonne continuation,
+
+{{ma_signature}}
+```
+
+**Note :** Ce template "break-up" genere souvent une reponse car il retire la pression.
+
+---
+
+### Template 6 : Relance 3 - Valeur ajoutee (J+14)
+
+**Objet :** {{prenom}}, ca pourrait vous interesser
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+Plutot que de vous relancer sur un RDV, je prefere vous 
+apporter de la valeur.
+
+Voici notre guide "Les 20 questions pour qualifier un lead 
+B2B en 5 minutes" - utilise par plus de 500 equipes commerciales.
+
+[Telecharger le guide]
+
+Si vous souhaitez en discuter, je reste disponible.
+
+{{ma_signature}}
+```
+
+---
+
+## Introduction via referral
+
+### Template 7 : Referral interne
+
+**Objet :** {{nom_referent}} m'a suggere de vous contacter
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+{{nom_referent}} ({{poste_referent}}) m'a chaleureusement 
+recommande de vous contacter.
+
+Nous avons recemment aide son equipe a structurer leur 
+processus de prospection B2B, et il/elle pensait que cela 
+pourrait vous interesser egalement.
+
+Seriez-vous disponible pour un appel de 15 minutes cette semaine ?
+
+{{ma_signature}}
+```
+
+**Statistiques :**
+- Taux d'ouverture : 72%
+- Taux de reponse : 28%
+
+---
+
+### Template 8 : Referral LinkedIn
+
+**Objet :** Suite a notre connexion LinkedIn
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+Merci d'avoir accepte ma demande de connexion sur LinkedIn !
+
+J'ai vu que vous etiez {{poste}} chez {{entreprise}} - 
+exactement le type de profil avec qui nous travaillons 
+habituellement.
+
+Nous aidons les {{poste}} a optimiser leur prospection B2B 
+sans y passer leurs nuits.
+
+Seriez-vous ouvert a un echange rapide ?
+
+{{ma_signature}}
+```
+
+---
+
+## Suivi apres demo
+
+### Template 9 : Remerciement post-demo
+
+**Objet :** Merci pour votre temps, {{prenom}} !
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+Merci d'avoir pris le temps de decouvrir ProspectHub aujourd'hui.
+
+Comme promis, voici les elements discutes :
+
+**Ce que nous avons vu ensemble :**
+- [Point 1 discute]
+- [Point 2 discute]
+- [Point 3 discute]
+
+**Documentation complementaire :**
+- Guide de demarrage rapide (PDF)
+- Video de la demo (replay)
+- Etude de cas {{secteur}}
+
+**Prochaines etapes :**
+Je vous propose de faire le point [DATE] pour repondre 
+a vos questions et discuter des prochaines etapes.
+
+A tres vite,
+
+{{ma_signature}}
+```
+
+---
+
+### Template 10 : Relance post-demo (J+5)
+
+**Objet :** {{prenom}}, des questions suite a notre demo ?
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+J'espere que vous avez eu le temps de reflechir a notre 
+echange de la semaine derniere.
+
+Avez-vous pu partager les informations avec votre equipe ?
+
+Je reste disponible pour :
+- Repondre a vos questions
+- Organiser une demo pour d'autres membres de l'equipe
+- Vous envoyer une proposition personnalisee
+
+Quel serait le meilleur moment pour en discuter ?
+
+{{ma_signature}}
+```
+
+---
+
+## Proposition commerciale
+
+### Template 11 : Envoi de proposition
+
+**Objet :** Proposition ProspectHub pour {{entreprise}}
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+Suite a nos echanges, j'ai le plaisir de vous transmettre 
+notre proposition commerciale pour {{entreprise}}.
+
+**Resume de l'offre :**
+- Plan : {{plan_selectionne}}
+- Nombre d'utilisateurs : {{nb_users}}
+- Montant : {{montant_mensuel}} EUR/mois
+- Engagement : {{duree_engagement}}
+
+**Inclus dans l'offre :**
+- Onboarding personnalise (valeur 500 EUR)
+- Formation equipe (2h)
+- Support prioritaire
+
+La proposition complete est en piece jointe.
+
+Seriez-vous disponible {{DATE}} pour en discuter et 
+finaliser les details ?
+
+{{ma_signature}}
+
+PJ : Proposition_ProspectHub_{{entreprise}}.pdf
+```
+
+---
+
+## Negociation
+
+### Template 12 : Reponse a une demande de remise
+
+**Objet :** Re: Demande de tarif preferentiel
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+Merci pour votre retour sur notre proposition.
+
+Je comprends votre souhait d'optimiser votre investissement. 
+Voici ce que je peux vous proposer :
+
+**Option 1 : Engagement annuel**
+Avec un engagement de 12 mois, je peux vous accorder 
+une remise de 15% (soit {{montant_remise}} EUR d'economie).
+
+**Option 2 : Pack equipe**
+En ajoutant {{nb_users_supp}} utilisateurs supplementaires, 
+le tarif par utilisateur passe de {{tarif_unitaire}} a 
+{{tarif_reduit}} EUR/mois.
+
+**Option 3 : Paiement anticipe**
+Avec un paiement annuel en une fois, vous beneficiez 
+de 2 mois offerts.
+
+Quelle option vous conviendrait le mieux ?
+
+{{ma_signature}}
+```
+
+---
+
+## Closing
+
+### Template 13 : Demande de decision
+
+**Objet :** {{prenom}}, ou en sommes-nous ?
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+Nous avons echange a plusieurs reprises ces dernieres semaines, 
+et je voulais faire un point avec vous.
+
+Je comprends que la decision prend du temps, mais j'aimerais 
+savoir ou vous en etes :
+
+A. Vous etes pret a demarrer - super, envoyez-moi un "GO" !
+B. Vous avez des questions - je suis la pour y repondre
+C. Ce n'est plus d'actualite - pas de souci, dites-le moi
+
+Dans tous les cas, votre reponse m'aidera a mieux vous 
+accompagner.
+
+{{ma_signature}}
+```
+
+---
+
+### Template 14 : Urgence legitimee
+
+**Objet :** Derniers jours pour profiter de l'offre
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+Je voulais vous informer que notre offre de lancement 
+({{detail_offre}}) prend fin le {{date_fin}}.
+
+Apres cette date, le tarif standard s'appliquera, 
+soit {{tarif_standard}} EUR/mois au lieu de {{tarif_promo}} EUR/mois.
+
+Je ne veux pas vous mettre la pression, mais je serais 
+desole que vous passiez a cote de cette opportunite.
+
+Pouvons-nous finaliser d'ici {{date_fin}} ?
+
+{{ma_signature}}
+```
+
+---
+
+## Onboarding client
+
+### Template 15 : Bienvenue nouveau client
+
+**Objet :** Bienvenue chez ProspectHub, {{prenom}} !
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+Toute l'equipe ProspectHub est ravie de vous compter 
+parmi nos clients !
+
+**Vos prochaines etapes :**
+
+1. Accedez a votre espace : {{lien_connexion}}
+2. Completez votre profil (5 min)
+3. Importez vos premiers contacts
+4. Reservez votre session d'onboarding : {{lien_calendly}}
+
+**Vos ressources :**
+- Documentation complete : {{lien_docs}}
+- Videos tutoriels : {{lien_videos}}
+- Support : support@prospecthub.fr
+
+Je serai votre contact privilegie pour toute question. 
+N'hesitez pas a me solliciter !
+
+A tres vite pour notre session d'onboarding,
+
+{{ma_signature}}
+```
+
+---
+
+## Reactivation
+
+### Template de reactivation client inactif
+
+**Objet :** {{prenom}}, ca fait longtemps !
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+J'espere que vous allez bien !
+
+Je remarque que vous n'avez pas utilise ProspectHub 
+depuis {{nb_jours}} jours. Tout va bien de votre cote ?
+
+Si vous rencontrez des difficultes, je serais ravi 
+de vous aider :
+- Besoin d'une formation de rappel ?
+- Des questions sur une fonctionnalite ?
+- Un probleme technique ?
+
+Sinon, si vos priorites ont change, faites-le moi savoir. 
+Je prefere savoir plutot que de vous solliciter inutilement.
+
+{{ma_signature}}
+```
+
+---
+
+## Templates par secteur
+
+### SaaS / Tech
+
+**Objet :** {{prenom}}, votre stack commerciale est-elle optimisee ?
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+En tant que {{poste}} dans le secteur SaaS, vous savez que 
+chaque lead compte.
+
+La plupart des startups perdent 40% de leurs leads faute 
+d'un process structure.
+
+ProspectHub s'integre avec votre stack existante 
+(HubSpot, Slack, Zapier) pour :
+- Scorer automatiquement vos leads
+- Automatiser vos sequences
+- Visualiser votre pipeline MRR
+
+20 minutes pour voir si ca match avec vos enjeux ?
+
+{{ma_signature}}
+```
+
+---
+
+### Services B2B / Conseil
+
+**Objet :** {{prenom}}, comment gerez-vous vos opportunites ?
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+Les cabinets de conseil comme {{entreprise}} ont souvent 
+un probleme : des consultants brillants... mais un suivi 
+commercial au fil de l'eau.
+
+ProspectHub aide les ESN et cabinets de conseil a :
+- Centraliser leurs opportunites (fini les fichiers Excel)
+- Suivre les avant-ventes complexes
+- Anticiper le pipe a 6 mois
+
+Je serais ravi d'echanger sur vos enjeux specifiques.
+
+{{ma_signature}}
+```
+
+---
+
+### E-commerce B2B
+
+**Objet :** {{prenom}}, vos revendeurs sont-ils bien suivis ?
+
+**Corps :**
+
+```
+Bonjour {{prenom}},
+
+Dans le e-commerce B2B, la relation avec vos revendeurs 
+est cle pour votre croissance.
+
+Comment suivez-vous actuellement :
+- Les demandes de nouveaux revendeurs ?
+- Le potentiel de chaque compte ?
+- Les relances et renouvellements ?
+
+ProspectHub vous permet de centraliser tout ca et 
+d'automatiser les relances.
+
+Interessant pour {{entreprise}} ?
+
+{{ma_signature}}
+```
+
+---
+
+## Points cles
+
+- **Personnalisez** chaque email avec les variables ProspectHub
+- **Testez** differents objets (A/B testing)
+- **Mesurez** vos taux d'ouverture et de reponse
+- **Iterez** en fonction des resultats
+- **Respectez** les regles RGPD (opt-out facile)
+
+---
+
+## Ressources
+
+- [Guide du debutant CRM](/docs/guides/guide-debutant-crm)
+- [Checklist qualification leads](/docs/guides/checklist-qualification-leads)
+- [Documentation Campagnes](/docs/features/campaigns)
+- [Documentation Automations](/docs/features/automations)
+
+---
+
+*Templates mis a jour regulierement. Derniere revision : Decembre 2026*

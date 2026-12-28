@@ -11,6 +11,7 @@ const sidebars: SidebarsConfig = {
         'getting-started/navigation',
         'getting-started/quick-start',
         'getting-started/first-lead',
+        'getting-started/first-campaign',
         'getting-started/team-setup',
         'getting-started/import-data',
         'getting-started/customize-pipeline',
@@ -38,6 +39,7 @@ const sidebars: SidebarsConfig = {
         'features/base-entreprises',
         'features/lists',
         'features/sequences',
+        'features/templates',
       ],
     },
     {
@@ -61,6 +63,7 @@ const sidebars: SidebarsConfig = {
         'guides/roi-enrichissement',
       ],
     },
+    'faq',
   ],
   apiSidebar: [
     'api/overview',
@@ -105,6 +108,14 @@ const sidebars: SidebarsConfig = {
       items: [
         'help/contacts/importer-csv',
         'help/contacts/creer-lead',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Campagnes',
+      items: [
+        'help/campagnes/creer-campagne',
+        'help/campagnes/variables-personnalisation',
       ],
     },
     {

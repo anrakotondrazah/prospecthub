@@ -1,0 +1,6 @@
+file 'reports-01-overview.png'
+duration 2
+file 'reports-02-dashboard.png'
+duration 2
+file 'reports-03-analytics.png'
+duration 2

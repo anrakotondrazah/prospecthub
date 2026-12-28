@@ -1,0 +1,8 @@
+file 'nav-01-dashboard.png'
+duration 2
+file 'nav-02-leads.png'
+duration 2
+file 'nav-03-deals.png'
+duration 2
+file 'nav-04-settings.png'
+duration 2

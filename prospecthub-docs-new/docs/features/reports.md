@@ -11,4 +11,4 @@ Analysez vos performances.
 ## Rapports disponibles
 
 1. Graphique des ventes
-2. Performances equipe
+2. Tableau de bord analytique

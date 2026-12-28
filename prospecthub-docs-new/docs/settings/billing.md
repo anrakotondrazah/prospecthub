@@ -8,7 +8,10 @@ Gerez votre abonnement.
 
 ![Billing](/img/screenshots/annotated/settings-billing.png)
 
-## Plans
+## Plan actuel
 
-1. Plan actuel
-2. Upgrade
+Consultez les details de votre plan actuel.
+
+## Mise a niveau
+
+La mise a niveau vers un plan superieur sera bientot disponible.

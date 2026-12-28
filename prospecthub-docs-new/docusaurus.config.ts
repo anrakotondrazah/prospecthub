@@ -41,7 +41,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'img/prospecthub-social-card.jpg',
+    image: 'img/docusaurus-social-card.jpg',
     colorMode: {
       defaultMode: 'dark',
       respectPrefersColorScheme: true,
@@ -84,7 +84,7 @@ const config: Config = {
             },
             {
               label: 'Fonctionnalites',
-              to: '/features',
+              to: '/features/dashboard',
             },
           ],
         },

@@ -8,6 +8,10 @@ Gerez vos entreprises clientes.
 
 ![Companies](/img/screenshots/annotated/companies-create.png)
 
-## Creer une entreprise
+## Importer des entreprises
 
-Cliquez sur "Nouvelle entreprise" (1) pour ajouter une societe.
+Utilisez le bouton "Importer CSV" pour ajouter vos entreprises depuis un fichier.
+
+## Creation manuelle
+
+La creation manuelle d'entreprises sera bientot disponible.

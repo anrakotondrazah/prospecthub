@@ -8,6 +8,10 @@ Securisez votre compte.
 
 ![Security](/img/screenshots/annotated/settings-security.png)
 
-## 2FA
+## Mot de passe
 
-Activez l'authentification a deux facteurs (1).
+Modifiez votre mot de passe regulierement.
+
+## Authentification a deux facteurs (2FA)
+
+L'activation de la 2FA sera bientot disponible.

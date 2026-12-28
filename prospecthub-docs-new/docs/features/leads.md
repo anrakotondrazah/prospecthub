@@ -12,6 +12,10 @@ Gerez vos prospects efficacement.
 
 Cliquez sur le bouton "Nouveau lead" (1) pour ajouter un prospect.
 
-## Filtrer les leads
+## Importer des leads
 
-Utilisez les filtres (2) pour segmenter vos prospects.
+Utilisez l'import CSV pour ajouter plusieurs prospects en une fois.
+
+## Filtres
+
+Les filtres avances seront bientot disponibles.

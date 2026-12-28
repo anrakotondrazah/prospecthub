@@ -10,6 +10,11 @@ Connectez vos outils.
 
 ## Connecteurs disponibles
 
-1. Email
-2. Calendar
-3. CRM tiers
+1. Email (SMTP)
+2. CRM tiers (via API)
+
+## Integrations a venir
+
+- Calendrier
+- Zapier
+- HubSpot

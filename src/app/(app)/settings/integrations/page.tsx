@@ -168,7 +168,7 @@ export default function IntegrationsPage() {
     description="Connectéz ProspectHub a vos outils favoris"
     helpLink={{
      label: 'Documentation API',
-     href: 'https://docs.prospecthub.com/integrations',
+     href: 'https://prospecthub-docs-new.vercel.app/integrations',
     }}
    />
 

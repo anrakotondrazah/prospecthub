@@ -473,7 +473,7 @@ export default function EmailIntegrationPage() {
        Revérifier DNS
       </button>
       <a
-       href="https://docs.prospecthub.com/email/dns"
+       href="https://prospecthub-docs-new.vercel.app/settings/email"
        target="_blank"
        rel="noopener noreferrer"
        className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] hover:text-[#0D0F14] dark:hover:text-[#E6EDF3] transition-colors"

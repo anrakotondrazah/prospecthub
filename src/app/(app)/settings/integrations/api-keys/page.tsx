@@ -231,7 +231,7 @@ export default function ApiKeysPage() {
      breadcrumbs={[{ label: 'Integrations', href: '/settings/integrations' }]}
      helpLink={{
       label: 'Documentation API',
-      href: 'https://docs.prospecthub.com/api',
+      href: 'https://prospecthub-docs-new.vercel.app/api',
      }}
     />
     <div className="flex items-center justify-center min-h-[400px]">
@@ -253,7 +253,7 @@ export default function ApiKeysPage() {
     breadcrumbs={[{ label: 'Integrations', href: '/settings/integrations' }]}
     helpLink={{
      label: 'Documentation API',
-     href: 'https://docs.prospecthub.com/api',
+     href: 'https://prospecthub-docs-new.vercel.app/api',
     }}
    />
 
@@ -528,7 +528,7 @@ export default function ApiKeysPage() {
         applications.
        </p>
        <a
-        href="https://docs.prospecthub.com/api"
+        href="https://prospecthub-docs-new.vercel.app/api"
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-[#7C3AED] dark:text-[#58A6FF] hover:underline"

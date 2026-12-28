@@ -22,9 +22,24 @@ export default async function OnboardingLayout({
   .eq('id', user.id)
   .maybeSingle()
 
- // If profile read fails, redirect to login for safety
+ // If profile read fails, show error page instead of redirecting (avoids redirect loop)
  if (profileError) {
-  redirect('/auth/login')
+  return (
+   <div className="flex min-h-screen items-center justify-center bg-background">
+    <div className="text-center space-y-4 p-8">
+     <h1 className="text-2xl font-bold text-destructive">Erreur de chargement</h1>
+     <p className="text-muted-foreground">
+      Impossible de charger votre profil. Veuillez reessayer.
+     </p>
+     <a
+      href="/onboarding"
+      className="inline-block px-4 py-2 bg-primary text-primary-foreground rounded-[10px] hover:bg-primary/90"
+     >
+      Reessayer
+     </a>
+    </div>
+   </div>
+  )
  }
 
  // If already completed, redirect to dashboard

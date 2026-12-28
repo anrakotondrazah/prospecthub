@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Mascot } from '@/components/ui/Mascot'
 import { MarketingNavbar } from '@/components/layout/MarketingNavbar'
 import { MarketingFooter } from '@/components/layout/MarketingFooter'
-import { FileText, Download, ArrowRight } from 'lucide-react'
+import { FileText, ArrowRight } from 'lucide-react'
 
 export const metadata = {
  title: 'Guides & Ressources | urcrm',
@@ -11,36 +11,40 @@ export const metadata = {
 
 const guides = [
  {
-  title: 'Guide du débutant CRM',
-  description: 'Découvrez les fondamentaux du CRM moderne : qualification des leads, suivi des opportunités, analyse des performances et automatisation.',
+  title: 'Guide du debutant CRM',
+  description: 'Decouvrez les fondamentaux du CRM moderne : qualification des leads, suivi des opportunites, analyse des performances et automatisation.',
   format: 'PDF',
   pages: '25 pages',
   icon: FileText,
   color: 'from-[#7C3AED] to-[#6D28D9]',
+  slug: 'guide-debutant-crm',
  },
  {
   title: 'Templates emails de prospection',
-  description: 'Une collection de 15 modèles d\'emails testés et optimisés pour chaque étape du tunnel de prospection B2B.',
+  description: 'Une collection de 15 modeles d\'emails testes et optimises pour chaque etape du tunnel de prospection B2B.',
   format: 'Google Docs',
   pages: 'En ligne',
   icon: FileText,
   color: 'from-[#EC4899] to-[#DB2777]',
+  slug: 'templates-emails-prospection',
  },
  {
   title: 'Checklist qualification leads',
-  description: 'Les 20 questions essentielles pour qualifier vos prospects et ne plus perdre de temps sur des pistes non qualifiées.',
+  description: 'Les 20 questions essentielles pour qualifier vos prospects et ne plus perdre de temps sur des pistes non qualifiees.',
   format: 'PDF',
   pages: '5 pages',
   icon: FileText,
   color: 'from-[#10B981] to-[#059669]',
+  slug: 'checklist-qualification-leads',
  },
  {
   title: 'ROI de l\'enrichissement automatique',
-  description: 'Infographie interactive montrant comment l\'enrichissement de données augmente votre taux de conversion de 40% en moyenne.',
+  description: 'Infographie interactive montrant comment l\'enrichissement de donnees augmente votre taux de conversion de 40% en moyenne.',
   format: 'Infographie',
   pages: 'Interactive',
   icon: FileText,
   color: 'from-[#F59E0B] to-[#D97706]',
+  slug: 'roi-enrichissement',
  },
 ]
 
@@ -101,15 +105,14 @@ export default function GuidesPage() {
           {guide.description}
          </p>
 
-         {/* Download button */}
-         <button
-          type="button"
-          disabled
-          className="w-full flex items-center justify-center gap-2 px-6 py-3 text-base font-semibold text-muted-foreground bg-muted/50 rounded-[10px] border border-border cursor-not-allowed opacity-60"
+         {/* Guide link */}
+         <Link
+          href={`/docs/guides/${guide.slug}`}
+          className="w-full flex items-center justify-center gap-2 px-6 py-3 text-base font-semibold text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
          >
-          <Download className="w-5 h-5" />
-          <span>Bientot disponible</span>
-         </button>
+          <span>Consulter le guide</span>
+          <ArrowRight className="w-5 h-5" />
+         </Link>
         </div>
        )
       })}

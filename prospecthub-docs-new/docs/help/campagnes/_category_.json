@@ -1,0 +1,8 @@
+{
+  "label": "Campagnes email",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Creez des campagnes personnalisees et suivez vos performances."
+  }
+}

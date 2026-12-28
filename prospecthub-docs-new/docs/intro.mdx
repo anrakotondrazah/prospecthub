@@ -1,27 +1,278 @@
 ---
 sidebar_position: 1
 slug: /
+title: Documentation ProspectHub
+description: Documentation complete du CRM ProspectHub - Guides, tutoriels, API et ressources pour maitriser la prospection B2B.
 ---
 
-# Bienvenue sur ProspectHub
+import Link from '@docusaurus/Link';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-ProspectHub est un CRM SaaS moderne concu pour la prospection B2B.
+# Documentation ProspectHub
 
-![Dashboard](/img/screenshots/app-dashboard.png)
+> Le CRM moderne pour la prospection B2B. Qualifiez vos leads, automatisez vos workflows et augmentez vos conversions.
 
-## Fonctionnalites principales
+![Dashboard ProspectHub](/img/screenshots/app-dashboard.png)
 
-- **Gestion des leads** - Importez, qualifiez et convertissez vos prospects
-- **Pipeline de ventes** - Visualisez vos deals en mode Kanban
-- **Campagnes** - Creez des campagnes d'emailing automatisees
-- **Automations** - Automatisez vos workflows de prospection
-- **Rapports** - Analysez vos performances commerciales
+---
 
 ## Demarrage rapide
 
-1. [Onboarding](/getting-started/onboarding) - Configurez votre compte
-2. [Navigation](/getting-started/navigation) - Decouvrez l'interface
+<div className="row">
+  <div className="col col--4">
+    <div className="card shadow--md" style={{height: '100%'}}>
+      <div className="card__header">
+        <h3>Creer votre compte</h3>
+      </div>
+      <div className="card__body">
+        <p>Inscrivez-vous et configurez votre espace de travail en quelques clics.</p>
+      </div>
+      <div className="card__footer">
+        <Link className="button button--primary button--block" to="/getting-started/onboarding">
+          Commencer - 2 min
+        </Link>
+      </div>
+    </div>
+  </div>
+  <div className="col col--4">
+    <div className="card shadow--md" style={{height: '100%'}}>
+      <div className="card__header">
+        <h3>Decouvrir l'interface</h3>
+      </div>
+      <div className="card__body">
+        <p>Familiarisez-vous avec la navigation et les fonctionnalites principales.</p>
+      </div>
+      <div className="card__footer">
+        <Link className="button button--secondary button--block" to="/getting-started/navigation">
+          Explorer - 5 min
+        </Link>
+      </div>
+    </div>
+  </div>
+  <div className="col col--4">
+    <div className="card shadow--md" style={{height: '100%'}}>
+      <div className="card__header">
+        <h3>Importer vos contacts</h3>
+      </div>
+      <div className="card__body">
+        <p>Importez votre base de prospects existante depuis un fichier CSV.</p>
+      </div>
+      <div className="card__footer">
+        <Link className="button button--secondary button--block" to="/features/leads">
+          Importer - 3 min
+        </Link>
+      </div>
+    </div>
+  </div>
+</div>
 
-## Support
+---
 
-Besoin d'aide ? Consultez notre [base de connaissances](https://prospecthub-silk.vercel.app/knowledge-base).
+## Fonctionnalites principales
+
+<Tabs>
+  <TabItem value="leads" label="Leads" default>
+
+### Gestion des leads
+
+Importez, qualifiez et convertissez vos prospects avec un systeme de scoring intelligent.
+
+- Import CSV avec mapping automatique des champs
+- Enrichissement automatique des donnees (email, telephone, LinkedIn)
+- Scoring predictif base sur l'engagement
+- Conversion en deals en un clic
+
+<Link className="button button--outline button--primary" to="/features/leads">
+  Documentation Leads
+</Link>
+
+  </TabItem>
+  <TabItem value="deals" label="Pipeline">
+
+### Pipeline de ventes
+
+Visualisez et gerez vos opportunites commerciales avec un pipeline Kanban personnalisable.
+
+- Vue Kanban drag-and-drop
+- Etapes personnalisables par pipeline
+- Probabilite de closing automatique
+- Previsions de revenus
+
+<Link className="button button--outline button--primary" to="/features/deals">
+  Documentation Pipeline
+</Link>
+
+  </TabItem>
+  <TabItem value="campaigns" label="Campagnes">
+
+### Campagnes email
+
+Creez des campagnes d'emailing personnalisees et suivez leurs performances en temps reel.
+
+- Editeur d'emails drag-and-drop
+- Variables de personnalisation
+- A/B testing integre
+- Statistiques detaillees (ouvertures, clics, reponses)
+
+<Link className="button button--outline button--primary" to="/features/campaigns">
+  Documentation Campagnes
+</Link>
+
+  </TabItem>
+  <TabItem value="automations" label="Automations">
+
+### Automatisations
+
+Automatisez vos workflows de prospection pour gagner du temps et ne rater aucune opportunite.
+
+- Triggers sur evenements (nouveau lead, deal gagne, etc.)
+- Actions automatiques (emails, taches, notifications)
+- Conditions et filtres avances
+- Templates de workflows pre-configures
+
+<Link className="button button--outline button--primary" to="/features/automations">
+  Documentation Automations
+</Link>
+
+  </TabItem>
+</Tabs>
+
+---
+
+## Toutes les fonctionnalites
+
+| Module | Description | Documentation |
+|--------|-------------|---------------|
+| Dashboard | Tableau de bord et KPIs | [Voir](/features/dashboard) |
+| Leads | Gestion des prospects | [Voir](/features/leads) |
+| Deals | Pipeline de ventes | [Voir](/features/deals) |
+| Companies | Entreprises et comptes | [Voir](/features/companies) |
+| Campaigns | Campagnes email | [Voir](/features/campaigns) |
+| Automations | Workflows automatises | [Voir](/features/automations) |
+| Forms | Formulaires de capture | [Voir](/features/forms) |
+| Inbox | Boite de reception | [Voir](/features/inbox) |
+| Reports | Rapports et analytics | [Voir](/features/reports) |
+
+---
+
+## Guides populaires
+
+### Premiers pas
+
+- [Creer et personnaliser vos etapes de pipeline](/features/deals)
+- [Importer mes contacts depuis un fichier CSV](/features/leads)
+- [Configurer les integrations Gmail et Google Calendar](/settings/integrations)
+- [Personnaliser mon pipeline de vente](/features/deals)
+
+### Utilisation avancee
+
+- [Creer ma premiere campagne d'emailing](/features/campaigns)
+- [Utiliser les variables de personnalisation](/features/campaigns)
+- [Configurer une automation de suivi](/features/automations)
+- [Exporter mes donnees au format CSV](/features/leads)
+
+---
+
+## Reference API
+
+Integrez ProspectHub a vos outils et automatisez vos processus avec notre API REST.
+
+- [Vue d'ensemble de l'API](/api/overview)
+- [Authentification](/api/authentication)
+- [Leads API](/api/leads)
+- [Deals API](/api/deals)
+- [Companies API](/api/companies)
+
+```bash
+# Exemple: Lister les leads
+curl -X GET "https://api.prospecthub.io/v1/leads" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json"
+```
+
+<Link className="button button--primary" to="/api/overview">
+  Explorer l'API
+</Link>
+
+---
+
+## Parametres
+
+Configurez ProspectHub selon vos besoins.
+
+| Section | Description |
+|---------|-------------|
+| [Compte](/settings/account) | Profil, notifications, preferences |
+| [Organisation](/settings/organization) | Branding, domaines, tracking |
+| [Integrations](/settings/integrations) | Email, calendrier, CRM, Zapier |
+| [Utilisateurs](/settings/users) | Membres, roles, equipes |
+| [Facturation](/settings/billing) | Plans, paiement, factures |
+| [Securite](/settings/security) | 2FA, SSO, audit logs |
+
+---
+
+## Ressources externes
+
+<div className="row">
+  <div className="col col--3">
+    <a href="https://prospecthub-silk.vercel.app/guides" target="_blank" rel="noopener noreferrer">
+      <strong>Guides PDF</strong>
+      <p style={{fontSize: '0.875rem', color: 'var(--ifm-color-emphasis-600)'}}>Telechargez nos guides gratuits</p>
+    </a>
+  </div>
+  <div className="col col--3">
+    <a href="https://prospecthub-silk.vercel.app/help" target="_blank" rel="noopener noreferrer">
+      <strong>Centre d'aide</strong>
+      <p style={{fontSize: '0.875rem', color: 'var(--ifm-color-emphasis-600)'}}>Reponses a vos questions</p>
+    </a>
+  </div>
+  <div className="col col--3">
+    <a href="https://prospecthub-silk.vercel.app/changelog" target="_blank" rel="noopener noreferrer">
+      <strong>Changelog</strong>
+      <p style={{fontSize: '0.875rem', color: 'var(--ifm-color-emphasis-600)'}}>Nouveautes et mises a jour</p>
+    </a>
+  </div>
+  <div className="col col--3">
+    <a href="https://prospecthub-silk.vercel.app/status" target="_blank" rel="noopener noreferrer">
+      <strong>Statut</strong>
+      <p style={{fontSize: '0.875rem', color: 'var(--ifm-color-emphasis-600)'}}>Disponibilite des services</p>
+    </a>
+  </div>
+</div>
+
+---
+
+## Besoin d'aide ?
+
+Notre equipe support est la pour vous accompagner.
+
+<div className="row">
+  <div className="col col--4">
+    <strong>Email</strong>
+    <p><a href="mailto:support@urcrm.fr">support@urcrm.fr</a></p>
+    <p style={{fontSize: '0.875rem', color: 'var(--ifm-color-emphasis-600)'}}>Reponse sous 24h</p>
+  </div>
+  <div className="col col--4">
+    <strong>Telephone</strong>
+    <p><a href="tel:+33183624000">+33 1 83 62 40 00</a></p>
+    <p style={{fontSize: '0.875rem', color: 'var(--ifm-color-emphasis-600)'}}>Lun-Ven 9h-18h</p>
+  </div>
+  <div className="col col--4">
+    <strong>Support technique</strong>
+    <p><a href="https://prospecthub-silk.vercel.app/support" target="_blank" rel="noopener noreferrer">Ouvrir un ticket</a></p>
+    <p style={{fontSize: '0.875rem', color: 'var(--ifm-color-emphasis-600)'}}>Assistance personnalisee</p>
+  </div>
+</div>
+
+---
+
+<div style={{textAlign: 'center', padding: '2rem 0'}}>
+
+**Pret a commencer ?**
+
+<Link className="button button--primary button--lg" to="/getting-started/onboarding">
+  Configurer mon compte
+</Link>
+
+</div>

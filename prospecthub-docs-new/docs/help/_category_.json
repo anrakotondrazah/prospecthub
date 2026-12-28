@@ -1,0 +1,8 @@
+{
+  "label": "Centre d'aide",
+  "position": 10,
+  "link": {
+    "type": "generated-index",
+    "description": "Trouvez des reponses a vos questions sur ProspectHub."
+  }
+}

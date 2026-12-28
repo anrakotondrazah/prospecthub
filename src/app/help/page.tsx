@@ -8,6 +8,144 @@ export const metadata = {
  description: 'Trouvez de l\'aide et des ressources pour tirer le meilleur parti d\'urcrm. Guides, tutoriels, support et communauté.',
 }
 
+const categories = [
+ {
+  title: 'Premiers pas',
+  description: 'Créez votre compte, configurez votre espace et lancez votre première campagne',
+  articles: 12,
+  href: '/docs/help/premiers-pas',
+  icon: (
+   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <path d="M12 2L2 7l10 5 10-5-10-5z" />
+    <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+   </svg>
+  ),
+ },
+ {
+  title: 'Gestion des contacts',
+  description: 'Importez, organisez et enrichissez votre base de prospects',
+  articles: 18,
+  href: '/docs/help/contacts',
+  icon: (
+   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+   </svg>
+  ),
+ },
+ {
+  title: 'Campagnes email',
+  description: 'Créez des campagnes personnalisées et suivez vos performances',
+  articles: 15,
+  href: '/docs/help/campagnes',
+  icon: (
+   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+    <polyline points="22,6 12,13 2,6" />
+   </svg>
+  ),
+ },
+ {
+  title: 'Automatisation',
+  description: 'Configurez des workflows intelligents pour gagner du temps',
+  articles: 10,
+  href: '/docs/help/automatisation',
+  icon: (
+   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+   </svg>
+  ),
+ },
+ {
+  title: 'Pipeline commercial',
+  description: 'Gérez vos opportunités et suivez vos ventes',
+  articles: 14,
+  href: '/docs/help/pipeline',
+  icon: (
+   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <line x1="12" y1="2" x2="12" y2="22" />
+    <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+   </svg>
+  ),
+ },
+ {
+  title: 'Rapports et analyses',
+  description: 'Créez des tableaux de bord et analysez vos KPIs',
+  articles: 11,
+  href: '/docs/help/rapports',
+  icon: (
+   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <line x1="18" y1="20" x2="18" y2="10" />
+    <line x1="12" y1="20" x2="12" y2="4" />
+    <line x1="6" y1="20" x2="6" y2="14" />
+   </svg>
+  ),
+ },
+ {
+  title: 'Intégrations',
+  description: 'Connectez urcrm à vos outils préférés',
+  articles: 20,
+  href: '/docs/help/integrations',
+  icon: (
+   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <circle cx="12" cy="12" r="3" />
+    <path d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24" />
+   </svg>
+  ),
+ },
+ {
+  title: 'Sécurité et conformité',
+  description: 'RGPD, sécurité des données et bonnes pratiques',
+  articles: 8,
+  href: '/docs/help/securite',
+  icon: (
+   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+   </svg>
+  ),
+ },
+ {
+  title: 'API et développeurs',
+  description: 'Documentation technique pour intégrer urcrm',
+  articles: 16,
+  href: '/docs/api',
+  icon: (
+   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <polyline points="16 18 22 12 16 6" />
+    <polyline points="8 6 2 12 8 18" />
+   </svg>
+  ),
+ },
+]
+
+const popularArticles = [
+ {
+  title: 'Comment importer mes contacts depuis un fichier CSV',
+  href: '/docs/help/contacts/importer-csv',
+ },
+ {
+  title: 'Créer ma première campagne d\'emailing',
+  href: '/docs/help/campagnes/premiere-campagne',
+ },
+ {
+  title: 'Configurer les intégrations Gmail et Google Calendar',
+  href: '/docs/help/integrations/gmail',
+ },
+ {
+  title: 'Personnaliser mon pipeline de vente',
+  href: '/docs/help/pipeline/personnaliser',
+ },
+ {
+  title: 'Utiliser les variables de personnalisation dans mes emails',
+  href: '/docs/help/campagnes/variables',
+ },
+ {
+  title: 'Exporter mes données au format CSV',
+  href: '/docs/help/contacts/exporter',
+ },
+]
+
 export default function HelpPage() {
  return (
   <div className="min-h-screen">
@@ -38,7 +176,7 @@ export default function HelpPage() {
         placeholder="Rechercher dans l'aide..."
         className="w-full px-6 py-4 pl-14 text-base text-[#0D0F14] dark:text-white bg-white dark:bg-[#17191F] border border-[#E2E4E6] dark:border-[#2D3039] rounded-[14px] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all"
        />
-       <svg 
+       <svg
         width="24"
         height="24"
         viewBox="0 0 24 24"
@@ -59,110 +197,11 @@ export default function HelpPage() {
    <section className="pb-16 px-6">
     <div className="max-w-6xl mx-auto">
      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {[
-       {
-        title: 'Premiers pas',
-        description: 'Créez votre compte, configurez votre espace et lancez votre première campagne',
-        articles: 12,
-        icon: (
-         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <path d="M12 2L2 7l10 5 10-5-10-5z" />
-          <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
-         </svg>
-        ),
-       },
-       {
-        title: 'Gestion des contacts',
-        description: 'Importez, organisez et enrichissez votre base de prospects',
-        articles: 18,
-        icon: (
-         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-          <circle cx="9" cy="7" r="4" />
-          <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
-         </svg>
-        ),
-       },
-       {
-        title: 'Campagnes email',
-        description: 'Créez des campagnes personnalisées et suivez vos performances',
-        articles: 15,
-        icon: (
-         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-          <polyline points="22,6 12,13 2,6" />
-         </svg>
-        ),
-       },
-       {
-        title: 'Automatisation',
-        description: 'Configurez des workflows intelligents pour gagner du temps',
-        articles: 10,
-        icon: (
-         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-         </svg>
-        ),
-       },
-       {
-        title: 'Pipeline commercial',
-        description: 'Gérez vos opportunités et suivez vos ventes',
-        articles: 14,
-        icon: (
-         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <line x1="12" y1="2" x2="12" y2="22" />
-          <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
-         </svg>
-        ),
-       },
-       {
-        title: 'Rapports et analyses',
-        description: 'Créez des tableaux de bord et analysez vos KPIs',
-        articles: 11,
-        icon: (
-         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <line x1="18" y1="20" x2="18" y2="10" />
-          <line x1="12" y1="20" x2="12" y2="4" />
-          <line x1="6" y1="20" x2="6" y2="14" />
-         </svg>
-        ),
-       },
-       {
-        title: 'Intégrations',
-        description: 'Connectez urcrm à vos outils préférés',
-        articles: 20,
-        icon: (
-         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <circle cx="12" cy="12" r="3" />
-          <path d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24" />
-         </svg>
-        ),
-       },
-       {
-        title: 'Sécurité et conformité',
-        description: 'RGPD, sécurité des données et bonnes pratiques',
-        articles: 8,
-        icon: (
-         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-         </svg>
-        ),
-       },
-       {
-        title: 'API et développeurs',
-        description: 'Documentation technique pour intégrer urcrm',
-        articles: 16,
-        icon: (
-         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <polyline points="16 18 22 12 16 6" />
-          <polyline points="8 6 2 12 8 18" />
-         </svg>
-        ),
-       },
-      ].map((category, index) => (
-       <div
+      {categories.map((category, index) => (
+       <Link
         key={index}
-        className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-all hover:shadow-lg hover:shadow-sm cursor-pointer"
+        href={category.href}
+        className="group relative overflow-hidden rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm p-8 hover:border-[#7C3AED] dark:hover:border-[#7C3AED] transition-all hover:shadow-lg hover:shadow-sm"
        >
         <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
@@ -181,7 +220,7 @@ export default function HelpPage() {
           <span className="text-xs font-medium text-[#9BA0A6]">
            {category.articles} articles
           </span>
-          <svg 
+          <svg
            width="20"
            height="20"
            viewBox="0 0 24 24"
@@ -195,7 +234,7 @@ export default function HelpPage() {
           </svg>
          </div>
         </div>
-       </div>
+       </Link>
       ))}
      </div>
     </div>
@@ -214,20 +253,14 @@ export default function HelpPage() {
      </div>
 
      <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#2D3039] bg-white/80 dark:bg-[#17191F]/80 backdrop-blur-sm divide-y divide-[#E2E4E6] dark:divide-[#2D3039]">
-      {[
-       'Comment importer mes contacts depuis un fichier CSV',
-       'Créer ma première campagne d\'emailing',
-       'Configurer les intégrations Gmail et Google Calendar',
-       'Personnaliser mon pipeline de vente',
-       'Utiliser les variables de personnalisation dans mes emails',
-       'Exporter mes données au format CSV',
-      ].map((article, index) => (
-       <div
+      {popularArticles.map((article, index) => (
+       <Link
         key={index}
-        className="flex items-center justify-between p-5 hover:bg-[#F5F7F9] dark:hover:bg-[#0D0F14] transition-colors cursor-pointer"
+        href={article.href}
+        className="flex items-center justify-between p-5 hover:bg-[#F5F7F9] dark:hover:bg-[#0D0F14] transition-colors"
        >
         <div className="flex items-center gap-4">
-         <svg 
+         <svg
           width="20"
           height="20"
           viewBox="0 0 24 24"
@@ -243,10 +276,10 @@ export default function HelpPage() {
           <polyline points="10 9 9 9 8 9" />
          </svg>
          <span className="text-sm font-medium text-[#0D0F14] dark:text-white">
-          {article}
+          {article.title}
          </span>
         </div>
-        <svg 
+        <svg
          width="20"
          height="20"
          viewBox="0 0 24 24"
@@ -257,7 +290,7 @@ export default function HelpPage() {
          aria-hidden="true">
          <polyline points="9 18 15 12 9 6" />
         </svg>
-       </div>
+       </Link>
       ))}
      </div>
     </div>

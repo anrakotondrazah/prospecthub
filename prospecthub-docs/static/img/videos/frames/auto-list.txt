@@ -1,0 +1,8 @@
+file 'auto-01-list.png'
+duration 2
+file 'auto-02-sequences.png'
+duration 2
+file 'auto-03-campaigns.png'
+duration 2
+file 'auto-04-templates.png'
+duration 2

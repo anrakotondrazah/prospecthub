@@ -1,0 +1,8 @@
+file 'settings-01-profile.png'
+duration 2
+file 'settings-02-integrations.png'
+duration 2
+file 'settings-03-billing.png'
+duration 2
+file 'settings-04-ai.png'
+duration 2

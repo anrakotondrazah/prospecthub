@@ -35,19 +35,21 @@ export interface ButtonProps
  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
   VariantProps<typeof buttonVariants> {
  isLoading?: boolean
+ loadingText?: string
 }
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
- ({ className, variant, size, isLoading, children, ...props }, ref) => {
+ ({ className, variant, size, isLoading, loadingText, children, ...props }, ref) => {
   return (
    <button
     className={cn(buttonVariants({ variant, size, className }))}
     ref={ref}
     disabled={isLoading || props.disabled}
+    aria-busy={isLoading}
     {...props}
    >
     {isLoading && (
-     <svg 
+     <svg
       className="h-4 w-4 animate-spin"
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
@@ -68,7 +70,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       />
      </svg>
     )}
-    {children}
+    {isLoading && loadingText ? loadingText : children}
    </button>
   )
  }

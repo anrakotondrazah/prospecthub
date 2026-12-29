@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
+import { findExistingLead, updateLeadContact, findExistingCompanies } from '@/lib/leads/deduplication'
 
 interface LeadImportData {
   first_name?: string
@@ -107,6 +108,14 @@ export async function POST(request: Request) {
       )
     }
 
+    const MAX_IMPORT_SIZE = 1000
+    if (leads.length > MAX_IMPORT_SIZE) {
+      return NextResponse.json(
+        { success: false, message: `Maximum ${MAX_IMPORT_SIZE} leads par import` },
+        { status: 400 }
+      )
+    }
+
     // Validate and prepare leads for insertion
     const validLeads: LeadImportData[] = []
     const errors: string[] = []
@@ -142,23 +151,13 @@ export async function POST(request: Request) {
       }
     }
 
-    // Check existing companies and create missing ones
-    const companyNameToId = new Map<string, number>()
+    // Check existing companies and create missing ones (case-insensitive)
+    let companyNameToId = new Map<string, number>()
     if (uniqueCompanies.size > 0) {
       const companyNames = Array.from(uniqueCompanies.values()).map(c => c.name)
 
-      // Get existing companies
-      const { data: existingCompanies } = await supabase
-        .from('companies')
-        .select('id, name')
-        .eq('organization_id', orgId)
-        .in('name', companyNames)
-
-      if (existingCompanies) {
-        for (const company of existingCompanies) {
-          companyNameToId.set(company.name.toLowerCase().trim(), company.id)
-        }
-      }
+      // Get existing companies with case-insensitive matching
+      companyNameToId = await findExistingCompanies(supabase, companyNames, orgId)
 
       // Create missing companies with organization_id
       const missingCompanies = Array.from(uniqueCompanies.entries())
@@ -175,10 +174,14 @@ export async function POST(request: Request) {
         }))
 
       if (missingCompanies.length > 0) {
-        const { data: newCompanies } = await supabase
+        const { data: newCompanies, error: companyError } = await supabase
           .from('companies')
           .insert(missingCompanies)
           .select('id, name')
+
+        if (companyError) {
+          errors.push(`Erreur creation entreprises: ${companyError.message}`)
+        }
 
         if (newCompanies) {
           for (const company of newCompanies) {
@@ -188,77 +191,93 @@ export async function POST(request: Request) {
       }
     }
 
-    // Insert leads in batches of 50
-    const BATCH_SIZE = 50
-    let successCount = 0
+    // Process leads with deduplication
+    let createdCount = 0
+    let updatedCount = 0
     const insertErrors: string[] = []
+    const updateLogs: string[] = []
 
-    for (let i = 0; i < validLeads.length; i += BATCH_SIZE) {
-      const batch = validLeads.slice(i, i + BATCH_SIZE)
-      const insertData = batch.map(lead => ({
-        organization_id: orgId,
-        owner_id: user.id,
-        first_name: lead.first_name || null,
-        last_name: lead.last_name || null,
-        email: lead.email ? lead.email.trim().toLowerCase() : null,
-        phone: lead.phone || null,
-        company_name: lead.company_name || null,
-        company_siret: lead.company_siret || null,
-        address_city: lead.address_city || null,
-        address_postal_code: lead.address_postal_code || null,
-        source: lead.source || 'import_csv',
-        status: 'new',
-        score: 0,
-        is_hot: false,
-      }))
+    for (let i = 0; i < validLeads.length; i++) {
+      const lead = validLeads[i]
+      const lineNum = i + 1
 
-      // Use upsert with ignoreDuplicates to handle existing emails gracefully
-      // This allows the batch to continue even if some emails already exist
-      const { data, error: insertError } = await supabase
-        .from('leads')
-        .upsert(insertData, {
-          onConflict: 'organization_id,email',
-          ignoreDuplicates: true,
-        })
-        .select('id')
+      try {
+        // Check if lead already exists (by name + company, case-insensitive)
+        const existingLead = await findExistingLead(
+          supabase,
+          lead.first_name,
+          lead.last_name,
+          lead.company_name,
+          orgId
+        )
 
-      if (insertError) {
-        // If upsert fails (non-duplicate error), try individual inserts
-        let batchSuccess = 0
-        const retryErrors: string[] = []
-        for (const lead of insertData) {
-          const { data: singleData, error: singleError } = await supabase
+        if (existingLead) {
+          // Lead exists - update phone/email if different
+          const result = await updateLeadContact(
+            supabase,
+            existingLead.id,
+            orgId,
+            lead.phone,
+            lead.email,
+            existingLead.phone,
+            existingLead.email
+          )
+
+          if (result.updated) {
+            updatedCount++
+            updateLogs.push(`Ligne ${lineNum}: Lead ${existingLead.id} mis a jour (${result.changes.join(', ')})`)
+          }
+        } else {
+          // New lead - insert
+          const insertData = {
+            organization_id: orgId,
+            owner_id: user.id,
+            first_name: lead.first_name || null,
+            last_name: lead.last_name || null,
+            email: lead.email ? lead.email.trim().toLowerCase() : null,
+            phone: lead.phone || null,
+            company_name: lead.company_name || null,
+            company_siret: lead.company_siret || null,
+            address_city: lead.address_city || null,
+            address_postal_code: lead.address_postal_code || null,
+            source: lead.source || 'import_csv',
+            status: 'new',
+            score: 0,
+            is_hot: false,
+          }
+
+          const { data, error: insertError } = await supabase
             .from('leads')
-            .upsert(lead, { onConflict: 'organization_id,email', ignoreDuplicates: true })
+            .upsert(insertData, {
+              onConflict: 'organization_id,email',
+              ignoreDuplicates: false,
+            })
             .select('id')
-          if (singleError) {
-            retryErrors.push('Erreur lors de l\'insertion d\'une ligne')
-          } else if (singleData?.length) {
-            batchSuccess++
+
+          if (insertError) {
+            insertErrors.push(`Ligne ${lineNum}: ${insertError.message}`)
+          } else if (data?.length) {
+            createdCount++
           }
         }
-        if (retryErrors.length > 0) {
-          const preview = retryErrors.slice(0, 3).join(', ')
-          const suffix = retryErrors.length > 3 ? `... (+${retryErrors.length - 3})` : ''
-          insertErrors.push(`Batch ${Math.floor(i / BATCH_SIZE) + 1}: ${retryErrors.length} failed - ${preview}${suffix}`)
-        }
-        successCount += batchSuccess
-        continue
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'Erreur inconnue'
+        insertErrors.push(`Ligne ${lineNum}: ${message}`)
       }
-
-      successCount += data?.length || 0
     }
 
     return NextResponse.json({
       success: true,
-      imported: successCount,
+      imported: createdCount,
+      updated: updatedCount,
       errors: errors.length + insertErrors.length,
       details: {
         validation_errors: errors,
         insert_errors: insertErrors,
+        update_logs: updateLogs,
       },
     })
-  } catch (error: unknown) {
+  } catch {
     return NextResponse.json(
       { success: false, message: 'Erreur serveur' },
       { status: 500 }

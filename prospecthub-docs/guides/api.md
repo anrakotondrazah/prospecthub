@@ -4,24 +4,15 @@ Ce guide explique comment utiliser l'API ProspectHub pour integrer votre CRM ave
 
 ## Obtenir une cle API
 
-1. Accedez a **Parametres > Integrations > Cles API**
-2. Cliquez sur **Nouvelle cle API**
-3. Donnez un nom a votre cle (ex: "Integration Zapier")
-4. Selectionnez les permissions:
-   - `read` - Lecture seule
-   - `write` - Lecture et ecriture
-   - `admin` - Acces complet
-5. Cliquez sur **Generer**
-6. **Copiez immediatement la cle** - elle ne sera plus affichee
+> **Note:** La generation de cles API n'est pas encore disponible. Cette fonctionnalite est prevue pour une prochaine version.
+
+Pour le moment, l'API utilise l'authentification par session (cookies Supabase). Les appels API doivent etre effectues depuis une session authentifiee dans le navigateur.
 
 ## Authentification
 
-Toutes les requetes API doivent inclure votre cle dans le header `Authorization`:
+L'API utilise l'authentification par session Supabase. Les requetes doivent etre effectuees depuis une session authentifiee (navigateur avec cookies de session).
 
-```bash
-curl -X GET "https://app.prospecthub.com/api/leads" \
-  -H "Authorization: Bearer sk_live_votre_cle_api"
-```
+> **Important:** L'authentification par cle API Bearer n'est pas encore implementee. Les exemples curl ci-dessous ne fonctionneront pas sans session active.
 
 ## Endpoints principaux
 
@@ -29,29 +20,20 @@ curl -X GET "https://app.prospecthub.com/api/leads" \
 
 | Methode | Endpoint | Description |
 |---------|----------|-------------|
-| GET | `/api/leads` | Liste tous les leads |
-| POST | `/api/leads/import` | Importer des leads (CSV) |
+| POST | `/api/leads/import` | Importer des leads (CSV/JSON) |
 | POST | `/api/leads/unlock` | Debloquer des leads |
 | DELETE | `/api/leads/delete-import` | Supprimer un import |
 
-**Exemple - Importer des leads:**
-```bash
-curl -X POST "https://app.prospecthub.com/api/leads/import" \
-  -H "Authorization: Bearer sk_live_votre_cle" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "leads": [
-      {
-        "first_name": "Jean",
-        "last_name": "Dupont",
-        "email": "jean.dupont@exemple.com",
-        "phone": "0612345678",
-        "company_name": "ACME Corp",
-        "source": "api_import"
-      }
-    ]
-  }'
-```
+**Exemple - Importer des leads (depuis l'interface):**
+
+L'import de leads se fait principalement via l'interface utilisateur:
+1. Accedez a **Leads**
+2. Cliquez sur **Importer**
+3. Selectionnez votre fichier CSV
+4. Mappez les colonnes
+5. Lancez l'import
+
+L'import detecte automatiquement les doublons (nom + prenom + entreprise) et met a jour les coordonnees si necessaire.
 
 ### Deals
 
@@ -60,7 +42,7 @@ curl -X POST "https://app.prospecthub.com/api/leads/import" \
 | GET | `/api/deals` | Liste tous les deals |
 | POST | `/api/deals` | Creer un deal |
 | GET | `/api/deals/[id]` | Detail d'un deal |
-| PATCH | `/api/deals/[id]` | Modifier un deal |
+| PUT | `/api/deals/[id]` | Modifier un deal |
 
 ### Automations
 
@@ -82,9 +64,9 @@ curl -X POST "https://app.prospecthub.com/api/leads/import" \
 
 ## Webhooks
 
-Configurez des webhooks pour etre notifie en temps reel des evenements.
+> **Note:** La configuration des webhooks n'est pas encore disponible. Cette fonctionnalite est prevue pour une prochaine version.
 
-### Evenements disponibles
+### Evenements prevus
 
 | Evenement | Description |
 |-----------|-------------|
@@ -98,15 +80,7 @@ Configurez des webhooks pour etre notifie en temps reel des evenements.
 | `quote.sent` | Devis envoye |
 | `quote.accepted` | Devis accepte |
 
-### Configuration
-
-1. Accedez a **Parametres > Integrations > Cles API**
-2. Section **Webhooks**, cliquez sur **Nouveau webhook**
-3. Entrez l'URL de votre endpoint
-4. Selectionnez les evenements a ecouter
-5. Cliquez sur **Creer**
-
-### Format du payload
+### Format du payload (prevu)
 
 ```json
 {
@@ -123,8 +97,8 @@ Configurez des webhooks pour etre notifie en temps reel des evenements.
 
 ## Rate Limiting
 
-- **100 requetes/minute** pour les cles standard
-- **1000 requetes/minute** pour les cles Premium
+- **100 requetes/minute** pour les comptes standard
+- **1000 requetes/minute** pour les comptes Premium
 
 En cas de depassement, vous recevrez une reponse `429 Too Many Requests`.
 
@@ -143,8 +117,6 @@ En cas de depassement, vous recevrez une reponse `429 Too Many Requests`.
 
 ## Bonnes pratiques
 
-1. **Ne partagez jamais vos cles API** - Gardez-les secretes
-2. **Utilisez des cles separees** pour chaque integration
-3. **Implementez la gestion d'erreurs** dans vos scripts
-4. **Respectez les rate limits** pour eviter les blocages
-5. **Verifiez les signatures** des webhooks entrants
+1. **Utilisez l'interface** pour les operations courantes
+2. **Implementez la gestion d'erreurs** dans vos scripts
+3. **Respectez les rate limits** pour eviter les blocages

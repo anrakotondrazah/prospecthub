@@ -4,10 +4,6 @@
  * Pour executer ces tests:
  * 1. npm install -D vitest
  * 2. npx vitest tests/middleware.test.ts
- *
- * Ou avec Jest:
- * 1. npm install -D jest @types/jest ts-jest
- * 2. npx jest tests/middleware.test.ts
  */
 
 import { describe, it, expect } from 'vitest'
@@ -264,11 +260,16 @@ describe('Middleware Integration Scenarios', () => {
     expect(match).toBeNull()
   })
 
-  it('should handle protected route redirect with redirectTo', () => {
+  it('should classify protected routes correctly for redirect', () => {
     const pathname = '/settings/account'
     const isProtected = isProtectedRoute(pathname)
 
     expect(isProtected).toBe(true)
-    // Middleware should add ?redirectTo=/settings/account to login URL
+
+    // Note: Full middleware redirect test requires Supabase mock
+    // The middleware should:
+    // 1. Detect protected route without user session
+    // 2. Redirect to /auth/login?redirectTo=/settings/account{search}
+    // 3. Preserve query params in redirectTo (e.g. ?status=new)
   })
 })

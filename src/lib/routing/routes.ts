@@ -121,7 +121,9 @@ export function isDynamicRoute(pathname: string): boolean {
 }
 
 /**
- * Verifie si une route est valide (existe dans la liste ou est une sous-route valide)
+ * Verifie si une route est valide (existe dans la liste ou est une sous-route protegee)
+ * Les sous-routes sont seulement valides pour les routes PROTEGEES (ex: /settings/account)
+ * Les routes publiques doivent correspondre exactement (ex: /features/e-signature)
  */
 export function isValidRoute(pathname: string): boolean {
   const normalized = normalizePathname(pathname)
@@ -131,8 +133,9 @@ export function isValidRoute(pathname: string): boolean {
     return true
   }
 
-  // Sous-route d'une route valide (ex: /settings/account/profile)
-  for (const route of ALL_VALID_ROUTES) {
+  // Sous-route d'une route PROTEGEE seulement (ex: /settings/account/profile)
+  // Les routes publiques doivent correspondre exactement
+  for (const route of PROTECTED_ROUTES) {
     if (normalized.startsWith(route + '/')) {
       return true
     }

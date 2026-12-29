@@ -2,24 +2,28 @@
 
 Ce guide explique comment configurer l'envoi d'emails dans ProspectHub.
 
+> **Note importante:** La configuration SMTP est actuellement en mode demonstration. Les parametres sont sauvegardes localement mais ne sont pas appliques au moteur d'envoi reel.
+
 ## Acces aux parametres
 
 1. Accedez a **Parametres > Communications > Envoi d'emails**
 2. Vous verrez la configuration actuelle et le statut DNS
 
-## Configuration du domaine
+## Configuration du domaine (Demo)
 
 ### Domaine d'envoi
 
-Par defaut, les emails sont envoyes depuis `mail.prospecthub.com`. Pour utiliser votre propre domaine:
+La page permet de configurer un domaine personnalise, mais cette configuration est sauvegardee uniquement dans le navigateur (localStorage) a des fins de demonstration.
 
 1. Entrez votre domaine (ex: `votreentreprise.com`)
 2. Configurez l'adresse expediteur (ex: `contact@votreentreprise.com`)
 3. Cliquez sur **Verifier le domaine**
 
-### Records DNS requis
+> **Mode Demo:** Le bouton "Verifier les DNS" affiche un message de succes apres 2 secondes, sans verification reelle de vos enregistrements DNS.
 
-Pour que vos emails arrivent en boite de reception, configurez ces enregistrements DNS:
+### Records DNS (Reference)
+
+Pour une future integration reelle, voici les enregistrements DNS a configurer:
 
 | Type | Nom | Valeur |
 |------|-----|--------|
@@ -27,18 +31,14 @@ Pour que vos emails arrivent en boite de reception, configurez ces enregistremen
 | CNAME (DKIM) | `resend._domainkey.votredomaine.com` | `resend._domainkey.votredomaine.com.cust-pk.resend.dev` |
 | TXT (DMARC) | `_dmarc.votredomaine.com` | `v=DMARC1; p=quarantine; rua=mailto:dmarc@votredomaine.com` |
 
-### Verification du statut
+### Statuts DNS (Demo)
 
-Chaque record affiche un statut:
-- **Verifie** (vert) - Configuration correcte
-- **En attente** (jaune) - Propagation DNS en cours (jusqu'a 48h)
-- **Erreur** (rouge) - Configuration incorrecte
+Les statuts affiches sont des donnees de demonstration fixes:
+- **Verifie** (vert) - Affichage de demonstration
+- **En attente** (jaune) - Affichage de demonstration
+- **Erreur** (rouge) - Affichage de demonstration
 
-## Test de connexion
-
-1. Cliquez sur **Verifier les DNS**
-2. Le systeme verifie tous les enregistrements
-3. Corrigez les erreurs eventuelles
+Ces statuts ne refletent pas la configuration reelle de votre domaine.
 
 ## Templates d'emails
 
@@ -72,6 +72,8 @@ Cordialement,
 2. Creez plusieurs signatures pour differents usages
 3. Definissez une signature par defaut
 
+Les signatures sont sauvegardees par utilisateur dans le navigateur.
+
 ### Variables de signature
 
 | Variable | Description |
@@ -82,9 +84,9 @@ Cordialement,
 | `{{email}}` | Votre email |
 | `{{entreprise}}` | Nom de votre entreprise |
 
-## Quotas d'envoi
+## Quotas d'envoi (Demo)
 
-Selon votre plan:
+Les quotas affiches sont des donnees de demonstration:
 
 | Plan | Limite/jour | Limite/mois |
 |------|-------------|-------------|
@@ -92,18 +94,20 @@ Selon votre plan:
 | Pro | 1 000 | 10 000 |
 | Enterprise | 10 000 | 100 000 |
 
-Le tableau de bord affiche votre consommation en temps reel.
+> **Note:** La consommation affichee provient de donnees fictives et ne reflete pas votre utilisation reelle.
 
-## Score de deliverabilite
+## Score de deliverabilite (Demo)
 
-ProspectHub calcule un score de deliverabilite (0-100%):
+Le score affiche (fixe a 94%) est une valeur de demonstration:
 
-- **90-100%**: Excellent - Vos emails arrivent en boite de reception
-- **70-89%**: Bon - Quelques ameliorations possibles
-- **50-69%**: Moyen - Verifiez vos DNS et reputation
-- **< 50%**: Faible - Action requise
+- **90-100%**: Excellent
+- **70-89%**: Bon
+- **50-69%**: Moyen
+- **< 50%**: Faible
 
-### Ameliorer votre score
+> **Note:** Ce score ne reflete pas la deliverabilite reelle de vos emails.
+
+### Bonnes pratiques pour la deliverabilite
 
 1. **Configurez tous les DNS** (SPF, DKIM, DMARC)
 2. **Evitez les mots spam** dans vos sujets
@@ -111,23 +115,6 @@ ProspectHub calcule un score de deliverabilite (0-100%):
 4. **Envoyez regulierement** (pas de pics soudains)
 5. **Incluez un lien de desinscription**
 
-## Troubleshooting
+## Prochaines etapes
 
-### Les emails n'arrivent pas
-
-1. Verifiez le statut DNS (tous en vert?)
-2. Verifiez les quotas (limite atteinte?)
-3. Verifiez le spam du destinataire
-4. Testez avec une autre adresse
-
-### Erreur "Domaine non verifie"
-
-1. Attendez 24-48h apres ajout des DNS
-2. Cliquez sur **Verifier les DNS** pour forcer
-3. Verifiez la syntaxe exacte des records
-
-### Score de deliverabilite bas
-
-1. Configurez DMARC (souvent oublie)
-2. Reduisez le volume d'envoi temporairement
-3. Nettoyez votre liste de contacts
+La configuration SMTP complete avec envoi reel sera disponible dans une prochaine version. En attendant, utilisez cette page pour vous familiariser avec l'interface.

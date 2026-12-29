@@ -5,27 +5,15 @@
 Un **lead** dans ProspectHub represente un contact ou une entreprise potentiellement interessee par vos produits ou services. C'est le point de depart de votre pipeline commercial.
 
 Chaque lead appartient a votre organisation et peut etre:
-- Cree manuellement
 - Importe depuis un fichier CSV
 - Achete depuis la Base Entreprises (marketplace)
 - Genere via un formulaire web
 
 ---
 
-## Creation manuelle
-
-Pour creer un lead manuellement:
-
-1. Accedez a la page **Leads** depuis le menu principal
-2. Cliquez sur le bouton **+ Nouveau lead**
-3. Remplissez les informations du contact
-4. Cliquez sur **Enregistrer**
-
-**Champs minimum requis**: Au moins un nom (prenom ou nom de famille) OU un nom d'entreprise.
-
----
-
 ## Import CSV
+
+L'import est le principal moyen d'ajouter des leads dans ProspectHub.
 
 ### Format attendu
 
@@ -53,10 +41,13 @@ L'import effectue les validations suivantes:
 
 ### Processus d'import
 
-1. Cliquez sur le bouton **Importer** (icone upload)
-2. Selectionnez votre fichier CSV
-3. Mappez les colonnes de votre fichier aux champs ProspectHub
-4. Lancez l'import
+1. Accedez a la page **Leads**
+2. Cliquez sur le bouton **Importer** (icone upload)
+3. Selectionnez votre fichier CSV
+4. Mappez les colonnes de votre fichier aux champs ProspectHub
+5. Lancez l'import
+
+**Limite**: Maximum 1000 leads par import.
 
 **Creation automatique des entreprises**: Si un lead contient un `company_name` qui n'existe pas encore dans votre base, l'entreprise sera automatiquement creee.
 
@@ -121,16 +112,18 @@ Un lead passe par differents statuts au fil de votre processus commercial:
 |--------|-------------|
 | `new` | Nouveau lead, pas encore contacte |
 | `contacted` | Premier contact effectue |
+| `unqualified` | Lead non qualifie (pas interesse ou hors cible) |
+| `nurturing` | En cours de nurturing (relances periodiques) |
 | `qualified` | Lead qualifie (interesse et budget) |
-| `proposal` | Proposition envoyee |
-| `negotiation` | En negociation |
-| `won` | Converti en client |
-| `lost` | Perdu (non interesse ou concurrent) |
+| `converted` | Converti en client |
 
 ### Workflow typique
 
 ```
-new -> contacted -> qualified -> proposal -> negotiation -> won/lost
+new -> contacted -> qualified -> converted
+            |
+            v
+      unqualified/nurturing
 ```
 
 ---
@@ -142,7 +135,10 @@ ProspectHub propose une base d'entreprises partagee pour acheter des leads quali
 ### Comment ca fonctionne
 
 1. Accedez a **Base Entreprises** dans le menu
-2. Filtrez par secteur, region, taille d'entreprise
+2. Utilisez les filtres disponibles:
+   - **Recherche textuelle** (nom, activite)
+   - **Ville**
+   - **RGE uniquement** (certification energie)
 3. Consultez les informations de base (nom, ville, secteur)
 4. Cliquez sur **Debloquer** pour acceder aux coordonnees completes
 
@@ -181,72 +177,7 @@ Le fichier contient: prenom, nom, email, telephone, entreprise, SIRET, ville, co
 | `DELETE` | `/api/leads/delete-import` | Supprimer un import |
 | `POST` | `/api/leads/unlock` | Debloquer un lead de la Base Entreprises |
 
-### Import via API
-
-```bash
-POST /api/leads/import
-Content-Type: application/json
-
-{
-  "leads": [
-    {
-      "first_name": "Jean",
-      "last_name": "Dupont",
-      "email": "jean.dupont@exemple.fr",
-      "phone": "0612345678",
-      "company_name": "Exemple SARL"
-    }
-  ]
-}
-```
-
-**Reponse**:
-```json
-{
-  "success": true,
-  "imported": 1,
-  "errors": 0,
-  "details": {
-    "validation_errors": [],
-    "insert_errors": []
-  }
-}
-```
-
-### Supprimer un import
-
-```bash
-DELETE /api/leads/delete-import?source=import_csv&date=2026-01-15
-```
-
-Parametres:
-- `source`: Source a supprimer (import_csv, api, form)
-- `date`: Date de l'import (YYYY-MM-DD)
-- `search`: Recherche dans nom/entreprise
-- `preview=true`: Mode apercu sans suppression
-
-**Acces requis**: Admin ou Superadmin uniquement.
-
-### Debloquer un lead
-
-```bash
-POST /api/leads/unlock
-Content-Type: application/json
-
-{
-  "shared_company_id": 123
-}
-```
-
-**Reponse**:
-```json
-{
-  "success": true,
-  "lead_id": 456,
-  "credits_spent": 2,
-  "new_balance": 48
-}
-```
+> **Note**: L'API utilise l'authentification par session Supabase. Voir le guide API pour plus de details.
 
 ---
 

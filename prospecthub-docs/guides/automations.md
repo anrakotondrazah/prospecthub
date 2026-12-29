@@ -21,15 +21,17 @@ Une automation se compose de 3 elements:
 
 ## Declencheurs disponibles
 
-| Declencheur | Description | Cas d'usage |
-|-------------|-------------|-------------|
-| `lead_created` | Nouveau lead cree | Email de bienvenue, assignation auto |
-| `lead_updated` | Lead modifie | Notification sur changement de statut |
-| `deal_created` | Nouveau deal cree | Creer taches de suivi |
-| `deal_stage_changed` | Deal change d'etape | Email selon l'etape atteinte |
-| `deal_stale` | Deal inactif X jours | Alerte de relance |
-| `form_submitted` | Formulaire soumis | Creer lead + email confirmation |
-| `task_completed` | Tache terminee | Passer a l'etape suivante |
+| Declencheur | Description | Statut |
+|-------------|-------------|--------|
+| `lead_created` | Nouveau lead cree | Actif |
+| `lead_updated` | Lead modifie | Defini (non branche) |
+| `deal_created` | Nouveau deal cree | Actif |
+| `deal_stage_changed` | Deal change d'etape | Actif |
+| `deal_stale` | Deal inactif X jours | Defini (non branche) |
+| `form_submitted` | Formulaire soumis | Actif |
+| `task_completed` | Tache terminee | Defini (non branche) |
+
+> **Note:** Les declencheurs marques "Defini (non branche)" existent dans le code mais ne sont pas encore connectes aux parcours de l'application. Une automation configuree avec ces declencheurs ne recevra pas les evenements.
 
 ### Configuration avancee
 
@@ -42,12 +44,11 @@ Certains declencheurs ont des options:
 **deal_stale:**
 - Nombre de jours d'inactivite (ex: 7 jours)
 
-**lead_updated:**
-- Champ specifique modifie (ex: "status")
-
 ## Conditions
 
 Les conditions filtrent quand l'automation s'execute.
+
+> **Limitation actuelle:** Les conditions utilisent des chemins de champs nus (ex: `source`) qui sont evalues a la racine du contexte. Les donnees de lead sont placees sous `context.lead`, ce qui peut causer des incompatibilites. Cette limitation sera corrigee dans une prochaine version.
 
 ### Operateurs disponibles
 
@@ -65,36 +66,26 @@ Les conditions filtrent quand l'automation s'execute.
 ### Groupes de conditions
 
 Combinez plusieurs conditions avec:
-- **ET (AND)** - Toutes les conditions doivent etre vraies
-- **OU (OR)** - Au moins une condition doit etre vraie
+- **ET (AND)** : Toutes les conditions doivent etre vraies
+- **OU (OR)** : Au moins une condition doit etre vraie
 
-Exemple:
-```
-(source = "site_web" ET score >= 80)
-OU
-(source = "referral")
-```
+> **Note:** Le comportement OU peut ne pas fonctionner comme attendu dans la version actuelle.
 
 ## Actions disponibles
 
-| Action | Description | Configuration |
-|--------|-------------|---------------|
-| `send_email` | Envoyer un email | Template, destinataire |
-| `create_task` | Creer une tache | Titre, assignation, deadline |
-| `update_lead` | Modifier le lead | Champs a mettre a jour |
-| `update_deal` | Modifier le deal | Champs a mettre a jour |
-| `add_to_sequence` | Ajouter a une sequence | Sequence cible |
-| `send_notification` | Notification in-app | Message, utilisateur |
-| `send_for_signature` | Envoyer a signer | Document, signataire |
-| `wait` | Attendre X temps | Duree (heures/jours) |
+| Action | Description | Statut |
+|--------|-------------|--------|
+| `send_email` | Envoyer un email | En developpement |
+| `create_task` | Creer une tache | Actif |
+| `update_lead` | Modifier le lead | Actif |
+| `update_deal` | Modifier le deal | Actif |
+| `add_to_sequence` | Ajouter a une sequence | Actif |
+| `send_notification` | Notification in-app | Actif |
+| `wait` | Attendre X temps | Actif |
+
+> **Note:** L'action `send_email` est definie mais l'envoi reel n'est pas encore implemente. L'execution enregistrera un succes sans envoi effectif.
 
 ### Exemples d'actions
-
-**send_email:**
-```
-Template: "Bienvenue chez [Entreprise]"
-Destinataire: {{lead.email}}
-```
 
 **create_task:**
 ```
@@ -106,7 +97,7 @@ Deadline: +2 jours
 **wait:**
 ```
 Attendre: 24 heures
-Puis: Envoyer email de relance
+Puis: Action suivante
 ```
 
 ## Statuts d'automation
@@ -134,41 +125,30 @@ Accedez aux logs detailles:
 
 1. **Testez en brouillon** avant d'activer
 2. **Commencez simple** - Une action, puis ajoutez
-3. **Nommez clairement** - "Lead chaud -> Email + Tache", pas "Auto 1"
+3. **Nommez clairement** - "Lead chaud -> Tache", pas "Auto 1"
 4. **Utilisez des conditions** pour eviter les envois massifs
 5. **Surveillez les logs** regulierement
 6. **Desactivez plutot que supprimer** pour garder l'historique
 
 ## Exemples d'automations
 
-### 1. Bienvenue nouveau lead
+### 1. Tache sur nouveau lead
 
 ```
 Declencheur: lead_created
 Conditions: source = "site_web"
 Actions:
-  1. send_email: Template "Bienvenue"
-  2. create_task: "Qualifier le lead" (deadline +1 jour)
+  1. create_task: "Qualifier le lead" (deadline +1 jour)
 ```
 
-### 2. Relance deal inactif
-
-```
-Declencheur: deal_stale (7 jours)
-Conditions: stage != "Gagne" ET stage != "Perdu"
-Actions:
-  1. send_notification: "Deal inactif: {{deal.name}}"
-  2. create_task: "Relancer {{deal.contact_name}}"
-```
-
-### 3. Pipeline automatique
+### 2. Notification deal inactif
 
 ```
 Declencheur: deal_stage_changed
 Conditions: to_stage = "Proposition"
 Actions:
   1. create_task: "Preparer devis" (deadline +2 jours)
-  2. send_email: "Confirmation de proposition"
+  2. send_notification: "Nouveau deal en proposition"
 ```
 
 ## Troubleshooting
@@ -176,19 +156,12 @@ Actions:
 ### L'automation ne se declenche pas
 
 1. Verifiez le statut (doit etre "Active")
-2. Verifiez les conditions (trop restrictives?)
-3. Consultez les logs pour les erreurs
-4. Testez manuellement le declencheur
+2. Verifiez que le declencheur est "Actif" (voir tableau ci-dessus)
+3. Verifiez les conditions (trop restrictives?)
+4. Consultez les logs pour les erreurs
 
-### Emails non envoyes
+### Actions qui semblent ne rien faire
 
-1. Verifiez la configuration SMTP
-2. Verifiez le template (existe?)
-3. Verifiez les quotas d'envoi
-4. Consultez les logs d'erreur
-
-### Actions en doublon
-
-1. Ajoutez une condition "execute_once"
-2. Verifiez les declencheurs multiples
-3. Utilisez "wait" entre les actions
+1. Verifiez les logs d'execution
+2. Certaines actions (send_email) sont en developpement
+3. Consultez la colonne "Statut" dans le tableau des actions

@@ -105,7 +105,13 @@ CREATE POLICY "Users insert own org shared leads" ON shared_leads_organizations
     )
     -- Verify lead belongs to same organization
     AND lead_id IN (
-      SELECT l.id FROM leads l WHERE l.organization_id = organization_id
+      SELECT l.id FROM leads l WHERE l.organization_id = shared_leads_organizations.organization_id
+    )
+    -- Verify shared_lead_id matches the lead's email hash
+    AND shared_lead_id IN (
+      SELECT sl.id FROM shared_leads sl, leads l
+      WHERE l.id = lead_id
+      AND sl.email_hash = encode(sha256(lower(trim(l.email))::bytea), 'hex')
     )
   );
 

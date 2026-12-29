@@ -52,7 +52,7 @@ export async function GET() {
 
     // Count leads shared with other orgs (organizations_count > 1)
     // Using inner join to filter by shared_leads.organizations_count
-    const { data: sharedCountData, error: sharedError } = await supabase
+    const { count: sharedCount, error: sharedError } = await supabase
       .from('shared_leads_organizations')
       .select('shared_lead:shared_leads!inner(organizations_count)', { count: 'exact', head: true })
       .eq('organization_id', orgId)
@@ -60,7 +60,7 @@ export async function GET() {
 
     // If the gt filter doesn't work with foreign table, fallback to manual count
     let sharedWithOthers = 0
-    if (sharedError) {
+    if (sharedError || sharedCount === null) {
       // Fallback: fetch all and count in memory (paginated)
       let page = 0
       const pageSize = 1000
@@ -83,7 +83,7 @@ export async function GET() {
         }
       }
     } else {
-      sharedWithOthers = (sharedCountData as unknown as number) ?? 0
+      sharedWithOthers = sharedCount
     }
 
     const totalLinkedCount = totalLinked ?? 0

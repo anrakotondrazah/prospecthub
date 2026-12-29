@@ -16,7 +16,7 @@ export function Skeleton({ className, variant = 'line', style }: SkeletonProps) 
   return (
     <div
       className={cn(
-        'bg-muted/60 dark:bg-muted/40 animate-pulse',
+        'bg-foreground/5 dark:bg-foreground/10 animate-pulse',
         variantStyles[variant],
         className
       )}

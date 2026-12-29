@@ -356,14 +356,16 @@ export default function SignaturesPage() {
           <>
            <button
             onClick={() => handleSetDefault(signature.id)}
-            className="h-9 px-3 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] hover:bg-[#F5F6F8] dark:hover:bg-[#0D1117] transition-colors"
-            title="Définir par défaut"
+            disabled={isLoading}
+            className="h-9 px-3 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] hover:bg-[#F5F6F8] dark:hover:bg-[#0D1117] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            title="Definir par defaut"
            >
             <Star className="w-4 h-4" />
            </button>
            <button
             onClick={() => handleDelete(signature.id)}
-            className="h-9 px-3 text-sm font-medium text-red-600 border border-red-200 dark:border-red-800 rounded-[10px] hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+            disabled={isLoading}
+            className="h-9 px-3 text-sm font-medium text-red-600 border border-red-200 dark:border-red-800 rounded-[10px] hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             title="Supprimer"
            >
             <Trash2 className="w-4 h-4" />

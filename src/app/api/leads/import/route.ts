@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { NextResponse } from 'next/server'
 import { after } from 'next/server'
 import { detectAndLinkSharedLeadsBatch } from '@/lib/leads/shared-detection'
@@ -275,10 +276,12 @@ export async function POST(request: Request) {
 
     // Schedule shared leads detection after response is sent
     // Using after() ensures this runs even on serverless (Vercel)
+    // Must use admin client since link_lead_to_shared requires service_role
     if (allInsertedLeads.length > 0) {
       after(async () => {
         try {
-          await detectAndLinkSharedLeadsBatch(supabase, allInsertedLeads, orgId)
+          const adminClient = createAdminClient()
+          await detectAndLinkSharedLeadsBatch(adminClient, allInsertedLeads, orgId)
         } catch (err) {
           console.error('Error detecting shared leads:', err)
         }

@@ -428,10 +428,13 @@ function ActionMenu({ lead, isOpen, onToggle, onClose, onSelectLead }: ActionMen
        const response = await fetch(`/api/leads/${lead.id}`, { method: 'DELETE' })
        if (response.ok) {
         window.location.reload()
+       } else {
+        const data = await response.json().catch(() => ({}))
+        alert(data.message || 'Erreur lors de la suppression du lead')
        }
       } catch (err: unknown) {
        console.error('Failed to delete lead:', err)
-       alert('Erreur lors de la suppression du lead')
+       alert('Erreur reseau lors de la suppression du lead')
       }
       onClose()
      }}

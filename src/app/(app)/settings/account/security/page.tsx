@@ -418,10 +418,12 @@ export default function SecurityPage() {
             const data = await response.json()
             if (data.success) {
              setSessions(prev => prev.filter(s => s.id !== session.id))
+            } else {
+             alert(data.message || 'Deconnexion de session non disponible - fonctionnalite a venir')
             }
            } catch (err: unknown) {
             console.error('Erreur deconnexion session:', err)
-            alert('Erreur lors de la deconnexion')
+            alert('Deconnexion de session non disponible - fonctionnalite a venir')
            }
           }}
          >

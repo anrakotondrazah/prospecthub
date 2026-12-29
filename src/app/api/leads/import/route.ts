@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
+import { after } from 'next/server'
 import { detectAndLinkSharedLeadsBatch } from '@/lib/leads/shared-detection'
 
 interface LeadImportData {
@@ -193,6 +194,7 @@ export async function POST(request: Request) {
     const BATCH_SIZE = 50
     let successCount = 0
     const insertErrors: string[] = []
+    const allInsertedLeads: { id: number; email: string | null; phone: string | null }[] = []
 
     for (let i = 0; i < validLeads.length; i += BATCH_SIZE) {
       const batch = validLeads.slice(i, i + BATCH_SIZE)
@@ -228,15 +230,21 @@ export async function POST(request: Request) {
         // If upsert fails (non-duplicate error), try individual inserts
         let batchSuccess = 0
         const retryErrors: string[] = []
+        const retryInserted: { id: number; email: string | null; phone: string | null }[] = []
         for (const lead of insertData) {
           const { data: singleData, error: singleError } = await supabase
             .from('leads')
             .upsert(lead, { onConflict: 'organization_id,email', ignoreDuplicates: true })
-            .select('id')
+            .select('id, email, phone')
           if (singleError) {
             retryErrors.push('Erreur lors de l\'insertion d\'une ligne')
           } else if (singleData?.length) {
             batchSuccess++
+            retryInserted.push({
+              id: singleData[0].id,
+              email: singleData[0].email || null,
+              phone: singleData[0].phone || null,
+            })
           }
         }
         if (retryErrors.length > 0) {
@@ -245,25 +253,36 @@ export async function POST(request: Request) {
           insertErrors.push(`Batch ${Math.floor(i / BATCH_SIZE) + 1}: ${retryErrors.length} failed - ${preview}${suffix}`)
         }
         successCount += batchSuccess
+        // Detect shared leads for retry-inserted leads too
+        if (retryInserted.length > 0) {
+          allInsertedLeads.push(...retryInserted)
+        }
         continue
       }
 
       successCount += data?.length || 0
 
-      // Detect shared leads for successfully inserted leads
-      // Note: With ignoreDuplicates, returned data may have fewer items than batch
-      // so we use email from the returned data directly instead of index matching
+      // Collect all successfully inserted leads for detection
       if (data && data.length > 0) {
         const leadsForDetection = data.map((inserted) => ({
           id: inserted.id,
           email: inserted.email || null,
           phone: inserted.phone || null,
         }))
-        // Run in background - don't block import response
-        detectAndLinkSharedLeadsBatch(supabase, leadsForDetection, orgId).catch(
-          (err) => console.error('Error detecting shared leads:', err)
-        )
+        allInsertedLeads.push(...leadsForDetection)
       }
+    }
+
+    // Schedule shared leads detection after response is sent
+    // Using after() ensures this runs even on serverless (Vercel)
+    if (allInsertedLeads.length > 0) {
+      after(async () => {
+        try {
+          await detectAndLinkSharedLeadsBatch(supabase, allInsertedLeads, orgId)
+        } catch (err) {
+          console.error('Error detecting shared leads:', err)
+        }
+      })
     }
 
     return NextResponse.json({

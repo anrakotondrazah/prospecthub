@@ -62,7 +62,7 @@ $$ LANGUAGE plpgsql SECURITY DEFINER
 SET search_path = pg_catalog, public;
 
 REVOKE ALL ON FUNCTION find_shared_lead_by_email(TEXT) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION find_shared_lead_by_email(TEXT) TO authenticated;
+-- Only service_role can search globally - prevents inter-org enumeration
 GRANT EXECUTE ON FUNCTION find_shared_lead_by_email(TEXT) TO service_role;
 
 -- Creer un shared_lead
@@ -99,8 +99,13 @@ CREATE POLICY "Users see own org shared leads" ON shared_leads_organizations
 
 CREATE POLICY "Users insert own org shared leads" ON shared_leads_organizations
   FOR INSERT WITH CHECK (
+    -- Verify organization belongs to user
     organization_id IN (
       SELECT organization_id FROM profiles WHERE id = auth.uid()
+    )
+    -- Verify lead belongs to same organization
+    AND lead_id IN (
+      SELECT l.id FROM leads l WHERE l.organization_id = organization_id
     )
   );
 
@@ -136,6 +141,56 @@ CREATE POLICY "Users can read shared_leads linked to their org" ON shared_leads
 
 CREATE POLICY "Service role can manage shared_leads" ON shared_leads
   FOR ALL TO service_role USING (true) WITH CHECK (true);
+
+-- Function to atomically link lead and update counter (service_role only)
+CREATE OR REPLACE FUNCTION link_lead_to_shared(
+  p_lead_id INT,
+  p_organization_id INT,
+  p_email TEXT,
+  p_phone TEXT DEFAULT NULL
+)
+RETURNS TABLE(shared_lead_id INT, organizations_count INT, is_new BOOLEAN) AS $$
+DECLARE
+  v_shared_id INT;
+  v_count INT;
+  v_is_new BOOLEAN := false;
+BEGIN
+  -- Create or get shared_lead
+  INSERT INTO shared_leads (email_hash, phone_hash)
+  VALUES (hash_identifier(p_email), hash_identifier(p_phone))
+  ON CONFLICT (email_hash) DO UPDATE SET
+    last_seen_at = NOW(),
+    updated_at = NOW()
+  RETURNING shared_leads.id INTO v_shared_id;
+
+  -- Try to insert link (may fail if already exists)
+  BEGIN
+    INSERT INTO shared_leads_organizations (shared_lead_id, organization_id, lead_id)
+    VALUES (v_shared_id, p_organization_id, p_lead_id);
+    v_is_new := true;
+
+    -- Update counter atomically
+    UPDATE shared_leads
+    SET organizations_count = (
+      SELECT COUNT(DISTINCT slo.organization_id)
+      FROM shared_leads_organizations slo
+      WHERE slo.shared_lead_id = v_shared_id
+    )
+    WHERE id = v_shared_id
+    RETURNING shared_leads.organizations_count INTO v_count;
+  EXCEPTION WHEN unique_violation THEN
+    -- Link already exists, just get current count
+    SELECT sl.organizations_count INTO v_count
+    FROM shared_leads sl WHERE sl.id = v_shared_id;
+  END;
+
+  RETURN QUERY SELECT v_shared_id, v_count, v_is_new;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER
+SET search_path = pg_catalog, public;
+
+REVOKE ALL ON FUNCTION link_lead_to_shared(INT, INT, TEXT, TEXT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION link_lead_to_shared(INT, INT, TEXT, TEXT) TO service_role;
 
 -- Trigger pour updated_at
 CREATE OR REPLACE FUNCTION update_shared_leads_updated_at()

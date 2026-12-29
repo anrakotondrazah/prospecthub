@@ -57,6 +57,7 @@ const availableVariables = [
 export default function SignaturesPage() {
  // User ID for scoped localStorage key
  const [userId, setUserId] = useState<string | null>(null)
+ const [isLoading, setIsLoading] = useState(true)
 
  // Signatures state - use mockSignatures for SSR, load from localStorage after mount
  const [signatures, setSignatures] = useState<Signature[]>(mockSignatures)
@@ -68,26 +69,46 @@ export default function SignaturesPage() {
    const { data: { user } } = await supabase.auth.getUser()
    if (user?.id) {
     setUserId(user.id)
+   } else {
+    setIsLoading(false)
    }
   }
   loadUser()
  }, [])
 
  // Load signatures from localStorage after userId is available (SSR hydration safe)
+ // Also migrate from old key if present
  useEffect(() => {
   if (!userId) return
 
   try {
    const storageKey = `${STORAGE_KEY_PREFIX}${userId}`
    const saved = localStorage.getItem(storageKey)
+
    if (saved) {
     const data = JSON.parse(saved)
     if (Array.isArray(data) && data.length > 0) {
      setSignatures(data)
     }
+   } else {
+    // Check for legacy data under old unscoped key
+    const oldKey = 'prospecthub_signatures'
+    const legacyData = localStorage.getItem(oldKey)
+    if (legacyData) {
+     const data = JSON.parse(legacyData)
+     if (Array.isArray(data) && data.length > 0) {
+      // Migrate to new scoped key
+      setSignatures(data)
+      localStorage.setItem(storageKey, legacyData)
+      // Keep old key for other users who might need it
+      // localStorage.removeItem(oldKey) - intentionally not removing
+     }
+    }
    }
   } catch (err: unknown) {
    console.error('Erreur chargement signatures:', err)
+  } finally {
+   setIsLoading(false)
   }
  }, [userId])
 
@@ -263,10 +284,11 @@ export default function SignaturesPage() {
     <div className="flex justify-end">
      <button
       onClick={handleCreateNew}
-      className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
+      disabled={isLoading}
+      className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
      >
       <Plus className="w-4 h-4" />
-      Créer signature
+      {isLoading ? 'Chargement...' : 'Créer signature'}
      </button>
     </div>
 
@@ -284,7 +306,8 @@ export default function SignaturesPage() {
       </p>
       <button
        onClick={handleCreateNew}
-       className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
+       disabled={isLoading}
+       className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
        <Plus className="w-4 h-4" />
        Créer signature
@@ -324,7 +347,8 @@ export default function SignaturesPage() {
         <div className="flex items-center gap-2">
          <button
           onClick={() => handleEdit(signature)}
-          className="flex-1 h-9 px-3 text-sm font-medium text-[#7C3AED] dark:text-[#58A6FF] border border-[#7C3AED] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#7C3AED]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
+          disabled={isLoading}
+          className="flex-1 h-9 px-3 text-sm font-medium text-[#7C3AED] dark:text-[#58A6FF] border border-[#7C3AED] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#7C3AED]/5 dark:hover:bg-[#58A6FF]/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
          >
           Modifier
          </button>

@@ -62,20 +62,23 @@ export default function InvoicesPage() {
   setDownloadingId(invoiceId)
   try {
    const response = await fetch(`/api/settings/billing/invoices/${invoiceId}/pdf`)
-   if (response.ok) {
-    const blob = await response.blob()
-    const url = window.URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `${invoice.number}.pdf`
-    document.body.appendChild(a)
-    a.click()
-    document.body.removeChild(a)
-    window.URL.revokeObjectURL(url)
+   if (!response.ok) {
+    const data = await response.json().catch(() => ({}))
+    alert(data.message || 'Telechargement non disponible - fonctionnalite a venir')
+    return
    }
+   const blob = await response.blob()
+   const url = window.URL.createObjectURL(blob)
+   const a = document.createElement('a')
+   a.href = url
+   a.download = `${invoice.number}.pdf`
+   document.body.appendChild(a)
+   a.click()
+   document.body.removeChild(a)
+   window.URL.revokeObjectURL(url)
   } catch (err: unknown) {
    console.error('Erreur telechargement facture:', err)
-   alert('Erreur lors du telechargement de la facture')
+   alert('Telechargement non disponible - fonctionnalite a venir')
   } finally {
    setDownloadingId(null)
   }
@@ -84,12 +87,16 @@ export default function InvoicesPage() {
  const handleResend = async (invoiceId: string) => {
   setResendingId(invoiceId)
   try {
-   await fetch(`/api/settings/billing/invoices/${invoiceId}/resend`, {
+   const response = await fetch(`/api/settings/billing/invoices/${invoiceId}/resend`, {
     method: 'POST',
    })
+   if (!response.ok) {
+    const data = await response.json().catch(() => ({}))
+    alert(data.message || 'Renvoi non disponible - fonctionnalite a venir')
+   }
   } catch (err: unknown) {
    console.error('Erreur renvoi facture:', err)
-   alert('Erreur lors du renvoi de la facture')
+   alert('Renvoi non disponible - fonctionnalite a venir')
   } finally {
    setResendingId(null)
   }

@@ -78,17 +78,25 @@ export async function DELETE(
       )
     }
 
-    // Delete the lead
-    const { error: deleteError } = await supabase
+    // Delete the lead and verify deletion
+    const { data: deletedRows, error: deleteError } = await supabase
       .from('leads')
       .delete()
       .eq('id', leadId)
+      .select('id')
 
     if (deleteError) {
       console.error('Error deleting lead:', deleteError)
       return NextResponse.json(
         { success: false, message: 'Erreur lors de la suppression' },
         { status: 500 }
+      )
+    }
+
+    if (!deletedRows || deletedRows.length === 0) {
+      return NextResponse.json(
+        { success: false, message: 'Aucune ligne supprimee - verifiez vos permissions' },
+        { status: 403 }
       )
     }
 

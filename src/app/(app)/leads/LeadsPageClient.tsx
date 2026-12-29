@@ -72,15 +72,35 @@ export function LeadsPageClient({ initialLeads, organizationId, totalCount, hasC
    }
 
    if (result.imported > 0) {
-    const { data: newLeads } = await supabase
+    // Reload leads with shared_info for badge display
+    const { data: rawLeads } = await supabase
      .from('leads')
-     .select('id, uuid, first_name, last_name, email, phone, status, score, is_hot, source, company_name, created_at, owner_id')
+     .select(`
+       id, uuid, first_name, last_name, email, phone, status, score, is_hot, source, company_name, created_at, owner_id,
+       shared_leads_organizations(
+         shared_lead:shared_leads(
+           organizations_count
+         )
+       )
+     `)
      .eq('organization_id', organizationId)
      .order('created_at', { ascending: false })
      .limit(50)
 
-    if (newLeads) {
-     setLeads(newLeads)
+    if (rawLeads) {
+     const transformedLeads = rawLeads.map(lead => {
+      const slo = lead.shared_leads_organizations as Array<{ shared_lead: Array<{ organizations_count: number }> }> | null
+      const sharedLead = slo?.[0]?.shared_lead?.[0]
+      return {
+       ...lead,
+       shared_leads_organizations: undefined,
+       shared_info: sharedLead ? {
+        isShared: sharedLead.organizations_count > 1,
+        organizationsCount: sharedLead.organizations_count,
+       } : null,
+      }
+     })
+     setLeads(transformedLeads)
     }
    }
 

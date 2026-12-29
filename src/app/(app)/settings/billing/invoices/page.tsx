@@ -51,16 +51,78 @@ export default function InvoicesPage() {
   }
  }
 
- const handleDownload = (invoiceId: string) => {
-  // TODO: Implement PDF download
+ const [downloadingId, setDownloadingId] = useState<string | null>(null)
+ const [resendingId, setResendingId] = useState<string | null>(null)
+ const [isExporting, setIsExporting] = useState(false)
+
+ const handleDownload = async (invoiceId: string) => {
+  const invoice = invoices.find(i => i.id === invoiceId)
+  if (!invoice) return
+
+  setDownloadingId(invoiceId)
+  try {
+   const response = await fetch(`/api/settings/billing/invoices/${invoiceId}/pdf`)
+   if (response.ok) {
+    const blob = await response.blob()
+    const url = window.URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${invoice.number}.pdf`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    window.URL.revokeObjectURL(url)
+   }
+  } catch (err: unknown) {
+   console.error('Erreur telechargement facture:', err)
+   alert('Erreur lors du telechargement de la facture')
+  } finally {
+   setDownloadingId(null)
+  }
  }
 
- const handleResend = (invoiceId: string) => {
-  // TODO: Implement email resend
+ const handleResend = async (invoiceId: string) => {
+  setResendingId(invoiceId)
+  try {
+   await fetch(`/api/settings/billing/invoices/${invoiceId}/resend`, {
+    method: 'POST',
+   })
+  } catch (err: unknown) {
+   console.error('Erreur renvoi facture:', err)
+   alert('Erreur lors du renvoi de la facture')
+  } finally {
+   setResendingId(null)
+  }
  }
 
- const handleExportAll = () => {
-  // TODO: Implement export all
+ const handleExportAll = async () => {
+  setIsExporting(true)
+  try {
+   const csvContent = [
+    ['Date', 'Numero', 'Montant', 'Statut'].join(','),
+    ...filteredInvoices.map(invoice => [
+     invoice.date,
+     invoice.number,
+     invoice.amount.toFixed(2),
+     statusLabels[invoice.status]
+    ].join(','))
+   ].join('\n')
+
+   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+   const url = window.URL.createObjectURL(blob)
+   const a = document.createElement('a')
+   a.href = url
+   a.download = `factures-${yearFilter}.csv`
+   document.body.appendChild(a)
+   a.click()
+   document.body.removeChild(a)
+   window.URL.revokeObjectURL(url)
+  } catch (err: unknown) {
+   console.error('Erreur export CSV:', err)
+   alert('Erreur lors de l\'export CSV')
+  } finally {
+   setIsExporting(false)
+  }
  }
 
  return (
@@ -103,11 +165,11 @@ export default function InvoicesPage() {
        </div>
       </div>
       <button
-       disabled
-       title="Fonctionnalite a venir"
-       className="h-9 px-4 text-sm font-medium text-[#9BA0A6] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] cursor-not-allowed"
+       onClick={handleExportAll}
+       disabled={isExporting || filteredInvoices.length === 0}
+       className="h-9 px-4 text-sm font-medium text-[#7C3AED] border border-[#7C3AED] rounded-[10px] hover:bg-[#7C3AED]/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
-       Exporter tout
+       {isExporting ? 'Export...' : 'Exporter tout'}
       </button>
      </div>
     </div>
@@ -152,18 +214,18 @@ export default function InvoicesPage() {
            <td className="py-3 px-4">
             <div className="flex items-center justify-end gap-2">
              <button
-              disabled
-              title="Fonctionnalite a venir"
-              className="h-7 px-2 text-xs font-medium text-[#9BA0A6] rounded cursor-not-allowed"
+              onClick={() => handleDownload(invoice.id)}
+              disabled={downloadingId === invoice.id}
+              className="h-7 px-2 text-xs font-medium text-[#7C3AED] hover:bg-[#7C3AED]/10 rounded-[10px] transition-colors disabled:opacity-50"
              >
-              PDF
+              {downloadingId === invoice.id ? '...' : 'PDF'}
              </button>
              <button
-              disabled
-              title="Fonctionnalite a venir"
-              className="h-7 px-2 text-xs font-medium text-[#9BA0A6] rounded cursor-not-allowed"
+              onClick={() => handleResend(invoice.id)}
+              disabled={resendingId === invoice.id}
+              className="h-7 px-2 text-xs font-medium text-[#7C3AED] hover:bg-[#7C3AED]/10 rounded-[10px] transition-colors disabled:opacity-50"
              >
-              Renvoyer
+              {resendingId === invoice.id ? '...' : 'Renvoyer'}
              </button>
             </div>
            </td>

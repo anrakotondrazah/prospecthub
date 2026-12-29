@@ -116,12 +116,12 @@ export default function OpenSignIntegrationPage() {
   setIsTesting(true)
   setTestResult(null)
 
-  // TODO: Implementer vraie verification avec OpenSign API
+  // Mode demo - simulation de connexion
   await new Promise((resolve) => setTimeout(resolve, 2000))
 
   setTestResult({
    success: true,
-   message: 'Connexion etablie avec OpenSign',
+   message: 'Connexion simulee (mode demo)',
   })
 
   setIsTesting(false)

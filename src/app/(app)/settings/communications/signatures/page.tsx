@@ -1,12 +1,6 @@
 'use client'
 
-// TODO: Scoper STORAGE_KEY par userId pour isolation multi-comptes
-
 import { useState, useRef, useEffect } from 'react'
-
-const STORAGE_KEY = 'prospecthub_signatures'
-import { SettingsHeader } from '@/components/settings/SettingsHeader'
-import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import {
  PenTool,
  Plus,
@@ -17,6 +11,11 @@ import {
  Upload,
  X,
 } from 'lucide-react'
+import { createClient } from '@/lib/supabase/client'
+import { SettingsHeader } from '@/components/settings/SettingsHeader'
+import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
+
+const STORAGE_KEY_PREFIX = 'prospecthub_signatures_'
 
 interface Signature {
  id: string
@@ -56,13 +55,31 @@ const availableVariables = [
 ]
 
 export default function SignaturesPage() {
+ // User ID for scoped localStorage key
+ const [userId, setUserId] = useState<string | null>(null)
+
  // Signatures state - use mockSignatures for SSR, load from localStorage after mount
  const [signatures, setSignatures] = useState<Signature[]>(mockSignatures)
 
- // Load signatures from localStorage after mount (SSR hydration safe)
+ // Load userId from Supabase auth
  useEffect(() => {
+  const loadUser = async () => {
+   const supabase = createClient()
+   const { data: { user } } = await supabase.auth.getUser()
+   if (user?.id) {
+    setUserId(user.id)
+   }
+  }
+  loadUser()
+ }, [])
+
+ // Load signatures from localStorage after userId is available (SSR hydration safe)
+ useEffect(() => {
+  if (!userId) return
+
   try {
-   const saved = localStorage.getItem(STORAGE_KEY)
+   const storageKey = `${STORAGE_KEY_PREFIX}${userId}`
+   const saved = localStorage.getItem(storageKey)
    if (saved) {
     const data = JSON.parse(saved)
     if (Array.isArray(data) && data.length > 0) {
@@ -70,8 +87,9 @@ export default function SignaturesPage() {
     }
    }
   } catch (err: unknown) {
+   console.error('Erreur chargement signatures:', err)
   }
- }, [])
+ }, [userId])
 
  const [editingSignature, setEditingSignature] = useState<Signature | null>(null)
  const [showEditor, setShowEditor] = useState(false)
@@ -108,6 +126,10 @@ export default function SignaturesPage() {
  }
 
  const handleSave = async () => {
+  if (!userId) {
+   setSaveMessage({ type: 'error', text: 'Utilisateur non authentifie' })
+   return
+  }
   setIsSaving(true)
   setSaveMessage(null)
   try {
@@ -118,7 +140,8 @@ export default function SignaturesPage() {
     updatedSignatures = [...signatures, newSignature]
    }
    setSignatures(updatedSignatures)
-   localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
+   const storageKey = `${STORAGE_KEY_PREFIX}${userId}`
+   localStorage.setItem(storageKey, JSON.stringify(updatedSignatures))
    setSaveMessage({ type: 'success', text: 'Preferences enregistrees (non appliquees au moteur)' })
    setShowEditor(false)
   } catch (err: unknown) {
@@ -130,23 +153,30 @@ export default function SignaturesPage() {
  }
 
  const handleDelete = (id: string) => {
+  if (!userId) return
+  if (!window.confirm('Supprimer cette signature ?')) return
   try {
    const updatedSignatures = signatures.filter((s) => s.id !== id)
    setSignatures(updatedSignatures)
-   localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
+   const storageKey = `${STORAGE_KEY_PREFIX}${userId}`
+   localStorage.setItem(storageKey, JSON.stringify(updatedSignatures))
   } catch (err: unknown) {
+   console.error('Erreur suppression signature:', err)
   }
  }
 
  const handleSetDefault = (id: string) => {
+  if (!userId) return
   try {
    const updatedSignatures = signatures.map((s) => ({
     ...s,
     isDefault: s.id === id,
    }))
    setSignatures(updatedSignatures)
-   localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
+   const storageKey = `${STORAGE_KEY_PREFIX}${userId}`
+   localStorage.setItem(storageKey, JSON.stringify(updatedSignatures))
   } catch (err: unknown) {
+   console.error('Erreur definition signature par defaut:', err)
   }
  }
 
@@ -160,6 +190,16 @@ export default function SignaturesPage() {
  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
   const file = e.target.files?.[0]
   if (file) {
+   // Validate file size (max 2MB)
+   if (file.size > 2 * 1024 * 1024) {
+    alert('Le logo doit faire moins de 2 Mo')
+    return
+   }
+   // Validate file type
+   if (!file.type.startsWith('image/')) {
+    alert('Le fichier doit etre une image')
+    return
+   }
    // Convert to base64 for persistent storage (blob URLs are temporary)
    const reader = new FileReader()
    reader.onloadend = () => {

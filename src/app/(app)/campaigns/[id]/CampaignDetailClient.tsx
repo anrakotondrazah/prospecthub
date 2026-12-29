@@ -445,7 +445,7 @@ export function CampaignDetailClient({
     )}
 
     {successMessage && (
-     <div className="mt-4 p-3 bg-[#E8F5E9] dark:bg-[#147A3A]/10 border border-[#147A3A]/20 rounded-[10px] flex items-center gap-2">
+     <div className="mt-4 p-3 bg-[#E8F5E9] dark:bg-[#147A3A]/10 border border-[#147A3A]/20 rounded-[14px] flex items-center gap-2">
       <CheckCircle2 className="w-4 h-4 text-[#147A3A]" />
       <p className="text-sm text-[#147A3A]">{successMessage}</p>
      </div>

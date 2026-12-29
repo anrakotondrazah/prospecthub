@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
+import { detectAndLinkSharedLeadsBatch } from '@/lib/leads/shared-detection'
 
 interface LeadImportData {
   first_name?: string
@@ -214,13 +215,14 @@ export async function POST(request: Request) {
 
       // Use upsert with ignoreDuplicates to handle existing emails gracefully
       // This allows the batch to continue even if some emails already exist
+      // Select email and phone too for shared leads detection (index may shift with ignoreDuplicates)
       const { data, error: insertError } = await supabase
         .from('leads')
         .upsert(insertData, {
           onConflict: 'organization_id,email',
           ignoreDuplicates: true,
         })
-        .select('id')
+        .select('id, email, phone')
 
       if (insertError) {
         // If upsert fails (non-duplicate error), try individual inserts
@@ -247,6 +249,21 @@ export async function POST(request: Request) {
       }
 
       successCount += data?.length || 0
+
+      // Detect shared leads for successfully inserted leads
+      // Note: With ignoreDuplicates, returned data may have fewer items than batch
+      // so we use email from the returned data directly instead of index matching
+      if (data && data.length > 0) {
+        const leadsForDetection = data.map((inserted) => ({
+          id: inserted.id,
+          email: inserted.email || null,
+          phone: inserted.phone || null,
+        }))
+        // Run in background - don't block import response
+        detectAndLinkSharedLeadsBatch(supabase, leadsForDetection, orgId).catch(
+          (err) => console.error('Error detecting shared leads:', err)
+        )
+      }
     }
 
     return NextResponse.json({

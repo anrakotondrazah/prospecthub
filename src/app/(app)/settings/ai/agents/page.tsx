@@ -1,11 +1,11 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-
-const STORAGE_KEY = 'prospecthub_ai_agents_settings'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton } from '@/components/ui/buttons'
 import { ModernSelect } from '@/components/ui/modern-select'
+
+const STORAGE_KEY = 'prospecthub_ai_agents_settings'
 
 const toneOptions = [
  { value: 'formal', label: 'Formel' },
@@ -48,14 +48,9 @@ export default function AgentsPage() {
     }
    }
   } catch (err: unknown) {
+   console.error('Failed to load AI agents settings:', err)
   }
  }, [])
-
- const [agents] = useState<Agent[]>([
-  { id: '1', name: 'Assistant Support', type: 'support', status: 'active', conversationsThisMonth: 342 },
-  { id: '2', name: 'Agent Commercial', type: 'sales', status: 'active', conversationsThisMonth: 128 },
-  { id: '3', name: 'Qualificateur de leads', type: 'qualification', status: 'inactive', conversationsThisMonth: 0 },
- ])
 
  const typeLabels: Record<string, string> = {
   support: 'Support',
@@ -63,8 +58,21 @@ export default function AgentsPage() {
   qualification: 'Qualification',
  }
 
+ const [agents, setAgents] = useState<Agent[]>([
+  { id: '1', name: 'Assistant Support', type: 'support', status: 'active', conversationsThisMonth: 342 },
+  { id: '2', name: 'Agent Commercial', type: 'sales', status: 'active', conversationsThisMonth: 128 },
+  { id: '3', name: 'Qualificateur de leads', type: 'qualification', status: 'inactive', conversationsThisMonth: 0 },
+ ])
+
  const handleAgentAction = (agentId: string, action: 'configure' | 'toggle') => {
-  // TODO: Implement agent actions
+  if (action === 'toggle') {
+   setAgents(prev => prev.map(agent => {
+    if (agent.id === agentId) {
+     return { ...agent, status: agent.status === 'active' ? 'inactive' : 'active' }
+    }
+    return agent
+   }))
+  }
  }
 
  const handleSave = async () => {
@@ -76,6 +84,7 @@ export default function AgentsPage() {
    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
    setSaveMessage({ type: 'success', text: 'Enregistre (local)' })
   } catch (err: unknown) {
+   console.error('Failed to save AI agents settings:', err)
    setSaveMessage({ type: 'error', text: 'Erreur de sauvegarde' })
   } finally {
    setIsSaving(false)

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useCallback } from 'react'
 import dynamic from 'next/dynamic'
 import { DndContext, DragOverlay, closestCorners, PointerSensor, useSensor, useSensors, DragEndEvent, DragStartEvent } from '@dnd-kit/core'
 import { createClient } from '@/lib/supabase/client'
@@ -36,6 +36,8 @@ export function DealsPageClient({
  const [activeDeal, setActiveDeal] = useState<Deal | null>(null)
  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
 
+ const supabase = useMemo(() => createClient(), [])
+
  const sensors = useSensors(
   useSensor(PointerSensor, {
    activationConstraint: {
@@ -64,13 +66,13 @@ export function DealsPageClient({
   }, 0)
  }, [deals, stages])
 
- const handleDragStart = (event: DragStartEvent) => {
+ const handleDragStart = useCallback((event: DragStartEvent) => {
   const { active } = event
   const deal = deals.find((d) => d.id === active.id)
   setActiveDeal(deal || null)
- }
+ }, [deals])
 
- const handleDragEnd = async (event: DragEndEvent) => {
+ const handleDragEnd = useCallback(async (event: DragEndEvent) => {
   const { active, over } = event
 
   setActiveDeal(null)
@@ -100,7 +102,6 @@ export function DealsPageClient({
 
   // Update in database
   try {
-   const supabase = createClient()
    const { error } = await supabase
     .from('deals')
     .update({ stage_id: newStageId, updated_at: new Date().toISOString() })
@@ -118,7 +119,7 @@ export function DealsPageClient({
     prev.map((d) => (d.id === dealId ? { ...d, stage_id: deal.stage_id } : d))
    )
   }
- }
+ }, [deals, stages, supabase])
 
  const handleDealCreated = (newDeal: Deal) => {
   setDeals((prev) => [newDeal, ...prev])

@@ -1,5 +1,12 @@
 import { SupabaseClient } from '@supabase/supabase-js'
 
+/**
+ * Escape ILIKE wildcards (% and _) for literal matching
+ */
+function escapeILike(value: string): string {
+  return value.replace(/[%_\\]/g, '\\$&')
+}
+
 interface ExistingLead {
   id: number
   first_name: string | null
@@ -36,28 +43,37 @@ export async function findExistingLead(
     .select('id, first_name, last_name, company_name, email, phone')
     .eq('organization_id', organizationId)
 
-  // Match on normalized values (case-insensitive)
+  // Match on normalized values (case-insensitive, with escaped wildcards)
   if (firstName) {
-    query = query.ilike('first_name', firstName.trim())
+    query = query.ilike('first_name', escapeILike(firstName.trim()))
   } else {
     query = query.is('first_name', null)
   }
 
   if (lastName) {
-    query = query.ilike('last_name', lastName.trim())
+    query = query.ilike('last_name', escapeILike(lastName.trim()))
   } else {
     query = query.is('last_name', null)
   }
 
   if (companyName) {
-    query = query.ilike('company_name', companyName.trim())
+    query = query.ilike('company_name', escapeILike(companyName.trim()))
   } else {
     query = query.is('company_name', null)
   }
 
   const { data, error } = await query.limit(1).single()
 
-  if (error || !data) {
+  if (error) {
+    // PGRST116 = no rows found, which is expected
+    if (error.code === 'PGRST116') {
+      return null
+    }
+    // Propagate other errors to caller
+    throw new Error(`Failed to find existing lead: ${error.message}`)
+  }
+
+  if (!data) {
     return null
   }
 
@@ -133,14 +149,14 @@ export async function findExistingCompanies(
     return companyNameToId
   }
 
-  // Use ILIKE for case-insensitive matching
+  // Use ILIKE for case-insensitive matching with escaped wildcards
   // We need to query each name individually for proper case-insensitive match
   for (const name of companyNames) {
     const { data } = await supabase
       .from('companies')
       .select('id, name')
       .eq('organization_id', organizationId)
-      .ilike('name', name.trim())
+      .ilike('name', escapeILike(name.trim()))
       .limit(1)
       .single()
 

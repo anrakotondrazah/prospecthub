@@ -1,7 +1,8 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useRef } from 'react'
 
 /**
  * Hook pour prevenir les double-clics sur les boutons de soumission.
+ * Uses useRef as synchronous lock to prevent race conditions.
  *
  * Usage:
  * ```tsx
@@ -18,20 +19,23 @@ import { useState, useCallback } from 'react'
  */
 export function useSubmitGuard() {
   const [isPending, setIsPending] = useState(false)
+  const lockRef = useRef(false)
 
   const submitGuard = useCallback(
     <T>(action: () => Promise<T>) => {
       return async () => {
-        if (isPending) return
+        if (lockRef.current) return
+        lockRef.current = true
         setIsPending(true)
         try {
           return await action()
         } finally {
+          lockRef.current = false
           setIsPending(false)
         }
       }
     },
-    [isPending]
+    []
   )
 
   return { isPending, submitGuard }
@@ -57,11 +61,13 @@ export function useSubmitGuard() {
 export function useSubmitGuardWithError() {
   const [isPending, setIsPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const lockRef = useRef(false)
 
   const submitGuard = useCallback(
     <T>(action: () => Promise<T>) => {
       return async () => {
-        if (isPending) return
+        if (lockRef.current) return
+        lockRef.current = true
         setIsPending(true)
         setError(null)
         try {
@@ -70,11 +76,12 @@ export function useSubmitGuardWithError() {
           const message = err instanceof Error ? err.message : 'Une erreur est survenue'
           setError(message)
         } finally {
+          lockRef.current = false
           setIsPending(false)
         }
       }
     },
-    [isPending]
+    []
   )
 
   const clearError = useCallback(() => setError(null), [])

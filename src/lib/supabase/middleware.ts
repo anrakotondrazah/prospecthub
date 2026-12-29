@@ -56,7 +56,10 @@ export async function updateSession(request: NextRequest) {
   if (isProtectedPath && !user) {
     const url = request.nextUrl.clone()
     url.pathname = '/auth/login'
-    url.searchParams.set('redirectTo', pathname)
+    // Preserve original path AND query params in redirectTo
+    const originalPath = request.nextUrl.pathname
+    const originalSearch = request.nextUrl.search
+    url.searchParams.set('redirectTo', originalPath + originalSearch)
     return NextResponse.redirect(url)
   }
 

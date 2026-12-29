@@ -130,6 +130,7 @@ export default function SecurityPage() {
  }
 
  const handleLogoutAllSessions = async () => {
+  if (!window.confirm('Deconnecter toutes vos sessions? Vous serez redirige vers la page de connexion.')) return
   setIsLoggingOutAll(true)
   try {
    const response = await fetch('/api/settings/security', {
@@ -144,6 +145,8 @@ export default function SecurityPage() {
     window.location.href = '/auth/login'
    }
   } catch (err: unknown) {
+   console.error('Erreur deconnexion sessions:', err)
+   alert('Erreur lors de la deconnexion des sessions')
   } finally {
    setIsLoggingOutAll(false)
   }
@@ -404,8 +407,24 @@ export default function SecurityPage() {
         ) : (
          <button
           className="h-8 px-3 text-xs font-medium text-[#B42318] hover:bg-[#B42318]/10 rounded-[10px] transition-colors"
-          onClick={() => {
-           // TODO: Implement single session logout
+          onClick={async () => {
+           if (!window.confirm('Deconnecter cette session?')) return
+           try {
+            const response = await fetch('/api/settings/security', {
+             method: 'POST',
+             headers: { 'Content-Type': 'application/json' },
+             body: JSON.stringify({ action: 'logout_session', sessionId: session.id }),
+            })
+            const data = await response.json()
+            if (data.success) {
+             setSessions(prev => prev.filter(s => s.id !== session.id))
+            } else {
+             alert(data.message || 'Deconnexion de session non disponible - fonctionnalite a venir')
+            }
+           } catch (err: unknown) {
+            console.error('Erreur deconnexion session:', err)
+            alert('Deconnexion de session non disponible - fonctionnalite a venir')
+           }
           }}
          >
           Deconnecter

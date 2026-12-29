@@ -153,7 +153,12 @@ export default function SubscriptionPage() {
       </div>
       <div className="flex gap-2">
        <button
-        onClick={() => {}}
+        onClick={() => {
+         const plansSection = document.getElementById('plans-comparison')
+         if (plansSection) {
+          plansSection.scrollIntoView({ behavior: 'smooth' })
+         }
+        }}
         className="h-9 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
        >
         Changer de plan
@@ -201,7 +206,7 @@ export default function SubscriptionPage() {
     </div>
 
     {/* Comparaison plans */}
-    <div className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6">
+    <div id="plans-comparison" className="rounded-[14px] border border-[#E2E4E6] dark:border-[#30363D] bg-white dark:bg-[#161B22] p-6 scroll-mt-4">
      <h2 className="text-lg font-semibold text-[#0D0F14] dark:text-[#E6EDF3] mb-4">
       Comparer les plans
      </h2>
@@ -233,7 +238,7 @@ export default function SubscriptionPage() {
         </div>
         <ul className="space-y-1">
          {plan.features.map((feature, index) => (
-          <li key={index} className="text-xs text-[#4E525A] dark:text-[#8B949E] flex items-center gap-1.5">
+          <li key={`${plan.id}-feature-${index}`} className="text-xs text-[#4E525A] dark:text-[#8B949E] flex items-center gap-1.5">
            <span className="w-1 h-1 rounded-full bg-[#7C3AED]" />
            {feature}
           </li>

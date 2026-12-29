@@ -70,3 +70,34 @@ export function TableRowSkeleton({ columns = 5 }: { columns?: number }) {
     </div>
   )
 }
+
+interface TableSkeletonWithFiltersProps extends TableSkeletonProps {
+  showFilters?: boolean
+  showSearch?: boolean
+}
+
+export function TableSkeletonWithFilters({
+  columns = 5,
+  rows = 10,
+  showFilters = true,
+  showSearch = true,
+}: TableSkeletonWithFiltersProps) {
+  return (
+    <div className="space-y-4" role="status" aria-live="polite">
+      {(showFilters || showSearch) && (
+        <div className="flex items-center justify-between gap-4">
+          {showSearch && (
+            <Skeleton variant="rectangle" className="w-64 h-10" />
+          )}
+          {showFilters && (
+            <div className="flex gap-2">
+              <Skeleton variant="rectangle" className="w-24 h-10" />
+              <Skeleton variant="rectangle" className="w-24 h-10" />
+            </div>
+          )}
+        </div>
+      )}
+      <TableSkeleton columns={columns} rows={rows} />
+    </div>
+  )
+}

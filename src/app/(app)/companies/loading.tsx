@@ -1,12 +1,14 @@
-import { Loader } from '@/components/ui/Loader'
+import { TableSkeletonWithFilters } from '@/components/ui/TableSkeleton'
+import { Skeleton } from '@/components/ui/Skeleton'
 
 export default function CompaniesLoading() {
- return (
-  <div className="flex items-center justify-center min-h-[60vh]" role="status" aria-live="polite">
-   <div className="text-center">
-    <Loader size="lg" />
-    <p className="mt-4 text-sm text-[#4E525A] dark:text-[#8B949E]">Chargement des entreprises...</p>
-   </div>
-  </div>
- )
+  return (
+    <div className="p-6 space-y-6">
+      <div className="flex items-center justify-between">
+        <Skeleton variant="line" className="w-40 h-8" />
+        <Skeleton variant="rectangle" className="w-44 h-10" />
+      </div>
+      <TableSkeletonWithFilters columns={5} rows={10} />
+    </div>
+  )
 }

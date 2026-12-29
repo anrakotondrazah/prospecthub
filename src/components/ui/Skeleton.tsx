@@ -13,7 +13,7 @@ export function Skeleton({
   width,
   height,
 }: SkeletonProps) {
-  const baseClasses = 'animate-pulse bg-muted'
+  const baseClasses = 'animate-pulse bg-foreground/5 dark:bg-foreground/10'
 
   const variantClasses = {
     line: 'h-4 rounded-[10px]',

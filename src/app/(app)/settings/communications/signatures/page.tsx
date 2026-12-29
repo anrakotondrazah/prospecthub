@@ -1,16 +1,6 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { createClient } from '@/lib/supabase/client'
-
-const STORAGE_KEY_PREFIX = 'prospecthub_signatures'
-const LEGACY_STORAGE_KEY = 'prospecthub_signatures'
-
-function getStorageKey(userId: string | null): string {
- return userId ? `${STORAGE_KEY_PREFIX}_${userId}` : LEGACY_STORAGE_KEY
-}
-import { SettingsHeader } from '@/components/settings/SettingsHeader'
-import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import {
  PenTool,
  Plus,
@@ -21,6 +11,11 @@ import {
  Upload,
  X,
 } from 'lucide-react'
+import { createClient } from '@/lib/supabase/client'
+import { SettingsHeader } from '@/components/settings/SettingsHeader'
+import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
+
+const STORAGE_KEY_PREFIX = 'prospecthub_signatures_'
 
 interface Signature {
  id: string
@@ -60,49 +55,60 @@ const availableVariables = [
 ]
 
 export default function SignaturesPage() {
- // User ID for scoped storage
+ // User ID for scoped localStorage key
  const [userId, setUserId] = useState<string | null>(null)
+ const [isLoading, setIsLoading] = useState(true)
 
  // Signatures state - use mockSignatures for SSR, load from localStorage after mount
  const [signatures, setSignatures] = useState<Signature[]>(mockSignatures)
 
- // Get userId from Supabase auth
+ // Load userId from Supabase auth
  useEffect(() => {
-  const supabase = createClient()
-  supabase.auth.getUser().then(({ data: { user } }) => {
-   if (user) {
+  const loadUser = async () => {
+   const supabase = createClient()
+   const { data: { user } } = await supabase.auth.getUser()
+   if (user?.id) {
     setUserId(user.id)
+   } else {
+    setIsLoading(false)
    }
-  })
+  }
+  loadUser()
  }, [])
 
- // Load signatures from localStorage after mount and userId is available
+ // Load signatures from localStorage after userId is available (SSR hydration safe)
+ // Also migrate from old key if present
  useEffect(() => {
   if (!userId) return
 
   try {
-   const storageKey = getStorageKey(userId)
-   let saved = localStorage.getItem(storageKey)
-
-   // Migration: if no user-scoped data exists, check legacy key and migrate
-   if (!saved) {
-    const legacyData = localStorage.getItem(LEGACY_STORAGE_KEY)
-    if (legacyData) {
-     // Migrate legacy data to user-scoped key
-     localStorage.setItem(storageKey, legacyData)
-     // Keep legacy data for other potential users during transition
-     saved = legacyData
-    }
-   }
+   const storageKey = `${STORAGE_KEY_PREFIX}${userId}`
+   const saved = localStorage.getItem(storageKey)
 
    if (saved) {
     const data = JSON.parse(saved)
     if (Array.isArray(data) && data.length > 0) {
      setSignatures(data)
     }
+   } else {
+    // Check for legacy data under old unscoped key
+    const oldKey = 'prospecthub_signatures'
+    const legacyData = localStorage.getItem(oldKey)
+    if (legacyData) {
+     const data = JSON.parse(legacyData)
+     if (Array.isArray(data) && data.length > 0) {
+      // Migrate to new scoped key
+      setSignatures(data)
+      localStorage.setItem(storageKey, legacyData)
+      // Keep old key for other users who might need it
+      // localStorage.removeItem(oldKey) - intentionally not removing
+     }
+    }
    }
   } catch (err: unknown) {
-   // Silent fail for localStorage errors
+   console.error('Erreur chargement signatures:', err)
+  } finally {
+   setIsLoading(false)
   }
  }, [userId])
 
@@ -141,8 +147,10 @@ export default function SignaturesPage() {
  }
 
  const handleSave = async () => {
-  if (!userId) return
-  if (!newSignature.name.trim() || !newSignature.content.trim()) return
+  if (!userId) {
+   setSaveMessage({ type: 'error', text: 'Utilisateur non authentifie' })
+   return
+  }
   setIsSaving(true)
   setSaveMessage(null)
   try {
@@ -153,7 +161,8 @@ export default function SignaturesPage() {
     updatedSignatures = [...signatures, newSignature]
    }
    setSignatures(updatedSignatures)
-   localStorage.setItem(getStorageKey(userId), JSON.stringify(updatedSignatures))
+   const storageKey = `${STORAGE_KEY_PREFIX}${userId}`
+   localStorage.setItem(storageKey, JSON.stringify(updatedSignatures))
    setSaveMessage({ type: 'success', text: 'Preferences enregistrees (non appliquees au moteur)' })
    setShowEditor(false)
   } catch (err: unknown) {
@@ -166,12 +175,14 @@ export default function SignaturesPage() {
 
  const handleDelete = (id: string) => {
   if (!userId) return
+  if (!window.confirm('Supprimer cette signature ?')) return
   try {
    const updatedSignatures = signatures.filter((s) => s.id !== id)
    setSignatures(updatedSignatures)
-   localStorage.setItem(getStorageKey(userId), JSON.stringify(updatedSignatures))
+   const storageKey = `${STORAGE_KEY_PREFIX}${userId}`
+   localStorage.setItem(storageKey, JSON.stringify(updatedSignatures))
   } catch (err: unknown) {
-   // Silent fail for localStorage errors
+   console.error('Erreur suppression signature:', err)
   }
  }
 
@@ -183,9 +194,10 @@ export default function SignaturesPage() {
     isDefault: s.id === id,
    }))
    setSignatures(updatedSignatures)
-   localStorage.setItem(getStorageKey(userId), JSON.stringify(updatedSignatures))
+   const storageKey = `${STORAGE_KEY_PREFIX}${userId}`
+   localStorage.setItem(storageKey, JSON.stringify(updatedSignatures))
   } catch (err: unknown) {
-   // Silent fail for localStorage errors
+   console.error('Erreur definition signature par defaut:', err)
   }
  }
 
@@ -199,6 +211,16 @@ export default function SignaturesPage() {
  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
   const file = e.target.files?.[0]
   if (file) {
+   // Validate file size (max 2MB)
+   if (file.size > 2 * 1024 * 1024) {
+    alert('Le logo doit faire moins de 2 Mo')
+    return
+   }
+   // Validate file type
+   if (!file.type.startsWith('image/')) {
+    alert('Le fichier doit etre une image')
+    return
+   }
    // Convert to base64 for persistent storage (blob URLs are temporary)
    const reader = new FileReader()
    reader.onloadend = () => {
@@ -262,10 +284,11 @@ export default function SignaturesPage() {
     <div className="flex justify-end">
      <button
       onClick={handleCreateNew}
-      className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
+      disabled={isLoading}
+      className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
      >
       <Plus className="w-4 h-4" />
-      Créer signature
+      {isLoading ? 'Chargement...' : 'Créer signature'}
      </button>
     </div>
 
@@ -283,7 +306,8 @@ export default function SignaturesPage() {
       </p>
       <button
        onClick={handleCreateNew}
-       className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors"
+       disabled={isLoading}
+       className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-white bg-[#7C3AED] rounded-[10px] hover:bg-[#6D28D9] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
        <Plus className="w-4 h-4" />
        Créer signature
@@ -323,7 +347,8 @@ export default function SignaturesPage() {
         <div className="flex items-center gap-2">
          <button
           onClick={() => handleEdit(signature)}
-          className="flex-1 h-9 px-3 text-sm font-medium text-[#7C3AED] dark:text-[#58A6FF] border border-[#7C3AED] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#7C3AED]/5 dark:hover:bg-[#58A6FF]/10 transition-colors"
+          disabled={isLoading}
+          className="flex-1 h-9 px-3 text-sm font-medium text-[#7C3AED] dark:text-[#58A6FF] border border-[#7C3AED] dark:border-[#58A6FF] rounded-[10px] hover:bg-[#7C3AED]/5 dark:hover:bg-[#58A6FF]/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
          >
           Modifier
          </button>
@@ -331,14 +356,16 @@ export default function SignaturesPage() {
           <>
            <button
             onClick={() => handleSetDefault(signature.id)}
-            className="h-9 px-3 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] hover:bg-[#F5F6F8] dark:hover:bg-[#0D1117] transition-colors"
-            title="Définir par défaut"
+            disabled={isLoading}
+            className="h-9 px-3 text-sm font-medium text-[#4E525A] dark:text-[#8B949E] border border-[#E2E4E6] dark:border-[#30363D] rounded-[10px] hover:bg-[#F5F6F8] dark:hover:bg-[#0D1117] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            title="Definir par defaut"
            >
             <Star className="w-4 h-4" />
            </button>
            <button
             onClick={() => handleDelete(signature.id)}
-            className="h-9 px-3 text-sm font-medium text-red-600 border border-red-200 dark:border-red-800 rounded-[10px] hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+            disabled={isLoading}
+            className="h-9 px-3 text-sm font-medium text-red-600 border border-red-200 dark:border-red-800 rounded-[10px] hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             title="Supprimer"
            >
             <Trash2 className="w-4 h-4" />

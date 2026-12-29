@@ -77,15 +77,20 @@ export default async function FormDetailPage({ params }: PageProps) {
   notFound()
  }
 
- // TODO: Fetch recent submissions
- const submissions: unknown[] = []
+ // Fetch recent submissions
+ const { data: submissions } = await supabase
+  .from('form_submissions')
+  .select('*')
+  .eq('form_id', form.id)
+  .order('created_at', { ascending: false })
+  .limit(50)
 
  return (
   <FormDetailClient
    form={form}
    organizationId={orgId}
    userId={user.id}
-   initialSubmissions={submissions}
+   initialSubmissions={submissions || []}
   />
  )
 }

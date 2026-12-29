@@ -7,6 +7,11 @@ import { VerificationBadge } from '@/components/ui/VerificationBadge'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { AnimatedCheckbox } from '@/components/ui/buttons'
 
+interface SharedInfo {
+ isShared: boolean
+ organizationsCount: number
+}
+
 interface Lead {
  id: number
  uuid: string
@@ -21,6 +26,7 @@ interface Lead {
  company_name: string | null
  created_at: string
  owner_id: number | null
+ shared_info?: SharedInfo | null
 }
 
 interface LeadsTableProps {
@@ -412,8 +418,24 @@ function ActionMenu({ lead, isOpen, onToggle, onClose, onSelectLead }: ActionMen
     </button>
     <div className="border-t border-[#E2E4E6] dark:border-[#30363D] my-1" />
     <button
-     onClick={() => {
-      // TODO: Implement delete
+     onClick={async () => {
+      const fullName = [lead.first_name, lead.last_name].filter(Boolean).join(' ') || 'ce lead'
+      if (!window.confirm(`Supprimer ${fullName}? Cette action est irreversible.`)) {
+       onClose()
+       return
+      }
+      try {
+       const response = await fetch(`/api/leads/${lead.id}`, { method: 'DELETE' })
+       if (response.ok) {
+        window.location.reload()
+       } else {
+        const data = await response.json().catch(() => ({}))
+        alert(data.message || 'Erreur lors de la suppression du lead')
+       }
+      } catch (err: unknown) {
+       console.error('Failed to delete lead:', err)
+       alert('Erreur reseau lors de la suppression du lead')
+      }
       onClose()
      }}
      className="flex items-center gap-2 w-full px-4 py-2 text-sm text-[#B42318] dark:text-[#F87171] hover:bg-[#FDE8E5] dark:hover:bg-[#B42318]/10 transition-colors"
@@ -634,9 +656,19 @@ export function LeadsTable({ leads }: LeadsTableProps) {
               <span className="font-medium text-foreground block truncate">
                {fullName}
               </span>
-              {lead.is_hot && (
-               <span className="text-xs text-red-600 dark:text-red-400">Chaud</span>
-              )}
+              <div className="flex items-center gap-2">
+               {lead.is_hot && (
+                <span className="text-xs text-red-600 dark:text-red-400">Chaud</span>
+               )}
+               {lead.shared_info?.isShared && lead.shared_info.organizationsCount > 1 && (
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-xs font-medium rounded bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
+                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5" />
+                 </svg>
+                 {lead.shared_info.organizationsCount} orgs
+                </span>
+               )}
+              </div>
              </div>
             </div>
            </td>

@@ -86,12 +86,34 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
  const offset = (page - 1) * limit
 
  // Get leads with valid columns only (no invalid foreign key relations)
- const { data: leads, error: leadsError } = await supabase
+ // Include shared_leads info for displaying shared badge
+ const { data: rawLeads, error: leadsError } = await supabase
   .from('leads')
-  .select('id, uuid, first_name, last_name, email, phone, status, score, is_hot, source, company_name, created_at, owner_id')
+  .select(`
+    id, uuid, first_name, last_name, email, phone, status, score, is_hot, source, company_name, created_at, owner_id,
+    shared_leads_organizations(
+      shared_lead:shared_leads(
+        organizations_count
+      )
+    )
+  `)
   .eq('organization_id', orgId)
   .order('created_at', { ascending: false })
   .range(offset, offset + limit - 1)
+
+ // Transform leads to include shared_info
+ const leads = rawLeads?.map(lead => {
+  const slo = lead.shared_leads_organizations as Array<{ shared_lead: Array<{ organizations_count: number }> }> | null
+  const sharedLead = slo?.[0]?.shared_lead?.[0]
+  return {
+   ...lead,
+   shared_leads_organizations: undefined, // Remove raw data
+   shared_info: sharedLead ? {
+    isShared: sharedLead.organizations_count > 1,
+    organizationsCount: sharedLead.organizations_count,
+   } : null,
+  }
+ })
 
  // Handle leads query error
  if (leadsError) {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useEffect, useMemo } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { LeadsTable } from './LeadsTable'
@@ -55,8 +55,7 @@ export function LeadsPageClient({ initialLeads, organizationId, totalCount, hasC
  const [isImportModalOpen, setIsImportModalOpen] = useState(false)
  const [isExporting, setIsExporting] = useState(false)
 
- // Memoize supabase client to avoid recreating on each render
- const supabase = useMemo(() => createClient(), [])
+ const supabase = createClient()
 
  const handleImport = useCallback(async (importedLeads: Record<string, string>[]) => {
   try {

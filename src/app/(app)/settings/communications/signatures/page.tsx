@@ -1,14 +1,10 @@
 'use client'
 
+// TODO: Scoper STORAGE_KEY par userId pour isolation multi-comptes
+
 import { useState, useRef, useEffect } from 'react'
-import { createClient } from '@/lib/supabase/client'
 
-const STORAGE_KEY_PREFIX = 'prospecthub_signatures'
-const LEGACY_STORAGE_KEY = 'prospecthub_signatures'
-
-function getStorageKey(userId: string | null): string {
- return userId ? `${STORAGE_KEY_PREFIX}_${userId}` : LEGACY_STORAGE_KEY
-}
+const STORAGE_KEY = 'prospecthub_signatures'
 import { SettingsHeader } from '@/components/settings/SettingsHeader'
 import { SaveButton, AnimatedCheckbox } from '@/components/ui/buttons'
 import {
@@ -60,41 +56,13 @@ const availableVariables = [
 ]
 
 export default function SignaturesPage() {
- // User ID for scoped storage
- const [userId, setUserId] = useState<string | null>(null)
-
  // Signatures state - use mockSignatures for SSR, load from localStorage after mount
  const [signatures, setSignatures] = useState<Signature[]>(mockSignatures)
 
- // Get userId from Supabase auth
+ // Load signatures from localStorage after mount (SSR hydration safe)
  useEffect(() => {
-  const supabase = createClient()
-  supabase.auth.getUser().then(({ data: { user } }) => {
-   if (user) {
-    setUserId(user.id)
-   }
-  })
- }, [])
-
- // Load signatures from localStorage after mount and userId is available
- useEffect(() => {
-  if (!userId) return
-
   try {
-   const storageKey = getStorageKey(userId)
-   let saved = localStorage.getItem(storageKey)
-
-   // Migration: if no user-scoped data exists, check legacy key and migrate
-   if (!saved) {
-    const legacyData = localStorage.getItem(LEGACY_STORAGE_KEY)
-    if (legacyData) {
-     // Migrate legacy data to user-scoped key
-     localStorage.setItem(storageKey, legacyData)
-     // Keep legacy data for other potential users during transition
-     saved = legacyData
-    }
-   }
-
+   const saved = localStorage.getItem(STORAGE_KEY)
    if (saved) {
     const data = JSON.parse(saved)
     if (Array.isArray(data) && data.length > 0) {
@@ -102,9 +70,8 @@ export default function SignaturesPage() {
     }
    }
   } catch (err: unknown) {
-   // Silent fail for localStorage errors
   }
- }, [userId])
+ }, [])
 
  const [editingSignature, setEditingSignature] = useState<Signature | null>(null)
  const [showEditor, setShowEditor] = useState(false)
@@ -141,8 +108,6 @@ export default function SignaturesPage() {
  }
 
  const handleSave = async () => {
-  if (!userId) return
-  if (!newSignature.name.trim() || !newSignature.content.trim()) return
   setIsSaving(true)
   setSaveMessage(null)
   try {
@@ -153,7 +118,7 @@ export default function SignaturesPage() {
     updatedSignatures = [...signatures, newSignature]
    }
    setSignatures(updatedSignatures)
-   localStorage.setItem(getStorageKey(userId), JSON.stringify(updatedSignatures))
+   localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
    setSaveMessage({ type: 'success', text: 'Preferences enregistrees (non appliquees au moteur)' })
    setShowEditor(false)
   } catch (err: unknown) {
@@ -165,27 +130,23 @@ export default function SignaturesPage() {
  }
 
  const handleDelete = (id: string) => {
-  if (!userId) return
   try {
    const updatedSignatures = signatures.filter((s) => s.id !== id)
    setSignatures(updatedSignatures)
-   localStorage.setItem(getStorageKey(userId), JSON.stringify(updatedSignatures))
+   localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
   } catch (err: unknown) {
-   // Silent fail for localStorage errors
   }
  }
 
  const handleSetDefault = (id: string) => {
-  if (!userId) return
   try {
    const updatedSignatures = signatures.map((s) => ({
     ...s,
     isDefault: s.id === id,
    }))
    setSignatures(updatedSignatures)
-   localStorage.setItem(getStorageKey(userId), JSON.stringify(updatedSignatures))
+   localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSignatures))
   } catch (err: unknown) {
-   // Silent fail for localStorage errors
   }
  }
 
